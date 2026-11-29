@@ -5,6 +5,9 @@
     "enabled": true,
     "selectedIds": [
       "arrow-puzzle-playable",
+      "arrow-puzzle-reverse-playable",
+      "arrow-puzzle-homeward-playable",
+      "arrow-puzzle-xmas-tree-playable",
       "sort-rush-playable",
       "koeniginnen-playable",
       "calm-arrow-puzzle-playable",
@@ -86,6 +89,102 @@
         "landscape": {
           "type": "playable",
           "src": "https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-fox.html"
+        }
+      },
+      "target": {
+        "android": "app.arrowpuzzle"
+      },
+      "accent": "#ffffff",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "arrow-puzzle-reverse-playable",
+      "kind": "game",
+      "title": {
+        "de": "Arrow Puzzle",
+        "en": "Arrow Puzzle"
+      },
+      "tagline": {
+        "de": "Rückwärtsmodus: Tippe die Plätze an und lass die Pfeile hereinfliegen – direkt hier.",
+        "en": "Reverse mode: tap the spots and fly the arrows back in – play it right here."
+      },
+      "icon": "icons/arrow-puzzle.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-reverse.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-reverse.html"
+        }
+      },
+      "target": {
+        "android": "app.arrowpuzzle"
+      },
+      "accent": "#ffffff",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "arrow-puzzle-homeward-playable",
+      "kind": "game",
+      "title": {
+        "de": "Arrow Puzzle",
+        "en": "Arrow Puzzle"
+      },
+      "tagline": {
+        "de": "Heimweg: Zieh Mo und Pip eine Linie nach Hause – direkt hier spielen.",
+        "en": "Homeward: draw Mo and Pip their way home – play it right here."
+      },
+      "icon": "icons/arrow-puzzle.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-homeward.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-homeward.html"
+        }
+      },
+      "target": {
+        "android": "app.arrowpuzzle"
+      },
+      "accent": "#ffffff",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "arrow-puzzle-xmas-tree-playable",
+      "kind": "game",
+      "title": {
+        "de": "Arrow Puzzle",
+        "en": "Arrow Puzzle"
+      },
+      "tagline": {
+        "de": "Advents-Rätsel: Befreie die Pfeile und bring den Tannenbaum zum Leuchten.",
+        "en": "Advent puzzle: free the arrows and light up the Christmas tree."
+      },
+      "icon": "icons/arrow-puzzle.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-xmas-tree.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-xmas-tree.html"
         }
       },
       "target": {
@@ -931,5 +1030,5 @@
       ]
     }
   ],
-  "_hinweis": " Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app)."
+  "_hinweis": " Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle)."
 }
