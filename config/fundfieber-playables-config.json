@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-11-29",
-  "_hinweis": "FUNDFIEBER (com.novaknock.gravitydemolition, Godot) ab dem Build mit Werbemodul 1.2.0-cmh.3 (nach 3.3.1): nur interaktive Werbung – alle spielbaren Demos, zufällig gleich oft (je ein Zehntel). Bild- und Videowerbung gibt es nicht mehr; der Adapter lässt nur spielbare Demos durch. Timing wie zuvor bei NOVA KNOCK: frühestens alle 10 Minuten, und nur in ruhigen Momenten (Tagesende geschlossen, Rückkehr ins Hauptmenü, Spielstart; ab dem Build nach 3.4.0 auch Shop und Fabrik-Übersicht geschlossen). Ab dem Build nach 3.4.0 dazu freiwillig: „Fund verdoppeln“ gegen eine Demo (5 s, höchstens alle 3 Minuten, nur Wertfunde). Lädt eine Demo nicht (z. B. offline), erscheint die Kachel des Spiels. Ältere Builds (Phaser-NOVA-KNOCK) lesen weiter nova-knock-werbe-config.json. Playables nur über GitHub Pages. Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 13 Demos, zufaellig je 1/13. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 14 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 13 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 21 Demos.",
+  "_hinweis": "FUNDFIEBER (com.novaknock.gravitydemolition, Godot) ab dem Build mit Werbemodul 1.2.0-cmh.3 (nach 3.3.1): nur interaktive Werbung – alle spielbaren Demos, zufällig gleich oft (je ein Zehntel). Bild- und Videowerbung gibt es nicht mehr; der Adapter lässt nur spielbare Demos durch. Timing wie zuvor bei NOVA KNOCK: frühestens alle 10 Minuten, und nur in ruhigen Momenten (Tagesende geschlossen, Rückkehr ins Hauptmenü, Spielstart; ab dem Build nach 3.4.0 auch Shop und Fabrik-Übersicht geschlossen). Ab dem Build nach 3.4.0 dazu freiwillig: „Fund verdoppeln“ gegen eine Demo (5 s, höchstens alle 3 Minuten, nur Wertfunde). Lädt eine Demo nicht (z. B. offline), erscheint die Kachel des Spiels. Ältere Builds (Phaser-NOVA-KNOCK) lesen weiter nova-knock-werbe-config.json. Playables nur über GitHub Pages. Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 13 Demos, zufaellig je 1/13. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 14 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 13 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 21 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening).",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -13,6 +13,9 @@
       "dame-meister-playable",
       "quiznova-playable",
       "tower100-playable",
+      "tower100-polfilter-playable",
+      "tower100-beschlagen-playable",
+      "tower100-schraeglage-playable",
       "sonaris-playable",
       "claw-machine-heroes-playable",
       "candlerift-playable",
@@ -299,6 +302,102 @@
         "landscape": {
           "type": "playable",
           "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100.html"
+        }
+      },
+      "target": {
+        "android": "org.relictower.awakening"
+      },
+      "accent": "#FFB547",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "tower100-polfilter-playable",
+      "kind": "game",
+      "title": {
+        "de": "TOWER 100",
+        "en": "TOWER 100"
+      },
+      "tagline": {
+        "de": "Etage 38: Dreh das Glas – auf dem weißen Monitor erscheint der Code.",
+        "en": "Floor 38: Turn the lens – the code appears on the blank white monitor."
+      },
+      "icon": "icons/tower100.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-polfilter.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-polfilter.html"
+        }
+      },
+      "target": {
+        "android": "org.relictower.awakening"
+      },
+      "accent": "#FFB547",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "tower100-beschlagen-playable",
+      "kind": "game",
+      "title": {
+        "de": "TOWER 100",
+        "en": "TOWER 100"
+      },
+      "tagline": {
+        "de": "Etage 9: Dreh das heiße Wasser auf – der Spiegel verrät den Code.",
+        "en": "Floor 9: Turn on the hot water – the mirror reveals the code."
+      },
+      "icon": "icons/tower100.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-beschlagen.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-beschlagen.html"
+        }
+      },
+      "target": {
+        "android": "org.relictower.awakening"
+      },
+      "accent": "#FFB547",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "tower100-schraeglage-playable",
+      "kind": "game",
+      "title": {
+        "de": "TOWER 100",
+        "en": "TOWER 100"
+      },
+      "tagline": {
+        "de": "Etage 8: Kipp das Holzlabyrinth und roll die Kugel ins Ziel.",
+        "en": "Floor 8: Tilt the wooden maze and roll the ball into the hole."
+      },
+      "icon": "icons/tower100.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-schraeglage.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-schraeglage.html"
         }
       },
       "target": {

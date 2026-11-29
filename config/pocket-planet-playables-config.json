@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-11-29",
-  "_hinweis": "Pocket Planet (Godot, Paket de.bridgeroyale.app) ab dem Build mit Werbemodul 1.2.0: nur spielbare HTML-Anzeigen (Playables), keine Bilder oder Videos. Zufaellig eine der Demos von Arrow Puzzle, Sort Rush, Koeniginnen, Muehle Meister, Calm Arrow Puzzle, Dame Meister, QuizNova, Claw Machine Heroes, TOWER 100, SONARIS und FUNDFIEBER. Die App verwirft jede ID, die keine spielbare Anzeige ist - Bild- oder Videoanzeigen hier einzutragen hat keine Wirkung. Als Spiel zaehlen eine neue Epoche (level_complete) sowie ein beendetes Minispiel oder Planeten-Ende (game_end_offline); der Block kommt nach jedem zweiten, sobald der Spieler weitergeht (result_action, ca. 4 s spaeter bei freiem Bildschirm) oder ein Panel schliesst (menu_return), fruehestens 20 Minuten nach dem letzten Block; die ersten drei Momente bleiben werbefrei. Nur Modus games verwenden: im Modus minutes laeuft die Spielzeit in dieser App nicht mit. app_resume nie in gameEvents/releaseEvents eintragen. Ohne Netz erscheint keine Werbung. Die alte bridge-royale-werbe-config.json lesen nur noch Bridge-Royale-Builds bis 1.0.4. Playables nur ueber GitHub Pages (absolute Adresse), nie ueber jsDelivr/raw (text/plain). Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 14 Demos, zufaellig je 1/14. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 15 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 14 Anzeigen. Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 19 Demos.",
+  "_hinweis": "Pocket Planet (Godot, Paket de.bridgeroyale.app) ab dem Build mit Werbemodul 1.2.0: nur spielbare HTML-Anzeigen (Playables), keine Bilder oder Videos. Zufaellig eine der Demos von Arrow Puzzle, Sort Rush, Koeniginnen, Muehle Meister, Calm Arrow Puzzle, Dame Meister, QuizNova, Claw Machine Heroes, TOWER 100, SONARIS und FUNDFIEBER. Die App verwirft jede ID, die keine spielbare Anzeige ist - Bild- oder Videoanzeigen hier einzutragen hat keine Wirkung. Als Spiel zaehlen eine neue Epoche (level_complete) sowie ein beendetes Minispiel oder Planeten-Ende (game_end_offline); der Block kommt nach jedem zweiten, sobald der Spieler weitergeht (result_action, ca. 4 s spaeter bei freiem Bildschirm) oder ein Panel schliesst (menu_return), fruehestens 20 Minuten nach dem letzten Block; die ersten drei Momente bleiben werbefrei. Nur Modus games verwenden: im Modus minutes laeuft die Spielzeit in dieser App nicht mit. app_resume nie in gameEvents/releaseEvents eintragen. Ohne Netz erscheint keine Werbung. Die alte bridge-royale-werbe-config.json lesen nur noch Bridge-Royale-Builds bis 1.0.4. Playables nur ueber GitHub Pages (absolute Adresse), nie ueber jsDelivr/raw (text/plain). Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 14 Demos, zufaellig je 1/14. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 15 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 14 Anzeigen. Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 19 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening).",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -14,6 +14,9 @@
       "quiznova-playable",
       "claw-machine-heroes-playable",
       "tower100-playable",
+      "tower100-polfilter-playable",
+      "tower100-beschlagen-playable",
+      "tower100-schraeglage-playable",
       "sonaris-playable",
       "fundfieber-playable",
       "candlerift-playable",
@@ -334,6 +337,102 @@
         "landscape": {
           "type": "playable",
           "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100.html"
+        }
+      },
+      "target": {
+        "android": "org.relictower.awakening"
+      },
+      "accent": "#FFB547",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "tower100-polfilter-playable",
+      "kind": "game",
+      "title": {
+        "de": "TOWER 100",
+        "en": "TOWER 100"
+      },
+      "tagline": {
+        "de": "Etage 38: Dreh das Glas – auf dem weißen Monitor erscheint der Code.",
+        "en": "Floor 38: Turn the lens – the code appears on the blank white monitor."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/tower100.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-polfilter.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-polfilter.html"
+        }
+      },
+      "target": {
+        "android": "org.relictower.awakening"
+      },
+      "accent": "#FFB547",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "tower100-beschlagen-playable",
+      "kind": "game",
+      "title": {
+        "de": "TOWER 100",
+        "en": "TOWER 100"
+      },
+      "tagline": {
+        "de": "Etage 9: Dreh das heiße Wasser auf – der Spiegel verrät den Code.",
+        "en": "Floor 9: Turn on the hot water – the mirror reveals the code."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/tower100.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-beschlagen.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-beschlagen.html"
+        }
+      },
+      "target": {
+        "android": "org.relictower.awakening"
+      },
+      "accent": "#FFB547",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "tower100-schraeglage-playable",
+      "kind": "game",
+      "title": {
+        "de": "TOWER 100",
+        "en": "TOWER 100"
+      },
+      "tagline": {
+        "de": "Etage 8: Kipp das Holzlabyrinth und roll die Kugel ins Ziel.",
+        "en": "Floor 8: Tilt the wooden maze and roll the ball into the hole."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/tower100.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-schraeglage.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-schraeglage.html"
         }
       },
       "target": {

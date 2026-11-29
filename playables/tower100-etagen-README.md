@@ -41,5 +41,8 @@ Brücke wie bei den anderen Anzeigen: `wm:ready`, `wm:cleared` (`game: "tower100
 
 ## Einbinden
 
-`tower100.html` läuft als `tower100-playable` in mehreren Configs (siehe `tower100-README.md`). Die drei
-Einzel-Etagen sind noch in keiner Config eingetragen; Eintrag nach demselben Muster mit eigener `id` und `src`.
+Seit 29.11.2026 laufen alle vier in denselben 22 Configs wie `tower100-playable` (alle Playable-Configs, bei
+Kettro auch bei den Belohnungsanzeigen), als `tower100-polfilter-playable`, `tower100-beschlagen-playable` und
+`tower100-schraeglage-playable` direkt hinter `tower100-playable`. Nicht in TOWER 100 selbst
+(`relic-tower-playables-config.json`, `excludeSelf`). Titel, Symbol, Store-Ziel und Akzentfarbe wie
+`tower100-playable`, eigene Tagline je Etage.
