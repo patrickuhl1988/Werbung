@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-11-29",
-  "_hinweis": "Calm Arrow Puzzle ab Werbemodul 1.2.0 (Android-Plugin NeonAds, neuer App-Build): nur freiwillige Belohnungsanzeigen (Herz zurück nach 5 s), keine automatischen Einblendungen – das ist im Spiel fest eingebaut. Auswahl hier frei änderbar: die spielbaren Demos der neun anderen Spiele, zufällig je ein Neuntel. Lädt eine Demo nicht, erscheint die Kachel des Spiels und es gibt keine Belohnung. Ältere Builds nutzen weiter die eigene Kachel-Werbung (house_ads.json). Playables nur über GitHub Pages, nie über jsDelivr/raw (text/plain). Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 12 Demos, zufaellig je 1/12. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 13 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 12 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 20 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening).",
+  "_hinweis": "Calm Arrow Puzzle ab Werbemodul 1.2.0 (Android-Plugin NeonAds, neuer App-Build): nur freiwillige Belohnungsanzeigen (Herz zurück nach 5 s), keine automatischen Einblendungen – das ist im Spiel fest eingebaut. Auswahl hier frei änderbar: die spielbaren Demos der neun anderen Spiele, zufällig je ein Neuntel. Lädt eine Demo nicht, erscheint die Kachel des Spiels und es gibt keine Belohnung. Ältere Builds nutzen weiter die eigene Kachel-Werbung (house_ads.json). Playables nur über GitHub Pages, nie über jsDelivr/raw (text/plain). Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 12 Demos, zufaellig je 1/12. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 13 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 12 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 20 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle).",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -9,6 +9,7 @@
       "sort-rush-playable",
       "koeniginnen-playable",
       "muehle-meister-playable",
+      "muehle-partie-playable",
       "dame-meister-playable",
       "claw-machine-heroes-playable",
       "tower100-playable",
@@ -168,6 +169,38 @@
         "landscape": {
           "type": "playable",
           "src": "https://patrickuhl1988.github.io/Werbung/playables/muehle-meister.html"
+        }
+      },
+      "target": {
+        "android": "app.muehle.muehle"
+      },
+      "accent": "#e0b15e",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "muehle-partie-playable",
+      "kind": "game",
+      "title": {
+        "de": "Mühle Meister",
+        "en": "Nine Men's Morris"
+      },
+      "tagline": {
+        "de": "Du bist Weiß und am Zug: Spiel eine ganze Partie Mühle – direkt hier.",
+        "en": "You're White and it's your move: play a full game of Nine Men's Morris right here."
+      },
+      "icon": "icons/muehle-meister.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/muehle-partie.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/muehle-partie.html"
         }
       },
       "target": {

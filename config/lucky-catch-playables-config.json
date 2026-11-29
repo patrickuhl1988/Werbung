@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-11-29",
-  "_hinweis": "Lucky Catch (com.patrickuhl.luckycatch) ab 0.10.17 mit Werbemodul 1.2.0: nur spielbare Demos der anderen Spiele, zufaellig, nur freiwillig als Belohnung 'Fang verdoppeln' nach einem seltenen oder besseren Fang, nie zeitgesteuert. Die Auswahl (selectedIds) kommt aus dieser Datei; der Adapter laesst nur spielbare Demos durch und sperrt das Timing. Laedt eine Demo nicht binnen 8 s, zaehlt die Kachel des Spiels. lucky-catch-werbe-config.json liest kein Build. Playables nur ueber GitHub Pages. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 13 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 21 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening).",
+  "_hinweis": "Lucky Catch (com.patrickuhl.luckycatch) ab 0.10.17 mit Werbemodul 1.2.0: nur spielbare Demos der anderen Spiele, zufaellig, nur freiwillig als Belohnung 'Fang verdoppeln' nach einem seltenen oder besseren Fang, nie zeitgesteuert. Die Auswahl (selectedIds) kommt aus dieser Datei; der Adapter laesst nur spielbare Demos durch und sperrt das Timing. Laedt eine Demo nicht binnen 8 s, zaehlt die Kachel des Spiels. lucky-catch-werbe-config.json liest kein Build. Playables nur ueber GitHub Pages. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 13 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 21 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle).",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -13,6 +13,7 @@
       "fundfieber-playable",
       "koeniginnen-playable",
       "muehle-meister-playable",
+      "muehle-partie-playable",
       "quiznova-playable",
       "sonaris-playable",
       "sort-rush-playable",
@@ -298,6 +299,38 @@
         "landscape": {
           "type": "playable",
           "src": "https://patrickuhl1988.github.io/Werbung/playables/muehle-meister.html"
+        }
+      },
+      "target": {
+        "android": "app.muehle.muehle"
+      },
+      "accent": "#e0b15e",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "muehle-partie-playable",
+      "kind": "game",
+      "title": {
+        "de": "Mühle Meister",
+        "en": "Nine Men's Morris"
+      },
+      "tagline": {
+        "de": "Du bist Weiß und am Zug: Spiel eine ganze Partie Mühle – direkt hier.",
+        "en": "You're White and it's your move: play a full game of Nine Men's Morris right here."
+      },
+      "icon": "icons/muehle-meister.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/muehle-partie.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/muehle-partie.html"
         }
       },
       "target": {
