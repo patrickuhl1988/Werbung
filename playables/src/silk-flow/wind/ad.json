@@ -1,0 +1,21 @@
+{
+  "game": "silk-flow-light-seed",
+  "out": "silk-flow-light-seed.html",
+  "brandPos": "top:auto;bottom:calc(var(--bottom) + 15px + env(safe-area-inset-bottom))",
+  "images": {
+    "endArt": ["public/art/mastheads/wind.webp", 720, 70, false],
+    "cells": ["public/art/wind/cells.webp", 540, 76, false],
+    "cloth": ["public/art/wind/cloth.webp", 96, 80, false],
+    "seed": ["public/art/wind/seed.webp", 82, 84, true],
+    "wind": ["public/art/wind/wind.webp", 145, 84, true],
+    "key": ["public/art/wind/key.webp", 160, 76, false]
+  },
+  "sounds": {
+    "slide": "public/audio/sfx-slide.ogg",
+    "bump": "public/audio/sfx-knot.ogg",
+    "pearl": "public/arrowpuzzle/sfx/bell2.ogg",
+    "goal": "public/arrowpuzzle/sfx/level-complete.ogg",
+    "chime": "public/arrowpuzzle/sfx/bell4.ogg"
+  },
+  "music": { "file": "public/audio/radio/silent-bloom.ogg", "start": 6, "len": 24 }
+}

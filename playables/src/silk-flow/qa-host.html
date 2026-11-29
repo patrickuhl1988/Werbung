@@ -1,0 +1,18 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QA-Host SILK FLOW</title>
+<style>body{margin:0;font:13px system-ui;padding:8px;background:#ddd}iframe{border:1px solid #888;background:#fff;margin:4px;vertical-align:top}#log{white-space:pre-wrap;font-family:monospace;margin-top:6px}</style></head>
+<body><div id="frames"></div><div><button id="mute">wm:mute an</button> <button id="unmute">wm:mute aus</button> <button id="pause">wm:pause</button> <button id="resume">wm:resume</button></div><div id="log"></div>
+<script>
+// Bettet eine SILK-FLOW-Anzeige wie das Werbemodul ein: wm:ready / wm:cleared / wm:cta herein, wm:mute / wm:pause / wm:resume hinaus.
+// ?ad=silk-flow-light-seed&sizes=390x780,740x360&lang=de&auto=1
+const q=new URLSearchParams(location.search);
+const ad=q.get('ad')||'silk-flow-light-seed', sizes=(q.get('sizes')||'390x780').split(','), lang=q.get('lang')||'de', auto=q.get('auto')==='1';
+const frames=[];
+for (const s of sizes){const [w,h]=s.split('x');const f=document.createElement('iframe');f.style.width=w+'px';f.style.height=h+'px';
+  f.src='../../'+ad+'.html?lang='+lang+'&muted=1'+(auto?'&qa=auto':'');f.sandbox='allow-scripts allow-same-origin';f.allow='autoplay';document.getElementById('frames').append(f);frames.push(f);}
+window.__log=[];
+const log=(t)=>{document.getElementById('log').textContent+=new Date().toISOString().slice(11,19)+' '+t+'\n';window.__log.push(t)};
+window.addEventListener('message',(e)=>{const i=frames.findIndex(f=>f.contentWindow===e.source);if(i>=0)log(i+' '+JSON.stringify(e.data))});
+const send=(m)=>{for(const f of frames)f.contentWindow.postMessage(m,'*');log('→ '+JSON.stringify(m))};
+mute.onclick=()=>send({type:'wm:mute',muted:true});unmute.onclick=()=>send(JSON.stringify({type:'wm:mute',muted:false}));
+pause.onclick=()=>send({type:'wm:pause'});resume.onclick=()=>send({type:'wm:resume'});
+</script></body></html>

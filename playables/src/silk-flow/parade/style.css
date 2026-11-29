@@ -1,0 +1,30 @@
+/* Plüschparade – Kopfzeile des Automaten wie im Spiel (Level/Sets, Glocke, Lichtsplitter), Brett auf der Leinwand. */
+#cv{position:absolute;left:0;top:0;display:block;touch-action:none}
+#hud{position:absolute;left:8px;right:8px;top:4px;display:flex;align-items:stretch;justify-content:space-between;gap:6px;pointer-events:none;z-index:2}
+.pill{display:flex;flex-direction:column;justify-content:center;min-width:0;height:44px;padding:3px 10px;border-radius:13px;background:rgba(36,55,71,.94);border:1px solid #759894;box-shadow:0 3px 10px rgba(0,0,0,.3);line-height:1.05;white-space:nowrap}
+.pill small{font:750 9.5px/1.15 var(--sans);letter-spacing:.07em;color:#badbd1;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
+.pill b{font:900 15px/1.1 var(--sans);color:var(--cream)}
+.lvl{flex:0 1 112px}
+.lvl b{text-transform:uppercase;letter-spacing:.03em;font-size:14px}
+.track{display:block;height:5px;margin:3px 0 2px;border-radius:3px;background:#172431;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:3px;background:#edd785;transition:width .45s cubic-bezier(.2,.9,.3,1.2)}
+.lvl small{text-transform:none;letter-spacing:.02em;font-size:10.5px;color:var(--cream)}
+.bell{flex:0 0 auto;flex-direction:row;align-items:center;gap:3px;padding:3px 9px 3px 5px;position:relative}
+.bell img{width:30px;height:30px;display:block}
+.bell b{font-size:17px}
+.bell small{position:absolute;left:14px;bottom:2px;min-width:16px;height:13px;padding:0 3px;border-radius:7px;background:#172431;border:1px solid #badbd1;font:800 9px/11px var(--sans);color:var(--cream);text-align:center;letter-spacing:0}
+.bell.hot b{color:#edd785}
+.shards{flex:0 1 128px;align-items:flex-end;text-align:right}
+.shards .num{display:flex;align-items:center;gap:5px}
+.shards svg{width:15px;height:15px;fill:rgba(237,215,133,.25);stroke:#edd785;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.shards b{font-size:20px;font-variant-numeric:tabular-nums;transition:color .3s}
+.pill.pulse{animation:hudPulse .55s ease}
+.pill.pulse b{color:#edd785}
+@keyframes hudPulse{35%{transform:scale(1.1);border-color:#edd785;box-shadow:0 0 16px rgba(237,215,133,.55)}}
+.landscape #hud{right:auto;flex-wrap:wrap;justify-content:flex-start;gap:5px}
+.landscape .pill{height:42px}
+.landscape .lvl{flex:1 1 100%}
+.landscape .shards{flex:1 1 0}
+/* Querformat: JOCULUS-Schriftzug unten in der linken Spalte statt über den Ketten */
+.landscape .wm-brand.wm-neon{left:clamp(72px,13.6vw,107px);bottom:calc(64px + env(safe-area-inset-bottom))}
+@media (max-width:350px){.pill{padding:3px 8px}.shards b{font-size:18px}.pill small{font-size:8.5px;letter-spacing:.04em}}

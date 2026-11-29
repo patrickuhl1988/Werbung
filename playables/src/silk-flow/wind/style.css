@@ -1,0 +1,69 @@
+/* Lichtkeim – Optik wie app/adventures.css im Spiel (Filzgarten, Steine, Nest, Windtasten). */
+#stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:6px 10px 34px}
+.mast{position:relative;flex:none;width:calc(var(--g) + 30px);height:var(--mast,0px);border-radius:18px;overflow:hidden;border:1px solid rgba(239,204,158,.45);
+  background:var(--mastImg) center 38%/cover no-repeat;box-shadow:0 8px 22px rgba(0,0,0,.4);display:flex;align-items:flex-end}
+.mast::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(9,22,30,.85))}
+.mast span{position:relative;z-index:1;display:flex;flex-direction:column;padding:0 16px 10px}
+.mast small{font:700 11px var(--sans);letter-spacing:.14em;color:var(--apricot);text-transform:uppercase}
+.mast small::before{content:'';display:inline-block;width:18px;height:2px;margin:0 7px 3px 0;background:currentColor;vertical-align:middle}
+.mast b{font:400 27px/1.1 var(--serif);color:var(--cream)}
+.mast.off{display:none}
+.wind{--ivory:#f9eaca;display:flex;flex-direction:column;align-items:center;padding:10px 14px 12px;border-radius:20px;border:1px solid #81a9a0;
+  background:#062e2d var(--cloth) repeat 0 0/48px 48px;box-shadow:inset 0 0 16px rgba(0,24,24,.5),0 8px 26px rgba(4,25,31,.55);color:var(--ivory);
+  transition:opacity .35s,transform .35s}
+.wind.swap{opacity:0;transform:scale(.96)}
+.w-head{display:flex;flex-direction:column;align-items:center;gap:1px;margin-bottom:8px;text-align:center;font:600 24px/1.1 var(--serif)}
+.w-emblem{width:46px;height:22px;background:var(--windImg) center/contain no-repeat}
+.w-head small{font:500 13px/1.3 var(--sans);color:#cfe3d9;min-height:17px}
+.w-head small.got{color:#ffe3a2}
+.w-play{display:flex;flex-direction:column;align-items:center;gap:12px}
+.garden{position:relative;display:grid;grid-template:repeat(5,1fr)/repeat(5,1fr);width:var(--g);height:var(--g);border:2px solid #64847a;border-radius:15px;
+  overflow:hidden;box-shadow:0 3px 5px #001719,inset 0 0 0 1px #082829;touch-action:none}
+.cell{position:relative;display:grid;place-items:center;background:#063734 var(--cells) left/300% 100% no-repeat}
+.cell.stone{background-position:center}
+.cell.nest{background-position:right}
+.cell.trail{box-shadow:inset 0 0 0 100px rgba(255,227,162,.16)}
+.cell.knock{animation:knock .42s ease-out}
+@keyframes knock{30%{transform:translate(calc(var(--bx)*5%),calc(var(--by)*5%));filter:brightness(1.35)}}
+.nest.glow{animation:nest 1.2s ease-out}
+@keyframes nest{25%{filter:brightness(1.7) saturate(1.3)}}
+.pearl{width:36%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:calc(var(--g)/24);color:#365965;
+  background:radial-gradient(circle at 32% 25%,#fff,#d7f3eb 37%,#97bac0 68%,#64838c);box-shadow:0 2px 4px #001d20,0 0 12px rgba(215,243,235,.55);
+  animation:bob 2.4s ease-in-out infinite}
+.pearl.gone{animation:take .5s ease-in forwards}
+@keyframes bob{50%{transform:translateY(-6%)}}
+@keyframes take{to{transform:scale(1.8);opacity:0}}
+.seed{position:absolute;left:0;top:0;width:20%;height:20%;display:grid;place-items:center;pointer-events:none;will-change:transform;z-index:2}
+.seed i{width:46%;aspect-ratio:1;border-radius:50%;background:#efbc55 var(--seedImg) center/cover;box-shadow:0 0 14px rgba(239,187,86,.6),0 2px 4px #011817;transition:transform .12s}
+.seed.home i{animation:home 1.2s ease-out}
+@keyframes home{30%{transform:scale(1.5);box-shadow:0 0 34px #ffe3a2,0 0 60px rgba(255,227,162,.6)}}
+.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.fx .tail{stroke:#ffe9b4;stroke-linecap:round;opacity:.85;animation:tail .7s ease-out forwards}
+@keyframes tail{to{opacity:0}}
+.fx .mote{fill:#fff3c8;animation:mote .8s ease-out forwards}
+@keyframes mote{0%{opacity:.95}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.fx .ring{fill:none;stroke:#ffe3a2;stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:ring 1s ease-out forwards}
+@keyframes ring{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(2.6)}}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:var(--g)}
+.controls button{position:relative;display:grid;place-content:center;justify-items:center;gap:2px;min-height:46px;aspect-ratio:1.08;padding:4px 0;border:0;border-radius:18%;
+  background:#f0dfbd var(--keyImg) center/100% 100%;color:#103633;box-shadow:0 3px 4px #001919;cursor:pointer;font:600 13px/1.1 var(--serif)}
+.controls button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.controls button:disabled{background-color:#5c786d;background-blend-mode:multiply;color:#d9dfce;cursor:default}
+.controls button.press{transform:translateY(2px);box-shadow:0 1px 2px #001919}
+.controls button.hinted{animation:hinted 1.1s ease-in-out infinite}
+@keyframes hinted{50%{box-shadow:0 3px 4px #001919,0 0 0 3px #ffe3a2,0 0 18px rgba(255,227,162,.8)}}
+.w-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;width:var(--g)}
+.lvl{font:600 14px var(--serif);color:#cfe3d9;letter-spacing:.04em}
+.undo{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:17px;border:1px solid rgba(249,234,202,.55);background:rgba(6,46,45,.6);color:var(--ivory);font:600 13px var(--sans);cursor:pointer}
+.undo svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.undo:disabled{opacity:.4;cursor:default}
+.undo.hinted{animation:hinted 1.1s ease-in-out infinite}
+/* Querformat: Garten links, Tasten rechts */
+.landscape .wind{flex-direction:row;align-items:center;gap:14px;padding:10px 14px}
+.landscape .w-play{flex-direction:row;align-items:center;gap:14px}
+.landscape .w-head{font-size:20px;margin-bottom:0}
+.landscape .w-side{display:flex;flex-direction:column;gap:10px;width:min(230px,34vw)}
+.landscape .controls{grid-template-columns:repeat(2,1fr);width:100%}
+.landscape .controls button{aspect-ratio:auto;height:max(38px,calc((var(--g) - 104px)/2));min-height:0}
+.landscape .w-emblem{display:none}
+.landscape .w-foot{width:100%}

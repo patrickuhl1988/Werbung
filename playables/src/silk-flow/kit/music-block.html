@@ -1,0 +1,56 @@
+<!-- joculus-music --><script>(function () {
+  /* Hintergrundmusik der Anzeige: startet nach der ersten Nutzeraktion, folgt wm:mute/wm:pause/wm:resume,
+     ?muted=1, Seitenwechsel und dem Ton-Knopf #sound (aria-pressed bzw. Symbol). */
+  var B64 = "__MUSIC__", VOL = __VOL__;
+  var ctx = null, gain = null, buf = null, src = null, started = false, hostMuted = /[?&]muted=1/.test(location.search), paused = false, last = null, sleepT = 0;
+  function btnMuted() {
+    var b = document.getElementById('sound'); if (!b) return false;
+    var p = b.getAttribute('aria-pressed'); if (p === 'false') return true;
+    return (b.textContent || '').indexOf('🔇') >= 0;
+  }
+  function want() { return started && !hostMuted && !paused && !document.hidden && !btnMuted(); }
+  function ensure() {
+    if (ctx) return;
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    try { ctx = new AC(); } catch (e) { ctx = null; return; }
+    gain = ctx.createGain(); gain.gain.value = 0; gain.connect(ctx.destination);
+    try {
+      var bin = atob(B64), a = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+      ctx.decodeAudioData(a.buffer, function (b) { buf = b; last = null; sync(); }, function () {});
+    } catch (e) {}
+  }
+  function sync() {
+    if (!ctx) return;
+    var on = want(); if (on === last && (!on || src || !buf)) return; last = on;
+    var t = ctx.currentTime; clearTimeout(sleepT);
+    if (on) {
+      if (ctx.state === 'suspended' && ctx.resume) ctx.resume().catch(function () {});
+      if (!src && buf) {
+        src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+        src.loopStart = 0.06; src.loopEnd = Math.max(0.5, buf.duration - 0.06);
+        src.connect(gain); src.start(0, 0.06);
+      }
+      gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(VOL, t + 1.2);
+    } else {
+      gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(0, t + 0.12);
+      sleepT = setTimeout(function () { if (!want() && ctx.state === 'running' && ctx.suspend) ctx.suspend().catch(function () {}); }, 300);
+    }
+  }
+  function gesture() {
+    started = true; ensure();
+    if (ctx && want() && ctx.state === 'suspended' && ctx.resume) ctx.resume().catch(function () {});
+    setTimeout(sync, 0);
+  }
+  ['pointerdown', 'touchend', 'mousedown', 'keydown'].forEach(function (n) { window.addEventListener(n, gesture, true); });
+  function onMsg(e) {
+    var d = e && e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'wm:mute') hostMuted = !!d.muted; else if (d.type === 'wm:pause') paused = true; else if (d.type === 'wm:resume') paused = false; else return;
+    sync();
+  }
+  window.addEventListener('message', onMsg); document.addEventListener('message', onMsg);
+  document.addEventListener('visibilitychange', sync);
+  setInterval(sync, 250);
+})();
+</script><!-- /joculus-music -->

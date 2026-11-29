@@ -1,0 +1,90 @@
+/* Pfeilpfade – Farben und Formen wie im Spiel (app/game-masthead.css, components/arrowpuzzle/arrow-puzzle.module.css). */
+.ap{--path-sand:#f0e6ca;--path-paper:#fff4d8;--path-ink:#214a35;--path-accent:#af4d17;--path-muted:#576046;--path-line:#a9aa81;
+  --path-light:#e09a26;--path-light-deep:#a86a12;--path-light-soft:#fbe6ac;
+  position:absolute;inset:2px 6px 4px;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;color:var(--path-ink);
+  font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(110deg,#fbf1da,var(--path-sand) 65%,#e3dcc0);
+  border:2px solid var(--path-ink);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+/* Kopfzeile auf dem Alpenpanorama wie die Masthead-Leiste im Spiel */
+.ap-side{position:relative;flex:none;padding:8px 8px 0;background:linear-gradient(90deg,#fff1d8f0,#fff1d8c8 38%,#fff1d860 75%),var(--pano,none) center 62%/cover,var(--path-paper);
+  border-bottom:1px solid var(--path-line)}
+.ap-head{display:flex;align-items:center;gap:8px;min-height:32px}
+.ap-level{font:700 19px/1.2 Georgia,serif;white-space:nowrap}
+.ap-count{color:var(--path-muted);font-size:12.5px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums;min-width:0}
+.ap-chips{display:flex;gap:6px;margin-left:auto;flex:none}
+.ap-hearts,.ap-energy{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;
+  padding:3px 9px;border-radius:999px;background:var(--path-paper);border:1px solid var(--path-line)}
+.ap-hearts svg{color:var(--path-accent)}
+.ap-energy{position:relative}
+.ap-energy>span{display:inline-flex;align-items:center;gap:4px}
+.ap-energy svg{color:var(--path-light)}
+.ap-pop{animation:apPop .36s cubic-bezier(.3,1.5,.5,1)}
+.ap-pop svg{animation:apGlow .5s ease-out}
+@keyframes apPop{0%{transform:scale(1)}35%{transform:scale(1.24)}100%{transform:scale(1)}}
+@keyframes apGlow{0%{filter:drop-shadow(0 0 0 transparent);transform:rotate(0)}30%{filter:drop-shadow(0 0 5px var(--path-light));transform:rotate(40deg)}100%{filter:drop-shadow(0 0 0 transparent);transform:rotate(90deg)}}
+.ap-gain{position:absolute;z-index:6;top:calc(100% + 3px);right:-1px;padding:2px 9px;border-radius:999px;white-space:nowrap;font-size:12px;font-weight:700;line-height:17px;
+  color:var(--path-light-deep);background:var(--path-light-soft);border:1px solid var(--path-light);box-shadow:0 2px 8px rgba(224,154,38,.28);pointer-events:none;
+  transform-origin:85% 0;animation:apGainIn .3s cubic-bezier(.3,1.6,.5,1),apGainOut .3s ease-in .85s forwards}
+@keyframes apGainIn{0%{opacity:0;transform:translateY(-9px) scale(.6)}100%{opacity:1;transform:none}}
+@keyframes apGainOut{to{opacity:0;transform:translateY(-5px) scale(.92)}}
+.ap-hit{animation:apHeart .46s ease-out}
+@keyframes apHeart{0%{transform:translateX(0) scale(1);background:#f3cfc9}18%{transform:translateX(-4px) scale(1.12)}38%{transform:translateX(4px) scale(1.08)}58%{transform:translateX(-2px) scale(1.03)}100%{transform:none;background:var(--path-paper)}}
+.ap-progress{height:3px;margin:7px 0 8px;border-radius:3px;background:var(--path-line);overflow:hidden}
+.ap-progress span{display:block;height:100%;width:0;background:var(--path-accent);transition:width .25s ease}
+/* Die Karte mit dem Höhenlinienpapier */
+.ap-frame{position:relative;flex:1;min-height:0;margin:8px;border:1px solid var(--path-line);border-radius:18px;overflow:hidden;
+  background:linear-gradient(#fff8e730,#fff8e730),var(--paper,none) center/100% 100%,var(--path-paper)}
+.ap-frame::after{content:'';position:absolute;inset:5px;border:1px dashed #65745185;border-radius:13px;pointer-events:none}
+.ap-view{position:absolute;inset:0;touch-action:none;cursor:pointer}
+.ap-board{position:absolute;display:block;overflow:visible}
+.ap-in .ap-board{animation:apFadeIn .3s ease-out}
+@keyframes apFadeIn{from{opacity:0}to{opacity:1}}
+.ap-launch path{fill:none;stroke:var(--path-light);stroke-linecap:round;stroke-linejoin:round;animation:apLaunchGlow .58s ease-out forwards}
+.ap-launch polygon{fill:var(--path-light);animation:apFade .4s ease-out forwards}
+.ap-launch circle{fill:none;stroke:var(--path-light);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:apPuff .5s ease-out forwards}
+@keyframes apLaunchGlow{from{opacity:.75;stroke-width:calc(var(--w)*1.4)}to{opacity:0;stroke-width:calc(var(--w)*3.4)}}
+@keyframes apFade{from{opacity:.75}to{opacity:0}}
+@keyframes apPuff{from{opacity:.85;transform:scale(.35)}to{opacity:0;transform:scale(1.7)}}
+.ap-sparkle{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;background:var(--path-accent);
+  clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%);animation:apSparkle .42s ease-out forwards}
+@keyframes apSparkle{0%{transform:scale(0) rotate(0)}38%{transform:scale(1) rotate(.35rad)}100%{transform:scale(0) rotate(.9rad)}}
+/* Lichtsplitter auf dem Weg zum Zähler */
+.ap-mote{position:fixed;z-index:4;width:0;height:0;pointer-events:none;animation:apMoteX .56s cubic-bezier(.6,0,.9,.6) var(--lag) both}
+.ap-mote i{position:absolute;width:var(--size);height:var(--size);margin:calc(var(--size)/-2) 0 0 calc(var(--size)/-2);border-radius:50%;
+  background:radial-gradient(circle,#fffbea 0 30%,#e09a26 72%);box-shadow:0 0 9px 3px rgba(240,180,70,.6);
+  animation:apMoteY .56s cubic-bezier(.15,.6,.35,1) var(--lag) both,apMoteLife .56s linear var(--lag) both}
+@keyframes apMoteX{to{transform:translateX(var(--dx))}}
+@keyframes apMoteY{to{transform:translateY(var(--dy))}}
+@keyframes apMoteLife{0%{scale:.2;opacity:0}16%{scale:1.2;opacity:1}80%{scale:.95;opacity:1}100%{scale:.45;opacity:.7}}
+.ap-toast{position:absolute;z-index:5;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);margin:0;padding:8px 13px;
+  border-radius:16px;background:var(--path-paper);border:1px solid var(--path-line);color:var(--path-ink);font-size:13.5px;line-height:1.3;font-weight:600;text-align:center;
+  box-shadow:0 4px 14px rgba(38,63,75,.18);opacity:0;transition:opacity .25s;pointer-events:none}
+.ap-toast.on{opacity:1}
+/* Ergebnis wie die Karte „Gelöst!" im Spiel */
+.ap-card{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:12px;background:rgba(38,63,75,.28);opacity:0;pointer-events:none;transition:opacity .25s}
+.ap-card.on{opacity:1;pointer-events:auto}
+.ap-card section{width:min(300px,100%);display:grid;justify-items:center;gap:6px;padding:16px 18px 14px;border-radius:22px;text-align:center;background:var(--path-paper);
+  box-shadow:0 18px 50px rgba(38,63,75,.25);transform:scale(.9);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.ap-card.on section{transform:scale(1)}
+.ap-card small{color:var(--path-muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.ap-card h3{margin:0;font:400 26px/1.1 Georgia,serif;color:var(--path-ink)}
+.ap-card p{margin:0;color:var(--path-muted);font-size:14px;font-weight:600}
+.ap-stars{display:flex;gap:4px;color:var(--path-light)}
+.ap-stars svg{width:26px;height:26px}
+.ap-picture{width:min(120px,30vh);height:auto;background:var(--path-sand);border-radius:12px}
+.ap-next{margin-top:4px;border:0;border-radius:14px;padding:10px 18px;background:var(--path-ink);color:#fff;font:700 15px 'Segoe UI',system-ui,sans-serif;cursor:pointer}
+/* Quer: Kopf als Spalte links, die Karte rechts */
+.landscape .ap{flex-direction:row}
+.landscape .ap-side{width:min(190px,30%);border-bottom:0;border-right:1px solid var(--path-line);padding:12px 10px;
+  background:linear-gradient(#fff1d8f4,#fff1d8dc 48%,#fff1d870),var(--pano,none) 70% center/cover,var(--path-paper)}
+.landscape .ap-head{flex-direction:column;align-items:flex-start;gap:6px}
+.landscape .ap-chips{margin-left:0;flex-wrap:wrap}
+.landscape .ap-gain{right:auto;left:-1px;transform-origin:15% 0}
+.landscape .ap-level{font-size:22px}
+.landscape .ap-count{font-size:13px}
+@media (max-width:350px){.ap-count{font-size:11.5px}.ap-level{font-size:17px}.ap-hearts,.ap-energy{padding:3px 7px;font-size:13px}.ap-head{gap:6px}}
+@media (max-height:430px){.landscape .ap-picture{display:none}.ap-card section{padding:12px 16px}}
+@media (prefers-reduced-motion:reduce){.ap-sparkle,.ap-pop,.ap-pop svg,.ap-gain,.ap-hit{animation:none}.ap-mote,.ap-launch{display:none}}
+/* Schmale Schirme: der Hinweis unten bleibt höchstens zweizeilig */
+@media (max-width:350px){#hint{font-size:13.5px;padding:7px 12px}}
+/* Niedrige Hochformate: ohne Motivbild, damit die Karte unter dem Leuchtschild bleibt */
+@media (max-height:640px) and (orientation:portrait){.ap-picture{display:none}}

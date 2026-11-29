@@ -1,0 +1,28 @@
+{
+  "game": "silk-flow-arrow-paths",
+  "out": "silk-flow-arrow-paths.html",
+  "brandPos": "top:auto;bottom:calc(74px + env(safe-area-inset-bottom))",
+  "images": {
+    "endArt": ["public/art/mastheads/arrowpaths.webp", 720, 70, false],
+    "paper": ["public/arrowpuzzle/contour-paper.webp", 760, 72, false],
+    "pano": ["public/arrowpuzzle/alpine-panorama.webp", 900, 68, false]
+  },
+  "sounds": {
+    "whoosh1": "public/arrowpuzzle/sfx/arrow-whoosh.ogg",
+    "whoosh2": "public/arrowpuzzle/sfx/arrow-whoosh-2.ogg",
+    "whoosh3": "public/arrowpuzzle/sfx/arrow-whoosh-3.ogg",
+    "blocked": "public/arrowpuzzle/sfx/arrow-blocked.ogg",
+    "tap": "public/arrowpuzzle/sfx/arrow-tap.ogg",
+    "combo1": "public/arrowpuzzle/sfx/combo-1.ogg",
+    "combo2": "public/arrowpuzzle/sfx/combo-2.ogg",
+    "combo3": "public/arrowpuzzle/sfx/combo-3.ogg",
+    "complete": "public/arrowpuzzle/sfx/level-complete.ogg",
+    "failed": "public/arrowpuzzle/sfx/level-failed.ogg",
+    "bell0": "public/arrowpuzzle/sfx/bell0.ogg",
+    "bell1": "public/arrowpuzzle/sfx/bell1.ogg",
+    "bell2": "public/arrowpuzzle/sfx/bell2.ogg",
+    "bell3": "public/arrowpuzzle/sfx/bell3.ogg",
+    "bell4": "public/arrowpuzzle/sfx/bell4.ogg"
+  },
+  "music": { "file": "public/audio/radio/ambient-simplicity.ogg", "start": 40, "len": 24 }
+}
