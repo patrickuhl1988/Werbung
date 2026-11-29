@@ -1,0 +1,56 @@
+[
+  {
+    "id": "pocket-planet-playable",
+    "kind": "game",
+    "title": { "de": "Pocket Planet", "en": "Pocket Planet" },
+    "tagline": {
+      "de": "Regen, Funke, Tiere: Erwecke deinen eigenen kleinen Planeten – direkt hier.",
+      "en": "Rain, a spark, animals: bring your own little planet to life – right here."
+    },
+    "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+    "media": {
+      "portrait": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet.html" },
+      "landscape": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet.html" }
+    },
+    "target": { "android": "de.bridgeroyale.app" },
+    "accent": "#f2bf4a",
+    "status": "live",
+    "tags": ["playable", "simulation"]
+  },
+  {
+    "id": "pocket-planet-ei-playable",
+    "kind": "game",
+    "title": { "de": "Pocket Planet", "en": "Pocket Planet" },
+    "tagline": {
+      "de": "Pfeile wegtippen, Ei knacken, Jungtier schlüpfen lassen – direkt hier.",
+      "en": "Tap the arrows away, crack the egg and meet the hatchling – right here."
+    },
+    "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+    "media": {
+      "portrait": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-ei.html" },
+      "landscape": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-ei.html" }
+    },
+    "target": { "android": "de.bridgeroyale.app" },
+    "accent": "#f5c657",
+    "status": "live",
+    "tags": ["playable", "puzzle"]
+  },
+  {
+    "id": "pocket-planet-fossil-playable",
+    "kind": "game",
+    "title": { "de": "Pocket Planet", "en": "Pocket Planet" },
+    "tagline": {
+      "de": "Wisch die Erde weg, finde Fossilien und weck ein Urzeittier – direkt hier.",
+      "en": "Brush away the earth, dig up fossils and wake a prehistoric beast – right here."
+    },
+    "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+    "media": {
+      "portrait": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-fossil.html" },
+      "landscape": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-fossil.html" }
+    },
+    "target": { "android": "de.bridgeroyale.app" },
+    "accent": "#f5c657",
+    "status": "live",
+    "tags": ["playable", "casual"]
+  }
+]

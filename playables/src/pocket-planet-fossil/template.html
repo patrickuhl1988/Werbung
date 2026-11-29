@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#cfe7e1"><title>Pocket Planet · Play now</title>
+<style>
+:root{--ink:#103E46;--dim:#476169;--ochre:#825515;--gold:#F5C657;--teal:#206C70;--panel:rgba(255,249,234,.9);--line:rgba(115,153,156,.6);--holo:#5FE3F2;--screen:#0E2233;--u:clamp(3.1px,1vmin,5.2px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe7e1;color:var(--ink);font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none}
+#bg{position:fixed;inset:-12px;background:#cfe7e1 center/cover no-repeat;filter:blur(3px)}
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(236,247,243,.58),rgba(214,236,231,.64) 60%,rgba(238,230,214,.66))}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
+#hud{position:fixed;inset:0;z-index:2;pointer-events:none;padding:max(calc(var(--u)*2.6),env(safe-area-inset-top)) max(calc(var(--u)*2.6),env(safe-area-inset-right)) max(calc(var(--u)*1.6),env(safe-area-inset-bottom)) max(calc(var(--u)*2.6),env(safe-area-inset-left));display:flex;flex-direction:column;gap:calc(var(--u)*1.8)}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.row{display:flex;align-items:center;gap:calc(var(--u)*1.8)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--u)*3.6);box-shadow:0 calc(var(--u)*.8) calc(var(--u)*3) rgba(16,62,70,.14)}
+#brand{flex:1;display:flex;align-items:center;gap:calc(var(--u)*1.6);font-weight:800;font-size:calc(var(--u)*3.9);white-space:nowrap;text-shadow:0 1px 4px rgba(255,255,255,.7)}
+#brand i{width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:calc(var(--u)*2.2);background-size:cover;box-shadow:0 1px 4px rgba(16,62,70,.3)}
+.pill{height:calc(var(--u)*10);min-width:calc(var(--u)*10);border-radius:calc(var(--u)*5);background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);color:var(--ink)}
+.pill svg{width:calc(var(--u)*5);height:calc(var(--u)*5)}
+#cta-top{padding:0 calc(var(--u)*3.4) 0 calc(var(--u)*1.2);font-weight:800;font-size:calc(var(--u)*3.5);background:var(--gold);border-color:rgba(130,85,21,.5)}
+#cta-top i{width:calc(var(--u)*7.4);height:calc(var(--u)*7.4);border-radius:calc(var(--u)*2);background-size:cover;display:block}
+#cta-top.pulse,#r-cta{animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 0 calc(var(--u)*1.2) rgba(245,198,87,.35)}}
+#main{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*2)}
+#head{padding:calc(var(--u)*2.6) calc(var(--u)*3.4);text-align:center}
+#h-title{font-weight:800;font-size:calc(var(--u)*5.2);line-height:1.1}
+#h-text{font-size:calc(var(--u)*3.6);color:var(--dim);margin-top:calc(var(--u)*.8);line-height:1.25}
+#stage{flex:1;min-height:0;position:relative}
+#side{display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+#finds{padding:calc(var(--u)*2) calc(var(--u)*3) calc(var(--u)*2.4)}
+#f-head{display:flex;justify-content:space-between;align-items:baseline;font-size:calc(var(--u)*3);letter-spacing:.06em;text-transform:uppercase;color:var(--ochre);font-weight:800}
+#count{font-size:calc(var(--u)*4);color:var(--ink);letter-spacing:0;font-variant-numeric:tabular-nums}
+#slots{display:flex;gap:calc(var(--u)*2);margin-top:calc(var(--u)*1.4)}
+.slot{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.8)}
+.slot i{width:calc(var(--u)*14);height:calc(var(--u)*14);border-radius:50%;border:calc(var(--u)*.5) dashed rgba(130,85,21,.42);background:rgba(130,85,21,.07) center/86% no-repeat;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:calc(var(--u)*5.6);color:rgba(130,85,21,.42)}
+.slot span{font-size:calc(var(--u)*2.9);line-height:1.15;text-align:center;min-height:2.3em;color:var(--dim);overflow:hidden}
+.slot.got i{border-style:solid;border-color:var(--gold);background-color:rgba(245,198,87,.22);color:transparent;animation:got .5s cubic-bezier(.3,1.6,.5,1)}
+.slot.got span{color:var(--ink)}
+@keyframes got{0%{transform:scale(.6)}100%{transform:scale(1)}}
+#brandslot{display:flex;justify-content:center;min-height:calc(var(--u)*4)}
+.wm-brand.wm-glow{font:800 calc(var(--u)*2.8)/1 "Trebuchet MS",Nunito,system-ui,sans-serif;letter-spacing:.55em;padding-left:.55em;color:rgba(16,62,70,.5);text-shadow:0 0 6px rgba(255,249,234,.95),0 0 14px rgba(245,198,87,.55);pointer-events:none;animation:wmGlow 4.5s ease-in-out infinite}
+@keyframes wmGlow{0%,100%{opacity:.55}50%{opacity:.95}}
+#ad{text-align:center;font-size:calc(var(--u)*2.5);color:var(--dim);letter-spacing:.03em}
+#hand{position:fixed;left:0;top:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s}
+#hand.on{opacity:1}
+#hand img{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 6px rgba(16,40,40,.45))}
+#hand.hint img{animation:wig 1.3s ease-in-out infinite;transform-origin:83% 21%}
+@keyframes wig{0%,100%{transform:translate(-22%,6%) rotate(-4deg)}50%{transform:translate(18%,-6%) rotate(4deg)}}
+#bubble{position:fixed;z-index:3;left:0;top:0;transform:translate(-50%,-100%);background:var(--ink);color:#fff;font-weight:800;font-size:calc(var(--u)*3.4);padding:calc(var(--u)*1.4) calc(var(--u)*3);border-radius:calc(var(--u)*4);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s}
+#bubble.on{opacity:1}
+#bubble::after{content:"";position:absolute;left:50%;bottom:calc(var(--u)*-1.6);margin-left:calc(var(--u)*-1.6);border:calc(var(--u)*1.6) solid transparent;border-bottom:0;border-top-color:var(--ink)}
+#tag{position:fixed;z-index:3;left:0;top:0;transform:translate(-50%,-50%);background:var(--gold);color:var(--ink);font-weight:800;font-size:calc(var(--u)*4);padding:calc(var(--u)*1.4) calc(var(--u)*3.4);border-radius:calc(var(--u)*5);white-space:nowrap;pointer-events:none;opacity:0;box-shadow:0 calc(var(--u)*.8) calc(var(--u)*3) rgba(80,50,10,.35)}
+#tag.go{animation:tag 1.7s ease-out forwards}
+@keyframes tag{0%{opacity:0;transform:translate(-50%,-20%) scale(.7)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}24%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-120%)}}
+#cap{position:fixed;z-index:3;left:0;top:0;transform:translate(-50%,-50%);font-weight:800;font-size:calc(var(--u)*5.6);color:#fff;text-shadow:0 2px 10px rgba(60,35,5,.8),0 0 2px rgba(60,35,5,.9);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
+#cap.on{opacity:1}
+#dex{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:calc(var(--u)*4);background:rgba(8,26,34,.5);opacity:0;transition:opacity .4s;pointer-events:auto}
+#dex.show{display:flex}#dex.in{opacity:1}
+#dexcard{width:min(100%,calc(var(--u)*94));background:var(--screen);color:#EEF7F8;border:2px solid rgba(95,227,242,.75);border-radius:calc(var(--u)*5);padding:calc(var(--u)*3.4) calc(var(--u)*4) calc(var(--u)*4);box-shadow:0 0 calc(var(--u)*7) rgba(95,227,242,.45),inset 0 0 calc(var(--u)*6) rgba(95,227,242,.12);transform:scale(.82);transition:transform .5s cubic-bezier(.3,1.5,.5,1);display:flex;flex-direction:column;gap:calc(var(--u)*2.2)}
+#dex.in #dexcard{transform:none}
+#dex-top{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*2.9);letter-spacing:.2em;color:var(--holo);text-transform:uppercase;font-weight:800}
+#dex-no{letter-spacing:.04em;color:#A3BFC9}
+#dex-new{text-align:center;font-weight:800;font-size:calc(var(--u)*6.2);line-height:1.05;color:var(--gold);text-shadow:0 0 calc(var(--u)*3) rgba(245,198,87,.55);animation:shine 1.8s ease-in-out infinite}
+@keyframes shine{50%{text-shadow:0 0 calc(var(--u)*5) rgba(245,198,87,.95)}}
+#dex-body{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2.4)}
+#dex-art{position:relative;width:min(52vw,29vh);aspect-ratio:2/3;border-radius:calc(var(--u)*3);overflow:hidden;border:1px solid rgba(95,227,242,.6);box-shadow:0 0 calc(var(--u)*4) rgba(95,227,242,.35);flex:none}
+#dex-art img{width:100%;height:100%;display:block;object-fit:cover}
+#scan{position:absolute;left:0;right:0;top:-35%;height:35%;background:linear-gradient(transparent,rgba(95,227,242,.38),transparent);animation:scan 2.4s linear infinite;mix-blend-mode:screen}
+@keyframes scan{to{top:100%}}
+#dex-info{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.4);min-width:0}
+#dex-name{font-weight:800;font-size:calc(var(--u)*6);line-height:1}
+#chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.4);justify-content:center}
+.chip{font-size:calc(var(--u)*3);background:rgba(95,227,242,.12);border:1px solid rgba(95,227,242,.35);border-radius:calc(var(--u)*3);padding:calc(var(--u)*.9) calc(var(--u)*2.4);white-space:nowrap}
+.chip b{color:#A3BFC9;font-weight:600;margin-right:.35em}
+#mo{display:flex;align-items:center;gap:calc(var(--u)*2);opacity:0;transform:translateY(calc(var(--u)*3));transition:opacity .5s,transform .5s}
+#mo.in{opacity:1;transform:none}
+#mo img{width:calc(var(--u)*15);height:calc(var(--u)*15);flex:none;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(calc(var(--u)*-1.2)) rotate(-4deg)}}
+#mo-bubble{background:#FFF9EA;color:var(--ink);border-radius:calc(var(--u)*3.4);padding:calc(var(--u)*1.8) calc(var(--u)*3);font-size:calc(var(--u)*3.4);line-height:1.25;position:relative}
+#mo-bubble b{display:block;font-size:calc(var(--u)*2.6);letter-spacing:.06em;text-transform:uppercase;color:var(--ochre);margin-bottom:calc(var(--u)*.4)}
+#result{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:rgba(16,50,58,.45);padding:calc(var(--u)*5);opacity:0;transition:opacity .45s;pointer-events:auto}
+#result.show{display:flex}#result.in{opacity:1}
+#card{width:min(100%,calc(var(--u)*92));background:#FFF9EA;border:1px solid var(--line);border-radius:calc(var(--u)*5);padding:calc(var(--u)*5.5) calc(var(--u)*5);text-align:center;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2.4);box-shadow:0 calc(var(--u)*3) calc(var(--u)*10) rgba(10,40,46,.4);transform:translateY(calc(var(--u)*5));transition:transform .45s}
+#result.in #card{transform:none}
+#r-icon{width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:calc(var(--u)*5);background-size:cover;box-shadow:0 calc(var(--u)*1) calc(var(--u)*4) rgba(16,62,70,.35)}
+#r-title{font-weight:800;font-size:calc(var(--u)*7);line-height:1.05}
+#r-title b{color:var(--ochre);display:block}
+#r-thumbs{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.6)}
+#r-thumbs img{width:calc(var(--u)*12);height:calc(var(--u)*12);object-fit:contain}
+#r-thumbs img.card{width:calc(var(--u)*11);height:calc(var(--u)*16.5);object-fit:cover;border-radius:calc(var(--u)*1.6);border:2px solid var(--holo);box-shadow:0 0 calc(var(--u)*2) rgba(95,227,242,.6);margin-left:calc(var(--u)*1.4)}
+#r-thumbs i{font-style:normal;font-weight:800;color:var(--ochre);font-size:calc(var(--u)*5)}
+#r-pitch{font-size:calc(var(--u)*3.6);color:var(--dim);line-height:1.35}
+#r-cta{width:100%;min-height:calc(var(--u)*14);border-radius:calc(var(--u)*7);background:var(--gold);color:var(--ink);font-weight:800;font-size:calc(var(--u)*4.6);padding:calc(var(--u)*2) calc(var(--u)*3);border:1px solid rgba(130,85,21,.45)}
+#r-again{font-size:calc(var(--u)*3.5);color:var(--dim);padding:calc(var(--u)*1.5) calc(var(--u)*4);text-decoration:underline;text-underline-offset:.2em}
+@media (orientation:landscape){
+  :root{--u:clamp(2.6px,.92vmin,4.6px)}
+  #hud{gap:calc(var(--u)*1.2)}
+  #main{flex-direction:row;align-items:stretch;gap:calc(var(--u)*3)}
+  #head{width:28%;align-self:center;text-align:left}
+  #side{width:29%;align-self:center}
+  #slots{gap:calc(var(--u)*1.4)}
+  .slot i{width:calc(var(--u)*12.5);height:calc(var(--u)*12.5)}
+  #dexcard{width:min(100%,calc(var(--u)*170));padding:calc(var(--u)*3) calc(var(--u)*4)}
+  #dex-body{flex-direction:row;align-items:center;gap:calc(var(--u)*4)}
+  #dex-art{width:min(26vw,38vh)}
+  #dex-info{align-items:flex-start;flex:1}
+  #chips{justify-content:flex-start}
+  #dex-new{font-size:calc(var(--u)*5.4)}
+  #card{width:min(100%,calc(var(--u)*160));flex-direction:row;flex-wrap:wrap;justify-content:center;text-align:left;gap:calc(var(--u)*2.6) calc(var(--u)*4);padding:calc(var(--u)*4.5)}
+  #r-icon{width:calc(var(--u)*15);height:calc(var(--u)*15)}
+  #r-title{flex:1 1 40%}
+  #r-thumbs{flex:0 1 auto}
+  #r-pitch{flex:1 1 100%;text-align:center}
+  #r-cta{flex:1 1 55%;width:auto}
+}
+@media (prefers-reduced-motion:reduce){#cta-top.pulse,#r-cta,#hand.hint img,#dex-new,#scan,#mo img,.wm-brand.wm-glow{animation:none}}
+</style><!-- wm-embed --><script>/* In der App zeigt das Werbemodul Icon, Titel und Store-Knopf schon unter der Demo.
+Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-Leiste.
+?chrome=1 erzwingt die volle Fassung, ?chrome=0 die eingebettete. */
+(function(){try{var c=new URLSearchParams(location.search).get('chrome');var e=c==='1'?false:(c==='0'||window.self!==window.top||!!window.ReactNativeWebView||/; wv\)/.test(navigator.userAgent));window.WM_EMBED=e;if(e)document.documentElement.classList.add('wm-embed')}catch(_){window.WM_EMBED=false}})();</script><style>.wm-embed #cta-top,.wm-embed #ad{display:none!important}</style><!-- /wm-embed --><!-- wm-brand --><script>/* JOCULUS-Schriftzug: im Look von Pocket Planet (dunkles Petrol mit warmem Schein) unter der Fundleiste. */
+window.wmBrand=function(sel,make){var run=function(){document.querySelectorAll(sel).forEach(function(el){if(el.querySelector(':scope > .wm-brand'))return;var n=make(el);if(!n)return;n.classList.add('wm-brand');if(el!==document.body&&getComputedStyle(el).position==='static')el.style.position='relative';el.appendChild(n)})};var go=function(){run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()};
+window.wmEl=function(html){var t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild};
+window.wmDe=/^de/.test(new URLSearchParams(location.search).get('lang')||navigator.language||'');
+wmBrand('#brandslot',function(){return wmEl('<div class="wm-glow" aria-hidden="true">JOCULUS</div>')});</script><!-- /wm-brand --></head><body>
+<div id="bg"></div>
+<canvas id="cv" aria-label="Pocket Planet"></canvas>
+<div id="hud">
+  <div class="row" id="top"><div id="brand"><i></i><span>Pocket Planet</span></div><button class="pill" id="snd" aria-label="Sound"></button><button class="pill" id="cta-top"><i></i><span></span></button></div>
+  <div id="main">
+    <div class="panel" id="head"><div id="h-title"></div><div id="h-text"></div></div>
+    <div id="stage"></div>
+    <div id="side">
+      <div class="panel" id="finds"><div id="f-head"><span id="f-label"></span><span id="count">0/3</span></div><div id="slots"><div class="slot"><i>?</i><span></span></div><div class="slot"><i>?</i><span></span></div><div class="slot"><i>?</i><span></span></div></div></div>
+      <div id="brandslot"></div>
+    </div>
+  </div>
+  <div id="ad"></div>
+</div>
+<div id="hand"><img alt=""></div>
+<div id="bubble"></div>
+<div id="tag"></div>
+<div id="cap"></div>
+<div id="dex"><div id="dexcard">
+  <div id="dex-top"><span id="dex-book"></span><span id="dex-no"></span></div>
+  <div id="dex-new"></div>
+  <div id="dex-body">
+    <div id="dex-art"><img id="dex-img" alt=""><i id="scan"></i></div>
+    <div id="dex-info"><div id="dex-name"></div><div id="chips"><div class="chip"><b id="c-hab-l"></b><span id="c-hab"></span></div><div class="chip"><b id="c-diet-l"></b><span id="c-diet"></span></div></div>
+      <div id="mo"><img id="mo-img" alt="Mo"><div id="mo-bubble"><b id="mo-label"></b><span id="mo-text"></span></div></div>
+    </div>
+  </div>
+</div></div>
+<div id="result"><div id="card"><div id="r-icon"></div><div id="r-title"></div><div id="r-thumbs"></div><div id="r-pitch"></div><button id="r-cta"></button><button id="r-again"></button></div></div>
+<script>
+"use strict";
+(function () {
+  var DATA = /*__DATA__*/;
+  var STORE = "https://play.google.com/store/apps/details?id=de.bridgeroyale.app";
+  var Q = new URLSearchParams(location.search);
+  var LANGS = ["de", "en", "es", "fr", "it", "nl", "pt"];
+  var lang = (Q.get("lang") || navigator.language || "en").toLowerCase().split(/[-_]/)[0];
+  if (LANGS.indexOf(lang) < 0) lang = "en";
+  document.documentElement.lang = lang;
+  /* Spieltexte wie in data/i18n (Pocket Planet), Niederländisch ergänzt. */
+  var TEXT = {
+    title: ["Eine Fundstelle", "A dig site", "Un yacimiento", "Un site de fouilles", "Un sito di scavo", "Een vindplaats", "Um sítio de escavação"],
+    goal: ["Wische die Erde mit dem Finger weg.", "Wipe the earth away with your finger.", "Quita la tierra con el dedo.", "Enlève la terre avec ton doigt.", "Togli la terra con il dito.", "Veeg de aarde weg met je vinger.", "Tire a terra com o dedo."],
+    finds: ["Deine Funde", "Your finds", "Tus hallazgos", "Tes trouvailles", "I tuoi reperti", "Jouw vondsten", "Seus achados"],
+    find: ["Fund: %s", "Find: %s", "Hallazgo: %s", "Trouvaille : %s", "Reperto: %s", "Vondst: %s", "Achado: %s"],
+    fussspur: ["Fußspur", "Footprint", "Huella", "Empreinte de pas", "Impronta", "Voetafdruk", "Pegada"],
+    farnblatt: ["Farnabdruck", "Fern imprint", "Huella de helecho", "Empreinte de fougère", "Impronta di felce", "Varenafdruk", "Impressão de samambaia"],
+    ei: ["Versteinertes Ei", "Fossil egg", "Huevo fósil", "Œuf fossile", "Uovo fossile", "Fossiel ei", "Ovo fóssil"],
+    glint: ["Hier glitzert etwas!", "Something glints here!", "¡Aquí brilla algo!", "Quelque chose brille ici !", "Qui brilla qualcosa!", "Hier glinstert iets!", "Algo brilha aqui!"],
+    who: ["Wer hat hier gelebt?", "Who lived here?", "¿Quién vivió aquí?", "Qui vivait ici ?", "Chi viveva qui?", "Wie leefde hier?", "Quem viveu aqui?"],
+    book: ["Tierbuch", "Animal Book", "Bestiario", "Bestiaire", "Bestiario", "Dierenboek", "Livro dos Animais"],
+    newdex: ["Neu im Tierbuch!", "New in the Animal Book!", "¡Nuevo en el bestiario!", "Nouveau dans le bestiaire !", "Nuovo nel bestiario!", "Nieuw in het Dierenboek!", "Novo no Livro dos Animais!"],
+    no: ["Nr. 23", "No. 23", "N.º 23", "N° 23", "N. 23", "Nr. 23", "Nº 23"],
+    dino: ["Langhälse", "Long-necks", "Cuellilargos", "Long-cous", "Collolunghi", "Langnekken", "Pescoçudos"],
+    habL: ["Lebensraum", "Habitat", "Hábitat", "Habitat", "Habitat", "Leefgebied", "Habitat"],
+    hab: ["Land", "Land", "Tierra", "Terre", "Terra", "Land", "Terra"],
+    dietL: ["Nahrung", "Diet", "Alimentación", "Alimentation", "Alimentazione", "Voedsel", "Alimentação"],
+    diet: ["Pflanzen", "Plants", "Plantas", "Plantes", "Piante", "Planten", "Plantas"],
+    moL: ["Mo notiert", "Mo’s notes", "Notas de Mo", "Les notes de Mo", "Appunti di Mo", "Mo noteert", "Notas de Mo"],
+    mo: ["Fußspur, Ei und Farn – hier lebte ein Langhals!", "Footprint, egg and fern – a long-neck lived here!", "Huella, huevo y helecho: ¡aquí vivió un cuellilargo!", "Empreinte, œuf et fougère : un long-cou vivait ici !", "Impronta, uovo e felce: qui viveva un collolungo!", "Voetafdruk, ei en varen – hier leefde een langnek!", "Pegada, ovo e samambaia: aqui viveu um pescoçudo!"],
+    win: [["Ein ganzer Planet", "voller Funde."], ["A whole planet", "full of finds."], ["Un planeta entero", "lleno de hallazgos."], ["Toute une planète", "pleine de trouvailles."], ["Un intero pianeta", "pieno di reperti."], ["Een hele planeet", "vol vondsten."], ["Um planeta inteiro", "cheio de achados."]],
+    pitch: ["Forme deinen eigenen kleinen Planeten – Land, Regen, Vulkane – und lenke die Evolution von der ersten Alge bis zu den Langhälsen und weiter.", "Shape your own little planet – land, rain, volcanoes – and guide evolution from the first algae to the long-necks and beyond.", "Da forma a tu propio planeta – tierra, lluvia, volcanes – y guía la evolución desde la primera alga hasta los cuellilargos y más allá.", "Façonne ta propre petite planète – terre, pluie, volcans – et guide l'évolution de la première algue jusqu'aux long-cous et au-delà.", "Plasma il tuo piccolo pianeta – terra, pioggia, vulcani – e guida l'evoluzione dalla prima alga ai collolunghi e oltre.", "Vorm je eigen kleine planeet – land, regen, vulkanen – en stuur de evolutie van de eerste alg tot de langnekken en verder.", "Molde seu próprio pequeno planeta – terra, chuva, vulcões – e guie a evolução da primeira alga até os pescoçudos e além."],
+    cta: ["Pocket Planet kostenlos spielen", "Play Pocket Planet for free", "Jugar gratis a Pocket Planet", "Jouer gratuitement à Pocket Planet", "Gioca gratis a Pocket Planet", "Speel Pocket Planet gratis", "Jogar Pocket Planet grátis"],
+    play: ["Spielen", "Play", "Jugar", "Jouer", "Gioca", "Spelen", "Jogar"],
+    again: ["Nochmal", "Play again", "Otra vez", "Encore une fois", "Ancora", "Nog een keer", "De novo"],
+    ad: ["Spielbare Anzeige · JOCULUS", "Playable ad · JOCULUS", "Anuncio jugable · JOCULUS", "Publicité jouable · JOCULUS", "Annuncio giocabile · JOCULUS", "Speelbare advertentie · JOCULUS", "Anúncio jogável · JOCULUS"],
+    now: ["Jetzt spielen", "Play now", "Jugar ahora", "Jouer", "Gioca ora", "Speel nu", "Jogar agora"],
+    sound: ["Ton", "Sound", "Sonido", "Son", "Audio", "Geluid", "Som"]
+  };
+  function L(key) { return TEXT[key][LANGS.indexOf(lang)]; }
+  var $ = function (id) { return document.getElementById(id); };
+  var TAU = Math.PI * 2;
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smooth(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function back(t) { t = clamp(t, 0, 1); var c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
+  function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function bytes(b64) { var s = atob(b64), n = s.length, out = new Uint8Array(n); for (var i = 0; i < n; i++) out[i] = s.charCodeAt(i); return out; }
+  function webp(k) { return "data:image/webp;base64," + DATA.img[k]; }
+  function canvas(w, h) { var c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
+
+  /* ---------- Brücke zur App (wie die anderen spielbaren Anzeigen) ---------- */
+  function send(m) {
+    try {
+      if (window.ReactNativeWebView) { window.ReactNativeWebView.postMessage(JSON.stringify(m)); return true; }
+      if (parent !== window) { parent.postMessage(m, "*"); return true; }
+    } catch (e) {}
+    return false;
+  }
+
+  /* ---------- Klänge des Spiels (assets/audio/sfx), Musik „Funkenflug“ ---------- */
+  var ctx = null, master = null, buffers = {}, soundOn = Q.get("muted") !== "1", paused = false, musicTimer = 0, musicAt = 0;
+  var brushSrc = null, brushGain = null, brushLevel = 0, brushSet = 0;
+  var LEVEL = { ui_tap: .16, card_appear: .55, goal_done: .85, card_choose: .6, life_spark: .7, lifeform_new: .9 };
+  function decode(name, b64) {
+    try { ctx.decodeAudioData(bytes(b64).buffer, function (buf) { buffers[name] = buf; if (name === "music") loopMusic(); if (name === "brush") startBrush(); }, function () {}); } catch (e) {}
+  }
+  function wake() {
+    if (paused) return;
+    try {
+      if (!ctx) {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        master = ctx.createGain(); master.gain.value = soundOn ? 1 : 0; master.connect(ctx.destination);
+        Object.keys(DATA.sfx).forEach(function (k) { decode(k, DATA.sfx[k]); });
+        if (DATA.music) decode("music", DATA.music);
+      }
+      if (ctx.state === "suspended") ctx.resume().catch(function () {});
+    } catch (e) {}
+  }
+  function cue(key, pitch, gain) {
+    if (!ctx || !soundOn || paused || !buffers[key]) return;
+    var src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = buffers[key]; src.playbackRate.value = pitch || 1;
+    g.gain.value = (LEVEL[key] || .7) * (gain || 1);
+    src.connect(g); g.connect(master); src.start();
+  }
+  /* Pinsel: heller Ausschnitt aus sandstorm.ogg als Schleife, laut nur solange Erde fällt. */
+  function startBrush() {
+    if (brushSrc || !buffers.brush) return;
+    brushSrc = ctx.createBufferSource(); brushSrc.buffer = buffers.brush; brushSrc.loop = true;
+    brushSrc.loopStart = .1; brushSrc.loopEnd = Math.max(.3, buffers.brush.duration - .12);
+    brushGain = ctx.createGain(); brushGain.gain.value = 0;
+    brushSrc.connect(brushGain); brushGain.connect(master); brushSrc.start();
+  }
+  function brushSound(level) {
+    if (!brushGain) return;
+    var v = soundOn && !paused ? level * .5 : 0;
+    if (Math.abs(v - brushSet) < .02 && !(v === 0 && brushSet !== 0)) return;
+    brushSet = v; brushGain.gain.setTargetAtTime(v, ctx.currentTime, .05);
+    brushSrc.playbackRate.setTargetAtTime(.9 + level * .25, ctx.currentTime, .1);
+  }
+  function loopMusic() {
+    var buf = buffers.music;
+    if (!buf || !ctx) return;
+    var fade = 2.5, now = ctx.currentTime, at = Math.max(now + .05, musicAt);
+    var src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = buf;
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + fade);
+    g.gain.setValueAtTime(1, at + buf.duration - fade); g.gain.linearRampToValueAtTime(0, at + buf.duration);
+    src.connect(g); g.connect(master); src.start(at);
+    musicAt = at + buf.duration - fade;
+    clearTimeout(musicTimer);
+    musicTimer = setTimeout(loopMusic, Math.max(500, (musicAt - now - 1) * 1000));
+  }
+  function setSound(on) { soundOn = on; if (master) master.gain.value = on ? 1 : 0; drawSound(); }
+  function drawSound() {
+    $("snd").innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" fill-opacity=".25"/>' + (soundOn ? '<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M17 9.5l5 5M22 9.5l-5 5"/>') + "</svg>";
+    $("snd").setAttribute("aria-pressed", soundOn ? "true" : "false");
+  }
+
+  /* ---------- Fundstelle wie fossil_session.gd: Steinplatte, Erde darüber, Pinsel ---------- */
+  var QA = Q.get("qa") === "auto" || Q.get("auto") === "1";
+  var SPEED = clamp(parseFloat(Q.get("speed")) || 1, .1, 4);
+  var N = 160, E = 640;
+  var R = .118;                          /* Pinsel: großzügiger als im Spiel (BRUSH 44 / SLAB 400 = .11) */
+  var NEEDED = .6;                       /* ab 60 % sichtbar springt der Fund heraus */
+  var dust = new Float32Array(N * N), grain = new Float32Array(N * N), dirty = true;
+  var FOSSILS = [
+    { id: "fussspur", u: .29, v: .30, size: .37, rot: -.25 },
+    { id: "farnblatt", u: .71, v: .41, size: .37, rot: .32 },
+    { id: "ei", u: .40, v: .74, size: .35, rot: -.12 }
+  ];
+  var IMG = {}, cv = $("cv"), g = cv.getContext("2d"), dpr = 1, W = 0, H = 0, S = { x: 0, y: 0, s: 100 };
+  var maskC = canvas(N, N), maskG = maskC.getContext("2d"), maskData = maskG.createImageData(N, N);
+  var earthC = canvas(E, E), earthG = earthC.getContext("2d"), shadeC = canvas(E, E), shadeG = shadeC.getContext("2d");
+  var earthTex = null, baseC = null, baseM = 0;
+  var state = "play", clock = 0, lastInput = 0, touched = false, touchedSinceAuto = true, autoMoves = 0, auto = null;
+  var strokes = 0, found = 0, landed = 0, clearedSent = false, finale = null, dexT = 0, particles = [], pointer = null, lastTick = 0, removedNow = 0, brushAt = null;
+
+  function noiseGrid(seed) {
+    var r = rng(seed), G = 9, base = [], i, x, y;
+    for (i = 0; i < G * G; i++) base.push(r());
+    for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
+      var fx = x / N * (G - 1), fy = y / N * (G - 1), ix = Math.floor(fx), iy = Math.floor(fy), tx = smooth(fx - ix), ty = smooth(fy - iy);
+      var a = lerp(base[iy * G + ix], base[iy * G + ix + 1], tx), b = lerp(base[(iy + 1) * G + ix], base[(iy + 1) * G + ix + 1], tx);
+      grain[y * N + x] = clamp(lerp(a, b, ty) * .55 + r() * .45, 0, 1);
+    }
+  }
+  /* Erde: die beiden Farbtöne aus fossil_session.gd (0.46,0.33,0.21 → 0.62,0.47,0.31), gefleckt, mit Körnung und Steinchen. */
+  function makeEarth() {
+    var c = canvas(E, E), x = c.getContext("2d"), r = rng(7919), small = canvas(22, 22), s = small.getContext("2d"), i;
+    for (i = 0; i < 22 * 22; i++) {
+      var v = r();
+      s.fillStyle = "rgb(" + Math.round(lerp(117, 158, v)) + "," + Math.round(lerp(84, 120, v)) + "," + Math.round(lerp(54, 79, v)) + ")";
+      s.fillRect(i % 22, (i / 22) | 0, 1, 1);
+    }
+    x.imageSmoothingEnabled = true; x.drawImage(small, 0, 0, E, E);
+    var d = x.getImageData(0, 0, E, E), p = d.data;
+    for (i = 0; i < p.length; i += 4) { var n = (r() - .5) * 30; p[i] = clamp(p[i] + n, 0, 255); p[i + 1] = clamp(p[i + 1] + n * .85, 0, 255); p[i + 2] = clamp(p[i + 2] + n * .7, 0, 255); }
+    x.putImageData(d, 0, 0);
+    for (i = 0; i < 90; i++) {
+      var px = r() * E, py = r() * E, pr = 2 + r() * 6, dark = r() < .55;
+      x.fillStyle = dark ? "rgba(66,44,26,.55)" : "rgba(196,158,112,.6)";
+      x.beginPath(); x.ellipse(px, py, pr * 1.3, pr, r() * 3, 0, TAU); x.fill();
+      if (!dark) { x.fillStyle = "rgba(255,240,210,.45)"; x.beginPath(); x.arc(px - pr * .35, py - pr * .35, pr * .35, 0, TAU); x.fill(); }
+    }
+    var gr = x.createRadialGradient(E * .3, E * .25, E * .05, E * .5, E * .5, E * .75);
+    gr.addColorStop(0, "rgba(255,230,190,.16)"); gr.addColorStop(1, "rgba(40,24,10,.18)");
+    x.fillStyle = gr; x.fillRect(0, 0, E, E);
+    x.globalCompositeOperation = "destination-in"; x.drawImage(IMG.slab, 0, 0, E, E);
+    return c;
+  }
+  /* Welche Zellen des Gitters zum Fossil gehören: genau so gezeichnet wie auf der Platte. */
+  function fossilCells() {
+    var c = canvas(N, N), x = c.getContext("2d");
+    FOSSILS.forEach(function (f) {
+      x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, N, N);
+      x.translate(f.u * N, f.v * N); x.rotate(f.rot); x.drawImage(IMG[f.id], -f.size * N / 2, -f.size * N / 2, f.size * N, f.size * N);
+      var p = x.getImageData(0, 0, N, N).data, cells = [];
+      for (var i = 0; i < N * N; i++) if (p[i * 4 + 3] > 110) cells.push(i);
+      f.cells = cells;
+    });
+  }
+  function visible(i) { return clamp((dust[i] - .5 * grain[i]) / .09, 0, 1); }
+  function revealed(f) { var s = 0; for (var k = 0; k < f.cells.length; k++) s += visible(f.cells[k]); return 1 - s / f.cells.length; }
+  function rebuildEarth() {
+    var p = maskData.data;
+    for (var i = 0; i < N * N; i++) { p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = 255; p[i * 4 + 3] = visible(i) * 255; }
+    maskG.putImageData(maskData, 0, 0);
+    earthG.globalCompositeOperation = "copy"; earthG.drawImage(maskC, 0, 0, E, E);
+    earthG.globalCompositeOperation = "source-in"; earthG.drawImage(earthTex, 0, 0);
+    shadeG.globalCompositeOperation = "copy"; shadeG.drawImage(maskC, E * .012, E * .02, E, E);
+    shadeG.globalCompositeOperation = "source-in"; shadeG.fillStyle = "rgba(52,32,14,.55)"; shadeG.fillRect(0, 0, E, E);
+    shadeG.globalCompositeOperation = "destination-in"; shadeG.drawImage(IMG.slab, 0, 0, E, E);
+    dirty = false;
+  }
+  function stamp(u, v, power) {
+    var x0 = Math.max(0, Math.floor((u - R) * N)), x1 = Math.min(N - 1, Math.ceil((u + R) * N)), y0 = Math.max(0, Math.floor((v - R) * N)), y1 = Math.min(N - 1, Math.ceil((v + R) * N)), got = 0;
+    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+      var i = y * N + x, a = dust[i];
+      if (a <= 0) continue;
+      var dx = (x + .5) / N - u, dy = (y + .5) / N - v, d = Math.sqrt(dx * dx + dy * dy) / R;
+      if (d >= 1) continue;
+      var nd = Math.max(0, a - ((1 - d) * .6 + .12) * power);
+      got += a - nd; dust[i] = nd;
+    }
+    if (got > 0) dirty = true;
+    return got;
+  }
+  function stroke(u0, v0, u1, v1) {
+    var len = Math.hypot(u1 - u0, v1 - v0), n = Math.max(1, Math.ceil(len / (R * .3))), got = 0;
+    for (var k = 1; k <= n; k++) { var t = k / n; got += stamp(lerp(u0, u1, t), lerp(v0, v1, t), 1); }
+    if (got > 0) {
+      removedNow += got; brushAt = [u1, v1];
+      var many = Math.min(5, Math.ceil(got / 12));
+      for (var j = 0; j < many; j++) dustBit(u1, v1);
+    }
+  }
+  function dustBit(u, v) {
+    if (particles.length > 180) return;
+    var a = Math.random() * TAU, sp = .1 + Math.random() * .35, t = Math.random();
+    particles.push({ u: u + Math.cos(a) * R * .5, v: v + Math.sin(a) * R * .5, vu: Math.cos(a) * sp * .6, vv: Math.sin(a) * sp * .6 - .25, life: 0, max: .45 + Math.random() * .4, r: .004 + Math.random() * .008,
+      col: "rgb(" + Math.round(lerp(117, 170, t)) + "," + Math.round(lerp(84, 128, t)) + "," + Math.round(lerp(54, 86, t)) + ")", grav: 1.1 });
+  }
+  function spark(u, v, n, speed, col) {
+    for (var j = 0; j < n; j++) {
+      var a = Math.random() * TAU, sp = speed * (.35 + Math.random() * .65);
+      particles.push({ u: u, v: v, vu: Math.cos(a) * sp, vv: Math.sin(a) * sp, life: 0, max: .6 + Math.random() * .5, r: .006 + Math.random() * .01, col: col, grav: .25, glow: true });
+    }
+  }
+  function nextFossil() {
+    var best = null, br = -1;
+    FOSSILS.forEach(function (f) { if (f.state === "hidden") { var r = f.rev + (f === FOSSILS[0] ? .001 : 0); if (r > br) { br = r; best = f; } } });
+    return best;
+  }
+
+  /* ---------- Fund: herausspringen, Name, in die Fundleiste ---------- */
+  function discover(f) {
+    f.state = "pop"; f.t = 0; f.slot = found; found++;
+    cue("goal_done"); spark(f.u, f.v, 34, .55, "#F5C657"); spark(f.u, f.v, 10, .35, "#FFF6D8");
+    var tag = $("tag"); tag.textContent = L("find").replace("%s", L(f.id));
+    var tw = tag.offsetWidth / 2 + 8;
+    tag.style.left = clamp(S.x + f.u * S.s, tw, Math.max(tw, W - tw)) + "px"; tag.style.top = (S.y + (f.v - f.size * .62) * S.s) + "px";
+    tag.classList.remove("go"); void tag.offsetWidth; tag.classList.add("go");
+    if (auto && auto.f === f) { auto = null; endAuto(); }
+  }
+  function slotEl(k) { return document.querySelectorAll(".slot")[k]; }
+  function slotCenter(k) { var r = slotEl(k).firstChild.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; }
+  function land(f) {
+    f.state = "done"; landed++;
+    var el = slotEl(f.slot); el.classList.add("got"); el.firstChild.style.backgroundImage = "url(" + webp(f.id) + ")"; el.lastChild.textContent = L(f.id);
+    $("count").textContent = landed + "/3";
+    cue("card_choose", 1 + landed * .06);
+    if (landed === 3) finale = { t: -.45 };
+  }
+
+  /* ---------- Zeichnen ---------- */
+  function resize() {
+    W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var r = $("stage").getBoundingClientRect(), s = Math.max(60, Math.min(r.width, r.height) * .98);
+    S = { x: r.left + (r.width - s) / 2, y: r.top + (r.height - s) / 2, s: s };
+    baseM = Math.round(s * .08);
+    baseC = canvas(Math.round((s + baseM * 2) * dpr), Math.round((s + baseM * 2) * dpr));
+    var b = baseC.getContext("2d");
+    b.scale(dpr, dpr); b.shadowColor = "rgba(20,45,45,.42)"; b.shadowBlur = s * .05; b.shadowOffsetY = s * .025;
+    b.drawImage(IMG.slab, baseM, baseM, s, s);
+    var hand = $("hand"), hs = s * .36; hand.style.width = hand.style.height = hs + "px";
+  }
+  function P(u, v) { return [S.x + u * S.s, S.y + v * S.s]; }
+  function drawFossil(f, x, y, size, alpha, rot) {
+    g.save(); g.globalAlpha = alpha; g.translate(x, y); g.rotate(rot); g.drawImage(IMG[f.id], -size / 2, -size / 2, size, size); g.restore();
+  }
+  function glow(x, y, r, a, inner) {
+    if (a <= 0) return;
+    var gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, "rgba(" + (inner || "255,236,170") + "," + a + ")"); gr.addColorStop(1, "rgba(255,210,110,0)");
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+  }
+  function star(x, y, r, a) {
+    if (a <= .01) return;
+    g.fillStyle = "rgba(255,246,214," + a + ")";
+    g.beginPath(); g.moveTo(x, y - r); g.quadraticCurveTo(x, y, x + r, y); g.quadraticCurveTo(x, y, x, y + r); g.quadraticCurveTo(x, y, x - r, y); g.quadraticCurveTo(x, y, x, y - r); g.fill();
+    glow(x, y, r * 1.4, a * .5);
+  }
+  var TWINKLE = [[-.08, -.05, 0], [.07, .04, 2.1], [-.02, .08, 4.2]];
+  function draw() {
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    var s = S.s, idle = clock - lastInput;
+    if (finale && finale.t > 0) glow(S.x + s / 2, S.y + s / 2, s * .9, Math.min(.5, finale.t * .3));
+    g.drawImage(baseC, S.x - baseM, S.y - baseM, s + baseM * 2, s + baseM * 2);
+    FOSSILS.forEach(function (f) {
+      var p = P(f.u, f.v);
+      if (f.state === "hidden") drawFossil(f, p[0], p[1], f.size * s, 1, f.rot);
+      else drawFossil(f, p[0], p[1], f.size * s, .14, f.rot);      /* Abdruck bleibt im Stein */
+    });
+    if (dirty) rebuildEarth();
+    g.drawImage(shadeC, S.x, S.y, s, s);
+    g.drawImage(earthC, S.x, S.y, s, s);
+    /* Sanftes Schimmern, wo noch etwas liegt: stärker, wenn niemand wischt. */
+    if (state === "play") {
+      var strength = .45 + .55 * smooth((idle - 1.5) / 1.5);
+      FOSSILS.forEach(function (f) {
+        if (f.state !== "hidden") return;
+        var p = P(f.u, f.v);
+        glow(p[0], p[1], f.size * s * .55, (.08 + .07 * Math.sin(clock * 2.4 + f.u * 9)) * strength);
+        TWINKLE.forEach(function (tw) {
+          var a = Math.pow(Math.max(0, Math.sin(clock * 2.1 + tw[2] + f.v * 7)), 6) * strength;
+          star(p[0] + tw[0] * s, p[1] + tw[1] * s, s * .028, a * .95);
+        });
+      });
+    }
+    FOSSILS.forEach(function (f) {
+      var p;
+      if (f.state === "pop") {
+        p = P(f.u, f.v);
+        var k = back(f.t / .45), size = f.size * s * (1 + .28 * k);
+        glow(p[0], p[1], size * .85, .55 * Math.min(1, f.t * 3));
+        g.save(); g.globalAlpha = .55 * Math.min(1, f.t * 3); g.strokeStyle = "#FFE7A0"; g.lineWidth = s * .006;
+        for (var ray = 0; ray < 10; ray++) { var a = ray / 10 * TAU + clock * .8, r0 = size * .5, r1 = size * (.66 + .08 * Math.sin(clock * 6 + ray)); g.beginPath(); g.moveTo(p[0] + Math.cos(a) * r0, p[1] + Math.sin(a) * r0); g.lineTo(p[0] + Math.cos(a) * r1, p[1] + Math.sin(a) * r1); g.stroke(); }
+        g.restore();
+        drawFossil(f, p[0], p[1], size, 1, f.rot * (1 - k * .6));
+      } else if (f.state === "fly") {
+        var a0 = P(f.u, f.v), sc = slotCenter(f.slot), t = smooth(f.t / .6);
+        var cx = lerp(a0[0], sc.x, .5), cy = Math.min(a0[1], sc.y) - s * .25;
+        var x = (1 - t) * (1 - t) * a0[0] + 2 * (1 - t) * t * cx + t * t * sc.x, y = (1 - t) * (1 - t) * a0[1] + 2 * (1 - t) * t * cy + t * t * sc.y;
+        var sz = lerp(f.size * s * 1.28, sc.w * .86, t);
+        glow(x, y, sz * .8, .4);
+        drawFossil(f, x, y, sz, 1, f.rot * .4 * (1 - t));
+      }
+    });
+    particles.forEach(function (q) {
+      var a = 1 - q.life / q.max, p = P(q.u, q.v);
+      if (q.glow) glow(p[0], p[1], q.r * s * 2.6, a * .5);
+      g.globalAlpha = Math.max(0, a); g.fillStyle = q.col; g.beginPath(); g.arc(p[0], p[1], q.r * s * (q.glow ? 1 : .9), 0, TAU); g.fill(); g.globalAlpha = 1;
+    });
+    if (finale && finale.sprites) drawFinale();
+  }
+
+  /* ---------- Pointe: aus den drei Funden erwacht ein Urzeittier ---------- */
+  function startFinale() {
+    finale.sprites = FOSSILS.map(function (f, k) { var c = slotCenter(f.slot); return { f: f, x0: c.x, y0: c.y, w0: c.w, base: k / 3 * TAU - Math.PI / 2 }; });
+    cue("life_spark");
+    var cap = $("cap"); cap.textContent = L("who"); cap.style.left = (S.x + S.s / 2) + "px"; cap.style.top = (S.y + S.s * .1) + "px"; cap.classList.add("on");
+    hand(false);
+  }
+  function drawFinale() {
+    var t = finale.t, s = S.s, cx = S.x + s / 2, cy = S.y + s * .52;
+    glow(cx, cy, s * (.25 + .25 * smooth((t - .3) / 1.5)), .35 + .5 * smooth((t - .6) / 1.3));
+    finale.sprites.forEach(function (q) {
+      var r = s * .27 * (1 - smooth((t - .9) / 1.0)), a = q.base + t * 1.4 + Math.pow(Math.max(0, t - .7), 2) * 3.4;
+      var ox = cx + Math.cos(a) * r, oy = cy + Math.sin(a) * r * .9, k = smooth(t / .7);
+      var x = lerp(q.x0, ox, k), y = lerp(q.y0, oy, k), sz = lerp(q.w0 * .86, s * .25, k) * (1 - .5 * smooth((t - 1.4) / .5));
+      glow(x, y, sz * .9, .45);
+      drawFossil(q.f, x, y, sz, 1 - smooth((t - 1.7) / .2), a * .3);
+    });
+    if (t > 1.9) { var fl = 1 - smooth((t - 1.9) / .9); g.fillStyle = "rgba(255,248,224," + (fl * .92) + ")"; g.fillRect(0, 0, W, H); }
+  }
+  function showDex() {
+    state = "dex"; dexT = 0; $("cap").classList.remove("on");
+    cue("lifeform_new");
+    if (!clearedSent) { clearedSent = true; send({ type: "wm:cleared", game: "pocket-planet-fossil", level: 1, moves: strokes, finds: 3 }); }
+    $("dex").classList.add("show"); requestAnimationFrame(function () { requestAnimationFrame(function () { $("dex").classList.add("in"); }); });
+  }
+  function showResult() {
+    if (state === "end") return;
+    state = "end";
+    $("dex").classList.remove("in");
+    setTimeout(function () { if (state === "end") $("dex").classList.remove("show"); }, 420);
+    $("result").classList.add("show"); requestAnimationFrame(function () { requestAnimationFrame(function () { $("result").classList.add("in"); }); });
+    $("cta-top").classList.add("pulse");
+  }
+  function again() {
+    cue("ui_tap", 1, 2);
+    $("result").classList.remove("in", "show"); $("dex").classList.remove("in", "show"); $("mo").classList.remove("in"); $("cta-top").classList.remove("pulse");
+    reset(); cue("card_appear");
+  }
+  function reset() {
+    dust.fill(1); dirty = true; particles = []; found = landed = 0; finale = null; auto = null; pointer = null;
+    FOSSILS.forEach(function (f) { f.state = "hidden"; f.t = 0; f.rev = 0; f.slot = -1; });
+    document.querySelectorAll(".slot").forEach(function (el) { el.classList.remove("got"); el.firstChild.style.backgroundImage = ""; el.lastChild.textContent = ""; });
+    $("count").textContent = "0/3"; $("cap").classList.remove("on");
+    state = "play"; lastInput = clock; touched = false; touchedSinceAuto = true; autoMoves = 0;
+  }
+  function openStore() {
+    cue("ui_tap", 1, 2);
+    if (send({ type: "wm:cta", url: STORE })) return;
+    var w = window;
+    if (w.mraid && w.mraid.open) { w.mraid.open(STORE); return; }
+    if (w.FbPlayableAd && w.FbPlayableAd.onCTAClick) { w.FbPlayableAd.onCTAClick(); return; }
+    if (w.dapi && w.dapi.openStoreUrl) { w.dapi.openStoreUrl(); return; }
+    window.open(STORE, "_blank", "noopener");
+  }
+
+  /* ---------- Hinweis-Finger und Selbstspiel ---------- */
+  var handMode = "";
+  function hand(on, mode, u, v) {
+    var el = $("hand"), b = $("bubble");
+    if (!on) { if (handMode) { el.classList.remove("on", "hint"); b.classList.remove("on"); handMode = ""; } return; }
+    var hs = S.s * .36, p = P(u, v);
+    el.style.transform = "translate(" + (p[0] - hs * .83).toFixed(1) + "px," + (p[1] - hs * .21).toFixed(1) + "px)";
+    if (handMode !== mode) { el.classList.add("on"); el.classList.toggle("hint", mode === "hint"); handMode = mode; }
+    var bub = mode === "hint" && !touched;
+    b.classList.toggle("on", bub);
+    if (bub) { var bw = b.offsetWidth / 2 + 6; b.style.left = clamp(p[0], bw, Math.max(bw, W - bw)) + "px"; b.style.top = (p[1] - S.s * .13) + "px"; }
+  }
+  function startAuto(f) {
+    /* Zickzack über das Fossil, so wie man mit dem Finger pinselt. */
+    var pts = [], rows = 5, hw = .2, hh = .15;
+    for (var k = 0; k < rows; k++) { var v = f.v - hh + 2 * hh * k / (rows - 1), a = k % 2 ? f.u + hw : f.u - hw, b = k % 2 ? f.u - hw : f.u + hw; pts.push([clamp(a, .04, .96), v], [clamp(b, .04, .96), v]); }
+    var len = [0];
+    for (var i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    auto = { f: f, pts: pts, len: len, t: 0, dur: 1.7, at: pts[0] };
+    strokes++;
+  }
+  function autoPoint(a, d) {
+    for (var i = 1; i < a.pts.length; i++) if (a.len[i] >= d) { var t = (d - a.len[i - 1]) / Math.max(1e-6, a.len[i] - a.len[i - 1]); return [lerp(a.pts[i - 1][0], a.pts[i][0], t), lerp(a.pts[i - 1][1], a.pts[i][1], t)]; }
+    return a.pts[a.pts.length - 1];
+  }
+  function endAuto() { lastInput = clock; autoMoves++; touchedSinceAuto = false; }
+
+  /* ---------- Ablauf ---------- */
+  function step(dt) {
+    clock += dt;
+    removedNow = 0;
+    if (state === "play") {
+      var idle = clock - lastInput, f = nextFossil();
+      if (auto) {
+        auto.t += dt;
+        var total = auto.len[auto.len.length - 1], p = autoPoint(auto, total * smooth(auto.t / auto.dur * .92 + .04));
+        stroke(auto.at[0], auto.at[1], p[0], p[1]); auto.at = p;
+        hand(true, "drive", p[0], p[1]);
+        if (auto && auto.t >= auto.dur) { auto = null; endAuto(); }
+      } else if (f && !pointer) {
+        var wait = QA ? .5 : autoMoves > 0 && !touchedSinceAuto ? 3.5 : 6;
+        if (idle > wait) startAuto(f);
+        else if (idle > (touched ? 2.5 : .8)) hand(true, "hint", f.u + .02, f.v + .02);
+        else hand(false);
+      } else hand(false);
+    }
+    FOSSILS.forEach(function (f) {
+      if (f.state === "hidden" && state === "play") { f.rev = revealed(f); if (f.rev >= NEEDED) discover(f); }
+      else if (f.state === "pop") {
+        f.t += dt;
+        var k = Math.exp(-dt * 9), rr = f.size * .62;
+        for (var i = 0; i < N * N; i++) { if (dust[i] <= 0) continue; var dx = (i % N + .5) / N - f.u, dy = ((i / N | 0) + .5) / N - f.v; if (dx * dx + dy * dy < rr * rr) { dust[i] *= k; if (dust[i] < .02) dust[i] = 0; dirty = true; } }
+        if (f.t > 1.0) { f.state = "fly"; f.t = 0; }
+      } else if (f.state === "fly") { f.t += dt; if (f.t >= .6) land(f); }
+    });
+    if (finale) {
+      var was = finale.t;
+      finale.t += dt;
+      if (was < 0 && finale.t >= 0) { startFinale(); state = "finale"; }
+      if (finale.t > 0) { var kk = Math.exp(-dt * 4); for (var j = 0; j < N * N; j++) if (dust[j] > 0) { dust[j] *= kk; if (dust[j] < .02) dust[j] = 0; dirty = true; } }
+      if (state === "finale" && finale.t >= 1.95) showDex();
+    }
+    if (state === "dex") {
+      dexT += dt;
+      if (dexT > .7) $("mo").classList.add("in");
+      if (dexT > (QA ? 3.2 : 4.6)) showResult();
+    }
+    for (var q = particles.length - 1; q >= 0; q--) {
+      var pt = particles[q]; pt.life += dt;
+      if (pt.life >= pt.max) { particles.splice(q, 1); continue; }
+      pt.vv += pt.grav * dt; pt.u += pt.vu * dt; pt.v += pt.vv * dt; pt.vu *= .97;
+    }
+    /* Pinselklang folgt der Menge Erde, die gerade fällt. */
+    brushLevel = lerp(brushLevel, Math.min(1, removedNow / 40), removedNow > 0 ? .5 : .2);
+    brushSound(brushLevel > .03 ? brushLevel : 0);
+    if (removedNow > 4 && clock - lastTick > .14) { lastTick = clock; cue("ui_tap", .8 + Math.random() * .4); }
+  }
+
+  /* ---------- Eingabe ---------- */
+  function toUV(ev) { return [(ev.clientX - S.x) / S.s, (ev.clientY - S.y) / S.s]; }
+  function down(ev) {
+    if (ev.target.closest && ev.target.closest("button")) return;
+    wake();
+    if (state === "dex") { if (dexT > 1.2) showResult(); return; }
+    if (state !== "play") return;
+    ev.preventDefault();
+    if (auto) auto = null;
+    touched = true; touchedSinceAuto = true; lastInput = clock; hand(false);
+    var p = toUV(ev);
+    pointer = { id: ev.pointerId, u: p[0], v: p[1] }; strokes++;
+    stroke(p[0], p[1], p[0] + .001, p[1]);
+  }
+  function move(ev) {
+    if (!pointer || ev.pointerId !== pointer.id || state !== "play") return;
+    ev.preventDefault();
+    var p = toUV(ev);
+    if (p[0] > -.1 && p[0] < 1.1 && p[1] > -.1 && p[1] < 1.1) stroke(pointer.u, pointer.v, p[0], p[1]);
+    pointer.u = p[0]; pointer.v = p[1]; lastInput = clock;
+  }
+  function up(ev) { if (pointer && ev.pointerId === pointer.id) { pointer = null; lastInput = clock; } }
+  function bind() {
+    window.addEventListener("pointerdown", down, { passive: false });
+    window.addEventListener("pointermove", move, { passive: false });
+    window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+    window.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    $("snd").addEventListener("click", function () { wake(); setSound(!soundOn); });
+    $("cta-top").addEventListener("click", openStore); $("r-cta").addEventListener("click", openStore); $("r-again").addEventListener("click", again);
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) { if (ctx) ctx.suspend(); } else if (!paused && ctx) ctx.resume().catch(function () {}); last = 0; });
+    window.addEventListener("pagehide", function () { if (ctx) ctx.suspend(); });
+    window.addEventListener("message", function (ev) {
+      if (ev.source !== parent) return;
+      var m = ev.data;
+      try { if (typeof m === "string") m = JSON.parse(m); } catch (e) { return; }
+      if (!m) return;
+      if (m.type === "wm:mute") setSound(!m.muted);
+      if (m.type === "wm:pause") { paused = true; brushSound(0); if (ctx) ctx.suspend(); }
+      if (m.type === "wm:resume") { paused = false; last = 0; if (ctx) ctx.resume().catch(function () {}); }
+    });
+  }
+
+  /* ---------- Texte und Start ---------- */
+  function texts() {
+    var style = document.createElement("style");
+    style.textContent = '@font-face{font-family:Nunito;font-weight:600;src:url(data:font/woff2;base64,' + DATA.font + ') format("woff2")}';
+    document.head.appendChild(style);
+    var icon = "url(" + webp("icon") + ")";
+    $("bg").style.backgroundImage = "url(" + webp("planet") + ")";
+    $("brand").firstChild.style.backgroundImage = icon; $("cta-top").firstChild.style.backgroundImage = icon; $("r-icon").style.backgroundImage = icon;
+    $("cta-top").lastChild.textContent = L("play"); $("cta-top").setAttribute("aria-label", L("cta"));
+    $("h-title").textContent = L("title"); $("h-text").textContent = L("goal"); $("f-label").textContent = L("finds");
+    $("hand").firstChild.src = webp("hand");
+    $("dex-book").textContent = L("book"); $("dex-no").textContent = L("no"); $("dex-new").textContent = L("newdex");
+    $("dex-img").src = webp("card"); $("dex-name").textContent = L("dino");
+    $("c-hab-l").textContent = L("habL"); $("c-hab").textContent = L("hab"); $("c-diet-l").textContent = L("dietL"); $("c-diet").textContent = L("diet");
+    $("mo-img").src = webp("mo"); $("mo-label").textContent = L("moL"); $("mo-text").textContent = L("mo");
+    var t = L("win"); $("r-title").appendChild(document.createTextNode(t[0])); var b = document.createElement("b"); b.textContent = t[1]; $("r-title").appendChild(b);
+    $("r-thumbs").innerHTML = '<img src="' + webp("fussspur") + '" alt=""><img src="' + webp("farnblatt") + '" alt=""><img src="' + webp("ei") + '" alt=""><i>→</i><img class="card" src="' + webp("card") + '" alt="">';
+    $("r-pitch").textContent = L("pitch"); $("r-cta").textContent = L("cta"); $("r-again").textContent = L("again");
+    $("ad").textContent = L("ad"); $("snd").setAttribute("aria-label", L("sound"));
+    document.title = "Pocket Planet · " + L("now");
+    drawSound();
+  }
+  var last = 0, readySent = false;
+  function ready() { if (readySent) return; readySent = true; send({ type: "wm:ready", game: "pocket-planet-fossil" }); }
+  function frame(ms) {
+    requestAnimationFrame(frame);
+    if (paused || document.hidden) { last = 0; return; }
+    var dt = last ? Math.min(.05, (ms - last) / 1000) : .016; last = ms;
+    step(dt * SPEED); draw();
+    ready();
+  }
+  function load(cb) {
+    var keys = ["slab", "fussspur", "farnblatt", "ei"], left = keys.length;
+    keys.forEach(function (k) { var im = new Image(); im.onload = im.onerror = function () { if (--left === 0) cb(); }; im.src = webp(k); IMG[k] = im; });
+  }
+  texts();
+  window.__ppQA = { state: function () { return { state: state, found: found, landed: landed, revealed: FOSSILS.map(function (f) { return Math.round((f.rev || 0) * 100) / 100; }), auto: !!auto, autoMoves: autoMoves, strokes: strokes, cleared: clearedSent, sounds: Object.keys(buffers).length, soundOn: soundOn, paused: paused, clock: clock, lang: lang }; } };
+  setTimeout(ready, 300);
+  load(function () {
+    noiseGrid(4242); earthTex = makeEarth(); fossilCells();
+    bind(); reset(); resize();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+    if (QA) lastInput = -10;
+    requestAnimationFrame(frame);
+  });
+})();
+</script></body></html>

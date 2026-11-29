@@ -1,0 +1,4 @@
+[
+  {"kind": "baby-langhals", "edge": 14, "seed": 22, "hardness": 0.22, "startFree": 0.34, "maxLen": 7},
+  {"kind": "baby-raubechse", "edge": 11, "seed": 31, "hardness": 0.3, "startFree": 0.3, "maxLen": 7}
+]

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-11-29",
-  "_hinweis": "Sort Rush ab Version 1.18.0: nur noch spielbare HTML-Anzeigen (Playables), keine Bilder oder Videos mehr – die App laesst andere Anzeigen auch dann nicht zu, wenn sie hier ausgewaehlt sind. Zufaellig eine Demo der anderen Spiele (die Sort-Rush-Demo zeigt die App nie selbst). Timing wie bisher: nach 10 Minuten Spielzeit beim naechsten Verlassen eines Ergebnisses, mind. 2 Minuten Abstand, erstes Spiel werbefrei. Laedt eine Demo nicht, erscheint die Kachel des Spiels. Aeltere Builds lesen weiter sort-rush-werbe-config.json. Playables nur ueber GitHub Pages (absolute Adresse), nie ueber jsDelivr/raw (text/plain). Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 13 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 12 Anzeigen.",
+  "_hinweis": "Sort Rush ab Version 1.18.0: nur noch spielbare HTML-Anzeigen (Playables), keine Bilder oder Videos mehr – die App laesst andere Anzeigen auch dann nicht zu, wenn sie hier ausgewaehlt sind. Zufaellig eine Demo der anderen Spiele (die Sort-Rush-Demo zeigt die App nie selbst). Timing wie bisher: nach 10 Minuten Spielzeit beim naechsten Verlassen eines Ergebnisses, mind. 2 Minuten Abstand, erstes Spiel werbefrei. Laedt eine Demo nicht, erscheint die Kachel des Spiels. Aeltere Builds lesen weiter sort-rush-werbe-config.json. Playables nur ueber GitHub Pages (absolute Adresse), nie ueber jsDelivr/raw (text/plain). Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 13 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 12 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app).",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -18,7 +18,10 @@
       "wuerfel-dungeon-playable",
       "plush-parade-playable",
       "sort-rush-plueschparade-playable",
-      "sort-rush-farbtuerme-playable"
+      "sort-rush-farbtuerme-playable",
+      "pocket-planet-playable",
+      "pocket-planet-ei-playable",
+      "pocket-planet-fossil-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -500,6 +503,102 @@
       "tags": [
         "playable",
         "sort"
+      ]
+    },
+    {
+      "id": "pocket-planet-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pocket Planet",
+        "en": "Pocket Planet"
+      },
+      "tagline": {
+        "de": "Regen, Funke, Tiere: Erwecke deinen eigenen kleinen Planeten – direkt hier.",
+        "en": "Rain, a spark, animals: bring your own little planet to life – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet.html"
+        }
+      },
+      "target": {
+        "android": "de.bridgeroyale.app"
+      },
+      "accent": "#f2bf4a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "simulation"
+      ]
+    },
+    {
+      "id": "pocket-planet-ei-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pocket Planet",
+        "en": "Pocket Planet"
+      },
+      "tagline": {
+        "de": "Pfeile wegtippen, Ei knacken, Jungtier schlüpfen lassen – direkt hier.",
+        "en": "Tap the arrows away, crack the egg and meet the hatchling – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-ei.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-ei.html"
+        }
+      },
+      "target": {
+        "android": "de.bridgeroyale.app"
+      },
+      "accent": "#f5c657",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "pocket-planet-fossil-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pocket Planet",
+        "en": "Pocket Planet"
+      },
+      "tagline": {
+        "de": "Wisch die Erde weg, finde Fossilien und weck ein Urzeittier – direkt hier.",
+        "en": "Brush away the earth, dig up fossils and wake a prehistoric beast – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-fossil.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-fossil.html"
+        }
+      },
+      "target": {
+        "android": "de.bridgeroyale.app"
+      },
+      "accent": "#f5c657",
+      "status": "live",
+      "tags": [
+        "playable",
+        "casual"
       ]
     }
   ]
