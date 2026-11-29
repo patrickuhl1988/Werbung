@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-11-29",
-  "_hinweis": "Drop n Match ab Version 1.10.0 (versionCode 11, Werbemodul 1.2.0): nur spielbare Demos (Arrow Puzzle, Sort Rush, Königinnen, Mühle Meister (Variante Zwickmühle, playables/muehle-meister.html), Calm Arrow Puzzle, TOWER 100, SONARIS, FUNDFIEBER), zufällig. Timing wie in drop-match-werbe-config.json (alle 10 Minuten beim nächsten Spielende). Lädt eine Demo nicht, erscheint die Kachel des Spiels. Ältere Builds lesen weiter drop-match-werbe-config.json. Playables nur über GitHub Pages (absolute Adresse), nie über jsDelivr/raw (text/plain). Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 11 Demos, zufaellig je 1/11. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 12 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 11 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 19 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle). Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 25 Anzeigen.",
+  "_hinweis": "Drop n Match ab Version 1.10.0 (versionCode 11, Werbemodul 1.2.0): nur spielbare Demos (Arrow Puzzle, Sort Rush, Königinnen, Mühle Meister (Variante Zwickmühle, playables/muehle-meister.html), Calm Arrow Puzzle, TOWER 100, SONARIS, FUNDFIEBER), zufällig. Timing wie in drop-match-werbe-config.json (alle 10 Minuten beim nächsten Spielende). Lädt eine Demo nicht, erscheint die Kachel des Spiels. Ältere Builds lesen weiter drop-match-werbe-config.json. Playables nur über GitHub Pages (absolute Adresse), nie über jsDelivr/raw (text/plain). Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 11 Demos, zufaellig je 1/11. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 12 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 11 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 19 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle). Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 25 Anzeigen. Seit 29.11.2026 zusaetzlich Das Fundbuero von Bellmoor (bellmoor-playable, playables/bellmoor.html; de.jokerstudios.neonricochet3d); jetzt 26 Anzeigen.",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -29,7 +29,8 @@
       "silk-flow-arrow-paths-playable",
       "silk-flow-light-seed-playable",
       "nullweave-schlinge-playable",
-      "nullweave-boss-playable"
+      "nullweave-boss-playable",
+      "bellmoor-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -863,6 +864,38 @@
       "tags": [
         "playable",
         "action"
+      ]
+    },
+    {
+      "id": "bellmoor-playable",
+      "kind": "game",
+      "title": {
+        "de": "Das Fundbüro von Bellmoor",
+        "en": "Bellmoor Lost & Found"
+      },
+      "tagline": {
+        "de": "Finde verlorene Schätze in der Hafenkneipe – direkt hier.",
+        "en": "Find lost treasures in the Harbour Pub – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/bellmoor.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor.html"
+        }
+      },
+      "target": {
+        "android": "de.jokerstudios.neonricochet3d"
+      },
+      "accent": "#F2A65A",
+      "status": "live",
+      "tags": [
+        "playable",
+        "hidden-object"
       ]
     }
   ]

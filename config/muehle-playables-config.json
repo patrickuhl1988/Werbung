@@ -28,7 +28,8 @@
       "silk-flow-arrow-paths-playable",
       "silk-flow-light-seed-playable",
       "nullweave-schlinge-playable",
-      "nullweave-boss-playable"
+      "nullweave-boss-playable",
+      "bellmoor-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -862,6 +863,38 @@
       "tags": [
         "playable",
         "action"
+      ]
+    },
+    {
+      "id": "bellmoor-playable",
+      "kind": "game",
+      "title": {
+        "de": "Das Fundbüro von Bellmoor",
+        "en": "Bellmoor Lost & Found"
+      },
+      "tagline": {
+        "de": "Finde verlorene Schätze in der Hafenkneipe – direkt hier.",
+        "en": "Find lost treasures in the Harbour Pub – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/bellmoor.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor.html"
+        }
+      },
+      "target": {
+        "android": "de.jokerstudios.neonricochet3d"
+      },
+      "accent": "#F2A65A",
+      "status": "live",
+      "tags": [
+        "playable",
+        "hidden-object"
       ]
     }
   ]
