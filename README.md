@@ -20,12 +20,19 @@ bekommt den Platz. Direkt im Browser geöffnet bleibt alles sichtbar. Endbildsch
 `?chrome=1` erzwingt die volle Fassung, `?chrome=0` die eingebettete. Der Block steht zwischen
 `<!-- wm-embed -->` und `<!-- /wm-embed -->` im `<head>` jeder Anzeige (und in `src/*/template.html`).
 
+## NULLWEAVE (29.11.2026)
+
+Das alte Null-Weave-Tower-Defense gibt es nicht mehr; `de.patrickuhl.nullweave` ist jetzt das Survivor-Roguelike
+NULLWEAVE. Die vier alten Bilder (`kampagne-null-weave_*`, `campaign-2026-09-23/*Null-Weave*`) und das Creative
+`nullweave` sind aus Repo und allen Configs entfernt. Neu: zwei spielbare Anzeigen
+(`playables/nullweave-schlinge.html`, `playables/nullweave-boss.html`), siehe `playables/nullweave-README.md`.
+
 ## config/ – Werbeeinstellungen pro Spiel
 
 ### Kampagne vom 23.09.2026
 
 Alle 19 Configs außer `muehle-werbe-config.json` bewerben Bridge Royale, Kettro (`zip`),
-Nova Knock, Null Weave, Pop Order, Seifen Atelier, Sort Rush, Tiefsee Tempel und Würfel Dungeon.
+Nova Knock, Null Weave (seit 29.11.2026 entfernt, siehe unten), Pop Order, Seifen Atelier, Sort Rush, Tiefsee Tempel und Würfel Dungeon.
 Jede Spiel-ID kommt einmal in `selectedIds` vor; `rotation: "random"` wählt gleichverteilt.
 `excludeSelf: true` bleibt aktiv: pro Anzeige 1/8 für die übrigen Spiele in einer der neun
 beworbenen Apps, sonst 1/9. Auslöser, Wartezeiten und Werbehäufigkeit bleiben unverändert.
@@ -38,7 +45,7 @@ nächsten Online-Start laden; der bestehende Config-Cache kann bis zu fünf Minu
 Bereits laufende oder offline gestartete Apps behalten bis zum nächsten Abruf ihren Stand.
 
 Bridge, Kettro, Nova Knock, Tiefsee Tempel und Würfel Dungeon besitzen Hoch- und Querformat.
-Null Weave verwendet im Querformat das vorhandene Quadrat. Pop Order und Seifen Atelier
+Pop Order und Seifen Atelier
 verwenden dort ihr zweites Hochformatmotiv, Sort Rush dasselbe Hochformatbild. Das Modul
 stellt diese Bilder vollständig mit `contain` und Hintergrund dar; sie werden nicht beschnitten.
 Die beiden zusätzlich hochgeladenen Tiefsee-Motive bleiben als Reserve verfügbar.

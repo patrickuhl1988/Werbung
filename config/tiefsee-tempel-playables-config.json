@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-11-29",
-  "_hinweis": "Werbeeinstellungen fuer Tiefsee-Tempel ab Werbemodul 1.2.0: nur spielbare HTML-Anzeigen (Playables von GitHub Pages). Aeltere App-Versionen lesen weiter tiefsee-tempel-werbe-config.json. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 12 Demos. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 20 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle).",
+  "_hinweis": "Werbeeinstellungen fuer Tiefsee-Tempel ab Werbemodul 1.2.0: nur spielbare HTML-Anzeigen (Playables von GitHub Pages). Aeltere App-Versionen lesen weiter tiefsee-tempel-werbe-config.json. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 12 Demos. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 20 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle). Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 26 Anzeigen.",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -28,7 +28,9 @@
       "pocket-planet-fossil-playable",
       "silk-flow-plush-parade-playable",
       "silk-flow-arrow-paths-playable",
-      "silk-flow-light-seed-playable"
+      "silk-flow-light-seed-playable",
+      "nullweave-schlinge-playable",
+      "nullweave-boss-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -831,6 +833,70 @@
       "tags": [
         "playable",
         "puzzle"
+      ]
+    },
+    {
+      "id": "nullweave-schlinge-playable",
+      "kind": "game",
+      "title": {
+        "de": "NULLWEAVE",
+        "en": "NULLWEAVE"
+      },
+      "tagline": {
+        "de": "Zieh deinen Faden und vernähe ganze Monster-Horden – direkt hier.",
+        "en": "Pull your thread and stitch whole monster hordes – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/nullweave.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-schlinge.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-schlinge.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.nullweave"
+      },
+      "accent": "#40f2ff",
+      "status": "live",
+      "tags": [
+        "playable",
+        "action"
+      ]
+    },
+    {
+      "id": "nullweave-boss-playable",
+      "kind": "game",
+      "title": {
+        "de": "NULLWEAVE",
+        "en": "NULLWEAVE"
+      },
+      "tagline": {
+        "de": "Nur eine Schlinge bricht den Schild der Aufziehpuppe – probier es direkt hier.",
+        "en": "Only a loop breaks the Wind-up Doll's shield – try it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/nullweave.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-boss.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-boss.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.nullweave"
+      },
+      "accent": "#40f2ff",
+      "status": "live",
+      "tags": [
+        "playable",
+        "action"
       ]
     }
   ]

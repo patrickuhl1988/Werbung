@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-11-29",
-  "_hinweis": "Werbeeinstellungen fuer Zip. Aenderungen hier gelten in der App innerhalb von ca. 5 Minuten nach dem naechsten App-Start - ohne neuen Build. Felder, die fehlen, behalten ihren Wert aus der App. Ungueltige Werte werden ignoriert. Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 9 Demos, zufaellig je 1/9. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 10 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 9 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 17 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening).",
+  "_hinweis": "Werbeeinstellungen fuer Zip. Aenderungen hier gelten in der App innerhalb von ca. 5 Minuten nach dem naechsten App-Start - ohne neuen Build. Felder, die fehlen, behalten ihren Wert aus der App. Ungueltige Werte werden ignoriert. Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 9 Demos, zufaellig je 1/9. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 10 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 9 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 17 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 ohne das alte Null-Weave-Tower-Defense-Motiv. Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 22 Anzeigen.",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -24,7 +24,9 @@
       "pocket-planet-fossil-playable",
       "silk-flow-plush-parade-playable",
       "silk-flow-arrow-paths-playable",
-      "silk-flow-light-seed-playable"
+      "silk-flow-light-seed-playable",
+      "nullweave-schlinge-playable",
+      "nullweave-boss-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -120,37 +122,6 @@
       "status": "live",
       "tags": [
         "physics"
-      ]
-    },
-    {
-      "id": "nullweave",
-      "kind": "game",
-      "title": {
-        "de": "Null Weave",
-        "en": "Null Weave"
-      },
-      "tagline": {
-        "de": "Tower Defense neu gedacht: leuchtende Fäden spannen statt Türme bauen",
-        "en": "Tower defense reimagined: stretch glowing threads instead of building towers"
-      },
-      "icon": "icons/nullweave.png",
-      "media": {
-        "portrait": {
-          "type": "image",
-          "src": "images/kampagne-null-weave_advertisement_en_portrait.jpg"
-        },
-        "landscape": {
-          "type": "image",
-          "src": "images/kampagne-null-weave_advertisement_en_square.jpg"
-        }
-      },
-      "target": {
-        "android": "de.patrickuhl.nullweave"
-      },
-      "accent": "#37d6e8",
-      "status": "live",
-      "tags": [
-        "td"
       ]
     },
     {
@@ -1294,6 +1265,70 @@
       "tags": [
         "playable",
         "puzzle"
+      ]
+    },
+    {
+      "id": "nullweave-schlinge-playable",
+      "kind": "game",
+      "title": {
+        "de": "NULLWEAVE",
+        "en": "NULLWEAVE"
+      },
+      "tagline": {
+        "de": "Zieh deinen Faden und vernähe ganze Monster-Horden – direkt hier.",
+        "en": "Pull your thread and stitch whole monster hordes – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/nullweave.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-schlinge.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-schlinge.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.nullweave"
+      },
+      "accent": "#40f2ff",
+      "status": "live",
+      "tags": [
+        "playable",
+        "action"
+      ]
+    },
+    {
+      "id": "nullweave-boss-playable",
+      "kind": "game",
+      "title": {
+        "de": "NULLWEAVE",
+        "en": "NULLWEAVE"
+      },
+      "tagline": {
+        "de": "Nur eine Schlinge bricht den Schild der Aufziehpuppe – probier es direkt hier.",
+        "en": "Only a loop breaks the Wind-up Doll's shield – try it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/nullweave.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-boss.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-boss.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.nullweave"
+      },
+      "accent": "#40f2ff",
+      "status": "live",
+      "tags": [
+        "playable",
+        "action"
       ]
     }
   ],

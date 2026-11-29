@@ -1,0 +1,38 @@
+[
+  {
+    "id": "nullweave-schlinge-playable",
+    "kind": "game",
+    "title": { "de": "NULLWEAVE", "en": "NULLWEAVE" },
+    "tagline": {
+      "de": "Zieh deinen Faden und vernähe ganze Monster-Horden – direkt hier.",
+      "en": "Pull your thread and stitch whole monster hordes – right here."
+    },
+    "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/nullweave.png",
+    "media": {
+      "portrait": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-schlinge.html" },
+      "landscape": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-schlinge.html" }
+    },
+    "target": { "android": "de.patrickuhl.nullweave" },
+    "accent": "#40f2ff",
+    "status": "live",
+    "tags": ["playable", "action"]
+  },
+  {
+    "id": "nullweave-boss-playable",
+    "kind": "game",
+    "title": { "de": "NULLWEAVE", "en": "NULLWEAVE" },
+    "tagline": {
+      "de": "Nur eine Schlinge bricht den Schild der Aufziehpuppe – probier es direkt hier.",
+      "en": "Only a loop breaks the Wind-up Doll's shield – try it right here."
+    },
+    "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/nullweave.png",
+    "media": {
+      "portrait": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-boss.html" },
+      "landscape": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-boss.html" }
+    },
+    "target": { "android": "de.patrickuhl.nullweave" },
+    "accent": "#40f2ff",
+    "status": "live",
+    "tags": ["playable", "action"]
+  }
+]
