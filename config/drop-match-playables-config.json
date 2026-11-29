@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-11-29",
-  "_hinweis": "Drop n Match ab Version 1.10.0 (versionCode 11, Werbemodul 1.2.0): nur spielbare Demos (Arrow Puzzle, Sort Rush, Königinnen, Mühle Meister (Variante Zwickmühle, playables/muehle-meister.html), Calm Arrow Puzzle, TOWER 100, SONARIS, FUNDFIEBER), zufällig. Timing wie in drop-match-werbe-config.json (alle 10 Minuten beim nächsten Spielende). Lädt eine Demo nicht, erscheint die Kachel des Spiels. Ältere Builds lesen weiter drop-match-werbe-config.json. Playables nur über GitHub Pages (absolute Adresse), nie über jsDelivr/raw (text/plain). Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 11 Demos, zufaellig je 1/11. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 12 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 11 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app).",
+  "_hinweis": "Drop n Match ab Version 1.10.0 (versionCode 11, Werbemodul 1.2.0): nur spielbare Demos (Arrow Puzzle, Sort Rush, Königinnen, Mühle Meister (Variante Zwickmühle, playables/muehle-meister.html), Calm Arrow Puzzle, TOWER 100, SONARIS, FUNDFIEBER), zufällig. Timing wie in drop-match-werbe-config.json (alle 10 Minuten beim nächsten Spielende). Lädt eine Demo nicht, erscheint die Kachel des Spiels. Ältere Builds lesen weiter drop-match-werbe-config.json. Playables nur über GitHub Pages (absolute Adresse), nie über jsDelivr/raw (text/plain). Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 11 Demos, zufaellig je 1/11. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 12 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 11 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 19 Demos.",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -20,7 +20,10 @@
       "sort-rush-farbtuerme-playable",
       "pocket-planet-playable",
       "pocket-planet-ei-playable",
-      "pocket-planet-fossil-playable"
+      "pocket-planet-fossil-playable",
+      "silk-flow-plush-parade-playable",
+      "silk-flow-arrow-paths-playable",
+      "silk-flow-light-seed-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -566,6 +569,102 @@
       "tags": [
         "playable",
         "casual"
+      ]
+    },
+    {
+      "id": "silk-flow-plush-parade-playable",
+      "kind": "game",
+      "title": {
+        "de": "Silk Flow",
+        "en": "Silk Flow"
+      },
+      "tagline": {
+        "de": "Plüschparade und viele Rätsel mehr – sortier die Plüschis direkt hier.",
+        "en": "Plush Parade and many more puzzles – sort the plushies right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/silk-flow.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-plush-parade.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-plush-parade.html"
+        }
+      },
+      "target": {
+        "android": "com.silkflow.game"
+      },
+      "accent": "#ffbd7a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "silk-flow-arrow-paths-playable",
+      "kind": "game",
+      "title": {
+        "de": "Silk Flow",
+        "en": "Silk Flow"
+      },
+      "tagline": {
+        "de": "Pfeilpfade und viele Rätsel mehr – tipp die Pfeile frei, direkt hier.",
+        "en": "Arrow Paths and many more puzzles – clear the arrows right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/silk-flow.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-arrow-paths.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-arrow-paths.html"
+        }
+      },
+      "target": {
+        "android": "com.silkflow.game"
+      },
+      "accent": "#ffbd7a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "silk-flow-light-seed-playable",
+      "kind": "game",
+      "title": {
+        "de": "Silk Flow",
+        "en": "Silk Flow"
+      },
+      "tagline": {
+        "de": "Lichtkeim und viele Rätsel mehr – lenk den Keim direkt hier ins Nest.",
+        "en": "Light Seed and many more puzzles – guide the seed home right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/silk-flow.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-light-seed.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-light-seed.html"
+        }
+      },
+      "target": {
+        "android": "com.silkflow.game"
+      },
+      "accent": "#ffbd7a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
       ]
     }
   ]
