@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-29",
   "_hinweis": "Pocket Planet (Godot, Paket de.bridgeroyale.app) ab dem Build mit Werbemodul 1.2.0: nur spielbare HTML-Anzeigen (Playables), keine Bilder oder Videos. Zufaellig eine der Demos von Arrow Puzzle, Sort Rush, Koeniginnen, Muehle Meister, Calm Arrow Puzzle, Dame Meister, QuizNova, Claw Machine Heroes, TOWER 100, SONARIS und FUNDFIEBER. Die App verwirft jede ID, die keine spielbare Anzeige ist - Bild- oder Videoanzeigen hier einzutragen hat keine Wirkung. Als Spiel zaehlen eine neue Epoche (level_complete) sowie ein beendetes Minispiel oder Planeten-Ende (game_end_offline); der Block kommt nach jedem zweiten, sobald der Spieler weitergeht (result_action, ca. 4 s spaeter bei freiem Bildschirm) oder ein Panel schliesst (menu_return), fruehestens 20 Minuten nach dem letzten Block; die ersten drei Momente bleiben werbefrei. Nur Modus games verwenden: im Modus minutes laeuft die Spielzeit in dieser App nicht mit. app_resume nie in gameEvents/releaseEvents eintragen. Ohne Netz erscheint keine Werbung. Die alte bridge-royale-werbe-config.json lesen nur noch Bridge-Royale-Builds bis 1.0.4. Playables nur ueber GitHub Pages (absolute Adresse), nie ueber jsDelivr/raw (text/plain). Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 14 Demos, zufaellig je 1/14. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 15 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 14 Anzeigen.",
   "config": {
     "enabled": true,
@@ -18,7 +18,9 @@
       "fundfieber-playable",
       "candlerift-playable",
       "wuerfel-dungeon-playable",
-      "plush-parade-playable"
+      "plush-parade-playable",
+      "sort-rush-plueschparade-playable",
+      "sort-rush-farbtuerme-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -499,6 +501,70 @@
       "tags": [
         "playable",
         "puzzle"
+      ]
+    },
+    {
+      "id": "sort-rush-plueschparade-playable",
+      "kind": "game",
+      "title": {
+        "de": "Sort Rush: Plüschparade",
+        "en": "Sort Rush: Plush Parade"
+      },
+      "tagline": {
+        "de": "Plüschis sortieren, Kapseln füllen – direkt hier spielen.",
+        "en": "Sort the plushies, fill the capsules – play it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/sort-rush.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/sort-rush-plueschparade.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/sort-rush-plueschparade.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.sortrush"
+      },
+      "accent": "#ff5c8d",
+      "status": "live",
+      "tags": [
+        "playable",
+        "sort"
+      ]
+    },
+    {
+      "id": "sort-rush-farbtuerme-playable",
+      "kind": "game",
+      "title": {
+        "de": "Sort Rush: Farbtürme",
+        "en": "Sort Rush: Color Towers"
+      },
+      "tagline": {
+        "de": "Riesige Röhren, ganze Farbketten – bau die Türme direkt hier.",
+        "en": "Giant tubes, whole colour chains – build the towers right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/sort-rush.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/sort-rush-farbtuerme.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/sort-rush-farbtuerme.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.sortrush"
+      },
+      "accent": "#2D6BFF",
+      "status": "live",
+      "tags": [
+        "playable",
+        "sort"
       ]
     }
   ]

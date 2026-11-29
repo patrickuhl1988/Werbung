@@ -1,0 +1,24 @@
+# Sort Rush – Modus-Anzeigen (Plüschparade und Farbtürme)
+
+Zwei weitere spielbare Anzeigen für Sort Rush (`com.patrickuhl.sortrush`), zusätzlich zur alten `sort-rush.html`:
+
+| Datei | Modus | Inhalt |
+|---|---|---|
+| [sort-rush-plueschparade.html](https://patrickuhl1988.github.io/Werbung/playables/sort-rush-plueschparade.html) | Plüschparade | Spielkern von `plush-parade.html` (Sort Rush hat das Spiel 1:1 übernommen). Neu: Endkarte mit Sort-Rush-Symbol und „Plüschparade“, Text „nur einer der Modi in Sort Rush“, Store-Ziel Sort Rush. Sieben Sprachen wie die Vorlage. |
+| [sort-rush-farbtuerme.html](https://patrickuhl1988.github.io/Werbung/playables/sort-rush-farbtuerme.html) | Farbtürme | Röhren-Rätsel aus `sort-rush.html` mit hohen Röhren: drei echte Bretter des Modus (Stufe 1, 3 und 6 aus `lib/sortrush/towerLevels.generated.ts`, 8/8/10 Kugeln hoch, je zwei leere Röhren). Ganze Farbketten wandern auf einmal. Die Kugelgröße richtet sich nach der freien Fläche. Deutsch und Englisch. |
+
+Brücke wie bei den anderen Anzeigen: `wm:ready` (`game: "sort-rush-plueschparade"` bzw. `"sort-rush-farbtuerme"`), `wm:cleared`, `wm:cta` (Store-Ziel `com.patrickuhl.sortrush`); eingehend `wm:mute`, `wm:pause`, `wm:resume`.
+
+## Bauen
+
+```powershell
+python playables/src/sort-rush-modi/build.py --game "D:/Entwicklung/Desktop-Claude/Sort Rush"
+```
+
+Das Skript nimmt `sort-rush.html` und `plush-parade.html` als Vorlage und bricht ab, wenn eine zu ersetzende Stelle fehlt. Es legt außerdem `images/icons/sort-rush.png` (256 px, aus dem App-Symbol) an.
+
+Geprüft (Edge, ohne Bildschirm): Farbtürme alle drei Türme per Tipp-Knopf gelöst, 390×760, 360×560 eingebettet, 740×360 quer; Plüschparade mit `?qa=auto` bis zur Endkarte, `wm:cta` mit Sort-Rush-Adresse; keine Konsolenfehler. Auf einem Android-Gerät noch nicht geprüft.
+
+## Einbinden
+
+Seit 29.11.2026 in allen Configs, die schon `plush-parade-playable` führen (22 Dateien, bei `kettro-werbe` auch `rewarded`), dazu `lucky-catch-playables-config.json`. Ids: `sort-rush-plueschparade-playable`, `sort-rush-farbtuerme-playable`. In Sort Rush selbst blendet `excludeSelf` sie aus.

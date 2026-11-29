@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-29",
   "_hinweis": "TOWER 100 (org.relictower.awakening) ab 0.3.3 mit Werbemodul 1.2.0: nur spielbare Demos der anderen Spiele, zufaellig je ein Zehntel, nur als freiwillige Belohnung fuer einen Hinweis. Die Auswahl (selectedIds) kommt aus dieser Datei; der Adapter laesst nur spielbare Demos durch und sperrt das Timing (keine automatischen Einblendungen). Laedt eine Demo nicht, zaehlt die Kachel des Spiels. Aeltere Builds (bis 0.3.2) lesen weiter relic-tower-werbe-config.json. Playables nur ueber GitHub Pages. Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 13 Demos, zufaellig je 1/13. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 14 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 13 Anzeigen.",
   "config": {
     "enabled": true,
@@ -17,7 +17,9 @@
       "fundfieber-playable",
       "candlerift-playable",
       "wuerfel-dungeon-playable",
-      "plush-parade-playable"
+      "plush-parade-playable",
+      "sort-rush-plueschparade-playable",
+      "sort-rush-farbtuerme-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -457,6 +459,70 @@
       "tags": [
         "playable",
         "puzzle"
+      ]
+    },
+    {
+      "id": "sort-rush-plueschparade-playable",
+      "kind": "game",
+      "title": {
+        "de": "Sort Rush: Plüschparade",
+        "en": "Sort Rush: Plush Parade"
+      },
+      "tagline": {
+        "de": "Plüschis sortieren, Kapseln füllen – direkt hier spielen.",
+        "en": "Sort the plushies, fill the capsules – play it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/sort-rush.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/sort-rush-plueschparade.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/sort-rush-plueschparade.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.sortrush"
+      },
+      "accent": "#ff5c8d",
+      "status": "live",
+      "tags": [
+        "playable",
+        "sort"
+      ]
+    },
+    {
+      "id": "sort-rush-farbtuerme-playable",
+      "kind": "game",
+      "title": {
+        "de": "Sort Rush: Farbtürme",
+        "en": "Sort Rush: Color Towers"
+      },
+      "tagline": {
+        "de": "Riesige Röhren, ganze Farbketten – bau die Türme direkt hier.",
+        "en": "Giant tubes, whole colour chains – build the towers right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/sort-rush.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/sort-rush-farbtuerme.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/sort-rush-farbtuerme.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.sortrush"
+      },
+      "accent": "#2D6BFF",
+      "status": "live",
+      "tags": [
+        "playable",
+        "sort"
       ]
     }
   ]
