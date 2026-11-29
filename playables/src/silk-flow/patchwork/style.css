@@ -1,0 +1,107 @@
+/* Patchwork – Optik wie components/minigames/patchwork.module.css und board-chrome.module.css im Spiel
+   (Quiltrahmen, Stoffkorb, Stoffmuster, Werkzeugleiste, Abschluss mit goldener Einfassung). */
+#stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:6px 10px 34px}
+.mast{position:relative;flex:none;width:var(--pww,330px);max-width:100%;height:var(--mast,0px);border-radius:18px;overflow:hidden;border:1px solid rgba(239,204,158,.45);
+  background:var(--mastImg) center 30%/cover no-repeat;box-shadow:0 8px 22px rgba(0,0,0,.4);display:flex;align-items:flex-end}
+.mast::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(9,22,30,.85))}
+.mast span{position:relative;z-index:1;display:flex;flex-direction:column;padding:0 16px 10px}
+.mast small{font:700 11px var(--sans);letter-spacing:.14em;color:var(--apricot);text-transform:uppercase}
+.mast small::before{content:'';display:inline-block;width:18px;height:2px;margin:0 7px 3px 0;background:currentColor;vertical-align:middle}
+.mast b{font:400 27px/1.1 var(--serif);color:var(--cream)}
+.mast.off{display:none}
+
+/* Brettfläche wie .surface[data-puzzle-board='patchwork'] */
+.pw{--ink:#e3ede7;display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:16px;color:var(--ink);
+  background:repeating-linear-gradient(41deg,transparent 0 3px,#a7d9ce08 3px 4px),repeating-linear-gradient(-43deg,transparent 0 3px,#031d2026 3px 4px),#183a40;
+  box-shadow:0 8px 26px rgba(4,25,31,.55),inset 0 0 0 1px rgba(114,136,141,.35);transition:opacity .35s,transform .35s}
+.pw.swap{opacity:0;transform:scale(.96)}
+.pw-play{display:flex;flex-direction:column;align-items:center}
+.pw-side{display:contents}
+.pw-readout{order:0;display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 6px;font:650 12px/1.35 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);width:100%}
+.pw-lvl{margin-right:auto;font:600 13px var(--serif);letter-spacing:.04em;color:#c9d9d2}
+.pw-track{display:block;width:clamp(54px,16vw,90px);height:4px;overflow:hidden;border-radius:4px;background:#73908e;
+  -webkit-mask:linear-gradient(to right,#000 72%,transparent 72%) left/calc(100% / var(--steps,4)) 100% repeat-x;mask:linear-gradient(to right,#000 72%,transparent 72%) left/calc(100% / var(--steps,4)) 100% repeat-x}
+.pw-track i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:var(--ink);transition:transform .3s}
+.pw-wrap{order:1;position:relative;display:grid;place-items:center}
+.pw-board{display:block;overflow:visible;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.pw-tools{order:2;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;width:100%;margin-top:8px}
+.pw-tools button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:6px 8px;border:0;border-radius:12px;background:#31575b;color:var(--ink);
+  font:650 14px/1.2 var(--sans);cursor:pointer;touch-action:manipulation}
+.pw-tools button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pw-tools button:disabled{opacity:.64;cursor:default}
+.pw-tools button.hint{background:#c7b9ea;color:#202738}
+.pw-tools button:active:enabled{filter:brightness(.89)}
+.pw-tools button.hinted{animation:hinted 1.1s ease-in-out infinite}
+@keyframes hinted{50%{box-shadow:0 0 0 3px #ffe3a2,0 0 18px rgba(255,227,162,.8)}}
+
+/* Rahmen, Korb, Stücke (wie patchwork.module.css) */
+.frame{fill:#c2d4cd;stroke:#9bb8ad;stroke-width:1}
+.frameStitch{fill:none;stroke:#507571;stroke-width:1.8;stroke-dasharray:8 5;stroke-linecap:round;pointer-events:none}
+.paper{fill:#c2d4cd}
+.cellLine{fill:none;stroke:#819c92;stroke-width:3}
+.tray{stroke:#55797a;stroke-width:1}
+.piece{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 3px 2px #4a3a2e30);transition:scale 80ms ease}
+.pressed{scale:.96;filter:drop-shadow(0 1px 1px #4a3a2e30) brightness(.97)}
+.puff{pointer-events:none}
+.edge{fill:none;stroke-width:3;stroke-linecap:round;stroke-opacity:.7}
+.seam{fill:none;stroke:#fff2d8;stroke-width:2.4;stroke-dasharray:7 6;stroke-linecap:round;stroke-opacity:.9}
+.lifted{scale:1.05;filter:drop-shadow(0 14px 10px #4a3a2e45);animation:liftUp 140ms ease-out both}
+.glint{fill:#fffdf3;pointer-events:none;animation:glint 620ms ease-out both}
+.inHand{pointer-events:none;opacity:.94}
+.glowGold .edge{stroke:#aa87ce!important;stroke-width:8;stroke-opacity:1;animation:breathe 1.4s ease-in-out infinite}
+.glowRose .edge{stroke:#c9788f!important;stroke-width:8;stroke-opacity:1;animation:breathe 1.4s ease-in-out infinite}
+.target{fill:none;stroke:#73538d;stroke-width:6;stroke-dasharray:12 8;stroke-linecap:round;pointer-events:none;animation:breathe 1.6s ease-in-out infinite}
+.ghost{fill:#6fa39a;fill-opacity:.22;stroke:#6fa39a;stroke-width:3;pointer-events:none}
+.ghostBad{fill:#c9788f;fill-opacity:.16;stroke:#c9788f}
+.quilt.nudge{animation:nudge .32s ease-out}
+@keyframes nudge{30%{transform:translateX(-6px)}60%{transform:translateX(5px)}}
+
+/* Abschluss: Welle durch die Stücke, goldene Einfassung, Aufbauschen, Lichtring, Funkeln, Stoffschnipsel */
+.solved .piece{animation:hop 560ms cubic-bezier(.3,0,.3,1) both}
+.solved .seam{animation:seamGold 720ms ease-out both}
+.flash{fill:#fffdf3;opacity:0;pointer-events:none;animation:flash 460ms ease-out both}
+.finale{pointer-events:none}
+.solved .quilt{animation:puff 700ms cubic-bezier(.3,0,.3,1) 1340ms both}
+.solved .frameStitch{animation:frameGold 500ms ease-out 1400ms both}
+.binding,.bindingStitch,.needle,.needleGlow{fill:none}
+.binding{stroke:#f1c661;stroke-width:7;stroke-dasharray:100 100;animation:sew 1150ms cubic-bezier(.45,0,.3,1) 250ms both,bindingGlow 620ms ease-out 1400ms}
+.bindingStitch{stroke:#fff8e1;stroke-width:2;stroke-dasharray:1.1 1.3;opacity:0;animation:appear 300ms ease-out 1400ms both}
+.needle,.needleGlow{stroke-linecap:round;stroke-dasharray:.01 99.99;opacity:0;animation:needle 1150ms cubic-bezier(.45,0,.3,1) 250ms both}
+.needle{stroke:#fffdf0;stroke-width:17}
+.needleGlow{stroke:#ffd977;stroke-opacity:.45;stroke-width:40}
+.flashAll{fill:#fffbea;opacity:0;animation:flashAll 520ms ease-out 1400ms both}
+.sweep{opacity:0;animation:sweep 760ms cubic-bezier(.4,0,.5,1) 1480ms}
+.ring{fill:none;stroke:#ffe39a;stroke-width:12;opacity:0;animation:ring 720ms cubic-bezier(.15,.6,.3,1) 1400ms forwards}
+.twinkle{fill:#fffbe6;stroke:#f3cb6a;stroke-width:.07;opacity:0;animation:twinkle 620ms ease-in-out both}
+.scrapX{animation:scrapX var(--ms) cubic-bezier(.12,.7,.35,1) var(--at) both}
+.scrapY{animation:scrapY var(--ms) linear var(--at) both}
+.scrapSpin{opacity:0;animation:scrapSpin var(--ms) linear var(--at) both}
+.scrapStar{fill:#f8d36f;stroke:#b98a3a;stroke-width:.1;stroke-linejoin:round}
+@keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes liftUp{from{scale:.96}to{scale:1.05}}
+@keyframes glint{0%{opacity:0}30%{opacity:.42}100%{opacity:0}}
+@keyframes hop{0%,100%{transform:scale(1)}24%{transform:scale(.93)}56%{transform:scale(1.11)}80%{transform:scale(.985)}}
+@keyframes seamGold{0%{stroke:#fff2d8;stroke-width:2.4;stroke-dashoffset:39}45%{stroke:#fffbe0;stroke-width:5.5}100%{stroke:#ffdc85;stroke-width:3.2;stroke-dashoffset:0}}
+@keyframes flash{0%{opacity:0}30%{opacity:.6}100%{opacity:0}}
+@keyframes puff{0%,100%{transform:scale(1) rotate(0)}18%{transform:scale(.96) rotate(0)}50%{transform:scale(1.075) rotate(-1.4deg)}78%{transform:scale(.988) rotate(.6deg)}}
+@keyframes frameGold{to{stroke:#e3b858;stroke-width:2.4}}
+@keyframes sew{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes bindingGlow{0%{stroke:#fffbe0;stroke-width:15}100%{stroke:#f1c661;stroke-width:7}}
+@keyframes appear{to{opacity:.9}}
+@keyframes needle{0%{stroke-dashoffset:100;opacity:0}6%,94%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes flashAll{0%{opacity:0}22%{opacity:.5}100%{opacity:0}}
+@keyframes sweep{0%{opacity:1;transform:translateX(0) skewX(-18deg)}100%{opacity:1;transform:translateX(var(--travel)) skewX(-18deg)}}
+@keyframes ring{0%{opacity:.9;transform:scale(.25);stroke-width:22}100%{opacity:0;transform:scale(1.3);stroke-width:3}}
+@keyframes twinkle{0%{opacity:0;transform:scale(0) rotate(-40deg)}45%{opacity:1;transform:scale(1) rotate(10deg)}100%{opacity:0;transform:scale(0) rotate(50deg)}}
+@keyframes scrapX{to{transform:translateX(var(--dx))}}
+@keyframes scrapY{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.7,.4,1)}38%{transform:translateY(var(--up));animation-timing-function:cubic-bezier(.55,0,.9,.6)}100%{transform:translateY(var(--fall))}}
+@keyframes scrapSpin{0%{opacity:0;transform:rotate(0) scale(.2)}10%{opacity:1;transform:rotate(calc(var(--rot) * .14)) scale(1.15)}72%{opacity:1}100%{opacity:0;transform:rotate(var(--rot)) scale(.75)}}
+
+/* Querformat: Brett links, Anzeige und Werkzeuge rechts */
+.landscape .pw{padding:8px 10px}
+.landscape .pw-play{flex-direction:row;align-items:center;gap:12px}
+.landscape .pw-side{order:2;display:flex;flex-direction:column;gap:10px;width:min(170px,26vw)}
+.landscape .pw-readout{flex-direction:column;gap:6px;margin:0}
+.landscape .pw-lvl{margin:0}
+.landscape .pw-tools{grid-auto-flow:row;margin:0}
+@media (max-height:430px){.landscape .pw-tools button{min-height:40px}}

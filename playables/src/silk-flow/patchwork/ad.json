@@ -1,0 +1,17 @@
+{
+  "game": "silk-flow-patchwork",
+  "out": "silk-flow-patchwork.html",
+  "brandPos": "top:auto;bottom:calc(var(--bottom) + 15px + env(safe-area-inset-bottom))",
+  "images": {
+    "endArt": ["public/art/mastheads/patchwork.webp", 720, 70, false]
+  },
+  "sounds": {
+    "blocked": "public/arrowpuzzle/sfx/arrow-blocked.ogg",
+    "bell0": "public/arrowpuzzle/sfx/bell0.ogg",
+    "bell1": "public/arrowpuzzle/sfx/bell1.ogg",
+    "bell2": "public/arrowpuzzle/sfx/bell2.ogg",
+    "bell3": "public/arrowpuzzle/sfx/bell3.ogg",
+    "bell4": "public/arrowpuzzle/sfx/bell4.ogg"
+  },
+  "music": { "file": "public/audio/radio/chill-vibe.ogg", "start": 16, "len": 24 }
+}

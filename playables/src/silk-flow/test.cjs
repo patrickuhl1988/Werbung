@@ -1,4 +1,4 @@
-// Statische Prüfung der gebauten SILK-FLOW-Anzeigen. Aufruf (Werbung-Repo): node playables/src/silk-flow/test.cjs [parade arrows wind]
+// Statische Prüfung der gebauten SILK-FLOW-Anzeigen. Aufruf (Werbung-Repo): node playables/src/silk-flow/test.cjs [parade arrows wind light patchwork sails]
 // Den Ablauf im Browser prüft qa-host.html (?ad=…&auto=1) bzw. <anzeige>.html?qa=auto.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const here = __dirname;
 const repo = path.resolve(here, '..', '..', '..');
-const ads = process.argv.slice(2).length ? process.argv.slice(2) : ['parade', 'arrows', 'wind'];
+const ads = process.argv.slice(2).length ? process.argv.slice(2) : ['parade', 'arrows', 'wind', 'light', 'patchwork', 'sails'];
 const LANGS = ['de', 'en', 'es', 'fr', 'it', 'nl', 'pt'];
 const STORE = 'https://play.google.com/store/apps/details?id=com.silkflow.game';
 const kit = fs.readFileSync(path.join(here, 'kit', 'kit.js'), 'utf8');

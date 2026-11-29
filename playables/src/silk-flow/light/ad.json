@@ -1,0 +1,20 @@
+{
+  "game": "silk-flow-mirror-light",
+  "out": "silk-flow-mirror-light.html",
+  "brandPos": "top:auto;bottom:calc(var(--bottom) + 15px + env(safe-area-inset-bottom))",
+  "images": {
+    "endArt": ["public/art/mastheads/light.webp", 720, 70, false],
+    "tex": ["public/art/bridges-weave.webp", 148, 72, false]
+  },
+  "sounds": {
+    "turn": "./turn.ogg",
+    "bell0": "public/arrowpuzzle/sfx/bell0.ogg",
+    "bell1": "public/arrowpuzzle/sfx/bell1.ogg",
+    "bell2": "public/arrowpuzzle/sfx/bell2.ogg",
+    "bell3": "public/arrowpuzzle/sfx/bell3.ogg",
+    "bell4": "public/arrowpuzzle/sfx/bell4.ogg",
+    "pop": "public/parade/sfx/plush_encore_bell.ogg",
+    "cheer": "public/parade/sfx/cheer.ogg"
+  },
+  "music": { "file": "public/audio/radio/lost-in-space.ogg", "start": 24, "len": 24 }
+}

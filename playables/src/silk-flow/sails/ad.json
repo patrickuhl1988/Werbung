@@ -1,0 +1,23 @@
+{
+  "game": "silk-flow-set-sails",
+  "out": "silk-flow-set-sails.html",
+  "brandPos": "top:auto;bottom:calc(var(--bottom) + 15px + env(safe-area-inset-bottom))",
+  "images": {
+    "endArt": ["public/art/mastheads/sails.webp", 720, 70, false],
+    "weave": ["public/art/bridges-weave.webp", 148, 72, false]
+  },
+  "sounds": {
+    "turn": "public/audio/silk-release.ogg",
+    "sail": "public/audio/sfx-slide.ogg",
+    "bump": "public/audio/sfx-knot.ogg",
+    "splash": "public/arrowpuzzle/sfx/arrow-whoosh-2.ogg",
+    "bell0": "public/arrowpuzzle/sfx/bell0.ogg",
+    "bell1": "public/arrowpuzzle/sfx/bell1.ogg",
+    "bell2": "public/arrowpuzzle/sfx/bell2.ogg",
+    "bell3": "public/arrowpuzzle/sfx/bell3.ogg",
+    "bell4": "public/arrowpuzzle/sfx/bell4.ogg",
+    "encore": "public/parade/sfx/plush_encore_bell.ogg",
+    "cheer": "public/parade/sfx/cheer.ogg"
+  },
+  "music": { "file": "public/audio/radio/out-to-sea.ogg", "start": 34, "len": 24 }
+}

@@ -1,4 +1,4 @@
-"""Trägt die drei SILK-FLOW-Demos in die Configs dieses Repos ein – ohne Commit, ohne Push.
+"""Trägt die SILK-FLOW-Demos in die Configs dieses Repos ein – ohne Commit, ohne Push.
 
 Creatives aus silk-flow-playables.json (Katalog + config.selectedIds, bei vorhandener rewarded-Liste mit allen
 Demos auch dort) und das App-Symbol nach images/icons/silk-flow.png. Ohne --configs: alle Configs, die schon
@@ -21,6 +21,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 CREATIVES = json.load(open(os.path.join(HERE, "silk-flow-playables.json"), encoding="utf-8"))
 ICON = os.path.join(os.path.dirname(REPO), "Silk Flow Arrow", "Play Store", "graphics", "app-icon-512.png")
+NAMES = {"silk-flow-plush-parade-playable": "Plueschparade", "silk-flow-arrow-paths-playable": "Pfeilpfade",
+         "silk-flow-light-seed-playable": "Lichtkeim", "silk-flow-mirror-light-playable": "Spiegellicht",
+         "silk-flow-patchwork-playable": "Patchwork", "silk-flow-set-sails-playable": "Segel setzen"}
 SKIP = {"silk-flow-werbe-config.json", "claw-machine-heroes-werbe-config.json"}
 
 
@@ -44,6 +47,7 @@ def update_config(path: str, dry: bool) -> list[str]:
     # Nur erweitern, wenn die Belohnungsliste ohnehin alle Demos führt (bei Zip steht dort bewusst nur eine).
     rew_all = rew is not None and len(rew) >= len(sel) - 1
     added = 0
+    new_names = []
     for creative in CREATIVES:
         ids = [c.get("id") for c in creatives]
         if creative["id"] in ids:
@@ -53,6 +57,7 @@ def update_config(path: str, dry: bool) -> list[str]:
         if creative["id"] not in sel:
             sel.append(creative["id"])
             added += 1
+            new_names.append(NAMES.get(creative["id"], creative["id"]))
         if rew_all and creative["id"] not in rew:
             rew.append(creative["id"])
     notes.append(f"config.selectedIds: {len(sel)} Anzeigen (+{added})")
@@ -60,8 +65,8 @@ def update_config(path: str, dry: bool) -> list[str]:
         notes.append(f"rewarded.selectedIds: {len(rew)} Anzeigen")
     if added and isinstance(data.get("_hinweis"), str):
         data["_hinweis"] = data["_hinweis"].rstrip() + (
-            f" Seit {datetime.date.today():%d.%m.%Y} zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, "
-            f"Lichtkeim; com.silkflow.game); jetzt {len(sel)} Demos.")
+            f" Seit {datetime.date.today():%d.%m.%Y} zusaetzlich {added} SILK-FLOW-Demos ({', '.join(new_names)}; "
+            f"com.silkflow.game); jetzt {len(sel)} Demos.")
     data["updatedAt"] = datetime.date.today().isoformat()
     text = json.dumps(data, ensure_ascii=False, indent=2).replace("\n", newline) + newline
     if not dry:

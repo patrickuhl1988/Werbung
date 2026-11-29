@@ -1,7 +1,7 @@
 """Baut die spielbaren SILK-FLOW-Anzeigen als je eine einzige HTML-Datei.
 
-Aufruf (Werbung-Repo):  python playables/src/silk-flow/build.py [parade|arrows|wind ...] [--src "<Silk Flow Arrow>"]
-Ohne Namen werden alle drei gebaut. Ausgabe: playables/<out>.html
+Aufruf (Werbung-Repo):  python playables/src/silk-flow/build.py [parade|arrows|wind|light|patchwork|sails ...] [--src "<Silk Flow Arrow>"]
+Ohne Namen werden alle sechs gebaut. Ausgabe: playables/<out>.html
 
 Quellen: Grafiken, Klänge, Lob-Stimmen und Musik aus dem Silk-Flow-Projekt (public/), Code aus diesem Ordner
 (kit/ = gemeinsamer Rahmen, <spiel>/ = ad.json, body.html, style.css, game.js).
@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 KIT = os.path.join(HERE, "kit")
 DEFAULT_SRC = os.path.join(os.path.dirname(REPO), "Silk Flow Arrow")
-ADS = ["parade", "arrows", "wind"]
+ADS = ["parade", "arrows", "wind", "light", "patchwork", "sails"]
 
 # Werbemodul wartet 8 s auf `wm:ready`; die übrigen Anzeigen liegen bei 0,3–0,8 MB.
 BUDGET_BYTES = 700 * 1024
@@ -119,7 +119,9 @@ def build(name: str, src: str) -> dict:
     sounds, snd_sizes = {}, {}
     with tempfile.TemporaryDirectory() as tmp:
         for key, path in {**COMMON_SOUNDS, **cfg.get("sounds", {})}.items():
-            data = mp3(os.path.join(src, path), tmp, key)
+            # "./x.ogg" liegt im Anzeigen-Ordner, alles andere im Silk-Flow-Projekt
+            base = ad_dir if path.startswith("./") else src
+            data = mp3(os.path.join(base, path), tmp, key)
             sounds[key] = uri("audio/mpeg", data)
             snd_sizes[key] = len(data)
         for word in PRAISE:
