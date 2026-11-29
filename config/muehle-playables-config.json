@@ -35,7 +35,10 @@
       "bellmoor-playable",
       "dame-partie-playable",
       "drop-match-playable",
-      "pop-order-playable"
+      "pop-order-playable",
+      "silk-flow-mirror-light-playable",
+      "silk-flow-patchwork-playable",
+      "silk-flow-set-sails-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -1096,7 +1099,103 @@
         "quiz",
         "puzzle"
       ]
+    },
+    {
+      "id": "silk-flow-mirror-light-playable",
+      "kind": "game",
+      "title": {
+        "de": "Silk Flow",
+        "en": "Silk Flow"
+      },
+      "tagline": {
+        "de": "Spiegellicht und viele Rätsel mehr – lenk das Licht zum Kristall, direkt hier.",
+        "en": "Mirror Light and many more puzzles – guide the light to the crystal, right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/silk-flow.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-mirror-light.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-mirror-light.html"
+        }
+      },
+      "target": {
+        "android": "com.silkflow.game"
+      },
+      "accent": "#ffbd7a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "silk-flow-patchwork-playable",
+      "kind": "game",
+      "title": {
+        "de": "Silk Flow",
+        "en": "Silk Flow"
+      },
+      "tagline": {
+        "de": "Patchwork und viele Rätsel mehr – leg die Stoffstücke in den Quilt, direkt hier.",
+        "en": "Patchwork and many more puzzles – fit the fabric pieces into the quilt, right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/silk-flow.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-patchwork.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-patchwork.html"
+        }
+      },
+      "target": {
+        "android": "com.silkflow.game"
+      },
+      "accent": "#ffbd7a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "silk-flow-set-sails-playable",
+      "kind": "game",
+      "title": {
+        "de": "Silk Flow",
+        "en": "Silk Flow"
+      },
+      "tagline": {
+        "de": "Segel setzen und viele Rätsel mehr – dreh die Windpfeile und bring das Boot zum Steg, direkt hier.",
+        "en": "Set the Sails and many more puzzles – turn the wind arrows and steer the boat to the pier, right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/silk-flow.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-set-sails.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-set-sails.html"
+        }
+      },
+      "target": {
+        "android": "com.silkflow.game"
+      },
+      "accent": "#ffbd7a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
     }
   ],
-  "_hinweis": " Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 32 Anzeigen."
+  "_hinweis": " Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 32 Anzeigen. Seit 29.11.2026 zusaetzlich 3 SILK-FLOW-Demos (Spiegellicht, Patchwork, Segel setzen; com.silkflow.game); jetzt 35 Demos."
 }

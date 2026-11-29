@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-11-29",
-  "_hinweis": "Pocket Planet (Godot, Paket de.bridgeroyale.app) ab dem Build mit Werbemodul 1.2.0: nur spielbare HTML-Anzeigen (Playables), keine Bilder oder Videos. Zufaellig eine der Demos von Arrow Puzzle, Sort Rush, Koeniginnen, Muehle Meister, Calm Arrow Puzzle, Dame Meister, QuizNova, Claw Machine Heroes, TOWER 100, SONARIS und FUNDFIEBER. Die App verwirft jede ID, die keine spielbare Anzeige ist - Bild- oder Videoanzeigen hier einzutragen hat keine Wirkung. Als Spiel zaehlen eine neue Epoche (level_complete) sowie ein beendetes Minispiel oder Planeten-Ende (game_end_offline); der Block kommt nach jedem zweiten, sobald der Spieler weitergeht (result_action, ca. 4 s spaeter bei freiem Bildschirm) oder ein Panel schliesst (menu_return), fruehestens 20 Minuten nach dem letzten Block; die ersten drei Momente bleiben werbefrei. Nur Modus games verwenden: im Modus minutes laeuft die Spielzeit in dieser App nicht mit. app_resume nie in gameEvents/releaseEvents eintragen. Ohne Netz erscheint keine Werbung. Die alte bridge-royale-werbe-config.json lesen nur noch Bridge-Royale-Builds bis 1.0.4. Playables nur ueber GitHub Pages (absolute Adresse), nie ueber jsDelivr/raw (text/plain). Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 14 Demos, zufaellig je 1/14. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 15 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 14 Anzeigen. Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 19 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle). Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 25 Anzeigen. Seit 29.11.2026 zusaetzlich Das Fundbuero von Bellmoor (bellmoor-playable, playables/bellmoor.html; de.jokerstudios.neonricochet3d); jetzt 26 Anzeigen. Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 32 Anzeigen.",
+  "_hinweis": "Pocket Planet (Godot, Paket de.bridgeroyale.app) ab dem Build mit Werbemodul 1.2.0: nur spielbare HTML-Anzeigen (Playables), keine Bilder oder Videos. Zufaellig eine der Demos von Arrow Puzzle, Sort Rush, Koeniginnen, Muehle Meister, Calm Arrow Puzzle, Dame Meister, QuizNova, Claw Machine Heroes, TOWER 100, SONARIS und FUNDFIEBER. Die App verwirft jede ID, die keine spielbare Anzeige ist - Bild- oder Videoanzeigen hier einzutragen hat keine Wirkung. Als Spiel zaehlen eine neue Epoche (level_complete) sowie ein beendetes Minispiel oder Planeten-Ende (game_end_offline); der Block kommt nach jedem zweiten, sobald der Spieler weitergeht (result_action, ca. 4 s spaeter bei freiem Bildschirm) oder ein Panel schliesst (menu_return), fruehestens 20 Minuten nach dem letzten Block; die ersten drei Momente bleiben werbefrei. Nur Modus games verwenden: im Modus minutes laeuft die Spielzeit in dieser App nicht mit. app_resume nie in gameEvents/releaseEvents eintragen. Ohne Netz erscheint keine Werbung. Die alte bridge-royale-werbe-config.json lesen nur noch Bridge-Royale-Builds bis 1.0.4. Playables nur ueber GitHub Pages (absolute Adresse), nie ueber jsDelivr/raw (text/plain). Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 14 Demos, zufaellig je 1/14. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 15 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 14 Anzeigen. Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 19 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle). Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 25 Anzeigen. Seit 29.11.2026 zusaetzlich Das Fundbuero von Bellmoor (bellmoor-playable, playables/bellmoor.html; de.jokerstudios.neonricochet3d); jetzt 26 Anzeigen. Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 32 Anzeigen. Seit 29.11.2026 zusaetzlich 3 SILK-FLOW-Demos (Spiegellicht, Patchwork, Segel setzen; com.silkflow.game); jetzt 35 Demos.",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -36,7 +36,10 @@
       "nullweave-boss-playable",
       "bellmoor-playable",
       "drop-match-playable",
-      "pop-order-playable"
+      "pop-order-playable",
+      "silk-flow-mirror-light-playable",
+      "silk-flow-patchwork-playable",
+      "silk-flow-set-sails-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -1094,6 +1097,102 @@
       "tags": [
         "playable",
         "quiz",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "silk-flow-mirror-light-playable",
+      "kind": "game",
+      "title": {
+        "de": "Silk Flow",
+        "en": "Silk Flow"
+      },
+      "tagline": {
+        "de": "Spiegellicht und viele Rätsel mehr – lenk das Licht zum Kristall, direkt hier.",
+        "en": "Mirror Light and many more puzzles – guide the light to the crystal, right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/silk-flow.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-mirror-light.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-mirror-light.html"
+        }
+      },
+      "target": {
+        "android": "com.silkflow.game"
+      },
+      "accent": "#ffbd7a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "silk-flow-patchwork-playable",
+      "kind": "game",
+      "title": {
+        "de": "Silk Flow",
+        "en": "Silk Flow"
+      },
+      "tagline": {
+        "de": "Patchwork und viele Rätsel mehr – leg die Stoffstücke in den Quilt, direkt hier.",
+        "en": "Patchwork and many more puzzles – fit the fabric pieces into the quilt, right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/silk-flow.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-patchwork.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-patchwork.html"
+        }
+      },
+      "target": {
+        "android": "com.silkflow.game"
+      },
+      "accent": "#ffbd7a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "silk-flow-set-sails-playable",
+      "kind": "game",
+      "title": {
+        "de": "Silk Flow",
+        "en": "Silk Flow"
+      },
+      "tagline": {
+        "de": "Segel setzen und viele Rätsel mehr – dreh die Windpfeile und bring das Boot zum Steg, direkt hier.",
+        "en": "Set the Sails and many more puzzles – turn the wind arrows and steer the boat to the pier, right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/silk-flow.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-set-sails.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-set-sails.html"
+        }
+      },
+      "target": {
+        "android": "com.silkflow.game"
+      },
+      "accent": "#ffbd7a",
+      "status": "live",
+      "tags": [
+        "playable",
         "puzzle"
       ]
     }
