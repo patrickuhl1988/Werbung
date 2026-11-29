@@ -4,8 +4,17 @@
   "out": "nullweave-schlinge.html",
   "brandPos": "top:auto;bottom:calc(100px + env(safe-area-inset-bottom))",
   "images": {
-    "bg": ["assets/backgrounds/wiese.png", 512, 70, false]
+    "bg": [
+      "assets/backgrounds/wiese.png",
+      512,
+      70,
+      false
+    ]
   },
   "sounds": {},
-  "music": { "file": "assets/music/webstuhl.mp3", "start": 8, "len": 24 }
+  "music": {
+    "file": "assets/music/webstuhl.mp3",
+    "start": 8,
+    "len": 24
+  }
 }

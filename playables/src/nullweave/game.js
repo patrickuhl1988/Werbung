@@ -7,6 +7,7 @@
 'use strict';
 var A = window.__NW_ASSETS__ || {};
 var SND = window.__NW_SOUNDS__ || {};
+var SFX = window.__NW_SFX__ || {};
 var META = window.__NW_META__ || {};
 var QS = new URLSearchParams(location.search);
 var MODE = META.mode === 'boss' ? 'boss' : 'schlinge';
@@ -61,7 +62,6 @@ function post(msg) {
   return false;
 }
 function cta() {
-  sfx('ui', 0.6);
   if (post({ type: 'wm:cta', url: STORE })) return;
   var w = window;
   if (w.mraid && w.mraid.open) { w.mraid.open(STORE); return; }
@@ -74,11 +74,16 @@ function ready() { if (readySent) return; readySent = true; post({ type: 'wm:rea
 function cleared() { if (clearedSent) return; clearedSent = true; post({ type: 'wm:cleared' }); }
 
 /* ---------- Ton ---------- */
-var ac = null, bufs = {}, soundOn = QS.get('muted') !== '1', hostPaused = false, lastPlay = {};
+var ac = null, bus = null, bufs = {}, soundOn = QS.get('muted') !== '1', hostPaused = false, lastPlay = {};
 function ensureAudio() {
   if (ac) { if (ac.state === 'suspended' && soundOn && !hostPaused) ac.resume().catch(function () {}); return; }
   var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
   try { ac = new AC(); } catch (e) { ac = null; return; }
+  try {
+    var comp = ac.createDynamicsCompressor(), master = ac.createGain();
+    comp.threshold.value = -14; comp.knee.value = 10; comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.2;
+    master.gain.value = 0.85; comp.connect(master); master.connect(ac.destination); bus = comp;
+  } catch (e) { bus = ac.destination; }
   Object.keys(SND).forEach(function (k) {
     try {
       var bin = atob(SND[k].split(',')[1]), a = new Uint8Array(bin.length);
@@ -87,15 +92,23 @@ function ensureAudio() {
     } catch (e) {}
   });
 }
-function sfx(name, vol, rate) {
-  if (!ac || !soundOn || hostPaused || document.hidden || !bufs[name]) return;
-  var now = performance.now();
-  if (lastPlay[name] && now - lastPlay[name] < 60) return;
+/* Wenige Original-Klänge aus dem Spiel. SFX[name].gain gleicht die Pegel an (beim Bauen gemessen), der Kompressor
+   auf dem Summenbus verhindert Übersteuern, wenn sich Klänge überlagern; jeder Klang blendet am Ende kurz aus. */
+var GAP = { pop: 0.12 };
+function sfx(name, vol, rate, delay) {
+  if (!ac || !bus || !soundOn || hostPaused || document.hidden || !bufs[name]) return;
+  var now = ac.currentTime + (delay || 0);
+  if (lastPlay[name] != null && now - lastPlay[name] < (GAP[name] || 0.07)) return;
   lastPlay[name] = now;
   try {
-    var s = ac.createBufferSource(), g = ac.createGain();
-    s.buffer = bufs[name]; s.playbackRate.value = rate || 1; g.gain.value = vol == null ? 0.7 : vol;
-    s.connect(g); g.connect(ac.destination); s.start();
+    var s = ac.createBufferSource(), g = ac.createGain(), meta = SFX[name] || {};
+    var v = (vol == null ? 0.7 : vol) * (meta.gain || 1), r = rate || 1;
+    var dur = Math.min(s.buffer ? s.buffer.duration : 99, bufs[name].duration) / r;
+    s.buffer = bufs[name]; s.playbackRate.value = r;
+    g.gain.setValueAtTime(v, now);
+    g.gain.setValueAtTime(v, now + Math.max(0.01, dur - 0.08));
+    g.gain.linearRampToValueAtTime(0, now + dur);
+    s.connect(g); g.connect(bus); s.start(now); s.stop(now + dur + 0.02);
   } catch (e) {}
 }
 function renderSound() {
@@ -276,14 +289,16 @@ function closeLoop(poly) {
   }
   st.gems.forEach(function (g) { if (inPoly(g.x, g.y, poly)) g.fly = true; });
   st.flashes.push({ poly: poly, t: 0 });
-  sfx('loop', 0.85, 1 + Math.min(killed, 20) * 0.01);
+  sfx('loop', 0.95);
+  if (killed) sfx('snip', 0.8, 1, 0.02);
+  if (killed >= 9) sfx('star', 0.5, 1, 0.22);
   var b = st.boss;
   if (b && !b.dead && inPoly(b.x, b.y, poly)) {
     var wasShield = b.shield;
     b.shield = false; b.open = 3.6; b.flash = 0.25;
     hurtBoss(28, true);
     if (wasShield && !b.dead) { callout(L.shield, '', '#4df2ff', 38); hint(L.hintShield); }
-    sfx('bossHit', 0.9, 0.9);
+    sfx('shield', 0.85, 1, 0.04);
     st.hitstop = 0.09; st.shake = Math.max(st.shake, 10);
   } else if (killed >= 5) {
     var tier = TIERS[0], ti = 0;
@@ -302,19 +317,19 @@ function killEnemy(i, byLoop, cx, cy) {
   var g = { x: e.x, y: e.y, vx: (Math.random() - 0.5) * 60, vy: (Math.random() - 0.5) * 60, fly: byLoop, t: 0 };
   if (byLoop) { g.vx = (e.x - cx) * 1.6; g.vy = (e.y - cy) * 1.6; }
   st.gems.push(g);
-  sfx('die', 0.5, 0.9 + Math.random() * 0.25);
+  if (!byLoop) sfx('pop', 0.45, 0.95 + Math.random() * 0.1);
 }
 function hurtBoss(dmg, big) {
   var b = st.boss; if (!b || b.dead) return;
   b.hp = Math.max(0, b.hp - dmg); b.flash = Math.max(b.flash, 0.12);
   floatText(b.x + (Math.random() - 0.5) * 50, b.y - 40, String(Math.round(dmg * 10)), big ? '#ffd140' : '#fff4e6', big ? 30 : 18);
-  if (b.hp <= 50 && b.phase === 1) { b.phase = 2; sfx('roar', 0.8, 1.1); }
+  if (b.hp <= 50 && b.phase === 1) { b.phase = 2; sfx('roar', 0.7); }
   if (b.hp <= 0) {
     b.dead = true; st.kills++;
     for (var k = 0; k < 4; k++) burst(b.x + (Math.random() - 0.5) * 90, b.y + (Math.random() - 0.5) * 90, k % 2 ? '#f0d8e4' : '#ff3fae', 16);
     st.bullets = [];
     st.enemies.slice().forEach(function () { killEnemy(st.enemies.length - 1, true, b.x, b.y); });
-    sfx('bossDie', 0.9); st.shake = 18; st.hitstop = 0.18;
+    sfx('bossDie', 0.9, 1, 0.05); st.shake = 18; st.hitstop = 0.18;
     callout(L.bossDown, '', '#ffd140', 46);
     win();
   }
@@ -384,7 +399,7 @@ function updateEnemies(dt) {
 function hurtPlayer(dmg) {
   var p = st.p; if (p.inv > 0 || st.over) return;
   p.hp = Math.max(18, p.hp - dmg); p.inv = 0.7;
-  sfx('hurt', 0.45); st.shake = Math.max(st.shake, 4);
+  st.shake = Math.max(st.shake, 4);
 }
 function clampArena(o, pad) {
   var d = Math.hypot(o.x, o.y), m = st.arenaR - pad;
@@ -413,15 +428,14 @@ function updateNeedles(dt) {
       var e = st.enemies[j];
       if (Math.hypot(e.x - n.x, e.y - n.y) < TYPES[e.type].r + 6) {
         gone = true; e.hp -= 1; e.hitT = 0.12; e.x += n.vx * 0.02; e.y += n.vy * 0.02;
-        sfx('hit', 0.3, 1 + Math.random() * 0.2);
         if (e.hp <= 0) killEnemy(j, false);
       }
     }
     var b = st.boss;
     if (!gone && b && !b.dead && Math.hypot(b.x - n.x, b.y - n.y) < b.r) {
       gone = true;
-      if (b.shield) { floatText(n.x, n.y - 10, '0', '#9aa', 14); sfx('hit', 0.2, 0.6); }
-      else { hurtBoss(1.7, false); sfx('hit', 0.35, 0.8); }
+      if (b.shield) { floatText(n.x, n.y - 10, '0', '#9aa', 14); }
+      else { hurtBoss(1.7, false); }
     }
     if (gone) st.needles.splice(i, 1);
   }
@@ -439,10 +453,9 @@ function updateGems(dt) {
     g.x += g.vx * dt; g.y += g.vy * dt;
     if (d < 20) {
       st.gems.splice(i, 1); st.xp++;
-      sfx('gem', 0.32, 1 + Math.min(0.5, st.xp % 12 * 0.04));
       if (st.xp >= st.xpNeed) {
         st.xp -= st.xpNeed; st.level++; st.xpNeed = Math.round(st.xpNeed * 1.35);
-        sfx('star', 0.7); floatText(p.x, p.y - 60, L.levelUp, '#ffd140', 24);
+        sfx('levelUp', 0.55); floatText(p.x, p.y - 60, L.levelUp, '#ffd140', 24);
         burst(p.x, p.y, '#4df2ff', 14);
       }
     }
@@ -453,10 +466,9 @@ function updateGems(dt) {
 function updateBoss(dt) {
   var b = st.boss, p = st.p; if (!b || b.dead) return;
   b.t += dt; b.flash = Math.max(0, b.flash - dt);
-  if (!b.shield) { b.open -= dt; if (b.open <= 0) { b.shield = true; sfx('tick', 0.5, 1.3); } }
+  if (!b.shield) { b.open -= dt; if (b.open <= 0) { b.shield = true; } }
   if (b.wind > 0) {
     b.wind -= dt; b.spin += dt * (8 + (1 - b.wind) * 14);
-    if (Math.floor(b.wind * 6) !== Math.floor((b.wind + dt) * 6)) sfx('tick', 0.4, 0.8 + (1 - b.wind) * 0.6);
     if (b.wind <= 0) {
       var n = b.phase === 2 ? 20 : 14, gap = Math.atan2(b.gapY, b.gapX), gw = 0.55;
       for (var i = 0; i < n; i++) {
@@ -465,7 +477,7 @@ function updateBoss(dt) {
         if (Math.abs(diff) < gw) continue;
         st.bullets.push({ x: b.x, y: b.y, vx: Math.cos(a) * 135, vy: Math.sin(a) * 135, life: 4 });
       }
-      sfx('attack', 0.6); st.shake = Math.max(st.shake, 5);
+      sfx('attack', 0.5); st.shake = Math.max(st.shake, 5);
       b.spin = 0;
     }
   } else {
@@ -504,7 +516,6 @@ function showEnd() {
   hint('');
 }
 function replay() {
-  sfx('ui', 0.6);
   $('end').classList.remove('show'); $('end').setAttribute('aria-hidden', 'true');
   start();
 }
@@ -539,7 +550,7 @@ function update(dt) {
       spawnGroup(st.boss ? 2 : 3 + ((Math.random() * 3) | 0));
       st.spawnT = st.boss ? 1.6 : Math.max(0.45, 1.1 - st.t * 0.02);
     }
-    if (MODE === 'schlinge' && (st.kills >= GOAL || st.t > 45)) { callout(L.waveDone, st.kills + ' ' + L.goal, '#ffd140', 44); win(); }
+    if (MODE === 'schlinge' && (st.kills >= GOAL || st.t > 45)) { callout(L.waveDone, st.kills + ' ' + L.goal, '#ffd140', 44); sfx('levelUp', 0.7, 1, 0.15); win(); }
   } else {
     st.endT += dt;
     if (st.endT > 1.9 && !$('end').classList.contains('show')) showEnd();
@@ -798,7 +809,7 @@ function setup() {
   $('endText').textContent = L.endText;
   $('ctaTop').addEventListener('click', cta); $('ctaEnd').addEventListener('click', cta);
   $('replay').addEventListener('click', replay);
-  $('sound').addEventListener('click', function () { soundOn = !soundOn; ensureAudio(); renderSound(); sfx('ui', 0.6); });
+  $('sound').addEventListener('click', function () { soundOn = !soundOn; ensureAudio(); renderSound(); });
   renderSound();
   document.addEventListener('visibilitychange', function () { last = 0; });
   resize(); start();
@@ -809,7 +820,7 @@ function setup() {
     state: function () {
       return { mode: MODE, t: +st.t.toFixed(2), kills: st.kills, loops: st.loops, level: st.level, enemies: st.enemies.length,
         boss: st.boss ? { hp: +st.boss.hp.toFixed(1), shield: st.boss.shield, dead: st.boss.dead } : null,
-        over: st.over, end: $('end').classList.contains('show'), bot: bot.on, ready: readySent, cleared: clearedSent, lang: lang };
+        over: st.over, end: $('end').classList.contains('show'), bot: bot.on, sounds: Object.keys(bufs).length, audio: ac ? ac.state : 'none', ready: readySent, cleared: clearedSent, lang: lang };
     }
   };
 }

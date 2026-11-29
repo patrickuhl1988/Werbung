@@ -17,6 +17,14 @@ Nadel. Grafiken (Ada, Fussel, Motte, Flicken, Knäuel, Aufziehpuppe, Wiese/Uhrwe
 - **Bosskampf:** Die Aufziehpuppe in der Ring-Arena. Ihr Schild bricht nur durch eine Schlinge um sie herum; dann trifft
   auch die Nadel. Sie zieht sich auf und schießt Geschoss-Ringe mit einer cyan markierten Lücke.
 
+**Klänge (seit 29.11.2026 überarbeitet):** wenige, dafür unverändert aus dem Spiel (MP3 192 kbit/s Stereo, nur per
+Stream-Kopie zugeschnitten, keine Neukodierung). Schlinge: Reißverschluss (`loop_close`) + Scheren-Schnitt (`schere`),
+ab 9 Monstern ein Stern-Klang (`star`); Nadel-Kill: Garn-Plopp (`garn`); Level-up: Harfe (`level_up`). Boss zusätzlich:
+Brüllen (`boss_roar`), Schild bricht (`kokon_open`), Angriff (`boss_attack`), Tod (`boss_die`). Keine Klicks mehr für
+Treffer, Edelsteine, Schaden, Knöpfe oder das Aufziehen. Pegel werden beim Bauen gemessen (`__NW_SFX__.gain`), ein
+Kompressor auf dem Summenbus verhindert Übersteuern (alle gleichzeitig: Spitze -2,6 dBFS). Nicht verwendet: `enemy_die`
+(nur leises Rauschen) und die Platzhalter-Dubletten (`golem_stomp` = `boss_roar` = `boss_warning` = `riss_explode`).
+
 Ohne Eingabe spielt die Anzeige nach 4 s selbst (Finger am Joystick zeigt es vor), Lauf bis zur Endkarte ~20 s. Die
 Figur kann nicht sterben. Endkarte: Feature-Grafik, App-Symbol, „Kostenlos spielen“, „Nochmal spielen“.
 Sprachen `de` und `en` (wie das Spiel): `?lang=…`, sonst Gerätesprache, Fallback Englisch.
