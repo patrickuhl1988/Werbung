@@ -1,16 +1,26 @@
-# TOWER 100 – drei Einzel-Etagen als spielbare Anzeigen
+# TOWER 100 – spielbare Anzeigen
 
-Je eine eigenständige HTML-Datei ohne externe Bibliotheken, Nachladen oder Tracking. Das Spiel startet sofort, ohne Startknopf: Die Etagen-Titelkarte blendet sich über dem schon spielbaren Raum aus, und eine Spielhand zeigt die erste Geste. Wer 7 s nichts tut, sieht sie erneut.
+Vier eigenständige HTML-Dateien ohne externe Bibliotheken, Nachladen oder Tracking, alle aus einem Baukasten
+(`playables/src/tower100-etagen/`). Nur überarbeitete Etagen unter 50. Das Spiel startet sofort, ohne Startknopf:
+Die Etagen-Titelkarte blendet sich über dem schon spielbaren Raum aus, und eine Spielhand zeigt die erste Geste.
+Wer 7 s nichts tut, sieht sie erneut.
 
-| Datei | Etage | Mechanik | Lösung |
-|---|---|---|---|
-| [tower100-polfilter.html](https://patrickuhl1988.github.io/Werbung/playables/tower100-polfilter.html) | 38 „Polfilter“ (Labor) | Brillenglas auf den weißen Monitor ziehen und mit einem Finger drehen: je nach Richtung der Riefen erscheint eine Ziffer | 4572 |
-| [tower100-seerosen.html](https://patrickuhl1988.github.io/Werbung/playables/tower100-seerosen.html) | 56 „Seerosen“ (Gewächshaus) | Wischen lässt alle Seerosenblätter gleiten, bis sie anstoßen; das Blütenblatt mit dem Frosch muss an den Steg | 9 Züge (L U R U R D L U R) |
-| [tower100-schneekugel.html](https://patrickuhl1988.github.io/Werbung/playables/tower100-schneekugel.html) | 93 „Schneekugel“ (Penthouse) | Kugel schnell hin und her ziehen (oder Handy schütteln), dann still halten: der Schnee bleibt auf Glasziffern liegen | 5186 |
+| Datei | Etage(n) | Was man macht |
+|---|---|---|
+| [tower100.html](https://patrickuhl1988.github.io/Werbung/playables/tower100.html) | 1 „Gesperrt“, 2 „Kurzschluss“, 3 „Hausmeisterzimmer“ | Fremdes Handy entsperren, Treppenhaus im Dunkeln mit der Handy-Taschenlampe, Hausmeisterzimmer mit UV-Lampe und Tresor |
+| [tower100-polfilter.html](https://patrickuhl1988.github.io/Werbung/playables/tower100-polfilter.html) | 38 „Polfilter“ | Brillenglas auf den weißen Monitor legen und drehen, je nach Richtung erscheint eine Ziffer (4572) |
+| [tower100-beschlagen.html](https://patrickuhl1988.github.io/Werbung/playables/tower100-beschlagen.html) | 9 „Beschlagen“ | Heißes Wasser aufdrehen, der Spiegel beschlägt und zeigt die Schrift (3742) |
+| [tower100-schraeglage.html](https://patrickuhl1988.github.io/Werbung/playables/tower100-schraeglage.html) | 8 „Schräglage“ | Holzlabyrinth kippen (Finger am Brett oder Handy), danach stillhalten |
 
-Rätsellogik, Texte und Zeichnungen sind aus `scripts/floors/floor_38.gd`, `floor_56.gd` und `floor_93.gd` übertragen. Raumbild, Titel, Hinweise, Abschnittsname, Item-Symbole, Schrift (Nunito, OFL) und App-Symbol liest das Build-Skript aus dem Spiel. Die Klänge sind die weichen Klänge des Spiels (`assets/sfx/*.ogg`), als MP3 eingebettet; die Hintergrundmusik ist derselbe Block wie in den anderen Anzeigen. Bei Seerosen zeigt die Spielhand nach einer Pause den nächsten richtigen Zug (Breitensuche), damit niemand hängen bleibt.
+## Aussehen wie das Spiel
 
-Weggelassen gegenüber dem Spiel: die Sammelspuren anderer Etagen (Phiole, Anhänger, Samentüte) und bei Seerosen das Kippen. Zwei-Finger-Drehen beim Polfilter entfällt; ein Finger im Kreis oder der Griff drehen das Glas.
+Oberfläche im Nachtfunk-Design aus `scripts/ui/nachtfunk.gd` und `floor_view.gd`: Kopfzeile „Abschnitt 01 / Etage 01“
+mit Logbuch-, Hinweis- und Tonknopf (Symbole aus `assets/ui/icons`), Meldungsleiste mit Sprechblase, Inventar mit
+beschrifteten Kacheln (gemalte Item-Bilder aus `assets/items/*.png`), Logbuch und Hinweise als Blatt von unten
+(Hinweise in drei Stufen, in der Anzeige kostenlos), „GESCHAFFT!“-Feier mit Strahlen und Funken, danach die
+Ergebnis-Karte mit Sternen (Gelöst, Ohne Hinweis, Unter Zielzeit), Zeit und Goldschlüssel. Raumbilder und alle
+gemalten Objekte (`assets/props/floor_NN/`) kommen aus dem Spiel, ebenso die weichen Klänge (`assets/sfx/*.ogg`,
+als MP3 eingebettet) und die Texte (de/en).
 
 ## Bauen und prüfen
 
@@ -21,12 +31,15 @@ python playables/src/tower100-etagen/build.py --game "..\Relic Tower"
 python -m http.server 8106 --bind 127.0.0.1
 ```
 
-`--floor 56` baut nur eine Etage. Sprachen wie bei den anderen Anzeigen: `lang=de|en`, sonst die Gerätesprache. `muted=1` startet stumm, `chrome=0|1` wie in `README.md`.
+`--ad tower100-polfilter` baut nur eine Anzeige, `--test NN` nur Etage NN als `_test_floor_NN.html` (nicht
+einchecken). Wie man eine weitere Etage überträgt: `playables/src/tower100-etagen/PORTIERUNG.md`.
+URL-Parameter: `lang=de|en` (sonst Gerätesprache), `muted=1`, `chrome=0|1` wie in `README.md`, `start=2|3` öffnet
+in `tower100.html` eine spätere Etage (nur zum Prüfen).
 
-Brücke wie `tower100.html`: `wm:ready`, `wm:cleared` (`game: "tower100"`, `level` = Etagennummer), `wm:cta` (Store-Ziel `org.relictower.awakening`); eingehend `wm:mute`, `wm:pause`, `wm:resume`.
-
-Geprüft im Browser (420×820 und Querformat, Deutsch und Englisch): alle drei Etagen bis zur Ergebnis-Karte gelöst, falscher Code, Rechen-Reset, Spielhand, keine Konsolenfehler. Echtes Schütteln und Ton auf einem Android-Gerät sind noch nicht geprüft.
+Brücke wie bei den anderen Anzeigen: `wm:ready`, `wm:cleared` (`game: "tower100"`, `level` = Etagennummer,
+`moves`), `wm:cta` (Store-Ziel `org.relictower.awakening`); eingehend `wm:mute`, `wm:pause`, `wm:resume`.
 
 ## Einbinden
 
-Noch in keiner Config eingetragen. Eintrag nach dem Muster von `tower100-playable` (`tower100-README.md`), mit eigener `id` und der jeweiligen `src`.
+`tower100.html` läuft als `tower100-playable` in mehreren Configs (siehe `tower100-README.md`). Die drei
+Einzel-Etagen sind noch in keiner Config eingetragen; Eintrag nach demselben Muster mit eigener `id` und `src`.

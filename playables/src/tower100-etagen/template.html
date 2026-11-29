@@ -1,75 +1,95 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171d26"><title>TOWER 100 · Play now</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c191e"><title>TOWER 100 · Play now</title>
 <style>
 @font-face{font-family:Nunito;src:url(data:font/woff2;base64,/*__FONT__*/) format('woff2');font-weight:200 1000;font-display:block}
+/* Farben und Formen wie scripts/ui/nachtfunk.gd (NF) und floor_view.gd */
+:root{--bg:#0c191e;--panel:#15292f;--line:#31474c;--text:#eefaf7;--muted:#acbfbe;--accent:#9ef2e9;--ink:#10282a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;overscroll-behavior:none}
-/* Farben aus assets/style/palette.svg (ArtPalette) */
-body{background:#171d26;color:#f5ebdd;font-family:Nunito,system-ui,sans-serif;font-weight:650;-webkit-user-select:none;user-select:none}
-button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0}
-button:focus-visible{outline:3px solid #ffb547;outline-offset:2px}
+body{background:var(--bg);color:var(--text);font-family:Nunito,system-ui,sans-serif;font-weight:550;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:active:not(:disabled){transform:scale(.96)}
-main{position:relative;height:100%;height:100dvh;max-width:900px;margin:auto;display:flex;flex-direction:column;padding:10px 12px 10px;gap:8px;overflow:hidden}
-header{display:flex;align-items:center;gap:10px;flex:none}
-.logo{width:42px;height:42px;border-radius:11px;flex:none;background:center/cover}
-.head{flex:1;min-width:0}
-.over{font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#cc8658;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-h1{margin:0;font-size:19px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ib{width:44px;height:44px;flex:none;border-radius:14px;background:#303d4b;border:1px solid #647487;display:grid;place-items:center}
-.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.play{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
-.stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;border-radius:18px;background:radial-gradient(ellipse at 50% 35%,#cc865833,#171d26 72%)}
+.kick{font-size:11px;font-weight:750;letter-spacing:1px;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kick.ac{color:var(--accent)}
+main{position:relative;height:100%;height:100dvh;max-width:900px;margin:auto;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:8px;flex:none;padding:8px 12px;margin:0 4px;border-bottom:1px solid var(--line)}
+.logo{width:40px;height:40px;border-radius:11px;flex:none;background:center/cover;box-shadow:0 0 0 1px var(--line)}
+.head{flex:1;min-width:0;display:flex;flex-direction:column}
+h1{margin:0;font-size:20px;font-weight:750;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:42px;height:42px;flex:none;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;color:var(--text)}
+.ib svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.play{flex:1;min-height:0;display:flex;flex-direction:column}
+.stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;background:linear-gradient(var(--panel),var(--bg))}
 .room{position:relative;width:200px;height:256px}
-.room canvas{display:block;width:100%;height:100%;border-radius:6px;box-shadow:0 18px 40px #000a,0 0 0 1px #ffffff14;touch-action:none}
-.dock{flex:none;display:flex;flex-direction:column;gap:8px}
-.msg{min-height:54px;background:#222c38;border:1px solid #64748740;border-radius:12px;padding:8px 12px;display:flex;align-items:center;font-size:14px;line-height:1.3}
+.room canvas{display:block;width:100%;height:100%;border-radius:6px;box-shadow:0 10px 30px #000a,0 0 0 2px #ffffff14;touch-action:none}
+.dock{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 12px 0}
+.msg{min-height:58px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:8px 12px;display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.3}
+.msg svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linejoin:round}
 .msg span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.msg.note{border-color:#ffb54780}
-.inv{min-height:62px;background:#222c38;border:1px solid #64748740;border-radius:16px;padding:4px 6px;display:flex;gap:6px;align-items:center;overflow-x:auto}
-.inv .empty{flex:1;text-align:center;font-size:12px;color:#b7c3cf;line-height:1.35;white-space:pre-line}
-.slot{width:54px;height:54px;flex:none;border-radius:12px;background:#303d4b;border:1px solid #647487;display:grid;place-items:center;touch-action:none}
-.slot img{width:40px;height:40px;pointer-events:none}
-.slot.on{border:2px solid #ffb547;background:#ffb54733}
-.ghost{position:fixed;width:56px;height:56px;pointer-events:none;z-index:9;transform:translate(-50%,-50%) scale(1.1);filter:drop-shadow(0 6px 10px #000a)}
-.nextb{width:100%;min-height:44px;border-radius:14px;background:#303d4b;border:1px solid #ffb547;color:#ffb547;font-weight:900}
+.msg.note{border-color:var(--accent)}
+.invw{border-top:1px solid var(--line);padding-top:4px}
+.inv{min-height:62px;display:flex;gap:6px;align-items:center;overflow-x:auto;padding:2px 0}
+.inv .empty{font-size:12px;color:var(--muted)}
+.slot{width:58px;height:60px;flex:none;border-radius:10px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;touch-action:none;font-size:9px;font-weight:700;color:var(--text)}
+.slot img{width:36px;height:36px;pointer-events:none;object-fit:contain}
+.slot span{pointer-events:none;max-width:54px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot.on{border:2px solid var(--accent);background:#9ef2e922}
+.slot.pulse{animation:slotp 1.1s ease-in-out infinite}
+@keyframes slotp{0%,100%{box-shadow:0 0 0 0 #9ef2e900;transform:scale(1)}50%{box-shadow:0 0 0 6px #9ef2e966;transform:scale(1.08)}}
+.ghost{position:fixed;width:56px;height:56px;pointer-events:none;z-index:9;transform:translate(-50%,-50%) scale(1.1);filter:drop-shadow(0 6px 10px #000a);object-fit:contain}
+.nextb{width:100%;min-height:44px;border-radius:12px;background:var(--panel);border:1px solid var(--accent);color:var(--accent);font-weight:800}
 .nextb[hidden]{display:none}
-.cta{flex:none;width:100%;min-height:48px;background:#ffb547;color:#171d26;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:16px;font-weight:900;box-shadow:0 6px 18px #ffb54733}
+.foot{flex:none;padding:8px 12px 10px}
+.cta{width:100%;min-height:48px;background:var(--accent);color:var(--ink);border-radius:14px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:16px;font-weight:850;box-shadow:0 6px 18px #9ef2e926}
 .cta b{font-size:20px}
 .done .cta{animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035);box-shadow:0 6px 26px #ffb54780}}
-small.ad{display:block;text-align:center;font-size:9px;color:#b7c3cf;letter-spacing:.5px;opacity:.75;margin-top:-3px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035);box-shadow:0 6px 26px #9ef2e980}}
+small.ad{display:block;text-align:center;font-size:9px;color:var(--muted);letter-spacing:.5px;opacity:.75;margin-top:3px}
 /* Ergebnis-Karte wie floor_view.gd (_result_panel) */
-.result{position:absolute;inset:0;display:grid;place-items:center;background:#0b111699;z-index:5;padding:14px}
+.result{position:absolute;inset:0;display:grid;place-items:center;background:#000c0e99;z-index:5;padding:10px}
 .result[hidden]{display:none}
-.card{width:min(100%,360px);background:#222c38;border:1px solid #647487;border-radius:20px;padding:16px;text-align:center;box-shadow:0 20px 50px #000c;animation:card .28s cubic-bezier(.34,1.56,.64,1)}
+.card{width:min(100%,360px);background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:14px 16px;text-align:center;box-shadow:0 20px 50px #000c;animation:card .28s cubic-bezier(.34,1.56,.64,1)}
 @keyframes card{from{transform:scale(.8);opacity:0}}
-.card .ov{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#ffb547}
-.card h2{margin:4px 0 8px;font-size:24px;font-weight:900}
-.stars{display:flex;justify-content:center;gap:18px;margin:4px 0 10px}
-.stars svg{width:46px;height:46px}
-.card p{margin:0 0 12px;color:#b7c3cf;font-size:13px;line-height:1.4}
+.card h2{margin:2px 0 6px;font-size:26px;font-weight:750}
+.stars{display:flex;justify-content:space-around;margin:4px 0 8px}
+.stars div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
+.stars div.off{color:var(--muted)}
+.stars svg{width:42px;height:42px;animation:pop .45s var(--d) both cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.stats{display:flex;gap:8px;margin:0 0 10px}
+.stats div{flex:1;background:var(--panel);border-radius:12px;padding:6px 4px}
+.stats b{display:block;font-size:20px;font-weight:750}
+.stats span{font-size:11px;color:var(--muted)}
+.card p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.4}
 .card .row{display:flex;gap:8px}
-.card button{flex:1;min-height:44px;border-radius:14px;background:#303d4b;border:1px solid #647487;font-weight:800}
-.card button.pri{background:#ffb547;color:#171d26;border:0;width:100%;margin-bottom:8px}
-.sheet{position:absolute;inset:0;background:#0b1116cc;z-index:6;display:flex;align-items:flex-end;justify-content:center}
+.card button{flex:1;min-height:44px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-weight:750}
+.card button.pri{background:var(--accent);color:var(--ink);border:0;width:100%;margin-bottom:8px;font-weight:850}
+.sheet{position:absolute;inset:0;background:#000c0ecc;z-index:6;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
-.sheet .in{width:100%;max-width:520px;max-height:80%;overflow:auto;background:#222c38;border:1px solid #647487;border-radius:20px 20px 0 0;padding:16px}
-.sheet h3{margin:0 0 8px;font-size:18px;font-weight:900}
-.sheet li{margin:0 0 8px;font-size:14px;line-height:1.35;color:#f5ebdd}
-.sheet ul{padding-left:18px;margin:0 0 12px}
-.sheet button{width:100%;min-height:44px;border-radius:14px;background:#303d4b;border:1px solid #647487;font-weight:800}
-.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
-.confetti i{position:absolute;left:var(--x);top:-10px;width:7px;height:13px;background:var(--c);animation:fall 1.6s var(--d) ease-in forwards}
-@keyframes fall{to{transform:translateY(100dvh) rotate(500deg);opacity:0}}
+.sheet .in{width:100%;max-width:520px;max-height:84%;overflow:auto;background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:25px 25px 0 0;padding:12px 16px 16px;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet .grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+.sheet .top{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.sheet .top div{flex:1;min-width:0}
+.sheet h3{margin:0;font-size:28px;font-weight:400;line-height:1.15}
+.sheet .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.sheet .x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round}
+.sheet ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.sheet li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.35}
+.sheet li .kick{display:block;margin-bottom:3px}
+.sheet li.lock{background:none;color:var(--muted)}
+.sheet li button{margin-top:6px;width:100%;min-height:40px;border-radius:10px;background:var(--accent);color:var(--ink);font-weight:850}
+.confetti{display:none}
 @media(orientation:landscape) and (min-width:560px){
 main{display:grid;grid-template-columns:min(55vw,calc((100dvh - 16px) * 0.7826)) minmax(220px,1fr);grid-template-rows:auto 1fr auto;column-gap:16px;padding:8px 16px}
 header{grid-column:2;grid-row:1}
 .play{display:contents}
 .stage{grid-column:1;grid-row:1/4;background:none}
-.dock{grid-column:2;grid-row:2;justify-content:flex-end}
-.foot{grid-column:2;grid-row:3}
+.dock{grid-column:2;grid-row:2;justify-content:flex-end;padding:0}
+.foot{grid-column:2;grid-row:3;padding:8px 0 0}
 }
-/* Schriftzug unten links: unten rechts liegen in diesen Etagen Tastenschlösser */
+/* Schriftzug unten links: unten rechts liegen in mehreren Etagen Tastenschlösser */
 .room .wm-brand.wm-carve{right:auto;left:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style><!-- wm-embed --><script>/* In der App zeigt das Werbemodul Icon, Titel und Store-Knopf schon unter der Demo.
@@ -79,11 +99,11 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
 window.wmEl=function(html){var t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild};
 window.wmDe=/^de/.test(new URLSearchParams(location.search).get('lang')||navigator.language||'');
 wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true">Joculus</div>')});</script><!-- /wm-brand --></head><body><main>
-<header><div id="logo" class="logo" role="img"></div><div class="head"><div id="over" class="over"></div><h1 id="title"></h1></div><button id="hint" class="ib"></button><button id="sound" class="ib"></button></header>
+<header><div id="logo" class="logo" role="img"></div><div class="head"><div id="over" class="kick ac"></div><h1 id="title"></h1></div><button id="book" class="ib"></button><button id="hint" class="ib"></button><button id="sound" class="ib"></button></header>
 <div class="play"><div class="stage"><div class="room"><canvas id="cv" width="540" height="690"></canvas>
-<div id="result" class="result" hidden><div class="card"><div id="r-over" class="ov"></div><h2 id="r-title"></h2><div id="r-stars" class="stars"></div><p id="r-text"></p><button id="r-main" class="pri"></button><div class="row"><button id="r-look"></button></div></div></div>
-<div id="sheet" class="sheet" hidden><div class="in"><h3 id="s-title"></h3><ul id="s-list"></ul><button id="s-close"></button></div></div></div></div>
-<div class="dock"><div id="msg" class="msg" role="status" aria-live="polite"><span></span></div><div id="inv" class="inv"></div><button id="next" class="nextb" hidden></button></div></div>
+<div id="result" class="result" hidden><div class="card"><div id="r-over" class="kick ac"></div><h2 id="r-title"></h2><div id="r-stars" class="stars"></div><div id="r-stats" class="stats"></div><p id="r-text"></p><button id="r-main" class="pri"></button><div class="row"><button id="r-look"></button></div></div></div>
+<div id="sheet" class="sheet" hidden><div class="in"><div class="grab"></div><div class="top"><div><div id="s-over" class="kick ac"></div><h3 id="s-title"></h3></div><button id="s-close" class="x"></button></div><ul id="s-list"></ul></div></div></div></div>
+<div class="dock"><div id="msg" class="msg" role="status" aria-live="polite"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-9-7H9V4H0L-5 8V4h-4Z M-5-2h10"/></svg><span></span></div><div class="invw"><div id="inv-cap" class="kick"></div><div id="inv" class="inv"></div></div><button id="next" class="nextb" hidden></button></div></div>
 <div class="foot"><button id="cta" class="cta"><span id="cta-label"></span><b>↗</b></button><small id="ad" class="ad"></small></div>
 </main><div id="confetti" class="confetti" aria-hidden="true"></div>
 <script>
@@ -141,7 +161,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     } catch (e) {}
   }
   function material(kind) { play(MATERIALS.indexOf(kind) >= 0 ? kind : "wood", -4); buzz(12); }
-  function wrong() { play("wrong", -3); }
+  function wrong() { play("wrong", -3); buzz(40); setTimeout(function () { buzz(40); }, 110); }
   function buzz(ms) { try { var ua = navigator.userActivation; if (navigator.vibrate && (!ua || ua.hasBeenActive)) navigator.vibrate(ms); } catch (e) {} }
 
   /* ---------- Zeichnen auf 540×690 wie die Etage (Control-Koordinaten) ---------- */
@@ -181,10 +201,25 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     poly(pts, c);
   }
   var ICONS = {};
-  Object.keys(DATA.items).forEach(function (k) { var im = new Image(); im.src = "data:image/svg+xml;base64," + btoa(DATA.items[k]); ICONS[k] = im; });
+  Object.keys(DATA.items).forEach(function (k) { var im = new Image(); im.src = "data:image/webp;base64," + DATA.items[k].img; ICONS[k] = im; });
   function icon(id, x, y, s, alpha) { var im = ICONS[id]; if (!im || !im.complete) return; if (alpha != null) g.globalAlpha = alpha; g.drawImage(im, x - s / 2, y - s / 2, s, s); g.globalAlpha = 1; }
-  var BACK = [];
-  DATA.rooms.forEach(function (b, i) { var im = new Image(); im.src = "data:image/webp;base64," + b; BACK[i] = im; });
+  var BACK = [], PROPS = [];
+  DATA.floors.forEach(function (f, i) {
+    var im = new Image(); im.src = "data:image/webp;base64," + f.room; BACK[i] = im;
+    PROPS[i] = {};
+    Object.keys(f.props || {}).forEach(function (k) { var p = new Image(); p.src = "data:image/webp;base64," + f.props[k]; PROPS[i][k] = p; });
+  });
+  /* FloorRoom.prop: gemalte Grafik aus assets/props/floor_NN/<name>.png, eingepasst (Seitenverhältnis bleibt) */
+  function prop(name, x, y, w, h, alpha) {
+    var im = PROPS[level] && PROPS[level][name];
+    if (!im || !im.complete || !im.naturalWidth) return false;
+    var k = Math.min(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * k, dh = im.naturalHeight * k;
+    if (alpha != null) g.globalAlpha = alpha;
+    g.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    if (alpha != null) g.globalAlpha = 1;
+    return true;
+  }
+  function hasProp(name) { return !!(PROPS[level] && PROPS[level][name]); }
   function now() { return performance.now() / 1000; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
@@ -205,11 +240,12 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     quadOut: function (t) { return 1 - (1 - t) * (1 - t); },
     sine: function (t) { return 0.5 - Math.cos(Math.PI * t) / 2; },
     backOut: function (t) { var c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); },
+    backInOut: function (t) { var c = 1.70158 * 1.525; return t < 0.5 ? (Math.pow(2 * t, 2) * ((c + 1) * 2 * t - c)) / 2 : (Math.pow(2 * t - 2, 2) * ((c + 1) * (t * 2 - 2) + c) + 2) / 2; },
     bounceOut: function (t) { var n = 7.5625, d = 2.75; if (t < 1 / d) return n * t * t; if (t < 2 / d) return n * (t -= 1.5 / d) * t + 0.75; if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + 0.9375; return n * (t -= 2.625 / d) * t + 0.984375; },
   };
   function tween(obj, key, to, dur, ease, done) {
     tweens = tweens.filter(function (t) { return !(t.o === obj && t.k === key); });
-    tweens.push({ o: obj, k: key, a: obj[key], b: to, d: dur, t: 0, e: EASE[ease || "lin"], done: done });
+    tweens.push({ o: obj, k: key, a: obj[key], b: to, d: dur, t: 0, e: EASE[ease] || EASE.lin, done: done });
   }
   function seq(obj, key, steps) { // [[to, dur, ease], …]
     var i = 0;
@@ -267,7 +303,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     return null;
   }
   function say(de, en) { message(en == null ? de : L(de, en), false); }
-  function message(t, note) { var m = $("msg"); m.firstChild.textContent = t; m.classList.toggle("note", !!note); }
+  function message(t, note) { var m = $("msg"); m.querySelector("span").textContent = t; m.classList.toggle("note", !!note); }
   Room.prototype.note = function (key, de, en, at) {
     if (at) this.sparkle(at[0], at[1]);
     if (this.notes.some(function (n) { return n.key === key; })) return;
@@ -277,7 +313,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
   };
   Room.prototype.has = function (key) { return this.notes.some(function (n) { return n.key === key; }); };
   Room.prototype.sparkle = function (x, y) { this.fx.push({ k: "sparkle", x: x, y: y, t: 0 }); };
-  var TOOLS = ["phone", "keycard"], tools = ["phone"];
+  var TOOLS = ["phone", "keycard"], tools = DATA.floors[0].n > 1 ? ["phone"] : [];
   Room.prototype.hasItem = function (id) { return this.inv.indexOf(id) >= 0 || tools.indexOf(id) >= 0; };
   Room.prototype.give = function (id, from) {
     if (this.hasItem(id)) return;
@@ -310,61 +346,138 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     }, "");
     k.when = function () { return !k.taken && (!visible || visible()); };
     k.onTap = function () {
-      k.taken = true; golden++;
+      k.taken = true; golden++; r.goldenFound = true;
       play("unlock", -2); buzz(30); r.sparkle(x + w / 2, y + h / 2);
       say("Ein goldener Schlüssel! (" + golden + " gefunden)", "A golden key! (" + golden + " found)");
     };
     return k;
   };
   /* Hintergrund (FloorRoom.draw_backdrop): schon auf 540×690 zugeschnitten */
-  function backdrop() { var im = BACK[0]; if (im && im.complete) g.drawImage(im, 0, 0, W, H); }
+  function backdrop() { var im = BACK[level]; if (im && im.complete) g.drawImage(im, 0, 0, W, H); }
 
-  /*__FLOOR__*/
+  var FLOOR_FNS = [];
+  /*__FLOORS__*/
 
-  /* ---------- Ablauf: eine Etage, sofort spielbar (kein Startknopf) ---------- */
-  var F = DATA.floor, level = 0, cleared = false, hintNr = 0, selected = null, last = now(), cardOpen = false;
-  function load() {
+  /* ---------- Ablauf: Etagen der Reihe nach, sofort spielbar (kein Startknopf) ---------- */
+  var FLOORS = DATA.floors, level = 0, F = FLOORS[0], cleared = {}, hintsOpen = 0, selected = null, last = now(), cardOpen = false, celebration = null;
+  function caption() { return L("Etage ", "Floor ") + pad2(F.n) + "  /  " + L(F.title); }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function load(i) {
     gen++;
-    hintNr = 0; selected = null; tweens = []; guideOff = false; guideT = 0;
+    level = i; F = FLOORS[i]; hintsOpen = 0; selected = null; tweens = []; guideOff = false; guideT = 0; celebration = null;
     room = new Room(F.n);
-    floorMain(room);
-    room.titleAt = now();
-    $("over").textContent = L("Etage ", "Floor ") + F.n + " · " + L(F.section);
+    FLOOR_FNS[i](room);
+    room.titleAt = now(); room.startAt = now();
+    $("over").textContent = L("Abschnitt ", "Section ") + pad2(F.sectionNo) + "  /  " + L("Etage ", "Floor ") + pad2(F.n);
     $("title").textContent = L(F.title);
-    $("result").hidden = true; cardOpen = false; $("next").hidden = true;
+    $("result").hidden = true; $("sheet").hidden = true; cardOpen = false; $("next").hidden = true;
     document.body.classList.remove("done");
-    message(room.hintStart, false);
+    message(room.hintStart || L("Sieh dich um. Tippe auf Dinge im Raum.", "Look around. Tap objects in the room."), false);
     drawInventory();
   }
+  function lastFloor() { return level === FLOORS.length - 1; }
   function solvedFloor() {
-    var first = !cleared;
-    cleared = true; guideOff = true;
-    play("solved", -2); buzz(60);
-    message(L("Etage geschafft!", "Floor cleared!"), false);
+    var first = !cleared[level];
+    cleared[level] = true; guideOff = true;
+    room.seconds = now() - room.startAt;
+    message(L("Etage geschafft! Du kannst weiter nach Geheimnissen suchen.", "Floor cleared! You can keep looking for secrets."), false);
     if (first) send({ type: "wm:cleared", game: "tower100", level: F.n, moves: room.taps });
-    later(0.9, function () { showResult(); confetti(); });
+    celebrate();
   }
+  /* Lösungs-Feier wie FloorView._celebrate: Abdunkeln, Strahlenkranz, Druckwellen, Funken und „GESCHAFFT!“ */
+  var CEL_COLS = [[1, 0.83, 0.3], [1, 0.95, 0.76], [0.62, 0.95, 0.91], [1, 0.71, 0.28], [1, 1, 1]];
+  function celebrate() {
+    var bits = [];
+    for (var i = 0; i < 90; i++) {
+      var a = Math.random() * TAU, spark = i % 3 === 0, sp = 380 + Math.random() * 720;
+      bits.push({ v: [Math.cos(a) * sp, Math.sin(a) * sp - 260], c: CEL_COLS[i % 5], r: Math.random() * TAU, spin: Math.random() * 28 - 14,
+        s: spark ? 3 + Math.random() * 3 : 7 + Math.random() * 6, spark: spark, drag: 2.2 + Math.random() * 1.2, delay: Math.random() * 0.12 });
+    }
+    celebration = { at: now(), bits: bits };
+    play("solved", -2); buzz(60);
+    later(0.12, function () { play("unlock", -7, 1.35, false); buzz(25); });
+    later(1.8, function () { if (celebration) showResult(); });
+  }
+  function backOut(x) { var y = x - 1; return 1 + 2.70158 * y * y * y + 1.70158 * y * y; }
+  function drawCelebration() {
+    var t = now() - celebration.at, c = [W / 2, H / 2], far = Math.hypot(W, H);
+    rect(0, 0, W, H, [0.01, 0.02, 0.03, 0.55 * clamp(t / 0.3, 0, 1)]);
+    var rays = clamp((t - 0.05) / 0.35, 0, 1);
+    for (var i = 0; i < 16; i++) {
+      var a = t * 0.45 + i * TAU / 16, w = i % 2 === 0 ? 0.075 : 0.045;
+      var grd = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], far);
+      grd.addColorStop(0, "rgba(255,219,115," + (0.3 * rays) + ")"); grd.addColorStop(1, "rgba(255,219,115,0)");
+      g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(c[0] + Math.cos(a - w) * far, c[1] + Math.sin(a - w) * far); g.lineTo(c[0] + Math.cos(a + w) * far, c[1] + Math.sin(a + w) * far); g.closePath();
+      g.fillStyle = grd; g.fill();
+    }
+    var pop = backOut(clamp((t - 0.1) / 0.45, 0, 1));
+    glow(c[0], c[1], 300 * (0.4 + 0.6 * pop), [1, 0.8, 0.38, 0.5], 20);
+    for (var k = 0; k < 2; k++) {
+      var q = (t - 0.02 - k * 0.17) / 0.75;
+      if (q > 0 && q < 1) arc(c[0], c[1], (1 - Math.pow(1 - q, 3)) * far * 0.6, 0, TAU, [1, 0.93, 0.72, 0.75 * (1 - q)], 12 * (1 - q) + 1.5);
+    }
+    celebration.bits.forEach(function (b) {
+      var bt = t - b.delay; if (bt <= 0) return;
+      var e = (1 - Math.exp(-b.drag * bt)) / b.drag, x = c[0] + b.v[0] * e, y = c[1] + b.v[1] * e + 260 * bt * bt, fade = clamp(2 - bt, 0, 1);
+      if (b.spark) { circle(x, y, b.s * 2.2, [b.c[0], b.c[1], b.c[2], 0.18 * fade]); circle(x, y, b.s, [b.c[0], b.c[1], b.c[2], fade]); }
+      else { var r = b.r + b.spin * bt; g.save(); g.translate(x, y); g.rotate(r); g.scale(1, Math.abs(Math.cos(r * 1.7)) * 0.8 + 0.2); rect(-b.s / 2, -b.s * 0.3, b.s, b.s * 0.6, [b.c[0], b.c[1], b.c[2], fade]); g.restore(); }
+    });
+    if (t > 0.1) {
+      var big = L("GESCHAFFT!", "SOLVED!");
+      font(60, 900); var zoom = pop * Math.min(1, W * 0.86 / g.measureText(big).width);
+      g.save(); g.translate(c[0], c[1] - 14); g.rotate(Math.sin(t * 2.4) * 0.025); g.scale(zoom, zoom);
+      textC(big, 0, 5, 60, [0.15, 0.08, 0, 0.55 * Math.min(pop, 1)], 900); textC(big, 0, 0, 60, "ffe08a", 900);
+      g.restore();
+      var sub = clamp((t - 0.4) / 0.3, 0, 1);
+      textC(L("Etage ", "Floor ") + F.n + " · " + L(F.title), c[0], c[1] + 40 + 10 * (1 - sub), 19, [1, 1, 1, 0.92 * sub], 750);
+    }
+  }
+  var STAR = '<svg viewBox="0 0 48 48"><polygon points="24,5 29.7,17 43,18.6 33.3,27.8 35.8,41 24,34.5 12.2,41 14.7,27.8 5,18.6 18.3,17" fill="FILL" stroke="FILL" stroke-width="3" stroke-linejoin="round"/></svg>';
+  function mmss(sec) { sec = Math.round(sec); return Math.floor(sec / 60) + ":" + pad2(sec % 60); }
+  /* Ergebnis-Karte wie FloorView._result_panel */
   function showResult() {
-    cardOpen = true;
+    celebration = null; cardOpen = true;
+    var stars = [true, hintsOpen === 0, room.seconds <= F.target];
+    var names = [L("Gelöst", "Solved"), L("Ohne Hinweis", "No hints"), L("Unter ", "Under ") + mmss(F.target)];
     $("r-over").textContent = L("Etage " + F.n + " geschafft", "Floor " + F.n + " cleared");
     $("r-title").textContent = L(F.title);
-    var st = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2 6.1 20.4l1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffb547" stroke="#ffb547" stroke-width="1.2" stroke-linejoin="round"/></svg>';
-    $("r-stars").innerHTML = st + st + st;
-    document.body.classList.add("done");
-    $("r-text").textContent = L("Geschafft! 99 weitere Räume warten im Turm – jeder ein ganz neues Rätsel.", "Solved! 99 more rooms wait in the tower – each one a brand-new puzzle.");
-    $("r-main").textContent = L("TOWER 100 kostenlos spielen", "Play TOWER 100 free");
-    $("r-look").textContent = L("Noch einmal", "Play again");
+    $("r-stars").innerHTML = stars.map(function (got, i) {
+      return '<div class="' + (got ? "" : "off") + '" style="--d:' + (0.15 + i * 0.3) + 's">' + STAR.replace(/FILL/g, got ? "#9ef2e9" : "rgba(255,255,255,.14)") + "<span>" + names[i] + "</span></div>";
+    }).join("");
+    stars.forEach(function (got, i) { if (got) later(0.25 + i * 0.3, function () { play("key", -6, 1 + i * 0.25, false); }); });
+    $("r-stats").innerHTML = "<div><b>" + mmss(room.seconds) + "</b><span>" + L("Zeit", "Time") + "</span></div><div><b>" + (room.goldenFound ? L("Ja", "Yes") : "?") + "</b><span>" + L("Goldschlüssel", "Gold key") + "</span></div>";
+    if (lastFloor()) {
+      document.body.classList.add("done");
+      var more = 100 - FLOORS.length;
+      $("r-text").textContent = L("Geschafft! " + more + " weitere Etagen warten im Turm – jede ein ganz neues Rätsel.", "Solved! " + more + " more floors wait in the tower – each one a brand-new puzzle.");
+      $("r-main").textContent = L("TOWER 100 kostenlos spielen", "Play TOWER 100 free");
+      $("r-look").textContent = L("Nochmal spielen", "Play again");
+    } else {
+      $("r-text").textContent = room.goldenFound ? L("Noch " + (100 - F.n) + " Etagen bis ganz oben.", (100 - F.n) + " floors to go to the top.") : L("Noch ein Geheimnis: In jeder Etage ist ein goldener Schlüssel versteckt.", "One more secret: every floor hides a golden key.");
+      $("r-main").textContent = L("Nächste Etage", "Next floor");
+      $("r-look").textContent = L("Raum ansehen", "Look around");
+    }
     $("result").hidden = false;
   }
-  $("r-main").onclick = function () { wake(); play("plastic", -6); openStore(); };
-  $("r-look").onclick = function () { wake(); play("plastic", -6); golden = 0; cleared = false; load(); play("gong", -8); };
-  $("next").onclick = function () {};
+  $("r-main").onclick = function () {
+    wake(); play("plastic", -6);
+    if (lastFloor()) { openStore(); return; }
+    load(level + 1); play("gong", -8);
+  };
+  $("r-look").onclick = function () {
+    wake(); play("plastic", -6);
+    if (lastFloor()) { cleared = {}; golden = 0; tools = FLOORS[0].n > 1 ? ["phone"] : []; load(0); play("gong", -8); return; }
+    $("result").hidden = true; cardOpen = false;
+    $("next").textContent = L("Nächste Etage →", "Next floor →"); $("next").hidden = false;
+    message(L("Sieh dich ruhig noch um.", "Feel free to look around."), false);
+  };
+  $("next").onclick = function () { wake(); play("plastic", -6); load(level + 1); play("gong", -8); };
   /* ---------- Spielhand: zeigt die erste Geste, bis gespielt wird; nach 7 s Pause wieder ---------- */
   var guideOff = false, guideT = 0;
   function drawGuide(dt) {
-    if (guideOff || cardOpen || !room.guide || room.done || room.detail || now() - room.titleAt < 1.0) return;
-    if (room.idle < (room.played ? 7 : 0)) { guideT = 0; return; }
-    var gd = room.guide(); if (!gd) return;
+    var off = guideOff || cardOpen || celebration || !room.guide || room.done || room.detail || now() - room.titleAt < 1.0;
+    if (off || room.idle < (room.played ? 7 : 0)) { markSlot(null); guideT = 0; return; }
+    var gd = room.guide(); markSlot(gd && gd.item); if (!gd || gd.item) return;
     guideT += dt;
     var per = gd.kind === "tap" ? 1.3 : gd.kind === "shake" ? 1.2 : 1.6, t = (guideT % per) / per, p = gd.from ? gd.from.slice() : [0, 0], a = 1, press = 0;
     if (gd.kind === "tap") { press = t < 0.3 ? 0 : t < 0.45 ? (t - 0.3) / 0.15 : t < 0.6 ? 1 - (t - 0.45) / 0.15 : 0; a = t > 0.85 ? (1 - t) / 0.15 : t < 0.1 ? t / 0.1 : 1; }
@@ -373,9 +486,15 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     else { var q = EASE.sine(clamp((t - 0.15) / 0.6, 0, 1)); p = [gd.from[0] + (gd.to[0] - gd.from[0]) * q, gd.from[1] + (gd.to[1] - gd.from[1]) * q]; press = t < 0.15 ? t / 0.15 : 1; a = t > 0.85 ? (1 - t) / 0.15 : 1;
       if (q > 0.02) { g.save(); g.globalAlpha = a * 0.5; g.setLineDash([10, 10]); line(gd.from[0], gd.from[1], p[0], p[1], "ffffff", 4); g.restore(); } }
     g.save(); g.globalAlpha = a;
-    if (press > 0) { arc(p[0], p[1], 22 + 18 * press, 0, TAU, [1, 1, 1, 0.7 * press], 3); circle(p[0], p[1], 20, [1, 0.71, 0.28, 0.35 * press]); }
+    if (press > 0) { arc(p[0], p[1], 22 + 18 * press, 0, TAU, [1, 1, 1, 0.7 * press], 3); circle(p[0], p[1], 20, [0.62, 0.95, 0.91, 0.4 * press]); }
     hand(p[0] + 4, p[1] + 6 + 8 * (1 - press));
     g.restore();
+  }
+  /* Spielhand fürs Inventar: {item: id} lässt die Kachel pulsieren */
+  var pulsing = null;
+  function markSlot(id) {
+    if (id === pulsing) return; pulsing = id || null;
+    [].forEach.call($("inv").children, function (b) { b.classList.toggle("pulse", !!id && b.dataset.id === id); });
   }
   /* Zeigefinger-Hand, Fingerspitze bei (x, y) */
   function hand(x, y) {
@@ -409,13 +528,16 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
   /* ---------- Inventar (floor_view.gd: Werkzeuge + Gegenstände der Etage) ---------- */
   function drawInventory() {
     var bar = $("inv"), items = tools.concat(room ? room.inv : []);
+    $("inv-cap").textContent = L("Inventar", "Inventory");
     bar.innerHTML = "";
-    if (!items.length) { var e = document.createElement("div"); e.className = "empty"; e.textContent = L("INVENTAR\nNoch keine Fundstücke", "INVENTORY\nNo items yet"); bar.appendChild(e); return; }
+    if (!items.length) { var e = document.createElement("div"); e.className = "empty"; e.textContent = L("Noch keine Fundstücke", "No items yet"); bar.appendChild(e); return; }
     items.forEach(function (id) {
       var b = document.createElement("button");
-      b.className = "slot" + (selected === id || (id === "uv_lamp" && room && room.uv) ? " on" : "");
-      b.setAttribute("aria-label", L(DATA.itemNames[id]));
+      b.className = "slot" + (selected === id || (room && room.toolOn === id) ? " on" : "");
+      b.setAttribute("aria-label", L(DATA.items[id].name));
+      b.dataset.id = id; if (pulsing === id) b.classList.add("pulse");
       var im = document.createElement("img"); im.src = ICONS[id].src; im.alt = ""; b.appendChild(im);
+      var sp = document.createElement("span"); sp.textContent = L(DATA.items[id].short); b.appendChild(sp);
       b.addEventListener("pointerdown", function (e) { slotDown(e, id); });
       bar.appendChild(b);
     });
@@ -447,27 +569,51 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
   function tapItem(id) {
     play("fabric", -6);
     if (room.useTool && room.useTool(id)) { drawInventory(); return; }
-    if (id === "phone") { openLog(); return; }
+    if (id === "phone") { say("Das fremde Handy. Im Logbuch oben stehen alle Funde.", "The stranger's phone. The logbook at the top keeps all your finds."); return; }
     if (id === "keycard") { say("Schlüsselkarte: Damit fährt der Aufzug.", "Key card: this runs the lift."); return; }
     selected = selected === id ? null : id;
     drawInventory();
-    if (selected) say(L(DATA.itemNames[id]) + L(" · Zieh es auf etwas im Raum – oder tippe jetzt das Ziel an.", " · Drag it onto something in the room – or tap the target now."));
+    if (selected) say(L(DATA.items[id].name) + L(" · Zieh es auf etwas im Raum – oder tippe jetzt das Ziel an.", " · Drag it onto something in the room – or tap the target now."));
   }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function openSheet(title, fill) {
+    $("s-over").textContent = caption(); $("s-title").textContent = title;
+    fill($("s-list")); $("sheet").hidden = false;
+  }
+  /* Logbuch wie FloorView.open_logbook: Funde als Karten, neuester oben */
   function openLog() {
-    var list = $("s-list"); list.innerHTML = "";
-    var notes = room.notes.length ? room.notes : [{ text: L("Noch leer. Wichtige Funde landen hier.", "Still empty. Important finds land here.") }];
-    notes.forEach(function (n) { var li = document.createElement("li"); li.textContent = n.text; list.appendChild(li); });
-    $("s-title").textContent = L("Logbuch · Etage ", "Logbook · Floor ") + F.n;
-    $("s-close").textContent = L("Schließen", "Close");
-    $("sheet").hidden = false;
+    wake(); play("paper", -8);
+    openSheet(L("Logbuch", "Logbook"), function (list) {
+      list.innerHTML = "";
+      if (!room.notes.length) { list.appendChild(el("li", "lock", L("Noch leer. Wichtige Funde landen hier von selbst.", "Still empty. Important finds land here automatically."))); return; }
+      room.notes.slice().reverse().forEach(function (n, i) {
+        var li = el("li"); li.appendChild(el("span", "kick ac", L("Fund ", "Find ") + pad2(room.notes.length - i)));
+        li.appendChild(document.createTextNode(n.text)); list.appendChild(li);
+      });
+    });
   }
-  $("s-close").onclick = function () { $("sheet").hidden = true; };
-  $("hint").onclick = function () {
-    wake(); play("plastic", -6);
-    var h = F.hints;
-    message(L("Hinweis ", "Hint ") + (hintNr + 1) + "/3: " + L(h[hintNr]), true);
-    hintNr = (hintNr + 1) % 3;
-  };
+  /* Hinweise wie FloorView._fill_hints: drei Stufen, der Reihe nach (in der Anzeige kostenlos) */
+  var HINT_LEVELS = [["Wohin schauen?", "Where to look?"], ["Was bedeutet es?", "What does it mean?"], ["Fast die Lösung", "Almost the answer"]];
+  function fillHints(list) {
+    list.innerHTML = "";
+    HINT_LEVELS.forEach(function (lv, i) {
+      var li = el("li", i < hintsOpen ? "" : i === hintsOpen ? "" : "lock");
+      li.appendChild(el("span", "kick" + (i < hintsOpen ? " ac" : ""), L("Hinweis ", "Hint ") + pad2(i + 1) + "  /  03"));
+      var t = el("b", "", L(lv)); t.style.display = "block"; t.style.fontSize = "18px"; t.style.margin = "2px 0 4px"; li.appendChild(t);
+      if (i < hintsOpen) li.appendChild(document.createTextNode(L(F.hints[i])));
+      else if (i === hintsOpen && !room.done) {
+        var b = el("button", "", L("Hinweis zeigen", "Show hint"));
+        b.onclick = function () { wake(); play("discover", -8); hintsOpen++; fillHints(list); };
+        li.appendChild(b);
+      }
+      list.appendChild(li);
+    });
+  }
+  function openHints() { wake(); play("plastic", -6); openSheet(L("Hinweise", "Hints"), fillHints); }
+  $("s-close").onclick = function () { play("plastic", -8); $("sheet").hidden = true; };
+  $("sheet").addEventListener("pointerdown", function (e) { if (e.target === $("sheet")) $("sheet").hidden = true; });
+  $("hint").onclick = openHints;
+  $("book").onclick = openLog;
 
   /* ---------- Eingabe im Raum ---------- */
   function roomPoint(e) {
@@ -480,6 +626,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
   cv.addEventListener("pointerdown", function (e) {
     wake(); e.preventDefault();
     var p = roomPoint(e);
+    if (celebration) { if (now() - celebration.at > 0.35) showResult(); return; }
     if (!p || cardOpen) return;
     room.idle = 0; room.hotsShown = false; room.played = true;
     if (room.detail) {
@@ -507,7 +654,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     var b = cv.getBoundingClientRect(), p = [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H];
     if (down.uv) { room.shine(p); return; }
     var total = [p[0] - down.start[0], p[1] - down.start[1]], rel = [p[0] - down.last[0], p[1] - down.last[1]];
-    down.last = p;
+    down.last = p; room.idle = 0;
     if (!down.drag && !down.long && Math.hypot(total[0], total[1]) > 14) { down.drag = true; if (down.h.o.onDragStart) down.h.o.onDragStart(); }
     if (down.drag && down.h.o.onDrag) down.h.o.onDrag(rel, total, down.h.lx + total[0], down.h.ly + total[1]);
   });
@@ -524,7 +671,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     if (o.onTap) o.onTap(d.h.lx, d.h.ly);
   }
   cv.addEventListener("pointerup", up);
-  cv.addEventListener("pointercancel", function () { down = null; });
+  cv.addEventListener("pointercancel", function () { var d = down; down = null; if (d && d.drag && d.h && d.h.o.onDragEnd) d.h.o.onDragEnd([d.last[0] - d.start[0], d.last[1] - d.start[1]]); });
 
   /* ---------- Bildlauf ---------- */
   function frame() {
@@ -579,25 +726,30 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     if (tt < 1.65) {
       var al = tt < 0.25 ? tt / 0.25 : tt < 1.15 ? 1 : 1 - (tt - 1.15) / 0.5;
       g.save(); g.globalAlpha = al;
-      font(30, 900); var tw = Math.max(g.measureText(L(F.title)).width, 120) + 44;
-      roundedBorder(W / 2 - tw / 2, H * 0.36 - 44, tw, 92, 24, [0.03, 0.05, 0.07, 0.9], [1, 1, 1, 0.08], 1);
-      textC((L("Etage ", "Floor ") + F.n).toUpperCase(), W / 2, H * 0.36 - 16, 13, "e0aa8a", 800);
-      textC(L(F.title), W / 2, H * 0.36 + 18, 30, "f5ebdd", 900);
+      font(30, 750); var tw = Math.max(g.measureText(L(F.title)).width, 120) + 48;
+      roundedBorder(W / 2 - tw / 2, H * 0.36 - 44, tw, 92, 18, [0.047, 0.098, 0.118, 0.94], "31474c", 1.5);
+      g.save(); g.letterSpacing = "1px"; textC((L("Etage ", "Floor ") + F.n).toUpperCase(), W / 2, H * 0.36 - 16, 13, "9ef2e9", 750); g.restore();
+      textC(L(F.title), W / 2, H * 0.36 + 18, 30, "eefaf7", 750);
       g.restore();
     }
+    if (celebration) drawCelebration();
   }
 
   /* ---------- Ton-Knopf, App-Brücke, Start ---------- */
-  function svgIcon(p) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + "</svg>"; }
+  function svgIcon(p) { return '<svg viewBox="0 0 48 48" aria-hidden="true">' + p + "</svg>"; }
   function drawSound() {
     var b = $("sound");
     b.setAttribute("aria-pressed", String(soundOn));
     b.setAttribute("aria-label", soundOn ? L("Ton aus", "Sound off") : L("Ton an", "Sound on"));
-    b.innerHTML = svgIcon('<path d="M11 4 5 9H2v6h3l6 5Z"/>' + (soundOn ? '<path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>' : '<path d="m16 9 6 6m0-6-6 6"/>'));
+    b.innerHTML = svgIcon(soundOn ? '<path d="M6 18h8L25 8v32L14 30H6ZM32 17a10 10 0 0 1 0 14M37 10a20 20 0 0 1 0 28"/>' : '<path d="M6 18h8L25 8v32L14 30H6Zm26 0 10 12M42 18 32 30"/>');
   }
   $("sound").onclick = function () { soundOn = !soundOn; stopAll(); drawSound(); if (soundOn) { wake(); play("plastic", -6); } };
-  $("hint").innerHTML = svgIcon('<path d="M9 18h6M10 22h4M9 15c0-3-4-3-4-7a7 7 0 0 1 14 0c0 4-4 4-4 7"/>');
-  $("hint").setAttribute("aria-label", L("Hinweis", "Hint"));
+  $("hint").innerHTML = svgIcon('<path d="M17 32v-3c0-4-6-6-6-13a13 13 0 0 1 26 0c0 7-6 9-6 13v3ZM18 37h12M21 42h6M24 31V20m-5-4 5 4 5-4"/>');
+  $("hint").setAttribute("aria-label", L("Hinweise", "Hints"));
+  $("book").innerHTML = svgIcon('<path d="M24 12c-5-5-12-6-18-4v29c7-2 13-1 18 4 5-5 11-6 18-4V8c-6-2-13-1-18 4v29M12 16c3 0 5 1 7 2M12 24c3 0 5 1 7 2M29 18c2-1 4-2 7-2M29 26c2-1 4-2 7-2"/>');
+  $("book").setAttribute("aria-label", L("Logbuch", "Logbook"));
+  $("s-close").innerHTML = svgIcon('<path d="m11 11 26 26M37 11 11 37"/>');
+  $("s-close").setAttribute("aria-label", L("Schließen", "Close"));
   document.addEventListener("visibilitychange", function () { if (document.hidden) { stopAll(); if (ctx) ctx.suspend(); } else if (soundOn && !paused && ctx) ctx.resume().catch(function () {}); });
   window.addEventListener("pagehide", stopAll);
   window.addEventListener("message", function (ev) {
@@ -625,11 +777,11 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
   $("logo").setAttribute("aria-label", "TOWER 100");
   document.title = "TOWER 100 · " + L("Jetzt spielen", "Play now");
   drawSound();
-  load();
+  load(clamp((+Q.get("start") || 1) - 1, 0, FLOORS.length - 1));  // start=2|3 nur zum Prüfen
   var readySent = false;
   function ready() { if (readySent) return; readySent = true; send({ type: "wm:ready", game: "tower100" }); }
   function start() { requestAnimationFrame(frame); requestAnimationFrame(function () { requestAnimationFrame(ready); }); setTimeout(ready, 300); }
-  var pending = BACK.concat(Object.keys(ICONS).map(function (k) { return ICONS[k]; })).filter(function (im) { return !im.complete; });
+  var pending = BACK.concat(Object.keys(ICONS).map(function (k) { return ICONS[k]; }), [].concat.apply([], PROPS.map(function (o) { return Object.keys(o).map(function (k) { return o[k]; }); }))).filter(function (im) { return !im.complete; });
   var fontReady = document.fonts && document.fonts.load ? document.fonts.load("700 20px Nunito") : Promise.resolve();
   Promise.all(pending.map(function (im) { return new Promise(function (ok) { im.onload = im.onerror = ok; }); }).concat([fontReady.catch(function () {})])).then(start);
 })();
