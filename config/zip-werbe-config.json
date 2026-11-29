@@ -55,37 +55,6 @@
   },
   "creatives": [
     {
-      "id": "bridge-royale",
-      "kind": "game",
-      "title": {
-        "de": "Bridge Royale",
-        "en": "Bridge Royale"
-      },
-      "tagline": {
-        "de": "Vollwertiges Kontrakt-Bridge gegen starke KI – mit 30 Lektionen",
-        "en": "Full contract bridge against strong AI – with 30 lessons"
-      },
-      "icon": "icons/bridge-royale.png",
-      "media": {
-        "portrait": {
-          "type": "image",
-          "src": "images/kampagne-bridge-royale_advertisement_en_portrait.jpg"
-        },
-        "landscape": {
-          "type": "image",
-          "src": "images/kampagne-bridge-royale_advertisement_en_landscape.jpg"
-        }
-      },
-      "target": {
-        "android": "de.bridgeroyale.app"
-      },
-      "accent": "#e0b15e",
-      "status": "live",
-      "tags": [
-        "card"
-      ]
-    },
-    {
       "id": "zip",
       "kind": "game",
       "title": {

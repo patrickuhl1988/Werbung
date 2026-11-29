@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-29",
   "_hinweis": "Relic Tower (org.relictower.awakening): campaign and timing configuration identical to Sort Rush / IONWAKE; independent app identity. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 14 Anzeigen.",
   "config": {
     "enabled": true,
     "selectedIds": [
-      "bridge-royale",
       "zip",
       "nova-knock",
       "tiefsee-tempel",
@@ -54,37 +53,6 @@
     "muted": true
   },
   "creatives": [
-    {
-      "id": "bridge-royale",
-      "kind": "game",
-      "title": {
-        "de": "Bridge Royale",
-        "en": "Bridge Royale"
-      },
-      "tagline": {
-        "de": "Vollwertiges Kontrakt-Bridge gegen starke KI – mit 30 Lektionen",
-        "en": "Full contract bridge against strong AI – with 30 lessons"
-      },
-      "icon": "icons/bridge-royale.png",
-      "media": {
-        "portrait": {
-          "type": "image",
-          "src": "images/kampagne-bridge-royale_advertisement_en_portrait.jpg"
-        },
-        "landscape": {
-          "type": "image",
-          "src": "images/kampagne-bridge-royale_advertisement_en_landscape.jpg"
-        }
-      },
-      "target": {
-        "android": "de.bridgeroyale.app"
-      },
-      "accent": "#e0b15e",
-      "status": "live",
-      "tags": [
-        "card"
-      ]
-    },
     {
       "id": "zip",
       "kind": "game",

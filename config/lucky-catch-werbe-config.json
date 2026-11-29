@@ -1,11 +1,10 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-29",
   "_hinweis": "Wird von keinem Lucky-Catch-Build gelesen. Ab 0.10.17 (Werbemodul 1.2.0, nur spielbare Demos als freiwillige Belohnung) gilt lucky-catch-playables-config.json. Werbeeinstellungen fuer Lucky Catch. Aenderungen hier gelten in der App innerhalb von ca. 5 Minuten nach dem naechsten App-Start - ohne neuen Build. Felder, die fehlen, behalten ihren Wert aus der App. Ungueltige Werte werden ignoriert. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 20 Anzeigen.",
   "config": {
     "enabled": true,
     "selectedIds": [
-      "bridge-royale",
       "zip",
       "nova-knock",
       "nullweave",
@@ -60,37 +59,6 @@
     "muted": true
   },
   "creatives": [
-    {
-      "id": "bridge-royale",
-      "kind": "game",
-      "title": {
-        "de": "Bridge Royale",
-        "en": "Bridge Royale"
-      },
-      "tagline": {
-        "de": "Vollwertiges Kontrakt-Bridge gegen starke KI – mit 30 Lektionen",
-        "en": "Full contract bridge against strong AI – with 30 lessons"
-      },
-      "icon": "icons/bridge-royale.png",
-      "media": {
-        "portrait": {
-          "type": "image",
-          "src": "images/kampagne-bridge-royale_advertisement_en_portrait.jpg"
-        },
-        "landscape": {
-          "type": "image",
-          "src": "images/kampagne-bridge-royale_advertisement_en_landscape.jpg"
-        }
-      },
-      "target": {
-        "android": "de.bridgeroyale.app"
-      },
-      "accent": "#e0b15e",
-      "status": "live",
-      "tags": [
-        "card"
-      ]
-    },
     {
       "id": "zip",
       "kind": "game",

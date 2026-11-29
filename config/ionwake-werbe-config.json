@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-29",
   "_hinweis": "IONWAKE: same campaign and timing configuration as Sort Rush; independent app identity com.ionwake.storm. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 14 Anzeigen.",
   "config": {
     "enabled": true,
-    "selectedIds": ["bridge-royale", "zip", "nova-knock", "tiefsee-tempel", "wuerfel-dungeon", "arrow-puzzle-bild-2", "muehle-meister-bild-2", "kiosk-simulator-bild-2", "plush-parade-bild-2", "sonaris-bild-2", "dame-meister-bild-2", "lumenfall-bild-2", "drop-match-bild-2", "tiefsee-tempel-bild-1"],
+    "selectedIds": ["zip", "nova-knock", "tiefsee-tempel", "wuerfel-dungeon", "arrow-puzzle-bild-2", "muehle-meister-bild-2", "kiosk-simulator-bild-2", "plush-parade-bild-2", "sonaris-bild-2", "dame-meister-bild-2", "lumenfall-bild-2", "drop-match-bild-2", "tiefsee-tempel-bild-1"],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
     "perAdUnlockSeconds": {},
@@ -39,37 +39,6 @@
     "muted": true
   },
   "creatives": [
-    {
-      "id": "bridge-royale",
-      "kind": "game",
-      "title": {
-        "de": "Bridge Royale",
-        "en": "Bridge Royale"
-      },
-      "tagline": {
-        "de": "Vollwertiges Kontrakt-Bridge gegen starke KI – mit 30 Lektionen",
-        "en": "Full contract bridge against strong AI – with 30 lessons"
-      },
-      "icon": "icons/bridge-royale.png",
-      "media": {
-        "portrait": {
-          "type": "image",
-          "src": "images/kampagne-bridge-royale_advertisement_en_portrait.jpg"
-        },
-        "landscape": {
-          "type": "image",
-          "src": "images/kampagne-bridge-royale_advertisement_en_landscape.jpg"
-        }
-      },
-      "target": {
-        "android": "de.bridgeroyale.app"
-      },
-      "accent": "#e0b15e",
-      "status": "live",
-      "tags": [
-        "card"
-      ]
-    },
     {
       "id": "zip",
       "kind": "game",
