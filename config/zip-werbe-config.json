@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-11-29",
-  "_hinweis": "Werbeeinstellungen fuer Zip. Aenderungen hier gelten in der App innerhalb von ca. 5 Minuten nach dem naechsten App-Start - ohne neuen Build. Felder, die fehlen, behalten ihren Wert aus der App. Ungueltige Werte werden ignoriert. Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 9 Demos, zufaellig je 1/9. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 10 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 9 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 17 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 ohne das alte Null-Weave-Tower-Defense-Motiv. Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 22 Anzeigen. Seit 29.11.2026 zusaetzlich Das Fundbuero von Bellmoor (bellmoor-playable, playables/bellmoor.html; de.jokerstudios.neonricochet3d); jetzt 23 Anzeigen. Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle).",
+  "_hinweis": "Werbeeinstellungen fuer Zip. Aenderungen hier gelten in der App innerhalb von ca. 5 Minuten nach dem naechsten App-Start - ohne neuen Build. Felder, die fehlen, behalten ihren Wert aus der App. Ungueltige Werte werden ignoriert. Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 9 Demos, zufaellig je 1/9. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 10 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 9 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 17 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 ohne das alte Null-Weave-Tower-Defense-Motiv. Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 22 Anzeigen. Seit 29.11.2026 zusaetzlich Das Fundbuero von Bellmoor (bellmoor-playable, playables/bellmoor.html; de.jokerstudios.neonricochet3d); jetzt 23 Anzeigen. Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 29 Anzeigen.",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -31,7 +31,9 @@
       "nullweave-schlinge-playable",
       "nullweave-boss-playable",
       "bellmoor-playable",
-      "dame-partie-playable"
+      "dame-partie-playable",
+      "drop-match-playable",
+      "pop-order-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -1494,6 +1496,72 @@
       "tags": [
         "playable",
         "board"
+      ]
+    },
+    {
+      "id": "drop-match-playable",
+      "kind": "game",
+      "title": {
+        "de": "Drop & Match",
+        "en": "Drop & Match"
+      },
+      "tagline": {
+        "de": "Drei gleiche Farben, nur drei Röhren – sortiere dich durch die Schatzsuche, direkt hier.",
+        "en": "Three of a kind, only three tubes – sort your way through the Treasure Hunt, right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/drop-match.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/drop-match.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/drop-match.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.dropandmatch"
+      },
+      "accent": "#087F89",
+      "status": "live",
+      "tags": [
+        "playable",
+        "ball-sort",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "pop-order-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pop Order",
+        "en": "Pop Order"
+      },
+      "tagline": {
+        "de": "Blasen in der richtigen Reihenfolge platzen lassen – Kombo bis ×12, direkt hier.",
+        "en": "Pop the bubbles in the right order – combos up to ×12, right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pop-order.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pop-order.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pop-order.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.poporder"
+      },
+      "accent": "#FFCF69",
+      "status": "live",
+      "tags": [
+        "playable",
+        "quiz",
+        "puzzle"
       ]
     }
   ],

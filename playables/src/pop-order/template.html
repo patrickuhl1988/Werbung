@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="ad.size" content="width=320,height=480"><meta name="theme-color" content="#07172f"><title>Pop Order · Play now</title>
+<style>
+/* ===== Optik aus dem Spiel: www/css/style.css, redesign.css („Aurora“), ui.css (Oktober 2026), adventure.css ===== */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}.hidden{display:none!important}
+:root{--accent:#ffcf69;--accent2:#66e2cc;--text:#fff7e6;--text-dim:#bbcedc;--danger:#ff5d73;--card:#102b43e8;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+--glas:#0c2640d9;--glas-hell:#12324fe0;--glas-rand:#8fe3d83d;--glas-rand-stark:#8fe3d877;--glas-schatten:0 12px 28px #01081455,inset 0 1px 0 #ffffff14;
+--gold-verlauf:linear-gradient(155deg,#ffe7a6 0%,#ffcb62 55%,#f6a93b 100%);--zahl-verlauf:linear-gradient(180deg,#fff1c2,#ffcf69 60%,#f2a73a)}
+html,body{height:100%;overflow:hidden;font-family:"Segoe UI",Roboto,system-ui,sans-serif;color:var(--text);user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#07172f;overscroll-behavior:none}
+button{font-family:inherit;color:inherit;-webkit-appearance:none;appearance:none}
+#app{position:relative;height:100%;height:100dvh;overflow:hidden}
+.btn{border:none;cursor:pointer;font-family:inherit;font-weight:700;color:#10273e;background:var(--accent);border-radius:999px;box-shadow:0 4px 0 #07132466,inset 0 1px 0 #ffffff66;transition:transform .12s cubic-bezier(.3,1.4,.5,1),filter .2s,box-shadow .2s}
+.btn:active{transform:scale(.96)}.btn:focus-visible,.bubble:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* Hintergrund (backgrounds.js wechselt das Bild bei jedem Level) */
+.hintergrund{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#07172f center/cover no-repeat;transition:opacity .25s}
+.screen{position:absolute;inset:0;z-index:1;padding-top:var(--safe-top);padding-bottom:var(--safe-bottom);animation:screenIn .35s ease both}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#screen-game{isolation:isolate;max-width:760px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"top" "score" "hint" "field" "foot"}
+#screen-game::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,#031022b3 0%,#03102255 22%,#03102266 60%,#031022cc 100%)}
+/* Kopfleiste */
+.topbar{grid-area:top;display:flex;align-items:center;gap:12px;padding:12px 16px 6px;min-height:64px}
+.btn-back{width:44px;height:44px;min-width:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:26px;line-height:1;background:var(--glas);border:1px solid var(--glas-rand);box-shadow:var(--glas-schatten);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--text);transition:transform .12s,background .2s;cursor:pointer}
+.btn-back:active{transform:scale(.9)}.btn-back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.game-info{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+#game-level-label{font-size:21px;font-weight:900;letter-spacing:-.4px;text-shadow:0 2px 10px #0008;white-space:nowrap}
+.game-progress{display:flex;gap:4px;min-width:46px;justify-content:flex-end;align-items:center;flex-wrap:wrap;max-width:40%}
+.progress-dot{width:14px;height:7px;border-radius:999px;background:#ffffff22;border:1px solid #ffffff40;box-shadow:none;transition:background .2s,transform .2s,box-shadow .2s,width .2s}
+.progress-dot.done{background:var(--gold-verlauf);border-color:#ffffffaa;transform:none;box-shadow:0 0 10px #ffd25a77;width:20px}
+/* Punkte, Kombo, Tipp */
+.score-bar{grid-area:score;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px 10px;min-height:36px}
+.score-box{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--glas);border:1px solid var(--glas-rand);box-shadow:var(--glas-schatten);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.score-label{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-dim)}
+#score-value{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;display:inline-block;background:var(--zahl-verlauf);-webkit-background-clip:text;background-clip:text;color:transparent}
+#score-value.puls{animation:scorePuls .3s ease}@keyframes scorePuls{50%{transform:scale(1.18)}}
+.combo-badge{display:flex;align-items:center;gap:5px;padding:6px 14px;border-radius:999px;background:var(--glas);border:1px solid var(--glas-rand);box-shadow:var(--glas-schatten);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s}
+#combo-value{font-size:1.05rem;font-weight:900;color:var(--accent2)}.combo-label{font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim)}
+.combo-badge.stufe2{background:#1d5a55e6;border-color:#66e2cc88}.combo-badge.stufe3{background:#6a5214e6;border-color:#ffd25aaa;box-shadow:0 0 18px rgba(255,217,59,.35)}.combo-badge.stufe3 #combo-value{color:var(--accent)}
+.combo-badge.pop{animation:comboPop .32s cubic-bezier(.2,2,.4,1)}@keyframes comboPop{from{transform:scale(.7)}to{transform:scale(1)}}
+.btn-tipp{position:relative;width:48px;height:48px;border-radius:50%;color:var(--text);font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto;transition:transform .12s,opacity .2s;background:var(--glas);border:1px solid #ffd25a88;box-shadow:0 0 0 0 #ffd25a00,var(--glas-schatten);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn-tipp:active{transform:scale(.92)}.btn-tipp.wartet{opacity:.45;cursor:default}.btn-tipp.wartet .tipp-symbol{opacity:.35}
+.tipp-rest{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+/* Aufgabe */
+.game-hint{grid-area:hint;position:relative;margin:3px 16px 12px;padding:16px;border-radius:24px;font-size:22px;font-weight:800;line-height:1.3;text-align:center;text-wrap:pretty;overflow-wrap:break-word;color:var(--text);background:linear-gradient(160deg,#123553f2,#0a1b31f2);border:1px solid var(--glas-rand-stark);box-shadow:0 14px 30px #0108145e,inset 0 1px 0 #ffffff1c;text-shadow:0 2px 6px #0007}
+.game-hint::before{content:"";position:absolute;left:22%;right:22%;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffd25a,transparent)}
+.question-icon{display:inline-block;margin-right:9px;font-size:26px;vertical-align:middle}
+/* Spielfeld und Luftblasen */
+.playfield{grid-area:field;position:relative;overflow:hidden;min-height:0}
+.bubble{position:absolute;z-index:1;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font:inherit;
+background:radial-gradient(circle at 30% 22%,#ffffff70,transparent 36%),radial-gradient(circle at 68% 78%,#8fe8ef38,transparent 55%),radial-gradient(circle,#153b526b 35%,#69d6d33d 72%,#e5fff58a 100%);
+border:2px solid #d1fff3b8;box-shadow:inset 0 2px 8px #ffffff80,inset 0 -8px 20px #55d4d547,0 8px 22px #010b1f40;color:#fff7df;
+animation:bob var(--bob-dur,3s) ease-in-out var(--bob-delay,0s) infinite alternate;will-change:transform;transition:opacity .2s}
+.bubble::before{content:'';position:absolute;left:19%;top:10%;width:30%;height:13%;border-radius:50%;background:linear-gradient(170deg,#fff9,#fff0);transform:rotate(-32deg);pointer-events:none}
+.bubble::after{content:'';position:absolute;right:12%;bottom:15%;width:16%;height:7%;border-radius:50%;background:#c1fff344;transform:rotate(-35deg);pointer-events:none}
+.bubble .bubble-face{font-size:calc(var(--bsize) * .52);line-height:1;text-shadow:0 3px 8px rgba(0,0,0,.3);pointer-events:none}
+.bubble .bubble-face.mehrere-icons{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;width:80%;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.mehrere-icons>span{display:inline-block;text-align:center;flex:0 0 auto}
+@keyframes bob{from{transform:translate(0,0) rotate(-2deg)}to{transform:translate(0,-14px) rotate(2deg)}}
+.bubble.wrong{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px) rotate(-4deg)}40%{transform:translateX(10px) rotate(4deg)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+.bubble.popping{animation:popOut .35s ease forwards;pointer-events:none}
+@keyframes popOut{0%{transform:scale(1);opacity:1}45%{transform:scale(1.28);opacity:1}100%{transform:scale(0);opacity:0}}
+.bubble.umzug{transition:left .35s cubic-bezier(.22,.61,.36,1),top .35s cubic-bezier(.22,.61,.36,1),width .35s ease,height .35s ease,opacity .2s}
+.bubble.tipp:not(.popping){box-shadow:inset 0 -10px 22px rgba(0,0,0,.16),inset 0 8px 18px rgba(255,255,255,.25),0 0 0 5px var(--accent),0 0 34px 10px rgba(255,217,59,0.65);border-color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.bubble.tipp:not(.popping):not(.wrong){animation:bob var(--bob-dur,3s) ease-in-out var(--bob-delay,0s) infinite alternate,tippPuls .7s ease-in-out infinite}@keyframes tippPuls{0%,100%{border-color:var(--accent)}50%{border-color:rgba(255,255,255,.9)}}}
+.particle{position:absolute;width:10px;height:10px;border-radius:60% 40% 65% 35%;box-shadow:0 0 5px #e2fffa77;pointer-events:none;z-index:3;animation:particleFly .6s ease-out forwards}
+@keyframes particleFly{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--px),var(--py)) scale(.2);opacity:0}}
+.punkte-pop{position:absolute;z-index:4;font-weight:900;color:var(--accent);text-shadow:0 2px 7px rgba(0,0,0,.55);pointer-events:none;white-space:nowrap;animation:punkteAuf .85s ease-out forwards}
+@keyframes punkteAuf{from{transform:translate(-50%,-50%) scale(.6);opacity:0}25%{transform:translate(-50%,-75%) scale(1.15);opacity:1}to{transform:translate(-50%,-155%) scale(1);opacity:0}}
+.pop-ring{position:absolute;pointer-events:none;z-index:4;border:3px solid #baffef;border-radius:50%;animation:popRing .38s ease-out forwards}
+@keyframes popRing{to{transform:scale(var(--ring-scale,1.3));opacity:0}}
+.finale-bubble{position:absolute;z-index:4;width:32px;height:32px;border:2px solid #cffef5;box-shadow:inset 0 0 12px #88ffe77a;border-radius:50%;pointer-events:none;animation:finalePop .35s ease-out both}
+@keyframes finalePop{0%{opacity:0;transform:scale(.3)}35%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+.rakete{position:fixed;bottom:-14px;width:5px;height:16px;border-radius:3px;pointer-events:none;z-index:60;animation:raketeAuf var(--dauer,.5s) ease-out forwards}
+@keyframes raketeAuf{from{transform:translateY(0);opacity:.2}30%{opacity:1}to{transform:translateY(var(--hoch));opacity:.9}}
+.funke{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:60;animation:funkeFlug var(--dauer,.9s) ease-out forwards}
+@keyframes funkeFlug{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--fx),var(--fy)) scale(.15);opacity:0}}
+.confetti{position:fixed;top:-20px;width:12px;height:12px;pointer-events:none;z-index:60;animation:confettiFall linear forwards}
+@keyframes confettiFall{from{transform:translateY(0) rotate(0);opacity:1}to{transform:translateY(110vh) rotate(720deg);opacity:.6}}
+/* Erklärkarte und Hand des Tutorials */
+.coach{position:absolute;left:50%;bottom:12px;z-index:5;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:10px 16px;border-radius:20px;background:linear-gradient(160deg,#173b55 0%,#0d243d 60%,#0a1b31 100%);border:1px solid #8fe3d855;box-shadow:0 14px 34px #000b,inset 0 1px 0 #ffffff1c;font-size:15px;font-weight:600;line-height:1.35;text-align:center;color:var(--text);pointer-events:none;transition:opacity .3s}
+.coach b{color:var(--accent)}
+.tut-hand{position:fixed;z-index:45;width:40px;height:48px;fill:#fff;stroke:rgba(30,12,70,.75);stroke-width:1.6;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5));transition:left .35s ease,top .35s ease;animation:handTipp 1.5s ease-in-out infinite;pointer-events:none}
+@keyframes handTipp{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(-5px,-11px) rotate(-8deg)}}
+/* Eigene Install-Leiste (nur direkt im Browser, siehe wm-embed) */
+.foot{grid-area:foot;padding:2px 16px calc(8px + var(--safe-bottom));text-align:center}
+.foot .btn-weiter{min-height:46px;padding:10px 18px;font-size:17px}.foot small{display:block;font-size:10px;color:var(--text-dim);margin-top:4px;letter-spacing:.3px;opacity:.8}
+/* Ergebnisfenster */
+.overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:12px;background:#020c1bc4;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:screenIn .3s ease both}
+.overlay-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;width:min(88vw,372px);max-height:100%;color:var(--text);background:linear-gradient(160deg,#173b55 0%,#0d243d 60%,#0a1b31 100%);border:1px solid #8fe3d855;border-radius:30px;box-shadow:0 28px 70px #000b,inset 0 1px 0 #ffffff1c}
+.win-band{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;padding:15px 22px 13px;border-radius:29px 29px 0 0;background:linear-gradient(90deg,#ffd25a1f,#66e2cc1a);border-bottom:1px solid #8fe3d82e}
+.win-level{font-size:.82rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,255,255,.92)}
+.win-sub{font-size:.76rem;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums;text-align:right}
+.win-stars{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-top:-21px;height:46px;font-size:0}
+.stern{width:38px;height:38px;display:block}.stern.gross{width:46px;height:46px}.stern path{fill:url(#grad-stern)}
+.stern.leer path{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.24);stroke-width:1.1}
+.stern.verdient{filter:drop-shadow(0 3px 7px rgba(0,0,0,.45)) drop-shadow(0 0 12px rgba(255,209,47,.35));animation:sternRein .5s cubic-bezier(.2,2.2,.4,1) both}
+.stern.verdient:nth-child(2){animation-delay:.13s}.stern.verdient:nth-child(3){animation-delay:.26s}
+@keyframes sternRein{from{transform:scale(0) rotate(-45deg)}to{transform:scale(1) rotate(0)}}
+.win-body{width:100%;display:flex;flex-direction:column;align-items:center;gap:11px;padding:6px 24px 22px}
+.win-title{font-size:28px;font-weight:900;letter-spacing:-.6px;line-height:1.1;text-align:center}
+.win-phrase{margin:-4px 0 2px;font-size:.97rem;font-weight:600;color:var(--accent2);text-align:center;line-height:1.35}
+.win-score-block{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 30px 11px;min-width:62%;background:#0006;border:1px solid #ffd25a33;border-radius:20px}
+.win-score-label{font-size:.66rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.win-score{font-size:2.35rem;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;background:var(--zahl-verlauf);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px #f6a93b55)}
+.win-bonus{display:flex;flex-direction:column;align-items:stretch;gap:5px;width:100%;font-size:.85rem}
+.win-bonus .zeile{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:7px}
+.win-bonus .zeile span{color:rgba(255,255,255,.62)}.win-bonus .zeile i{border-bottom:1px dotted rgba(255,255,255,.22);transform:translateY(-3px)}
+.win-bonus .zeile b{font-weight:800;color:rgba(255,255,255,.95);font-variant-numeric:tabular-nums}
+.win-actions{width:100%;display:flex;flex-direction:column;gap:9px;margin-top:5px}
+.btn-weiter{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;font-size:1.14rem;padding:15px 22px;background:var(--gold-verlauf);color:#3a2600;border:1px solid #ffffff66;border-radius:18px;font-weight:900;letter-spacing:-.2px;box-shadow:0 10px 24px #f6a93b40,inset 0 1px 0 #ffffffb0,inset 0 -10px 18px #c46a0018}
+.win-actions-row{display:flex;gap:9px}
+.btn-zweit{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:.88rem;font-weight:700;padding:11px 10px;background:var(--glas-hell);color:var(--text);border:1px solid var(--glas-rand);border-radius:16px;box-shadow:inset 0 1px 0 #ffffff14}
+.ico{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.btn-weiter .ico{width:19px;height:19px;stroke-width:2.6}
+/* Kurzes Ergebnis nach jeder Frage (im Spiel: dasselbe Fenster mit „Weiter“) */
+.overlay.mini{background:#020c1b8f}
+.mini .overlay-card{width:min(82vw,320px)}.mini .win-body{gap:9px;padding:4px 20px 16px}.mini .win-title{font-size:25px}.mini .win-score{font-size:2rem}.mini .btn-weiter{padding:11px 18px;font-size:1.05rem;position:relative;overflow:hidden}
+.mini .btn-weiter .lauf{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#3a260055;transform-origin:0 50%}
+/* Endkarte */
+.end-text{font-size:14px;line-height:1.4;color:#d9e5ee;text-align:center}
+.end-brand{display:flex;align-items:center;justify-content:center;gap:9px}.end-brand img{width:44px;height:44px;border-radius:11px;box-shadow:0 3px 10px rgba(0,0,0,.4)}.end-brand span{font-weight:900;font-size:17px;letter-spacing:-.3px}
+.end .btn-weiter{animation:nudge 1.4s ease-in-out infinite}@keyframes nudge{50%{transform:scale(1.04)}}
+.end-col{width:100%;display:flex;flex-direction:column;align-items:center;gap:11px}
+.paused *,.paused *:before,.paused *:after{animation-play-state:paused!important}
+/* Querformat: Aufgabe und Punkte links, Blasen rechts */
+@media (orientation:landscape) and (min-width:480px){
+#screen-game{max-width:none;grid-template-columns:minmax(240px,40%) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"top field" "score field" "hint field" "foot field"}
+.hintergrund{background-position:center bottom}.game-hint{align-self:start;margin:3px 12px 10px 16px}.foot{align-self:end;padding-left:16px;padding-right:12px}
+.end .overlay-card{width:min(96vw,640px)}.end .win-body{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;align-items:center}
+}
+@media (max-height:640px){.game-hint{font-size:20px;padding:10px 12px;margin-bottom:8px}.topbar{padding-block:8px;min-height:56px}}
+@media (max-height:540px){.topbar{padding-block:6px;min-height:54px}.score-bar{padding-bottom:6px}.foot .btn-weiter{min-height:40px;padding:8px 14px;font-size:15px}.foot small{display:none}}
+@media (max-width:360px){.game-hint{font-size:20px;padding:12px;margin-inline:12px}.coach{font-size:14px}.score-bar{gap:6px;padding-inline:12px}.score-box{gap:6px;padding:6px 10px}.combo-badge{padding:6px 10px}.topbar{padding-inline:12px}}
+@media (max-width:340px){.combo-label{font-size:.6rem;letter-spacing:.5px}}
+@media (max-height:600px){.end .win-body{gap:8px;padding:4px 18px 14px}.end .win-title{font-size:24px}.end .win-score{font-size:2rem}.end .win-score-block{padding:6px 22px 8px}.end .btn-weiter{padding:11px 18px}.end-brand img{width:34px;height:34px}.end .win-band{padding:11px 20px 10px}}
+@media (max-height:520px){.end .win-phrase,.end-brand{display:none}.end .win-bonus .zeile:nth-child(2){display:none}.end-text{font-size:13px}}
+@media (max-height:420px){.mini .win-body{gap:6px;padding:2px 18px 12px}.mini .win-bonus{display:none}.mini .win-band{padding:10px 20px 9px}}
+@media (orientation:landscape) and (max-height:420px){.end .win-phrase{display:block}.end .win-bonus .zeile:nth-child(2){display:grid}.end-brand{display:flex}}
+@media (prefers-reduced-motion:reduce){.screen,.bubble{animation:none}.bubble.wrong{outline:3px solid var(--danger)}.pop-ring,.finale-bubble{animation:none;display:none}.bubble.popping{opacity:0}*,*:before,*:after{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style><!-- wm-embed --><script>/* In der App zeigt das Werbemodul Icon, Titel und Store-Knopf schon unter der Demo.
+Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-Leiste.
+?chrome=1 erzwingt die volle Fassung, ?chrome=0 die eingebettete. */
+(function(){try{var c=new URLSearchParams(location.search).get('chrome');var e=c==='1'?false:(c==='0'||window.self!==window.top||!!window.ReactNativeWebView||/; wv\)/.test(navigator.userAgent));window.WM_EMBED=e;if(e)document.documentElement.classList.add('wm-embed')}catch(_){window.WM_EMBED=false}})();</script><style>.wm-embed footer.foot{display:none!important}</style><!-- /wm-embed --><!-- wm-brand --><style>.wm-brand.wm-glas{position:absolute;left:12px;bottom:10px;z-index:0;padding:4px 8px 4px calc(8px + .42em);border-radius:999px;background:#0c2640b3;border:1px solid #8fe3d84d;box-shadow:0 4px 12px #01081440,inset 0 1px 0 #ffffff14;font:800 9px/1.2 "Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:.42em;color:#bfeee5;text-shadow:0 1px 4px #0008;pointer-events:none;opacity:.85}
+.wm-brand.wm-glas:before{content:"";display:inline-block;width:6px;height:6px;margin:0 .5em 1px -.1em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9ff3e3 45%,#66e2cc);box-shadow:0 0 6px #66e2cc;vertical-align:middle}</style><script>window.wmBrand=function(sel,make){var run=function(){document.querySelectorAll(sel).forEach(function(el){if(el.querySelector(':scope > .wm-brand'))return;var n=make(el);if(!n)return;n.classList.add('wm-brand');if(el!==document.body&&getComputedStyle(el).position==='static')el.style.position='relative';el.appendChild(n)})};var go=function(){run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()};
+window.wmEl=function(html){var t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild};
+window.wmDe=/^de/.test(new URLSearchParams(location.search).get('lang')||navigator.language||'');
+wmBrand('#playfield',function(){return wmEl('<div class="wm-glas" aria-hidden="true">JOCULUS</div>')});</script><!-- /wm-brand --></head><body>
+<div id="app">
+<div id="bg" class="hintergrund" aria-hidden="true"></div>
+<section id="screen-game" class="screen">
+<header class="topbar"><button id="sound" class="btn-back"></button><div class="game-info"><span id="game-level-label"></span></div><div id="game-progress" class="game-progress"></div></header>
+<div class="score-bar"><div class="score-box"><span id="scoreLabel" class="score-label"></span><span id="score-value">0</span></div><div id="combo-badge" class="combo-badge hidden"><span id="combo-value">×2</span><span id="comboLabel" class="combo-label"></span></div><button id="btn-tipp" class="btn-tipp"><span class="tipp-symbol">💡</span><span id="tipp-rest" class="tipp-rest hidden"></span></button></div>
+<p id="game-hint" class="game-hint" aria-live="polite"></p>
+<div id="playfield" class="playfield"><div id="coach" class="coach" hidden></div></div>
+<footer class="foot"><button id="cta" class="btn btn-weiter"><span id="ctaTxt"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><small id="adLabel"></small></footer>
+</section>
+<div id="overlay-win" class="overlay mini hidden"><div class="overlay-card"><div class="win-band"><span id="win-level" class="win-level"></span><span id="win-sub" class="win-sub"></span></div><div id="win-stars" class="win-stars"></div><div class="win-body"><h2 id="win-title" class="win-title"></h2><div class="win-score-block"><span id="winScoreLabel" class="win-score-label"></span><div id="win-score" class="win-score">0</div></div><div id="win-bonus" class="win-bonus"></div><button id="btn-next" class="btn btn-weiter"><span id="btn-next-label"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><i id="lauf" class="lauf"></i></button></div></div></div>
+<div id="end" class="overlay end hidden"><div class="overlay-card"><div class="win-band"><span id="endBand" class="win-level"></span><span id="endSub" class="win-sub"></span></div><div id="endStars" class="win-stars"></div><div class="win-body"><div class="end-col"><h2 id="endTitle" class="win-title"></h2><p id="endPhrase" class="win-phrase"></p><div class="win-score-block"><span id="endScoreLabel" class="win-score-label"></span><div id="endScore" class="win-score">0</div></div><div id="endBonus" class="win-bonus"></div></div><div class="end-col"><p id="endText" class="end-text"></p><div class="win-actions"><button id="endCta" class="btn btn-weiter"><span id="endCtaTxt"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="end-brand"><img id="endIcon" alt=""><span id="endName"></span></div><div class="win-actions-row"><button id="again" class="btn btn-zweit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.49-6.01"/><path d="M19 3.5V9h-5.5"/></svg><span id="againTxt"></span></button></div></div></div></div></div></div>
+</div>
+<svg id="finger" class="tut-hand hidden" viewBox="0 0 40 48" aria-hidden="true"><path d="M14 22V8.5a3.5 3.5 0 0 1 7 0V20h1.5a3.5 3.5 0 0 1 3.5 3.5V25h1.5a3.5 3.5 0 0 1 3.5 3.5V30h1a3.5 3.5 0 0 1 3.5 3.5v4C35.5 42 31 46 25 46h-4c-4 0-6.5-1.6-8.6-4.6L6 32c-1.2-1.8-.7-3.8 1-4.9 1.6-1 3.6-.6 4.8 1L14 31"/></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="grad-stern" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeaa0"/><stop offset="0.55" stop-color="#ffd12f"/><stop offset="1" stop-color="#e89a10"/></linearGradient></defs></svg>
+<script>"use strict";(()=>{
+const DATA = /*__DATA__*/null;
+const STORE = 'https://play.google.com/store/apps/details?id=com.patrickuhl.poporder';
+const params = new URLSearchParams(location.search);
+const LANG = (() => { const k = (params.get('lang') || navigator.language || 'en').toLowerCase().split(/[-_]/)[0]; return DATA.i18n[k] ? k : 'en'; })();
+const T = DATA.i18n[LANG];
+document.documentElement.lang = LANG;
+document.title = T.title + ' · ' + T.cta;
+const $ = (id) => document.getElementById(id);
+const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => (o[k] ?? ''));
+const zahl = (n) => Number(n).toLocaleString(T.locale);
+const dezimal = (x) => (Math.round(x * 10) / 10).toLocaleString(T.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const QA_AUTO = params.get('auto') === '1';
+const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const reducedMotion = () => REDUCED;
+const ROUND = DATA.round.map((q) => ({ ...q, ...q[LANG] }));
+const playfield = $('playfield');
+
+/* ===== Spielregeln (www/js/main.js: onBubbleTap, finishLevel) ===== */
+const PUNKTE_PRO_BUBBLE = 10;
+const PERFEKT_BONUS = 200;
+const KOMBO_MAX = 12;
+const TIPP_PAUSE = 6;         // Abklingzeit des Tipp-Knopfs in Sekunden
+const TIPP_DAUER = 1400;      // so lange leuchtet die Bubble
+const sterneFuer = (mistakes) => mistakes === 0 ? 3 : mistakes === 1 ? 2 : 1;
+const naechsteKombo = (combo) => Math.min(KOMBO_MAX, combo + 1);
+
+/* ===== Spieluhr: Timer und Tweens laufen nur, solange die Anzeige nicht pausiert ist ===== */
+let clock = 0, paused = false;
+const timers = new Set(), tweens = new Set();
+function later(sec, fn) { const t = { at: clock + Math.max(0, sec), fn }; timers.add(t); return t; }
+function cancel(t) { if (t) timers.delete(t); }
+function tween(dur, fn) { return new Promise((res) => tweens.add({ t0: clock, dur: Math.max(dur, 1e-4), fn, res })); }
+function runClock() {
+  for (const t of [...timers]) if (clock >= t.at && timers.has(t)) { timers.delete(t); t.fn(); }
+  for (const tw of [...tweens]) { const k = Math.min(1, (clock - tw.t0) / tw.dur); tw.fn(k); if (k >= 1) { tweens.delete(tw); tw.res(); } }
+}
+
+/* ===== Ton: www/js/audio.js (komplett generativ über WebAudio, keine Audiodateien) ===== */
+let unlocked = false, soundOn = params.get('muted') !== '1', hostMuted = false, userTouched = false;
+const audible = () => unlocked && soundOn && !hostMuted && !paused && !document.hidden;
+const GameAudio = (() => {
+  let ctx = null;
+  const sfxOn = true;
+  let master = null, masterFilter = null, hallBus = null, musicGain = null, sfxGain = null;
+  let musicLaeuft = false, naechsterAkkord = 0, naechsteGlocke = 0, akkordIndex = 0;
+
+  function impulsantwort(sekunden, abfall) {
+    const laenge = Math.floor(ctx.sampleRate * sekunden);
+    const buf = ctx.createBuffer(2, laenge, ctx.sampleRate);
+    for (let kanal = 0; kanal < 2; kanal++) {
+      const d = buf.getChannelData(kanal);
+      for (let i = 0; i < laenge; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / laenge, abfall);
+    }
+    return buf;
+  }
+  /* Erst nach einer Berührung: AudioContext und Signalwege wie im Spiel */
+  function create() {
+    if (ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    try { ctx = new AC(); } catch (e) { return null; }
+    masterFilter = ctx.createBiquadFilter(); masterFilter.type = "lowpass"; masterFilter.frequency.value = 1500; masterFilter.Q.value = 0.4;
+    master = ctx.createGain(); master.gain.value = 0.9; master.connect(masterFilter).connect(ctx.destination);
+    const hall = ctx.createConvolver(); hall.buffer = impulsantwort(3.2, 2.6);
+    const hallPegel = ctx.createGain(); hallPegel.gain.value = 0.55;
+    hallBus = ctx.createGain(); hallBus.gain.value = 1; hallBus.connect(hall).connect(hallPegel).connect(master);
+    musicGain = ctx.createGain(); musicGain.gain.value = 0.0001; musicGain.connect(master);
+    sfxGain = ctx.createGain(); sfxGain.gain.value = 1; sfxGain.connect(master);
+    return ctx;
+  }
+  function ensureCtx() { return ctx; }
+
+  // Ein weicher Ton: Sinus, sanfter Anschlag, langer Ausklang, Anteil in den Hall
+  function ton(opts) {
+    const c = ensureCtx();
+    const t0 = c.currentTime + (opts.wann || 0);
+    const dauer = opts.dauer;
+    const ziel = opts.ziel || sfxGain;
+
+    const o = c.createOscillator();
+    o.type = opts.form || "sine";
+    o.frequency.setValueAtTime(opts.freq, t0);
+    if (opts.freqBis) {
+      o.frequency.exponentialRampToValueAtTime(opts.freqBis, t0 + dauer * 0.9);
+    }
+    if (opts.verstimmung) o.detune.value = opts.verstimmung;
+
+    const f = c.createBiquadFilter();
+    f.type = "lowpass";
+    f.frequency.value = opts.filter || 2000;
+    f.Q.value = 0.3;
+
+    const g = c.createGain();
+    const anstieg = opts.anstieg === undefined ? 0.05 : opts.anstieg;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(opts.pegel, t0 + anstieg);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dauer);
+
+    o.connect(f).connect(g);
+    g.connect(ziel);
+    if (opts.hall) {
+      const hg = c.createGain();
+      hg.gain.value = opts.hall;
+      g.connect(hg).connect(hallBus);
+    }
+    o.start(t0);
+    o.stop(t0 + dauer + 0.1);
+    return o;
+  }
+
+  // Pentatonik: klingt in jeder Kombination weich, nie schief
+  const POP_SKALA = [
+    392.00, 440.00, 523.25, 587.33, 659.25,
+    783.99, 880.00, 1046.50, 1174.66, 1318.51,
+    1567.98, 1760.00,
+  ];
+
+  function pop(index, combo=1) {
+    if (!sfxOn) return;
+    ensureCtx();
+    const i = Math.min(Math.max(index || 0, 0), POP_SKALA.length - 1);
+    const f = POP_SKALA[i];
+
+    // Weicher Tropfen: leicht fallende Tonhoehe, langer Ausklang
+    ton({ freq: f*1.2, freqBis: f * 0.72, dauer: .34, pegel: 0.16,
+          anstieg: 0.006, filter: 2400, hall: 0.28 });
+    // Zarte Oktave darueber, sehr leise – gibt Glanz ohne Schaerfe
+    ton({ freq: f * 2, freqBis: f * 1.7, dauer: 0.6, pegel: 0.035,
+          anstieg: 0.015, filter: 2600, hall: 0.6 });
+    // Minimaler Luftanteil statt des frueheren Rausch-Plopps
+    luft(0.05, f * 1.4, 0.035, 0.7);
+    if(combo>=3)ton({freq:f*1.5,freqBis:f*1.42,dauer:.22,pegel:Math.min(.055,.012+combo*.003),anstieg:.008,filter:2900,hall:.25});
+  }
+
+  // Sehr kurzes, stark gefiltertes Rauschen – wie ein Atemhauch
+  function luft(dauer, mitte, pegel, hallAnteil) {
+    const c = ensureCtx();
+    const t0 = c.currentTime;
+    const laenge = Math.max(1, Math.floor(c.sampleRate * dauer));
+    const buf = c.createBuffer(1, laenge, c.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < laenge; i++) {
+      d[i] = (Math.random() * 2 - 1) * (1 - i / laenge);
+    }
+    const src = c.createBufferSource();
+    src.buffer = buf;
+
+    const f = c.createBiquadFilter();
+    f.type = "bandpass";
+    f.frequency.value = mitte;
+    f.Q.value = 0.8;
+
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(pegel, t0 + dauer * 0.3);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dauer);
+
+    src.connect(f).connect(g);
+    g.connect(sfxGain);
+    if (hallAnteil) {
+      const hg = c.createGain();
+      hg.gain.value = hallAnteil;
+      g.connect(hg).connect(hallBus);
+    }
+    src.start(t0);
+  }
+
+  // Falsch: kein Buzzer mehr, sondern ein weiches, tiefes "Plopp"
+  function wrong() {
+    if (!sfxOn) return;
+    ensureCtx();
+    ton({ freq: 196, freqBis: 147, dauer: 0.55, pegel: 0.13,
+          anstieg: 0.03, filter: 600, hall: 0.35 });
+    ton({ freq: 98, dauer: 0.4, pegel: 0.07, anstieg: 0.04, filter: 400 });
+  }
+
+  // Levelende: sanfte Glockenkaskade statt Fanfare
+  function win() {
+    if (!sfxOn) return;
+    ensureCtx();
+    const noten = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+    noten.forEach((f, i) => {
+      // hohe Toene bewusst leiser -> Kaskade bleibt weich statt zu glitzern
+      const daempfung = 1 / (1 + i * 0.45);
+      ton({ freq: f, dauer: 2.6, pegel: 0.095 * daempfung, anstieg: 0.10,
+            filter: 1400, hall: 0.85, wann: i * 0.18 });
+      ton({ freq: f / 2, dauer: 2.2, pegel: 0.050 * daempfung, anstieg: 0.12,
+            filter: 900, hall: 0.5, wann: i * 0.18 });
+    });
+  }
+
+  function click() {
+    if (!sfxOn) return;
+    ensureCtx();
+    ton({ freq: 587.33, dauer: 0.22, pegel: 0.05,
+          anstieg: 0.01, filter: 1400, hall: 0.25 });
+  }
+
+  /* ---------- Musik: langsame, ueberlappende Flaechen (Takt hier ueber die Audio-Uhr,
+     die bei Pause/Stumm mit dem AudioContext anhaelt) ---------- */
+  const AKKORDE = [
+    [130.81, 196.00, 293.66, 329.63],  // Cmaj9
+    [110.00, 164.81, 261.63, 392.00],  // Am7
+    [ 87.31, 130.81, 220.00, 329.63],  // Fmaj7
+    [ 98.00, 146.83, 220.00, 329.63],  // G6/9
+  ];
+  const GLOCKEN = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+  const AKKORD_DAUER = 16;   // Sekunden pro Akkord – bewusst sehr lang
+
+  function akkordSpielen(wann) {
+    const akkord = AKKORDE[akkordIndex % AKKORDE.length];
+    akkordIndex++;
+    akkord.forEach((f, i) => {
+      [-4, 4].forEach((cent) => {
+        ton({ freq: f, verstimmung: cent, dauer: AKKORD_DAUER + 6, pegel: 0.060 / (1 + i * 0.35),
+              anstieg: 5.5, filter: 900 + i * 120, hall: 0.4, ziel: musicGain, wann });
+      });
+    });
+  }
+  function glockeSpielen(wann) {
+    const gewicht = Math.pow(Math.random(), 1.6);
+    const f = GLOCKEN[Math.floor(gewicht * GLOCKEN.length)];
+    ton({ freq: f, dauer: 6, pegel: 0.05, anstieg: 0.07, filter: 1800, hall: 0.9, ziel: musicGain, wann });
+  }
+  function startMusic() {
+    if (!ctx || musicLaeuft) return;
+    musicLaeuft = true;
+    const t = ctx.currentTime;
+    musicGain.gain.cancelScheduledValues(t);
+    musicGain.gain.setValueAtTime(Math.max(musicGain.gain.value, 0.0001), t);
+    musicGain.gain.exponentialRampToValueAtTime(0.28, t + 6);
+    naechsterAkkord = t + 0.05; naechsteGlocke = t + 3;
+  }
+  /* Je Bild aufrufen: plant Akkord und Glocke kurz vor ihrem Einsatz ein */
+  function musicTick() {
+    if (!ctx || !musicLaeuft || ctx.state !== 'running') return;
+    const t = ctx.currentTime;
+    if (t > naechsterAkkord - 0.3) { akkordSpielen(Math.max(0, naechsterAkkord - t)); naechsterAkkord += AKKORD_DAUER; }
+    if (t > naechsteGlocke - 0.3) { glockeSpielen(Math.max(0, naechsteGlocke - t)); naechsteGlocke += 5 + Math.random() * 6; }
+  }
+  return { create, get ctx() { return ctx; }, pop, wrong, win, click, startMusic, musicTick };
+})();
+function play(name, ...args) { if (!audible() || !GameAudio.ctx || GameAudio.ctx.state !== 'running') return; try { GameAudio[name](...args); } catch (e) {} }
+function unlockAudio() {
+  if (unlocked) return;
+  if (!GameAudio.create()) return;
+  unlocked = true;
+  syncAudio();
+  GameAudio.startMusic();
+}
+function syncAudio() {
+  const c = GameAudio.ctx; if (!c) return;
+  if (!audible()) { c.suspend().catch(() => {}); return; }
+  c.resume().catch(() => {});
+}
+document.addEventListener('visibilitychange', syncAudio);
+function vibrate(ms) { try { if (userTouched && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+function drawSound() {
+  const on = soundOn && !hostMuted;
+  $('sound').innerHTML = on
+    ? '<svg viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>'
+    : '<svg viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>';
+  $('sound').setAttribute('aria-label', on ? T.soundOff : T.soundOn);
+}
+
+/* ===== Brücke zum Werbemodul ===== */
+function post(msg) {
+  try {
+    if (window.ReactNativeWebView) { window.ReactNativeWebView.postMessage(JSON.stringify(msg)); return true; }
+    if (parent !== window) { parent.postMessage(msg, '*'); return true; }
+  } catch (e) {}
+  return false;
+}
+window.addEventListener('message', (ev) => {
+  if (ev.source !== parent) return;
+  let m = ev.data; try { if (typeof m === 'string') m = JSON.parse(m); } catch (e) { return; }
+  if (!m || typeof m !== 'object') return;
+  if (m.type === 'wm:mute') { hostMuted = !!m.muted; drawSound(); syncAudio(); }
+  if (m.type === 'wm:pause') setPaused(true);
+  if (m.type === 'wm:resume') setPaused(false);
+});
+function setPaused(p) { paused = !!p; document.documentElement.classList.toggle('paused', paused); syncAudio(); }
+function openStore() {
+  if (post({ type: 'wm:cta', url: STORE })) return;
+  const w = window;
+  if (w.mraid && w.mraid.open) { w.mraid.open(STORE); return; }
+  if (w.FbPlayableAd && w.FbPlayableAd.onCTAClick) { w.FbPlayableAd.onCTAClick(); return; }
+  if (w.dapi && w.dapi.openStoreUrl) { w.dapi.openStoreUrl(); return; }
+  window.open(STORE, '_blank', 'noopener');
+}
+
+/* ===== Zustand ===== */
+const S = {};
+function resetState() {
+  Object.assign(S, {
+    qi: -1, game: null, total: 0, maxCombo: 0, mistakes: 0, pops: 0, perfect: 0, flawlessBonus: 0, bubblePoints: 0, elapsed: 0,
+    carryCombo: 1, carryShown: 0, done: false, locked: true, cardOpen: false, advanceTimer: null,
+    idle: 0, hintAt: QA_AUTO ? 0.6 : 5.0, autoTarget: null, autoAt: 0, autoCount: 0, tippFreiAb: 0, tippShown: -1, coachTimer: null,
+  });
+}
+
+/* ===== Punkte- und Kombo-Anzeige (punkteAnzeigen, komboAnzeigen) ===== */
+let punkteAngezeigt = 0, punkteTween = 0;
+function punkteAnzeigen(wert, animieren) {
+  const el = $('score-value');
+  const id = ++punkteTween;
+  if (!animieren) { punkteAngezeigt = wert; el.textContent = zahl(wert); return; }
+  el.classList.remove('puls'); void el.offsetWidth; el.classList.add('puls');
+  const start = punkteAngezeigt, diff = wert - start;
+  tween(0.28, (p) => { if (id !== punkteTween) return; punkteAngezeigt = Math.round(start + diff * p); el.textContent = zahl(punkteAngezeigt); });
+}
+function komboAnzeigen(kombo) {
+  const badge = $('combo-badge'), wert = $('combo-value');
+  if (kombo < 2) { badge.classList.add('hidden'); badge.classList.remove('stufe2', 'stufe3'); return; }
+  badge.classList.remove('hidden');
+  wert.textContent = '×' + kombo;
+  badge.classList.toggle('stufe2', kombo >= 5 && kombo < 9);
+  badge.classList.toggle('stufe3', kombo >= 9);
+  badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop');
+}
+
+/* ===== Effekte (bubbleRipple, punkteFliegen, spawnParticles, extraAusbruch, bubbleFinale, spawnFirework, spawnConfetti) ===== */
+function bubbleRipple(el, combo) {
+  if (reducedMotion()) return;
+  const ring = document.createElement('span'); ring.className = 'pop-ring';
+  ring.style.cssText = `left:${el.style.left};top:${el.style.top};width:${el.style.width};height:${el.style.height};--ring-scale:${1.12 + Math.min(combo, 10) * .025}`;
+  playfield.append(ring); later(0.4, () => ring.remove());
+}
+function bubbleFinale() {
+  if (reducedMotion()) return;
+  for (let i = 0; i < 7; i++) {
+    const b = document.createElement('span'); b.className = 'finale-bubble'; b.style.left = (14 + i * 12) + '%'; b.style.top = (38 + Math.sin(i) * 10) + '%'; b.style.animationDelay = i * 25 + 'ms'; playfield.append(b); later(0.65, () => b.remove());
+  }
+}
+function mitte(bubbleEl) {
+  const rect = bubbleEl.getBoundingClientRect(), feld = playfield.getBoundingClientRect();
+  return { x: rect.left - feld.left + rect.width / 2, y: rect.top - feld.top + rect.height / 2 };
+}
+function punkteFliegen(bubbleEl, punkte, kombo) {
+  const m = mitte(bubbleEl);
+  const el = document.createElement('span'); el.className = 'punkte-pop'; el.textContent = '+' + punkte;
+  el.style.left = m.x + 'px'; el.style.top = m.y + 'px'; el.style.fontSize = (1 + Math.min(kombo, 10) * 0.07) + 'rem';
+  playfield.appendChild(el); later(0.9, () => el.remove());
+}
+function spawnParticles(bubbleEl, kombo) {
+  if (reducedMotion()) return;
+  const { x: cx, y: cy } = mitte(bubbleEl);
+  const colors = ['#ffd93b', '#4be1c3', '#ff8fb2', '#9d8bff', '#7ee0ff'];
+  const k = Math.min(kombo || 1, 12);
+  const anzahl = 8 + k * 2;
+  for (let i = 0; i < anzahl; i++) {
+    const p = document.createElement('span'); p.className = 'particle';
+    p.style.left = cx + 'px'; p.style.top = cy + 'px'; p.style.background = colors[i % colors.length];
+    const ang = (i / anzahl) * Math.PI * 2 + Math.random() * 0.3;
+    const dist = 45 + k * 6 + Math.random() * (45 + k * 4);
+    p.style.setProperty('--px', Math.cos(ang) * dist + 'px'); p.style.setProperty('--py', Math.sin(ang) * dist + 'px');
+    playfield.appendChild(p); later(0.65, () => p.remove());
+  }
+}
+function extraAusbruch(bubbleEl) {
+  const { x: cx, y: cy } = mitte(bubbleEl);
+  const farben = ['#ffd93b', '#4be1c3', '#ff8fb2', '#ffffff'];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('span'); p.className = 'particle';
+    p.style.left = cx + 'px'; p.style.top = cy + 'px'; p.style.background = farben[i % farben.length];
+    const w = Math.random() * Math.PI * 2, d = 90 + Math.random() * 90;
+    p.style.setProperty('--px', Math.cos(w) * d + 'px'); p.style.setProperty('--py', Math.sin(w) * d + 'px');
+    playfield.appendChild(p); later(0.7, () => p.remove());
+  }
+}
+function spawnFirework(raketen) {
+  const farben = ['#ffd93b', '#4be1c3', '#ff8fb2', '#9d8bff', '#7ee0ff', '#ffffff'];
+  for (let r = 0; r < raketen; r++) {
+    const x = 12 + Math.random() * 76, hoch = -(35 + Math.random() * 30);
+    later((r * 130 + Math.random() * 80) / 1000, () => {
+      const rak = document.createElement('span'); rak.className = 'rakete';
+      rak.style.left = x + 'vw'; rak.style.background = farben[r % farben.length]; rak.style.setProperty('--hoch', hoch + 'vh');
+      document.body.appendChild(rak);
+      later(0.5, () => {
+        rak.remove();
+        const zy = innerHeight + (hoch / 100) * innerHeight, zx = (x / 100) * innerWidth, n = 18;
+        for (let i = 0; i < n; i++) {
+          const f = document.createElement('span'); f.className = 'funke';
+          f.style.left = zx + 'px'; f.style.top = zy + 'px'; f.style.background = farben[(r + i) % farben.length];
+          const w = (i / n) * Math.PI * 2 + Math.random() * 0.3, d = 50 + Math.random() * 70;
+          f.style.setProperty('--fx', Math.cos(w) * d + 'px'); f.style.setProperty('--fy', Math.sin(w) * d + 'px'); f.style.setProperty('--dauer', (0.7 + Math.random() * 0.5) + 's');
+          document.body.appendChild(f); later(1.4, () => f.remove());
+        }
+      });
+    });
+  }
+}
+function spawnConfetti() {
+  const colors = ['#ffd93b', '#4be1c3', '#ff8fb2', '#9d8bff', '#7ee0ff', '#ffffff'];
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement('span'); c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw'; c.style.background = colors[i % colors.length];
+    const dur = 1.6 + Math.random() * 1.6, del = Math.random() * 0.5;
+    c.style.animationDuration = dur + 's'; c.style.animationDelay = del + 's';
+    document.body.appendChild(c); later(dur + del + 0.1, () => c.remove());
+  }
+}
+
+/* ===== Luftblasen anordnen (bubbleGroesse, placeWithoutOverlap, emojiEinpassen, umgerechnetePositionen) ===== */
+let letztesLayout = { w: 0, h: 0 };
+function bubbleGroesse(W, H, n, text) {
+  const s = Math.sqrt((W * H) / n) * (text ? 0.7 : 0.62);
+  return Math.max(78, Math.min(s, Math.min(W, H) * 0.42, 170));
+}
+function emojiEinpassen(inner) {
+  const text = inner.textContent;
+  let zeichen;
+  if (typeof Intl.Segmenter === 'function') {
+    zeichen = Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text), (p) => p.segment);
+  } else {
+    zeichen = [];
+    for (const c of Array.from(text)) {
+      const last = zeichen[zeichen.length - 1];
+      const regional = (cp) => cp >= 0x1f1e6 && cp <= 0x1f1ff;
+      const cp = c.codePointAt(0);
+      if (last && (c === '‍' || last.endsWith('‍') || /[︎️⃣]/.test(c) ||
+        (cp >= 0x1f3fb && cp <= 0x1f3ff) || (regional(cp) && Array.from(last).length === 1 && regional(last.codePointAt(0))))) {
+        zeichen[zeichen.length - 1] += c;
+      } else zeichen.push(c);
+    }
+  }
+  if (zeichen.length <= 1) return;
+  inner.classList.add('mehrere-icons');
+  inner.textContent = '';
+  const spalten = Math.min(3, zeichen.length);
+  const skala = zeichen.length === 2 ? 0.31 : 0.23;
+  inner.style.fontSize = 'calc(var(--bsize) * ' + skala + ')';
+  zeichen.forEach((c) => { const s = document.createElement('span'); s.textContent = c; s.style.width = (100 / spalten) + '%'; inner.appendChild(s); });
+}
+function placeWithoutOverlap(n, W, H, size, margin) {
+  const positions = [];
+  const maxX = Math.max(1, W - size - margin);
+  const maxY = Math.max(1, H - size - margin - 20); // Platz für Bob-Animation
+  for (let i = 0; i < n; i++) {
+    let best = null, bestDist = -1;
+    for (let tries = 0; tries < 150; tries++) {
+      const x = margin + Math.random() * (maxX - margin);
+      const y = margin + 20 + Math.random() * (maxY - margin);
+      let minDist = Infinity;
+      for (const p of positions) minDist = Math.min(minDist, Math.hypot(p.x - x, p.y - y));
+      if (positions.length === 0) minDist = 99999;
+      if (minDist > bestDist) { bestDist = minDist; best = { x, y }; }
+      if (minDist > size * 1.15) break; // gut genug
+    }
+    best.x = Math.max(0, Math.min(best.x, Math.max(0, W - size)));
+    best.y = Math.max(0, Math.min(best.y, Math.max(0, H - size)));
+    positions.push(best);
+  }
+  return positions;
+}
+function umgerechnetePositionen(bubbles, altW, altH, W, H, size) {
+  const rand = 8;
+  const maxX = Math.max(rand, W - size - rand);
+  const maxY = Math.max(rand + 20, H - size - rand - 20);
+  const p = bubbles.map((b) => {
+    const x = parseFloat(b.style.left) || 0, y = parseFloat(b.style.top) || 0, altSize = parseFloat(b.style.width) || size;
+    const mx = ((x + altSize / 2) / (altW || 1)) * W, my = ((y + altSize / 2) / (altH || 1)) * H;
+    return { x: Math.min(maxX, Math.max(rand, mx - size / 2)), y: Math.min(maxY, Math.max(rand + 20, my - size / 2)) };
+  });
+  const abstand = size * 1.02;
+  for (let runde = 0; runde < 12; runde++) {
+    let ruhig = true;
+    for (let i = 0; i < p.length; i++) for (let k = i + 1; k < p.length; k++) {
+      let dx = p[k].x - p[i].x, dy = p[k].y - p[i].y, d = Math.sqrt(dx * dx + dy * dy);
+      if (d >= abstand) continue;
+      if (d < 0.01) { dx = Math.random() - 0.5; dy = Math.random() - 0.5; d = 0.01; }
+      const schub = (abstand - d) / 2, ux = (dx / d) * schub, uy = (dy / d) * schub;
+      p[i].x -= ux; p[i].y -= uy; p[k].x += ux; p[k].y += uy; ruhig = false;
+    }
+    p.forEach((q) => { q.x = Math.min(maxX, Math.max(rand, q.x)); q.y = Math.min(maxY, Math.max(rand + 20, q.y)); });
+    if (ruhig) break;
+  }
+  return p;
+}
+function layoutBubbles(lv) {
+  playfield.querySelectorAll('.bubble,.particle,.punkte-pop,.pop-ring,.finale-bubble').forEach((e) => e.remove());
+  const W = playfield.clientWidth, H = playfield.clientHeight, n = lv.seq.length;
+  letztesLayout = { w: W, h: H };
+  /* Solange die Erklärkarte unten steht, bleiben die Blasen darüber */
+  const c = $('coach'), frei = c.hidden ? H : Math.max(H * 0.6, H - c.offsetHeight - 14);
+  const size = bubbleGroesse(W, frei, n, false);
+  const positions = placeWithoutOverlap(n, W, frei, size, 8);
+  lv.seq.forEach((_, seqIndex) => {
+    const pos = positions[seqIndex];
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', lv.seq[seqIndex]); b.className = 'bubble';
+    b.style.setProperty('--bsize', size + 'px'); b.style.width = b.style.height = size + 'px';
+    b.style.left = pos.x + 'px'; b.style.top = pos.y + 'px';
+    b.style.setProperty('--bob-dur', 2.4 + Math.random() * 1.6 + 's'); b.style.setProperty('--bob-delay', -Math.random() * 3 + 's');
+    const inner = document.createElement('span'); inner.className = 'bubble-face'; inner.textContent = lv.seq[seqIndex];
+    if (lv.type === 'emoji') emojiEinpassen(inner);
+    b.appendChild(inner);
+    b.addEventListener('animationend', (ev) => { if (ev.animationName === 'shake') b.classList.remove('wrong'); });
+    b.dataset.seq = String(seqIndex);
+    b.addEventListener('pointerdown', () => onBubbleTap(b, seqIndex));
+    b.addEventListener('click', (ev) => { if (ev.detail === 0) onBubbleTap(b, seqIndex); });
+    playfield.appendChild(b);
+  });
+}
+let umzugTimer = null;
+function neuAnordnenFallsNoetig() {
+  if (!S.game) return;
+  const W = playfield.clientWidth, H = playfield.clientHeight;
+  if (!W || !H || (W === letztesLayout.w && H === letztesLayout.h)) return;
+  const altW = letztesLayout.w || W, altH = letztesLayout.h || H;
+  letztesLayout = { w: W, h: H };
+  const lebende = [...playfield.querySelectorAll('.bubble:not(.popping)')];
+  if (!lebende.length) return;
+  const size = bubbleGroesse(W, H, S.game.lv.seq.length, false);
+  const pos = umgerechnetePositionen(lebende, altW, altH, W, H, size);
+  lebende.forEach((b, i) => { b.classList.add('umzug'); b.style.setProperty('--bsize', size + 'px'); b.style.width = b.style.height = size + 'px'; b.style.left = pos[i].x + 'px'; b.style.top = pos[i].y + 'px'; });
+  cancel(umzugTimer); umzugTimer = later(0.42, () => lebende.forEach((b) => b.classList.remove('umzug')));
+}
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(neuAnordnenFallsNoetig).observe(playfield);
+window.addEventListener('resize', neuAnordnenFallsNoetig);
+
+/* ===== Eine Frage (startLevel) ===== */
+const bubbleFor = (seqIndex) => playfield.querySelector('.bubble[data-seq="' + seqIndex + '"]:not(.popping)');
+function startQuestion(qi) {
+  const lv = ROUND[qi];
+  S.qi = qi;
+  S.game = { lv, next: 0, mistakes: 0, score: 0, combo: S.carryCombo, start: clock, complete: false };
+  komboAnzeigen(S.carryShown);
+  $('game-level-label').textContent = T.question + (qi + 1) + '/' + ROUND.length;
+  const hint = $('game-hint'); hint.textContent = lv.hint;
+  if (lv.hintIcon) { const icon = document.createElement('span'); icon.className = 'question-icon'; icon.setAttribute('aria-hidden', 'true'); icon.textContent = lv.hintIcon; hint.prepend(icon); }
+  const bg = $('bg'); bg.className = 'hintergrund bg-' + lv.bg;
+  const prog = $('game-progress'); prog.innerHTML = '';
+  lv.seq.forEach(() => { const d = document.createElement('span'); d.className = 'progress-dot'; prog.appendChild(d); });
+  if (qi === 0 && playfield.clientHeight >= 330) coach(T.coach1, 0);
+  else if (qi === 1 && playfield.clientHeight >= 360) coach(T.coachCombo, 3.6);
+  layoutBubbles(lv);
+  playfield.style.opacity = 0; tween(0.25, (t) => { playfield.style.opacity = t; }).then(() => { playfield.style.opacity = ''; });
+  S.locked = false;
+  S.tippFreiAb = 0;
+}
+function coach(html, dur) {
+  const c = $('coach'); c.innerHTML = html; c.hidden = false; c.style.opacity = 1;
+  cancel(S.coachTimer); S.coachTimer = dur ? later(dur, hideCoach) : null;
+}
+function hideCoach() { const c = $('coach'); if (c.hidden) return; cancel(S.coachTimer); c.style.opacity = 0; S.coachTimer = later(0.3, () => { c.hidden = true; }); }
+
+function onBubbleTap(bubbleEl, seqIndex) {
+  const g = S.game;
+  if (!g || g.complete || S.locked || S.done || paused || bubbleEl.classList.contains('popping')) return;
+  if (seqIndex === g.next) {
+    // Richtig!
+    play('pop', g.next, g.combo);
+    bubbleRipple(bubbleEl, g.combo);
+    vibrate(18);
+    // Punkte: Grundwert mal aktuelle Kombo
+    const punkte = PUNKTE_PRO_BUBBLE * g.combo;
+    g.score += punkte; S.total += punkte; S.bubblePoints += punkte;
+    punkteFliegen(bubbleEl, punkte, g.combo);
+    punkteAnzeigen(S.total, true);
+    spawnParticles(bubbleEl, g.combo);
+    // alle fuenf Treffer in Folge ein kleiner Extra-Ausbruch
+    if (g.combo >= 5 && g.combo % 5 === 0) extraAusbruch(bubbleEl);
+    if (g.combo > S.maxCombo) S.maxCombo = g.combo;
+    komboAnzeigen(g.combo);
+    S.carryShown = g.combo;
+    g.combo = naechsteKombo(g.combo); S.carryCombo = g.combo;
+    bubbleEl.classList.remove('wrong', 'tipp');
+    bubbleEl.classList.add('popping');
+    bubbleEl.disabled = true; bubbleEl.setAttribute('aria-hidden', 'true');
+    const dots = $('game-progress').children;
+    if (dots[g.next]) dots[g.next].classList.add('done');
+    g.next++; S.pops++;
+    if (S.qi === 0 && g.next === 1) hideCoach();
+    if (g.next >= g.lv.seq.length) {
+      g.complete = true; bubbleFinale();
+      later(reducedMotion() ? 0 : 0.22, finishQuestion);
+    }
+  } else {
+    // Falsch
+    play('wrong');
+    vibrate([40, 40, 40]);
+    g.mistakes++; S.mistakes++;
+    g.combo = 1;          // Kombo reisst ab
+    S.carryCombo = 1; S.carryShown = 0;
+    komboAnzeigen(1);
+    bubbleEl.classList.remove('wrong'); void bubbleEl.offsetWidth; bubbleEl.classList.add('wrong');
+  }
+}
+
+/* ===== Nach jeder Frage: Ergebnisfenster des Spiels in kurz (finishLevel), dann die nächste ===== */
+const STERN_PFAD = 'M12 2.2l3.09 6.26 6.91.94-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-.94z';
+function sterneZeichnen(wrap, stars) {
+  wrap.innerHTML = '';
+  for (let i = 1; i <= 3; i++) wrap.insertAdjacentHTML('beforeend', '<svg class="stern' + (i === 2 ? ' gross' : '') + (i <= stars ? ' verdient' : ' leer') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + STERN_PFAD + '"/></svg>');
+}
+const zeile = (a, b) => '<div class="zeile"><span>' + a + '</span><i></i><b>' + b + '</b></div>';
+const fehlerText = (sek, n) => fmt(n === 0 ? T.subFlawless : n === 1 ? T.subOne : T.subMany, { zeit: dezimal(sek), n });
+function finishQuestion() {
+  const g = S.game;
+  const elapsed = clock - g.start; S.elapsed += elapsed;
+  const stars = sterneFuer(g.mistakes);
+  // Boni: fehlerfrei wird belohnt
+  const perfekt = g.mistakes === 0 ? PERFEKT_BONUS : 0;
+  const gesamt = g.score + perfekt;
+  S.total += perfekt; S.flawlessBonus += perfekt; if (perfekt) S.perfect++;
+  play('win');
+  vibrate([30, 50, 30, 50, 80]);
+  hideFinger(); clearAuto();
+  const last = S.qi >= ROUND.length - 1;
+  if (last) { finishRound(); return; }
+  $('win-level').textContent = T.question + (S.qi + 1) + '/' + ROUND.length;
+  $('win-sub').textContent = fehlerText(elapsed, g.mistakes);
+  sterneZeichnen($('win-stars'), stars);
+  $('win-title').textContent = stars === 3 ? T.perfect : stars === 2 ? T.great : T.done;
+  $('win-score').textContent = zahl(gesamt);
+  $('win-bonus').innerHTML = zeile(T.bubbles, zahl(g.score)) + (perfekt ? zeile(T.flawless, '+' + zahl(perfekt)) : '');
+  $('overlay-win').classList.remove('hidden');
+  S.cardOpen = true; S.locked = true;
+  punkteAnzeigen(S.total, true);
+  const dauer = 1.35, lauf = $('lauf');
+  tween(dauer, (t) => { lauf.style.transform = 'scaleX(' + (1 - t) + ')'; });
+  S.advanceTimer = later(dauer, advance);
+}
+function advance() {
+  if (!S.cardOpen) return;
+  S.cardOpen = false; cancel(S.advanceTimer);
+  $('overlay-win').classList.add('hidden');
+  startQuestion(S.qi + 1);
+}
+let clearedSent = false;
+function finishRound() {
+  S.done = true; S.locked = true; hideCoach();
+  punkteAnzeigen(S.total, true);
+  if (!clearedSent) { clearedSent = true; post({ type: 'wm:cleared', game: 'pop-order', level: 1, score: S.total, combo: S.maxCombo, mistakes: S.mistakes, moves: S.pops + S.mistakes }); }
+  if (!reducedMotion()) { spawnFirework(4); spawnConfetti(); }
+  later(0.55, showEnd);
+}
+
+/* ===== Endkarte ===== */
+function showEnd() {
+  const stars = sterneFuer(S.mistakes);
+  $('endBand').textContent = T.title;
+  $('endSub').textContent = fehlerText(S.elapsed, S.mistakes);
+  sterneZeichnen($('endStars'), stars);
+  $('endTitle').textContent = T.journeyDone;
+  const liste = T.phrases[stars] || T.phrases[1];
+  $('endPhrase').textContent = liste[Math.floor(Math.random() * liste.length)];
+  $('endScore').textContent = zahl(S.total);
+  $('endBonus').innerHTML = zeile(T.bubbles, zahl(S.bubblePoints)) + (S.flawlessBonus ? zeile(T.flawless, '+' + zahl(S.flawlessBonus)) : '') + (S.maxCombo >= 3 ? zeile(T.bestCombo, '×' + S.maxCombo) : '');
+  $('endText').textContent = T.storeLine + ' ' + T.endText;
+  $('end').classList.remove('hidden');
+}
+function restart() {
+  $('end').classList.add('hidden'); $('overlay-win').classList.add('hidden');
+  document.querySelectorAll('.rakete,.funke,.confetti').forEach((e) => e.remove());
+  timers.clear();
+  resetState(); S.hintAt = 5.0;
+  punkteAnzeigen(0, false); komboAnzeigen(0);
+  startQuestion(0);
+}
+
+/* ===== Tipp-Knopf (tippGeben) ===== */
+function tippGeben() {
+  const g = S.game;
+  if (!g || g.complete || S.locked || S.done || clock < S.tippFreiAb) return;
+  const ziel = bubbleFor(g.next);
+  if (!ziel) return;
+  play('click');
+  ziel.classList.add('tipp');
+  later(TIPP_DAUER / 1000, () => ziel.classList.remove('tipp'));
+  S.tippFreiAb = clock + TIPP_PAUSE;
+}
+function tippAnzeigen() {
+  const rest = Math.ceil(S.tippFreiAb - clock);
+  if (rest === S.tippShown) return; S.tippShown = rest;
+  const knopf = $('btn-tipp'), r = $('tipp-rest');
+  if (rest > 0) { knopf.classList.add('wartet'); knopf.disabled = true; r.classList.remove('hidden'); r.textContent = rest; }
+  else { knopf.classList.remove('wartet'); knopf.disabled = false; r.classList.add('hidden'); }
+}
+
+/* ===== Wer nur zuschaut: nach 5 s zeigt die Hand (wie im Tutorial) die richtige Blase und tippt sie ===== */
+const finger = $('finger');
+function showFinger(b) { finger.classList.remove('hidden'); finger._t = b; placeFinger(true); }
+function hideFinger() { finger.classList.add('hidden'); finger._t = null; }
+function placeFinger(jump) {
+  const b = finger._t; if (!b) return;
+  if (!b.isConnected || b.classList.contains('popping')) { hideFinger(); return; }
+  const r = b.getBoundingClientRect();
+  if (jump && finger.style.left === '') finger.style.transition = 'none';
+  finger.style.left = (r.left + r.width * 0.62) + 'px'; finger.style.top = (r.top + r.height * 0.58) + 'px';
+  if (finger.style.transition === 'none') { void finger.offsetWidth; finger.style.transition = ''; }
+}
+function clearAuto() { if (S.autoTarget) S.autoTarget.classList.remove('tipp'); S.autoTarget = null; }
+function userActive() {
+  userTouched = true; S.idle = 0; S.hintAt = 5.0; hideFinger(); clearAuto(); unlockAudio(); syncAudio();
+}
+document.addEventListener('pointerdown', userActive, true);
+document.addEventListener('keydown', userActive, true);
+/* Auf Touch-Geräten gilt erst das Loslassen als Nutzeraktion: dort den AudioContext (erneut) freigeben */
+const freigeben = () => { unlockAudio(); syncAudio(); };
+document.addEventListener('pointerup', freigeben, true);
+document.addEventListener('touchend', freigeben, true);
+document.addEventListener('click', freigeben, true);
+function autoplay(dt) {
+  const g = S.game;
+  if (!g || g.complete || S.locked || S.done) return;
+  S.idle += dt;
+  if (!S.autoTarget && S.idle >= S.hintAt) {
+    const t = bubbleFor(g.next);
+    if (t) { S.autoTarget = t; t.classList.add('tipp'); showFinger(t); S.autoAt = S.idle + (S.autoCount === 0 ? 2.0 : 0.72); }
+    else S.idle = 0;
+  }
+  if (S.autoTarget && S.idle >= S.autoAt) {
+    const t = S.autoTarget; S.autoTarget = null;
+    t.classList.remove('tipp');
+    if (t.isConnected && !t.classList.contains('popping')) onBubbleTap(t, Number(t.dataset.seq));
+    S.autoCount++; S.idle = 0; S.hintAt = 0.22;
+    if (!bubbleFor(g.next)) hideFinger();
+  }
+}
+
+/* ===== Hauptschleife ===== */
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+  if (!paused) { clock += dt; runClock(); autoplay(dt); }
+  GameAudio.musicTick();
+  placeFinger(false); tippAnzeigen();
+  requestAnimationFrame(frame);
+}
+
+/* ===== Start ===== */
+function initDom() {
+  const css = document.createElement('style');
+  css.textContent = DATA.round.map((q) => `.bg-${q.bg}{background-image:linear-gradient(180deg,rgba(3,13,30,.12),rgba(3,13,30,.05)),url(${DATA.img[q.bg]})}`).join('');
+  document.head.appendChild(css);
+  $('scoreLabel').textContent = T.points; $('comboLabel').textContent = T.combo;
+  $('winScoreLabel').textContent = T.points; $('endScoreLabel').textContent = T.points;
+  $('btn-tipp').setAttribute('aria-label', T.hint);
+  $('btn-next-label').textContent = T.next;
+  $('ctaTxt').textContent = T.cta; $('endCtaTxt').textContent = T.cta; $('adLabel').textContent = T.adLabel;
+  $('endIcon').src = DATA.img.icon; $('endName').textContent = T.title; $('againTxt').textContent = T.again;
+  $('sound').onclick = () => { soundOn = !soundOn; drawSound(); unlockAudio(); syncAudio(); play('click'); };
+  $('btn-tipp').onclick = tippGeben;
+  $('btn-next').onclick = (e) => { e.stopPropagation(); play('click'); advance(); };
+  $('overlay-win').addEventListener('click', () => advance());
+  $('cta').onclick = () => { play('click'); openStore(); };
+  $('endCta').onclick = () => { play('click'); openStore(); };
+  $('again').onclick = () => { play('click'); restart(); };
+  drawSound();
+}
+let readySent = false;
+const ready = () => { if (!readySent) { readySent = true; post({ type: 'wm:ready', game: 'pop-order' }); } };
+setTimeout(ready, 300);
+initDom();
+resetState();
+punkteAnzeigen(0, false);
+if (params.get('end') === '1') {
+  /* Endkarte zum Prüfen: eine fehlerfreie Runde wie im Spiel gerechnet */
+  let combo = 1;
+  for (const q of ROUND) { for (let i = 0; i < q.seq.length; i++) { S.bubblePoints += PUNKTE_PRO_BUBBLE * combo; S.maxCombo = Math.max(S.maxCombo, combo); combo = naechsteKombo(combo); } S.flawlessBonus += PERFEKT_BONUS; S.perfect++; }
+  S.total = S.bubblePoints + S.flawlessBonus; S.elapsed = 28.4; S.done = true; S.pops = ROUND.reduce((a, q) => a + q.seq.length, 0);
+  S.qi = ROUND.length - 1; startQuestion(ROUND.length - 1); S.done = true; S.locked = true; hideCoach();
+  punkteAnzeigen(S.total, false); komboAnzeigen(S.maxCombo); showEnd();
+} else startQuestion(0);
+requestAnimationFrame((t) => { last = t; frame(t); requestAnimationFrame(ready); });
+window.__poQA = {
+  state: () => ({ done: S.done, index: S.qi, next: S.game ? S.game.next : 0, score: S.total, combo: S.game ? S.game.combo : 1, shown: S.carryShown, maxCombo: S.maxCombo, mistakes: S.mistakes, pops: S.pops, questions: ROUND.length, cardOpen: S.cardOpen, locked: S.locked, paused, clock, lang: LANG, endVisible: !$('end').classList.contains('hidden') }),
+  bubble: (seqIndex) => { const b = bubbleFor(seqIndex); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; },
+  wrongIndex: () => { const g = S.game; if (!g) return null; for (let i = g.lv.seq.length - 1; i > g.next; i--) if (bubbleFor(i)) return i; return null; },
+};
+})();</script>
+</body></html>

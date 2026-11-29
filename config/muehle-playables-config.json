@@ -33,7 +33,9 @@
       "nullweave-schlinge-playable",
       "nullweave-boss-playable",
       "bellmoor-playable",
-      "dame-partie-playable"
+      "dame-partie-playable",
+      "drop-match-playable",
+      "pop-order-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -1028,7 +1030,73 @@
         "playable",
         "board"
       ]
+    },
+    {
+      "id": "drop-match-playable",
+      "kind": "game",
+      "title": {
+        "de": "Drop & Match",
+        "en": "Drop & Match"
+      },
+      "tagline": {
+        "de": "Drei gleiche Farben, nur drei Röhren – sortiere dich durch die Schatzsuche, direkt hier.",
+        "en": "Three of a kind, only three tubes – sort your way through the Treasure Hunt, right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/drop-match.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/drop-match.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/drop-match.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.dropandmatch"
+      },
+      "accent": "#087F89",
+      "status": "live",
+      "tags": [
+        "playable",
+        "ball-sort",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "pop-order-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pop Order",
+        "en": "Pop Order"
+      },
+      "tagline": {
+        "de": "Blasen in der richtigen Reihenfolge platzen lassen – Kombo bis ×12, direkt hier.",
+        "en": "Pop the bubbles in the right order – combos up to ×12, right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pop-order.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pop-order.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pop-order.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.poporder"
+      },
+      "accent": "#FFCF69",
+      "status": "live",
+      "tags": [
+        "playable",
+        "quiz",
+        "puzzle"
+      ]
     }
   ],
-  "_hinweis": " Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle)."
+  "_hinweis": " Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 32 Anzeigen."
 }
