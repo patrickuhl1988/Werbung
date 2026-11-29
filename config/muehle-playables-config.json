@@ -29,7 +29,8 @@
       "silk-flow-light-seed-playable",
       "nullweave-schlinge-playable",
       "nullweave-boss-playable",
-      "bellmoor-playable"
+      "bellmoor-playable",
+      "dame-partie-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -896,6 +897,39 @@
         "playable",
         "hidden-object"
       ]
+    },
+    {
+      "id": "dame-partie-playable",
+      "kind": "game",
+      "title": {
+        "de": "Dame Meister",
+        "en": "Checkers Master"
+      },
+      "tagline": {
+        "de": "Du bist Weiß und am Zug: Spiel eine ganze Partie Dame gegen den Computer – direkt hier.",
+        "en": "You're White and it's your move: play a full game of checkers against the computer – right here."
+      },
+      "icon": "icons/dame-meister.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/dame-partie.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/dame-partie.html"
+        }
+      },
+      "target": {
+        "android": "de.damemeister.app"
+      },
+      "accent": "#C9A84C",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
     }
-  ]
+  ],
+  "_hinweis": " Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app)."
 }
