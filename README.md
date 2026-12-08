@@ -54,6 +54,7 @@ Eingetragen als `ludo-pop-klassisch-playable`, `ludo-pop-turbo-playable`, `ludo-
 24 Configs mit spielbaren Demos (inkl. `reversi-playables-config.json`; Kettro und Zip auch `rewarded`), nicht in
 `pop-order-playables-config.json` (eigene App) und nicht in `claw-machine-heroes-werbe-config.json`. Bis Ludo Pop im
 Store ist, führt der Store-Knopf noch zur alten Pop-Order-Fassung.
+Note der drei Anzeigen: unbekannt – noch nicht bewertet (Feld `_note` am Creative, vom Werbemodul ignoriert).
 
 ## config/ – Werbeeinstellungen pro Spiel
 
