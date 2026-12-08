@@ -39,7 +39,10 @@
       "silk-flow-mirror-light-playable",
       "silk-flow-patchwork-playable",
       "turnstone-partie-playable",
+      "turnstone-partie-playable",
       "turnstone-kaskade-playable",
+      "turnstone-kaskade-playable",
+      "turnstone-reise-playable",
       "turnstone-reise-playable"
     ],
     "defaultUnlockSeconds": 5,
@@ -1295,5 +1298,5 @@
       ]
     }
   ],
-  "_hinweis": " Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 32 Anzeigen. Seit 29.11.2026 zusaetzlich 3 SILK-FLOW-Demos (Spiegellicht, Patchwork, Segel setzen; com.silkflow.game); jetzt 35 Demos. Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game)."
+  "_hinweis": " Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 32 Anzeigen. Seit 29.11.2026 zusaetzlich 3 SILK-FLOW-Demos (Spiegellicht, Patchwork, Segel setzen; com.silkflow.game); jetzt 35 Demos. Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game). Seit 08.12.2026 (Freigabe): die drei Turnstone-Demos doppelt in selectedIds (= doppelt so haeufig bei random)."
 }

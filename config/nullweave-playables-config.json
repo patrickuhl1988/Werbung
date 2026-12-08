@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-08",
-  "_hinweis": "NULLWEAVE (de.patrickuhl.nullweave) ab Plugin Werbung / Werbemodul 1.2.0 (versionCode 18+): nur freiwillige Belohnungsanzeigen (Kokon neu würfeln, Belohnung nach 5 s), keine automatischen Einblendungen – das Spiel meldet keine Spielmomente und erlaubt sie nie. Auswahl hier frei änderbar: die spielbaren Demos der anderen Spiele, zufällig je eine. Eigene NULLWEAVE-Anzeigen gehören nicht hinein. Nur HTML-Anzeigen (Playables über GitHub Pages). Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game).",
+  "_hinweis": "NULLWEAVE (de.patrickuhl.nullweave) ab Plugin Werbung / Werbemodul 1.2.0 (versionCode 18+): nur freiwillige Belohnungsanzeigen (Kokon neu würfeln, Belohnung nach 5 s), keine automatischen Einblendungen – das Spiel meldet keine Spielmomente und erlaubt sie nie. Auswahl hier frei änderbar: die spielbaren Demos der anderen Spiele, zufällig je eine. Eigene NULLWEAVE-Anzeigen gehören nicht hinein. Nur HTML-Anzeigen (Playables über GitHub Pages). Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game). Seit 08.12.2026 (Freigabe): die drei Turnstone-Demos doppelt in selectedIds (= doppelt so haeufig bei random).",
   "config": {
     "enabled": true,
     "defaultUnlockSeconds": 5,
@@ -62,7 +62,10 @@
       "silk-flow-patchwork-playable",
       "bellmoor-playable",
       "turnstone-partie-playable",
+      "turnstone-partie-playable",
       "turnstone-kaskade-playable",
+      "turnstone-kaskade-playable",
+      "turnstone-reise-playable",
       "turnstone-reise-playable"
     ]
   },

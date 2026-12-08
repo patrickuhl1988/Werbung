@@ -19,8 +19,8 @@ Messing-Einlage, Koordinaten A–H / 1–8, schräge Kamera. Brett und Steine we
 (echte Kippbewegung der Steine um die Achse quer zur Fangrichtung, Takt aus `godot/data/feel.json`).
 Kaskadenzahl „×n“ ab 3 Steinen, Ecken mit großem Ring. JOCULUS ist unten in den Rahmen eingebrannt.
 Tipp zeigt den besten Zug (Suche Tiefe 4, die letzten 12 Felder exakt). Zögert der Spieler, erscheint die Hand nach
-2,4 s (erster Zug) bzw. 9–10 s. Endkarte mit Store-Knopf und Neustart. Sprachen: de, en, es, fr, it, nl, pt
-(`?lang=`, sonst Gerätesprache, Englisch als Fallback).
+2,4 s (erster Zug) bzw. 9–10 s. Endkarte mit Store-Knopf und Neustart. Sprachen: de, en, es, fr, it, nl, pt, ja, ko, zh (vereinfacht), th
+(`?lang=`, sonst Gerätesprache, Englisch als Fallback) – alle Sprachen, die eine der anderen HTML5-Anzeigen hat.
 
 Die Regeln sind die des Spiels (`core/rules.gd`), die Engine ist eine eigene kleine JS-Fassung (`src/turnstone/engine.js`),
 weil die App-Engine eine native GDExtension ist.
@@ -47,7 +47,8 @@ Simulation beim Einstellen: ein Gelegenheitsspieler (nimmt Ecken, meidet X-Felde
 gewinnt die Partie in etwa 70 % und schafft Stufe 51 in gut der Hälfte.
 
 Im Browser geprüft (08.12.2026): alle drei Anzeigen bis zur Endkarte, Fehlversuch im Rätsel, Passen, `wm:ready`/`wm:cleared`
-im iframe, eingebettete Fassung ohne eigene Store-Leiste, 390×844, 320×480 und 844×390 ohne Überlauf, keine JS-Fehler.
+im iframe, eingebettete Fassung ohne eigene Store-Leiste, keine JS-Fehler. Alle 11 Sprachen × 3 Anzeigen bei 320×480,
+390×844 und 844×390 ohne Überlauf oder abgeschnittene Zeilen.
 Nicht geprüft: native Android-WebView auf einem Gerät, Höreindruck.
 
 Ausgehend: `wm:ready` (`game: "turnstone-reversi"`), `wm:cleared` (Partie: Sieg, Rätsel: alle drei gelöst, Reise: Ziel
@@ -56,7 +57,8 @@ Ohne Wirt fällt der Store-Knopf auf `mraid.open` / `FbPlayableAd` / `dapi` / Li
 
 ## Einbinden
 
-Seit 08.12.2026 in allen 24 Configs mit spielbaren Demos (bei Kettro auch in `rewarded`), Icon
+Seit 08.12.2026 in allen 24 Configs mit spielbaren Demos, jede ID **doppelt** in `selectedIds` (Gewicht 2 = doppelt so
+häufig wie eine einfache Anzeige; bei Kettro zusätzlich einfach in `rewarded`), Icon
 `images/icons/turnstone.png`. Nicht in `reversi-playables-config.json` (die App selbst) und nicht in
 `claw-machine-heroes-werbe-config.json` (feste Auswahl alter Builds). Arrow Puzzle und Claw Machine Heroes sperren ihre
 Auswahl im Code (`lockedConfig`): dort erst mit dem nächsten App-Build.
