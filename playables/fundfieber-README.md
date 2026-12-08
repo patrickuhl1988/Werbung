@@ -17,7 +17,7 @@ Wer nur zuschaut, sieht trotzdem alles: Nach 4,5 s ohne Eingabe läuft Nico selb
 - **Fund-Moment** wie `pop_find`: Lichtblitz, Sandring, Glanzstern, Funkeln, das Fundstück steigt auf; beim wertvollen Fund Goldfunken und Jubel.
 - **HUD** in Farben, Maßen und Symbolen des Spiels (`hud_design.gd`, `assets/ui/hud_v2/*.svg`): Level und XP, Perla-Zähler, Zielzeile, „Signal · flach“, „Anfängertempo ×2 · noch n Funde“, Scanner- und Graben-Knopf, Joystick, Fortschritt „Graben … %“, Fundkarten („Strand gereinigt · +3 XP“, „NEU IM FUNDALBUM“) und die untere Leiste.
 - **Fundnamen, Werte und Bilder** aus `data/finds.json`, `i18n/translations.csv` und `assets/gpt/icons`.
-- **Klänge**: zwölf Aufnahmen des Spiels (Scanner, Spaten, Schaufelwurf, Sieb, Funde, Strand) mit den Pegeln aus dem Code und 20 s des ersten Strandradio-Senders als MP3.
+- **Klänge**: zwölf Aufnahmen des Spiels (Scanner, Spaten, Schaufelwurf, Sieb, Funde, Strand) mit den Pegeln aus dem Code und 20 s des ersten Strandradio-Senders als MP3. Nur das Meeresrauschen ist leiser und weicher als im Spiel (−18 statt −10 dB, Tiefpass 1 kHz, `ambience()` in `template.html`).
 
 ## Was vereinfacht ist
 

@@ -172,21 +172,27 @@ wmBrand('body',function(){return wmEl('<div class="wm-sand" aria-hidden="true">J
     if (ctx.state === "suspended") ctx.resume().catch(function () {});
     ambience();
   }
-  function play(k, db, rate) {
+  function play(k, db, rate, lowpass) {
     if (!ctx || !soundOn || paused || !bufs[k]) return null;
-    var s = ctx.createBufferSource(), g = ctx.createGain();
+    var s = ctx.createBufferSource(), g = ctx.createGain(), out = master;
     s.buffer = bufs[k]; s.playbackRate.value = rate || 1; g.gain.value = Math.pow(10, (db || 0) / 20);
-    s.connect(g); g.connect(master); s.start();
+    if (lowpass && ctx.createBiquadFilter) {
+      // 12 dB/Oktave, Butterworth (Q in dB: −3,01 ≙ 0,707) – ohne Resonanzspitze
+      out = ctx.createBiquadFilter(); out.type = "lowpass"; out.frequency.value = lowpass; out.Q.value = -3.01; out.connect(master);
+    }
+    s.connect(g); g.connect(out); s.start();
     return { s: s, g: g };
   }
-  function loop(k, db) {
+  function loop(k, db, lowpass) {
     if (loops[k]) return;
-    var h = play(k, db);
+    var h = play(k, db, 1, lowpass);
     if (h) { h.s.loop = true; loops[k] = h; }
   }
   function unloop(k) { var h = loops[k]; if (h) { try { h.s.stop(); } catch (e) {} delete loops[k]; } }
   function stopAll() { Object.keys(loops).forEach(unloop); }
-  function ambience() { if (ctx && soundOn && !paused) { loop("amb", -10); loop("music", -15); } }
+  // Meeresrauschen leiser und weicher als im Spiel (dort −10 dB): −18 dB und Tiefpass 1 kHz, damit es nur als
+  // ruhiger Hintergrund unter Musik und Klängen liegt (≈ −41,5 statt −27,9 LUFS; Musik ≈ −35 LUFS).
+  function ambience() { if (ctx && soundOn && !paused) { loop("amb", -18, 1000); loop("music", -15); } }
 
   /* ---------- Bilder ---------- */
   var pending = 0, started = false;

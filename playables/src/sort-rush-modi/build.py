@@ -7,7 +7,10 @@
 
 Aufruf im Werbung-Repo:
   python playables/src/sort-rush-modi/build.py --game "D:/Entwicklung/Desktop-Claude/Sort Rush"
-Das App-Symbol kommt aus <game>/assets/images/icon.png und landet zusätzlich als images/icons/sort-rush.png.
+Das App-Symbol kommt aus <game>/assets/images/icon.png (oder --icon <datei>) und landet zusätzlich als
+images/icons/sort-rush.png. Aktuelles Store-Symbol (seit 11.11.2026, die Figuren mit Augen):
+  --icon "D:/gamestudio-wiki/assets/img/games/store-20261111/sort-rush/icon.webp"
+Die Soundeffekte der Farbtürme kommen aus farbtuerme-sfx.js (WebAudio, auf die Musik gestimmt).
 """
 import argparse
 import base64
@@ -23,8 +26,10 @@ PLAY = ROOT / 'playables'
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--game', required=True)
+ap.add_argument('--icon', help='App-Symbol (Standard: <game>/assets/images/icon.png)')
 args = ap.parse_args()
 GAME = pathlib.Path(args.game)
+HERE = pathlib.Path(__file__).resolve().parent
 
 
 def must_sub(pattern, repl, text, count=1, regex=False):
@@ -42,7 +47,7 @@ def must_sub(pattern, repl, text, count=1, regex=False):
 
 
 # ── App-Symbol ────────────────────────────────────────────────────────────────
-icon = Image.open(GAME / 'assets/images/icon.png').convert('RGBA')
+icon = Image.open(args.icon or (GAME / 'assets/images/icon.png')).convert('RGBA')
 icon_png = icon.resize((256, 256), Image.LANCZOS)
 (ROOT / 'images/icons').mkdir(parents=True, exist_ok=True)
 icon_png.save(ROOT / 'images/icons/sort-rush.png', optimize=True)
@@ -121,6 +126,18 @@ h = must_sub("window.addEventListener('resize',()=>{sizeFx();placeScene();});",
 # Tipp: Breitensuche reicht für 8–10 hohe Türme nicht immer – vorher die besten Züge zuerst (gierig mit Ketten).
 h = must_sub("function solve(b){const q=[[b,[]]],seen=new Set([JSON.stringify(b)]);for(let n=0;n<q.length&&n<25000;n++){",
              "function solve(b){const q=[[b,[]]],seen=new Set([JSON.stringify(b)]);for(let n=0;n<q.length&&n<60000;n++){", h)
+# Soundeffekte: statt der MP3-Schnipsel weiche, auf die Musik (D-Dur) gestimmte WebAudio-Klänge.
+h = must_sub(re.search(r"const sfx = \(\(\) => \{.*?\n  return \{play, stop\};\n\}\)\(\);", h, re.S).group(0),
+             (HERE / 'farbtuerme-sfx.js').read_text(encoding='utf-8').strip(), h)
+# Kugeln ohne weißen Glanzpunkt oben links: kein weißes Glanz-Oval, und die Verlaufsmitte ist nur
+# eine hellere Tönung der Kugelfarbe statt Weiß. Schattierung, Rand und Reflex unten bleiben.
+h = must_sub("const shade=n=>'#'+color.slice(1).match(/.{2}/g).map(v=>Math.round(parseInt(v,16)*n).toString(16).padStart(2,'0')).join('');",
+             "const shade=n=>'#'+color.slice(1).match(/.{2}/g).map(v=>Math.round(parseInt(v,16)*n).toString(16).padStart(2,'0')).join('');\n"
+             "  const tint=n=>'#'+color.slice(1).match(/.{2}/g).map(v=>{v=parseInt(v,16);return Math.round(v+(255-v)*n).toString(16).padStart(2,'0');}).join('');", h)
+h = must_sub('<stop stop-color="#fff"/><stop offset=".15" stop-color="${color}"/>',
+             '<stop stop-color="${tint(.28)}"/><stop offset=".3" stop-color="${color}"/>', h)
+h = must_sub('<radialGradient id="b"><stop stop-color="#fff"/><stop offset=".48" stop-color="#fff" stop-opacity=".93"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>', '', h)
+h = must_sub('<ellipse cx="31" cy="24" rx="11" ry="13" transform="rotate(30 31 24)" fill="url(#b)"/>', '', h)
 h = must_sub("host({type:'wm:ready',game:'sort-rush'})", "host({type:'wm:ready',game:'sort-rush-farbtuerme'})", h)
 h = must_sub("host({type:'wm:cleared',level:level+1,moves:history.length})",
              "host({type:'wm:cleared',game:'sort-rush-farbtuerme',level:level+1,moves:history.length})", h)

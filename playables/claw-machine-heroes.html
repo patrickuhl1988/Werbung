@@ -151,6 +151,22 @@ s.onended = function () { var i = playing.indexOf(s); if (i >= 0) playing.splice
 playing.push(s); s.start();
 } catch (e) {  }
 }
+// Motor-Hinweis beim Absenken: statt des alten Brumm-Samples (hell, dicht, alle 0,9 s neu gestartet) ein kurzes,
+// tiefpassgefiltertes, langsameres Surren mit weichem Ein- und Ausblenden, gut 12 dB leiser als vorher.
+function whirr() {
+if (!soundOn || hostPaused || document.hidden || !ac || !buffers.motor) return;
+try {
+var t = ac.currentTime, s = ac.createBufferSource(), hp = ac.createBiquadFilter(), lp = ac.createBiquadFilter(), g = ac.createGain();
+s.buffer = buffers.motor; s.playbackRate.value = 0.8;
+hp.type = 'highpass'; hp.frequency.value = 180;
+lp.type = 'lowpass'; lp.frequency.value = 1200; lp.Q.value = 0.5;
+g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.06);
+g.gain.setValueAtTime(0.18, t + 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+s.connect(hp); hp.connect(lp); lp.connect(g); g.connect(ac.destination);
+s.onended = function () { var i = playing.indexOf(s); if (i >= 0) playing.splice(i, 1); };
+playing.push(s); s.start(t); s.stop(t + 0.45);
+} catch (e) {  }
+}
 function stopAll() {
 playing.forEach(function (s) { try { s.stop(); } catch (e) {  } });
 playing = [];
@@ -233,7 +249,7 @@ var caps, claw, hero, enemy, spawnT, wave, bossQueued, tokens, grabs, gold, part
 var popupOpen, popupT, cleared, endT, endShown, idleT, dragging, dim, shakeT, introT, handT;
 function reset() {
 caps = SLOTS.map(function (s, i) { return { u: s[0], v: s[1], sv: s[1], r: START[i], slot: i, vy: 0, falling: false, wob: Math.random() * 6.3 }; });
-claw = { u: 0.5, goal: 0.5, v: REST_V, open: 1, phase: 'ready', t: 0, target: null, carry: null, fromU: 0.5, fromV: REST_V, downV: 0.5, motorT: 0 };
+claw = { u: 0.5, goal: 0.5, v: REST_V, open: 1, phase: 'ready', t: 0, target: null, carry: null, fromU: 0.5, fromV: REST_V, downV: 0.5 };
 hero = { hp: 100, max: 100, atk: 10, def: 0, cd: 0.6, lunge: 0, hitT: -1, shake: 0, cheer: 0, aura: -1, items: [], glow: 0 };
 enemy = null; spawnT = 0.4; wave = 1; bossQueued = false;
 tokens = 3; grabs = 0; gold = 0; parts = []; texts = []; banner = null; rv = null; dropC = null; pendingSlot = -1;
@@ -300,8 +316,8 @@ switch (k.phase) {
 case 'ready': case 'move': {
 var d = k.goal - k.u, moving = Math.abs(d) > 0.002;
 k.u += clamp(d, -dt * 0.85, dt * 0.85);
-if (moving) { k.motorT -= dt; if (k.motorT <= 0) { sfx('motor', 0.3); k.motorT = 0.9; } } else k.motorT = 0;
-if (k.phase === 'move' && !moving) { pickTarget(); k.phase = 'down'; k.t = 0; k.fromV = k.v; sfx('motor', 0.3, 0.9); }
+// Kein Dauerbrummen mehr beim Verschieben (Besitzer 12/2026: "der automatensound ist schlimm"), nur ein leises Surren beim Absenken.
+if (k.phase === 'move' && !moving) { pickTarget(); k.phase = 'down'; k.t = 0; k.fromV = k.v; whirr(); }
 break;
 }
 case 'down': {

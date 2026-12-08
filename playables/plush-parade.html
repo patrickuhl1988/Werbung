@@ -122,6 +122,9 @@ ac.decodeAudioData(u.buffer, function (b) { buffers[k] = b; }, function () {  })
 if (ac.state === 'suspended') ac.resume().catch(function () {});
 } catch (e) { ac = null; }
 }
+// Effekte leiser (Besitzer 12/2026: "soundeffekte sind zu laut"): alle -8 dB, die lautesten/härtesten zusätzlich
+// (deny -5, land -4, start/combo2/combo3 -3, stage/Sterne -2 dB). Musik unverändert.
+var SFX_MASTER = 0.4, SFX_TRIM = { deny: 0.56, land: 0.63, start: 0.71, combo2: 0.71, combo3: 0.71, stage: 0.8, star1: 0.8, star2: 0.8, star3: 0.8 };
 function sfx(name, vol, rate) {
 if (!soundOn || hostPaused || document.hidden || !ac || !buffers[name]) return;
 var now = performance.now();
@@ -131,7 +134,7 @@ try {
 var s = ac.createBufferSource(), g = ac.createGain();
 s.buffer = buffers[name];
 if (rate) s.playbackRate.value = rate;
-g.gain.value = vol == null ? 0.8 : vol;
+g.gain.value = (vol == null ? 0.8 : vol) * SFX_MASTER * (SFX_TRIM[name] || 1);
 s.connect(g); g.connect(ac.destination);
 s.onended = function () { var i = playing.indexOf(s); if (i >= 0) playing.splice(i, 1); };
 playing.push(s); s.start();

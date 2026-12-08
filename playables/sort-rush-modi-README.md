@@ -12,10 +12,14 @@ Brücke wie bei den anderen Anzeigen: `wm:ready` (`game: "sort-rush-plueschparad
 ## Bauen
 
 ```powershell
-python playables/src/sort-rush-modi/build.py --game "D:/Entwicklung/Desktop-Claude/Sort Rush"
+python playables/src/sort-rush-modi/build.py --game "D:/Entwicklung/Desktop-Claude/Sort Rush" --icon "D:/gamestudio-wiki/assets/img/games/store-20261111/sort-rush/icon.webp"
 ```
 
-Das Skript nimmt `sort-rush.html` und `plush-parade.html` als Vorlage und bricht ab, wenn eine zu ersetzende Stelle fehlt. Es legt außerdem `images/icons/sort-rush.png` (256 px, aus dem App-Symbol) an.
+Das Skript nimmt `sort-rush.html` und `plush-parade.html` als Vorlage und bricht ab, wenn eine zu ersetzende Stelle fehlt. Es legt außerdem `images/icons/sort-rush.png` (256 px, aus dem App-Symbol) an. `--icon` überschreibt `<game>/assets/images/icon.png`; aktuell ist das Store-Symbol vom 11.11.2026 (Röhre mit den zwei Kugel-Figuren). Das alte Symbol (eine Röhre mit vier Kugeln vor Strahlen) nicht mehr verwenden.
+
+Nur Farbtürme (Besitzer 12/2026): Soundeffekte aus `src/sort-rush-modi/farbtuerme-sfx.js` statt der MP3-Schnipsel der App. Die Klänge werden per WebAudio erzeugt und sind auf die Musik gestimmt (D-Dur-Pentatonik). Sie setzen weich ein, laufen durch einen Tiefpass und klingen jedes Mal etwas anders. Die Musik bleibt unverändert. Kugeln ohne weißen Glanzpunkt oben links: Die Verlaufsmitte ist nur eine hellere Tönung der Kugelfarbe. `sort-rush.html` und die Plüschparade sind davon nicht betroffen.
+
+Stand 08.12.2026: Das Spielprojekt (`--game`) liegt nicht auf diesem Rechner. Gebaut wurde mit einem Nachbau von `towerLevels.generated.ts`, der nur die Stufen 1, 3 und 6 aus der vorher gebauten Datei enthält. Die Bretter sind damit unverändert.
 
 Geprüft (Edge, ohne Bildschirm): Farbtürme alle drei Türme per Tipp-Knopf gelöst, 390×760, 360×560 eingebettet, 740×360 quer; Plüschparade mit `?qa=auto` bis zur Endkarte, `wm:cta` mit Sort-Rush-Adresse; keine Konsolenfehler. Auf einem Android-Gerät noch nicht geprüft.
 

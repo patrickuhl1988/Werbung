@@ -27,6 +27,19 @@ NULLWEAVE. Die vier alten Bilder (`kampagne-null-weave_*`, `campaign-2026-09-23/
 `nullweave` sind aus Repo und allen Configs entfernt. Neu: zwei spielbare Anzeigen
 (`playables/nullweave-schlinge.html`, `playables/nullweave-boss.html`), siehe `playables/nullweave-README.md`.
 
+## Review der spielbaren Anzeigen (08.12.2026)
+
+Alle 38 Playables durchgespielt und mit Schulnoten bewertet. In allen Configs, die Playables auswählen
+(`*-playables-config.json` sowie arrow-puzzle, claw-machine-heroes, kettro, lumenfall, wuerfel-dungeon, zip):
+
+- **Reserve** (aus `selectedIds` entfernt, Eintrag unter `creatives` bleibt – zum Reaktivieren einfach die ID
+  wieder in `selectedIds` eintragen): `tower100-schraeglage`, `sonaris`, `pocket-planet-ei`, `drop-match`,
+  `pop-order`, `silk-flow-set-sails` (jeweils `-playable`).
+- **2× so häufig** (ID steht zweimal in `selectedIds`; bei `rotation: "random"` zählt jeder Eintrag als eigenes
+  Los): `arrow-puzzle-xmas-tree`, `muehle-meister`, `muehle-partie`, `dame-partie`, `wuerfel-dungeon`,
+  `nullweave-schlinge`, `nullweave-boss`. Der ältere Godot-Ersatz `house_ads.gd` (Calm Arrow Puzzle) wertet
+  Doppelte nicht doppelt – dort ändert sich nur die Reserve.
+
 ## config/ – Werbeeinstellungen pro Spiel
 
 ### Kampagne vom 23.09.2026

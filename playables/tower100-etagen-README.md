@@ -20,7 +20,9 @@ beschrifteten Kacheln (gemalte Item-Bilder aus `assets/items/*.png`), Logbuch un
 (Hinweise in drei Stufen, in der Anzeige kostenlos), „GESCHAFFT!“-Feier mit Strahlen und Funken, danach die
 Ergebnis-Karte mit Sternen (Gelöst, Ohne Hinweis, Unter Zielzeit), Zeit und Goldschlüssel. Raumbilder und alle
 gemalten Objekte (`assets/props/floor_NN/`) kommen aus dem Spiel, ebenso die weichen Klänge (`assets/sfx/*.ogg`,
-als MP3 eingebettet) und die Texte (de/en).
+als MP3 eingebettet) und die Texte (de/en). Die Hintergrundmusik (seit 08.12.2026, Block `joculus-music` in
+`template.html`) ist keine Datei mehr: Eine ruhige 48-s-Schleife in d-Moll (weiche Flächen, Bass, glockenartige
+Melodie, kleiner Hall, nahtlos) wird beim ersten Antippen im Browser berechnet und liegt bei ≈ −38 LUFS (`VOL`).
 
 ## Bauen und prüfen
 

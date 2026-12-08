@@ -10,7 +10,7 @@
  *  - engine.js (Regeln + Rätsel, auch von test.cjs geprüft)
  *  - die Original-Soundeffekte aus assets/sounds (als MP3 128 kbit/s mono – ein Viertel der WAV-Größe)
  *  - Inter Regular/Bold aus assets/fonts/monochrome, auf Latin-1 + Satzzeichen reduziert (WOFF2)
- *  - das Store-Icon aus src/werbemodul/assets/icons/muehle-meister.png (WebP) für die Endkarte
+ *  - das aktuelle App-Symbol aus assets/images/icon.png (wie app.json `icon`, WebP) für die Endkarte
  *
  * Benötigt ffmpeg (libmp3lame, libwebp) und Python mit fontTools + brotli im PATH.
  */
@@ -68,7 +68,7 @@ function subsetFont(file) {
 }
 
 function encodeIcon() {
-  const src = path.join(ROOT, 'src', 'werbemodul', 'assets', 'icons', 'muehle-meister.png');
+  const src = path.join(ROOT, 'assets', 'images', 'icon.png');
   const dst = path.join(TMP, 'icon.webp');
   run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', src, '-vf', 'scale=168:168:flags=lanczos', '-c:v', 'libwebp', '-quality', '86', dst]);
   return 'data:image/webp;base64,' + b64(dst);

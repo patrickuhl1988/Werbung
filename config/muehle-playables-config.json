@@ -1,12 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-08",
   "config": {
     "enabled": true,
     "selectedIds": [
       "arrow-puzzle-playable",
       "arrow-puzzle-reverse-playable",
       "arrow-puzzle-homeward-playable",
+      "arrow-puzzle-xmas-tree-playable",
       "arrow-puzzle-xmas-tree-playable",
       "sort-rush-playable",
       "koeniginnen-playable",
@@ -15,30 +16,28 @@
       "tower100-playable",
       "tower100-polfilter-playable",
       "tower100-beschlagen-playable",
-      "tower100-schraeglage-playable",
       "claw-machine-heroes-playable",
-      "sonaris-playable",
       "fundfieber-playable",
       "candlerift-playable",
+      "wuerfel-dungeon-playable",
       "wuerfel-dungeon-playable",
       "plush-parade-playable",
       "sort-rush-plueschparade-playable",
       "sort-rush-farbtuerme-playable",
       "pocket-planet-playable",
-      "pocket-planet-ei-playable",
       "pocket-planet-fossil-playable",
       "silk-flow-plush-parade-playable",
       "silk-flow-arrow-paths-playable",
       "silk-flow-light-seed-playable",
       "nullweave-schlinge-playable",
+      "nullweave-schlinge-playable",
+      "nullweave-boss-playable",
       "nullweave-boss-playable",
       "bellmoor-playable",
       "dame-partie-playable",
-      "drop-match-playable",
-      "pop-order-playable",
+      "dame-partie-playable",
       "silk-flow-mirror-light-playable",
-      "silk-flow-patchwork-playable",
-      "silk-flow-set-sails-playable"
+      "silk-flow-patchwork-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -1197,5 +1196,5 @@
       ]
     }
   ],
-  "_hinweis": " Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 32 Anzeigen. Seit 29.11.2026 zusaetzlich 3 SILK-FLOW-Demos (Spiegellicht, Patchwork, Segel setzen; com.silkflow.game); jetzt 35 Demos."
+  "_hinweis": " Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 32 Anzeigen. Seit 29.11.2026 zusaetzlich 3 SILK-FLOW-Demos (Spiegellicht, Patchwork, Segel setzen; com.silkflow.game); jetzt 35 Demos. Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable."
 }
