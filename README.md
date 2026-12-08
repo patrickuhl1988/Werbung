@@ -40,6 +40,11 @@ Alle 38 Playables durchgespielt und mit Schulnoten bewertet. In allen Configs, d
   `nullweave-schlinge`, `nullweave-boss`. Der ältere Godot-Ersatz `house_ads.gd` (Calm Arrow Puzzle) wertet
   Doppelte nicht doppelt – dort ändert sich nur die Reserve.
 
+## Turnstone – Reversi (08.12.2026)
+
+Drei spielbare Anzeigen (`playables/turnstone-partie.html`, `turnstone-kaskade.html`, `turnstone-reise.html`), eingetragen
+in allen 24 Configs mit spielbaren Demos, siehe `playables/turnstone-README.md`.
+
 ## config/ – Werbeeinstellungen pro Spiel
 
 ### Kampagne vom 23.09.2026

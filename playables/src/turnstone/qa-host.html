@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset="utf-8"><title>QA-Wirt Turnstone</title>
+<style>body{margin:0;background:#222;color:#eee;font:13px system-ui;display:flex;gap:12px;padding:12px;flex-wrap:wrap}iframe{border:0;background:#000}</style>
+<iframe id="f" src="../../turnstone-partie.html?lang=en" width="360" height="560"></iframe>
+<pre id="log"></pre>
+<script>
+const q=new URLSearchParams(location.search); if(q.get('ad')) document.getElementById('f').src='../../turnstone-'+q.get('ad')+'.html?lang='+(q.get('lang')||'en');
+window.msgs=[];addEventListener('message',e=>{msgs.push(e.data);log.textContent=msgs.map(m=>JSON.stringify(m)).join('\n')});
+</script>

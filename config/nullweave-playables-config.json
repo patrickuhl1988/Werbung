@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02",
-  "_hinweis": "NULLWEAVE (de.patrickuhl.nullweave) ab Plugin Werbung / Werbemodul 1.2.0 (versionCode 18+): nur freiwillige Belohnungsanzeigen (Kokon neu würfeln, Belohnung nach 5 s), keine automatischen Einblendungen – das Spiel meldet keine Spielmomente und erlaubt sie nie. Auswahl hier frei änderbar: die spielbaren Demos der anderen Spiele, zufällig je eine. Eigene NULLWEAVE-Anzeigen gehören nicht hinein. Nur HTML-Anzeigen (Playables über GitHub Pages). Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable.",
+  "updatedAt": "2026-12-08",
+  "_hinweis": "NULLWEAVE (de.patrickuhl.nullweave) ab Plugin Werbung / Werbemodul 1.2.0 (versionCode 18+): nur freiwillige Belohnungsanzeigen (Kokon neu würfeln, Belohnung nach 5 s), keine automatischen Einblendungen – das Spiel meldet keine Spielmomente und erlaubt sie nie. Auswahl hier frei änderbar: die spielbaren Demos der anderen Spiele, zufällig je eine. Eigene NULLWEAVE-Anzeigen gehören nicht hinein. Nur HTML-Anzeigen (Playables über GitHub Pages). Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game).",
   "config": {
     "enabled": true,
     "defaultUnlockSeconds": 5,
@@ -60,7 +60,10 @@
       "silk-flow-light-seed-playable",
       "silk-flow-mirror-light-playable",
       "silk-flow-patchwork-playable",
-      "bellmoor-playable"
+      "bellmoor-playable",
+      "turnstone-partie-playable",
+      "turnstone-kaskade-playable",
+      "turnstone-reise-playable"
     ]
   },
   "creatives": [
@@ -1217,6 +1220,102 @@
       "tags": [
         "playable",
         "hidden-object"
+      ]
+    },
+    {
+      "id": "turnstone-partie-playable",
+      "kind": "game",
+      "title": {
+        "de": "Turnstone – Reversi",
+        "en": "Turnstone – Reversi"
+      },
+      "tagline": {
+        "de": "Du bist Schwarz und am Zug: Spiel eine ganze Partie Reversi – direkt hier.",
+        "en": "You're Black and it's your move: play a full game of Reversi right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/turnstone.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/turnstone-partie.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/turnstone-partie.html"
+        }
+      },
+      "target": {
+        "android": "com.pitbreakers.game"
+      },
+      "accent": "#E5BB81",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "turnstone-kaskade-playable",
+      "kind": "game",
+      "title": {
+        "de": "Turnstone – Reversi",
+        "en": "Turnstone – Reversi"
+      },
+      "tagline": {
+        "de": "Drei Kaskaden-Rätsel: Finde den Zug, der die meisten Steine umdreht.",
+        "en": "Three cascade puzzles: find the move that flips the most stones."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/turnstone.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/turnstone-kaskade.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/turnstone-kaskade.html"
+        }
+      },
+      "target": {
+        "android": "com.pitbreakers.game"
+      },
+      "accent": "#E5BB81",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "turnstone-reise-playable",
+      "kind": "game",
+      "title": {
+        "de": "Turnstone – Reversi",
+        "en": "Turnstone – Reversi"
+      },
+      "tagline": {
+        "de": "Bretter-Reise Stufe 51: Löcher, Fels und Anker – gewinne mit 4 Steinen Vorsprung.",
+        "en": "Board Journey level 51: holes, rocks and anchors – win by 4 stones."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/turnstone.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/turnstone-reise.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/turnstone-reise.html"
+        }
+      },
+      "target": {
+        "android": "com.pitbreakers.game"
+      },
+      "accent": "#E5BB81",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
       ]
     }
   ]
