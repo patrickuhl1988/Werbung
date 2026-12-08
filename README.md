@@ -45,6 +45,16 @@ Alle 38 Playables durchgespielt und mit Schulnoten bewertet. In allen Configs, d
 Drei spielbare Anzeigen (`playables/turnstone-partie.html`, `turnstone-kaskade.html`, `turnstone-reise.html`), eingetragen
 in allen 24 Configs mit spielbaren Demos, siehe `playables/turnstone-README.md`.
 
+## Ludo Pop (08.12.2026)
+
+Ludo Pop ersetzt Pop Order (`com.patrickuhl.poporder`, ab 3.0.0). Drei spielbare Anzeigen, jeweils eine echte Partie
+gegen den Computer: `playables/ludo-pop-klassisch.html` (Endspurt), `playables/ludo-pop-turbo.html` (2 Figuren,
+2 Würfel), `playables/ludo-pop-jahrmarkt.html` (Rutsche, Karussell & Co.), siehe `playables/ludo-pop-README.md`.
+Eingetragen als `ludo-pop-klassisch-playable`, `ludo-pop-turbo-playable`, `ludo-pop-jahrmarkt-playable` in allen
+24 Configs mit spielbaren Demos (inkl. `reversi-playables-config.json`; Kettro und Zip auch `rewarded`), nicht in
+`pop-order-playables-config.json` (eigene App) und nicht in `claw-machine-heroes-werbe-config.json`. Bis Ludo Pop im
+Store ist, führt der Store-Knopf noch zur alten Pop-Order-Fassung.
+
 ## config/ – Werbeeinstellungen pro Spiel
 
 ### Kampagne vom 23.09.2026

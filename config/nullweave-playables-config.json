@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-08",
-  "_hinweis": "NULLWEAVE (de.patrickuhl.nullweave) ab Plugin Werbung / Werbemodul 1.2.0 (versionCode 18+): nur freiwillige Belohnungsanzeigen (Kokon neu würfeln, Belohnung nach 5 s), keine automatischen Einblendungen – das Spiel meldet keine Spielmomente und erlaubt sie nie. Auswahl hier frei änderbar: die spielbaren Demos der anderen Spiele, zufällig je eine. Eigene NULLWEAVE-Anzeigen gehören nicht hinein. Nur HTML-Anzeigen (Playables über GitHub Pages). Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game). Seit 08.12.2026 (Freigabe): die drei Turnstone-Demos doppelt in selectedIds (= doppelt so haeufig bei random).",
+  "_hinweis": "NULLWEAVE (de.patrickuhl.nullweave) ab Plugin Werbung / Werbemodul 1.2.0 (versionCode 18+): nur freiwillige Belohnungsanzeigen (Kokon neu würfeln, Belohnung nach 5 s), keine automatischen Einblendungen – das Spiel meldet keine Spielmomente und erlaubt sie nie. Auswahl hier frei änderbar: die spielbaren Demos der anderen Spiele, zufällig je eine. Eigene NULLWEAVE-Anzeigen gehören nicht hinein. Nur HTML-Anzeigen (Playables über GitHub Pages). Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game). Seit 08.12.2026 (Freigabe): die drei Turnstone-Demos doppelt in selectedIds (= doppelt so haeufig bei random). Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0).",
   "config": {
     "enabled": true,
     "defaultUnlockSeconds": 5,
@@ -66,7 +66,10 @@
       "turnstone-kaskade-playable",
       "turnstone-kaskade-playable",
       "turnstone-reise-playable",
-      "turnstone-reise-playable"
+      "turnstone-reise-playable",
+      "ludo-pop-klassisch-playable",
+      "ludo-pop-turbo-playable",
+      "ludo-pop-jahrmarkt-playable"
     ]
   },
   "creatives": [
@@ -1315,6 +1318,102 @@
         "android": "com.pitbreakers.game"
       },
       "accent": "#E5BB81",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "ludo-pop-klassisch-playable",
+      "kind": "game",
+      "title": {
+        "de": "Ludo Pop",
+        "en": "Ludo Pop"
+      },
+      "tagline": {
+        "de": "Endspurt im Klassik-Modus: Würfle, schlag Blau und bring alle 4 Figuren ins Ziel – direkt hier.",
+        "en": "Classic final sprint: roll, knock out Blue and bring all 4 pieces home – play it right here."
+      },
+      "icon": "icons/ludo-pop.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-klassisch.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-klassisch.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.poporder"
+      },
+      "accent": "#E8504A",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "ludo-pop-turbo-playable",
+      "kind": "game",
+      "title": {
+        "de": "Ludo Pop",
+        "en": "Ludo Pop"
+      },
+      "tagline": {
+        "de": "Turbo-Hüpfer: 2 Figuren, 2 Würfel – spiel eine ganze schnelle Partie gegen den Computer.",
+        "en": "Turbo Hoppers: 2 pieces, 2 dice – play a whole quick game against the computer."
+      },
+      "icon": "icons/ludo-pop.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-turbo.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-turbo.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.poporder"
+      },
+      "accent": "#E8504A",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "ludo-pop-jahrmarkt-playable",
+      "kind": "game",
+      "title": {
+        "de": "Ludo Pop",
+        "en": "Ludo Pop"
+      },
+      "tagline": {
+        "de": "Jahrmarkt-Brett: Rutsche, Karussell, Ballon und Wirbel – würfle dich hier ins Ziel.",
+        "en": "Fairground board: slide, carousel, balloon and swirl – roll your way home right here."
+      },
+      "icon": "icons/ludo-pop.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-jahrmarkt.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-jahrmarkt.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.poporder"
+      },
+      "accent": "#E8504A",
       "status": "live",
       "tags": [
         "playable",

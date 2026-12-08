@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-08",
-  "_hinweis": "Turnstone – Reversi (com.pitbreakers.game, ab versionCode 17). Freiwillige spielbare Anzeige für einen Hinweis, eine Rücknahme oder eine zweite Chance. Die Belohnung wird nach fünf Sekunden freigegeben. Keine automatischen Einblendungen. Die Auswahl und ihre Gewichtung entsprechen der NULLWEAVE-Playables-Config vom 08.12.2026.",
+  "_hinweis": "Turnstone – Reversi (com.pitbreakers.game, ab versionCode 17). Freiwillige spielbare Anzeige für einen Hinweis, eine Rücknahme oder eine zweite Chance. Die Belohnung wird nach fünf Sekunden freigegeben. Keine automatischen Einblendungen. Die Auswahl und ihre Gewichtung entsprechen der NULLWEAVE-Playables-Config vom 08.12.2026. Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0).",
   "config": {
     "enabled": true,
     "defaultUnlockSeconds": 5,
@@ -60,7 +60,10 @@
       "silk-flow-light-seed-playable",
       "silk-flow-mirror-light-playable",
       "silk-flow-patchwork-playable",
-      "bellmoor-playable"
+      "bellmoor-playable",
+      "ludo-pop-klassisch-playable",
+      "ludo-pop-turbo-playable",
+      "ludo-pop-jahrmarkt-playable"
     ]
   },
   "creatives": [
@@ -1217,6 +1220,102 @@
       "tags": [
         "playable",
         "hidden-object"
+      ]
+    },
+    {
+      "id": "ludo-pop-klassisch-playable",
+      "kind": "game",
+      "title": {
+        "de": "Ludo Pop",
+        "en": "Ludo Pop"
+      },
+      "tagline": {
+        "de": "Endspurt im Klassik-Modus: Würfle, schlag Blau und bring alle 4 Figuren ins Ziel – direkt hier.",
+        "en": "Classic final sprint: roll, knock out Blue and bring all 4 pieces home – play it right here."
+      },
+      "icon": "icons/ludo-pop.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-klassisch.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-klassisch.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.poporder"
+      },
+      "accent": "#E8504A",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "ludo-pop-turbo-playable",
+      "kind": "game",
+      "title": {
+        "de": "Ludo Pop",
+        "en": "Ludo Pop"
+      },
+      "tagline": {
+        "de": "Turbo-Hüpfer: 2 Figuren, 2 Würfel – spiel eine ganze schnelle Partie gegen den Computer.",
+        "en": "Turbo Hoppers: 2 pieces, 2 dice – play a whole quick game against the computer."
+      },
+      "icon": "icons/ludo-pop.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-turbo.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-turbo.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.poporder"
+      },
+      "accent": "#E8504A",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "ludo-pop-jahrmarkt-playable",
+      "kind": "game",
+      "title": {
+        "de": "Ludo Pop",
+        "en": "Ludo Pop"
+      },
+      "tagline": {
+        "de": "Jahrmarkt-Brett: Rutsche, Karussell, Ballon und Wirbel – würfle dich hier ins Ziel.",
+        "en": "Fairground board: slide, carousel, balloon and swirl – roll your way home right here."
+      },
+      "icon": "icons/ludo-pop.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-jahrmarkt.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-jahrmarkt.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.poporder"
+      },
+      "accent": "#E8504A",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
       ]
     }
   ]
