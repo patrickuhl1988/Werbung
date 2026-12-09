@@ -39,7 +39,7 @@
 <body>
 
   <h1>Datenschutzerklärung für die App „Kettro: Sky Heist 3D Runner“</h1>
-  <p class="muted">Stand: 27. November 2026 · <a href="#english">English version below</a></p>
+  <p class="muted">Stand: 9. Dezember 2026 · <a href="#english">English version below</a></p>
 
   <h2>1. Verantwortlicher</h2>
   <div class="card">
@@ -59,7 +59,7 @@
       <li>Kettro ist ohne Konto und ohne Anmeldung spielbar. Spielstand und Einstellungen bleiben auf deinem Gerät.</li>
       <li>Eine <strong>anonyme Nutzungsstatistik</strong> (Google Firebase Analytics) läuft <strong>nur, wenn du ausdrücklich zustimmst</strong>. Ohne Zustimmung wird nichts erfasst.</li>
       <li>Keine Werbe-ID, keine personalisierte Werbung, keine Werbenetzwerke von Drittanbietern, keine In-App-Käufe.</li>
-      <li>Werbung zeigt nur eigene Spiele desselben Entwicklers und wird ohne Kennungen von GitHub geladen.</li>
+      <li>Werbung zeigt nur eigene Spiele desselben Entwicklers. Sie erscheint nur, wenn du sie selbst für eine Belohnung startest, und wird ohne Kennungen von GitHub geladen.</li>
     </ul>
   </div>
 
@@ -72,7 +72,7 @@
   <p><strong>Was nach deiner Zustimmung erfasst wird:</strong></p>
   <ul>
     <li>Spielereignisse: Start eines Levels, abgeschlossenes Level (inkl. ob der Boss besiegt wurde und gesammelte Beute) und Ende eines Laufs (erreichtes Level, Strecke, Ergebnis, Münzen, ob eine Wiederbelebung genutzt wurde, ob es die Tagesherausforderung war), außerdem die gewählte Spielfigur und Grafikstufe.</li>
-    <li>Technische Angaben, die Firebase Analytics automatisch mitsendet: eine zufällige App-Instanz-ID (keine Werbe-ID), App-Version, Gerätemodell, Betriebssystemversion, Sprache, ungefähres Land bzw. Region (aus der IP-Adresse abgeleitet; Google speichert die IP-Adresse dabei nach eigenen Angaben nicht), Zeitpunkt und Dauer der Sitzungen sowie das erste Öffnen der App.</li>
+    <li>Technische Angaben, die Firebase Analytics automatisch mitsendet: eine zufällige App-Instanz-ID (keine Werbe-ID), App-Version, Gerätemodell, Betriebssystemversion, Sprache, die Installationsquelle (z.&nbsp;B. Google Play, über die Play-Installationsreferenz), ungefähres Land bzw. Region (aus der IP-Adresse abgeleitet; Google speichert die IP-Adresse dabei nach eigenen Angaben nicht), Zeitpunkt und Dauer der Sitzungen sowie das erste Öffnen der App.</li>
   </ul>
   <p><strong>Was nicht erfasst wird:</strong> Name, E-Mail, Konto, Kontakte, Standort (GPS), Werbe-ID (die Berechtigung ist aus der App entfernt), Gerätekennungen wie die Android-ID, Spielstände. Es wird keine Nutzer-ID gesetzt, Werbefunktionen sind deaktiviert, und die Daten werden nicht für Werbung oder Profilbildung verwendet.</p>
   <p><strong>Zweck:</strong> Wir möchten verstehen, welche Level zu schwer oder zu leicht sind, wo Spieler aufhören und ob die App auf verschiedenen Geräten gut läuft, um das Spiel zu verbessern.</p>
@@ -83,10 +83,17 @@
 
   <h2>4. Werbung für eigene Spiele</h2>
   <p>
-    Kettro zeigt gelegentlich Hinweise auf andere Spiele und Webseiten desselben Entwicklers.
-    Es sind keine Werbenetzwerke von Drittanbietern eingebunden. Um die Anzeigen aktuell zu halten,
+    Kettro zeigt Werbung ausschließlich für andere Spiele und Webseiten desselben Entwicklers.
+    Es sind keine Werbenetzwerke von Drittanbietern eingebunden. Werbung erscheint nie von selbst: Nur wenn
+    du nach einem Lauf freiwillig eine Belohnung wählst (Weiterlaufen oder doppelte Beute), zeigt die App
+    für einige Sekunden eine spielbare Vorschau oder ein Bild eines dieser Spiele. Tippst du auf die Werbung,
+    öffnet sich die Seite des Spiels in Google Play.
+  </p>
+  <p>
+    Die Vorschau läuft in einer in die App eingebetteten Webansicht (WebView). Um die Anzeigen aktuell zu halten, Um die Anzeigen aktuell zu halten,
     lädt die App Bilder, Videos, spielbare Vorschauen und die zugehörigen Einstellungen von GitHub
-    (cdn.jsdelivr.net, raw.githubusercontent.com und patrickuhl1988.github.io).
+    (cdn.jsdelivr.net, raw.githubusercontent.com und patrickuhl1988.github.io). Die Einstellungen und ein
+    Zähler, welche Vorschau zuletzt lief, werden nur lokal auf deinem Gerät zwischengespeichert.
   </p>
   <p>
     Bei diesem Abruf sendet die App ausschließlich die Anfrage nach der jeweiligen Datei.
@@ -101,16 +108,23 @@
 
   <h2>5. Lokale Speicherung</h2>
   <p>
-    Spielstand, Münzen, freigeschaltete Figuren und Ausrüstung, Bestleistungen und Einstellungen
+    Spielstand, Münzen, freigeschaltete Welten, Figuren, Outfits und Ausrüstung, Bestleistungen und Einstellungen
     (einschließlich deiner Entscheidung zur Nutzungsstatistik) werden ausschließlich lokal auf deinem Gerät
     gespeichert. Diese Daten werden nicht an uns übertragen. Beim Deinstallieren der App werden sie gelöscht.
   </p>
 
-  <h2>6. Berechtigungen</h2>
+  <h2>6. Berechtigungen und Updates</h2>
   <p>
-    Die App nutzt nur den Internetzugriff (für die Werbung für eigene Spiele und – nur mit deiner
-    Einwilligung – für die Nutzungsstatistik). Die Berechtigung für die Werbe-ID ist ausdrücklich aus der App
+    Die App nutzt den Internetzugriff und prüft, ob eine Verbindung besteht (für die Werbung für eigene Spiele
+    und – nur mit deiner Einwilligung – für die Nutzungsstatistik). Die von Firebase mitgebrachten technischen
+    Berechtigungen (Installationsreferenz von Google Play, Gerät kurz wach halten zum Senden) werden nur bei
+    eingeschalteter Nutzungsstatistik verwendet. Die Berechtigung für die Werbe-ID ist ausdrücklich aus der App
     entfernt. Es wird kein Zugriff auf Kontakte, Standort, Kamera, Mikrofon oder Dateien angefordert.
+  </p>
+  <p>
+    <strong>Updates:</strong> Beim Start fragt die App über die Google-Play-Schnittstelle für In-App-Updates
+    bei der Play-Store-App auf deinem Gerät nach, ob eine neuere Version verfügbar ist, und bietet sie dir
+    gegebenenfalls an. Diese Abfrage verarbeitet Google Play; an uns wird dabei nichts übermittelt.
   </p>
 
   <h2>7. Externe Links und Feedback</h2>
@@ -155,7 +169,7 @@
   <hr>
 
   <h1 id="english">Privacy Policy for the app “Kettro: Sky Heist 3D Runner”</h1>
-  <p class="muted">Last updated: November 27, 2026</p>
+  <p class="muted">Last updated: December 9, 2026</p>
 
   <h2>1. Controller</h2>
   <div class="card">
@@ -175,7 +189,7 @@
       <li>Kettro can be played without an account or sign-in. Your progress and settings stay on your device.</li>
       <li><strong>Anonymous usage statistics</strong> (Google Firebase Analytics) run <strong>only if you explicitly agree</strong>. Without consent nothing is collected.</li>
       <li>No advertising ID, no personalised ads, no third-party ad networks, no in-app purchases.</li>
-      <li>Ads only show our own games and are loaded from GitHub without any identifiers.</li>
+      <li>Ads only show our own games. They only appear when you start one yourself for a reward, and they are loaded from GitHub without any identifiers.</li>
     </ul>
   </div>
 
@@ -187,7 +201,7 @@
   <p><strong>What is recorded after you agree:</strong></p>
   <ul>
     <li>Game events: a level starts, a level is completed (including whether the boss was beaten and the loot collected) and a run ends (level reached, distance, outcome, coins, whether a revive was used, whether it was the daily challenge), plus the chosen character and graphics level.</li>
-    <li>Technical data that Firebase Analytics sends automatically: a random app instance ID (not an advertising ID), app version, device model, OS version, language, approximate country or region (derived from the IP address; according to Google the IP address itself is not stored), time and length of sessions and the first app open.</li>
+    <li>Technical data that Firebase Analytics sends automatically: a random app instance ID (not an advertising ID), app version, device model, OS version, language, the install source (e.g. Google Play, via the Play Install Referrer), approximate country or region (derived from the IP address; according to Google the IP address itself is not stored), time and length of sessions and the first app open.</li>
   </ul>
   <p><strong>What is not recorded:</strong> name, email, account, contacts, location (GPS), advertising ID (the permission is removed from the app), device identifiers such as the Android ID, game saves. No user ID is set, advertising features are off, and the data is never used for advertising or profiling.</p>
   <p><strong>Purpose:</strong> to understand which levels are too hard or too easy, where players stop and whether the app runs well on different devices, so we can improve the game.</p>
@@ -198,10 +212,16 @@
 
   <h2>4. Ads for our own games</h2>
   <p>
-    Kettro occasionally shows pointers to other games and websites by the same developer.
-    No third-party ad networks are integrated. To keep those ads current, the app downloads images, videos,
+    Kettro only shows ads for other games and websites by the same developer.
+    No third-party ad networks are integrated. Ads never appear on their own: only when you choose a reward
+    after a run (continue running or double loot) does the app show a playable preview or an image of one of
+    these games for a few seconds. Tapping the ad opens the game's page on Google Play.
+  </p>
+  <p>
+    The preview runs in a web view embedded in the app (WebView). To keep those ads current, the app downloads images, videos,
     playable previews and the matching settings from GitHub (cdn.jsdelivr.net, raw.githubusercontent.com and
-    patrickuhl1988.github.io).
+    patrickuhl1988.github.io). The settings and a counter of which preview ran last are only cached
+    locally on your device.
   </p>
   <p>
     For this request the app sends nothing but the request for the file itself. No identifiers, no game
@@ -215,16 +235,23 @@
 
   <h2>5. Local storage</h2>
   <p>
-    Progress, coins, unlocked characters and gear, best results and settings (including your decision about
+    Progress, coins, unlocked worlds, characters, outfits and gear, best results and settings (including your decision about
     usage statistics) are stored only on your device. This data is not transmitted to us and is deleted when
     you uninstall the app.
   </p>
 
-  <h2>6. Permissions</h2>
+  <h2>6. Permissions and updates</h2>
   <p>
-    The app only uses internet access (for ads for our own games and, only with your consent, for usage
-    statistics). The advertising ID permission is explicitly removed from the app. No access to contacts,
+    The app uses internet access and checks whether a connection is available (for ads for our own games
+    and, only with your consent, for usage statistics). The technical permissions that come with Firebase
+    (Google Play install referrer, briefly keeping the device awake to send) are only used while usage
+    statistics are switched on. The advertising ID permission is explicitly removed from the app. No access to contacts,
     location, camera, microphone or files is requested.
+  </p>
+  <p>
+    <strong>Updates:</strong> At start the app uses Google Play's in-app update interface to ask the Play Store
+    app on your device whether a newer version is available, and offers it to you if so. Google Play handles
+    this check; nothing is sent to us.
   </p>
 
   <h2>7. External links and feedback</h2>
