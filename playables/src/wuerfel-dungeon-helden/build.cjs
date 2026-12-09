@@ -7,7 +7,7 @@
  *        playables/wuerfel-dungeon-heldenwahl.html  Heldenwahl (Wächter oder Wanderer) → Finale gegen das Auge der Sechs
  *
  * Aus dem Spielprojekt: Gegnerwerte (godot/data/game-data.json), alle Spielbegriffe in neun Sprachen (game-data.json,
- * godot/data/locales), Kampfhintergründe (godot/art/painted), Heldenwahl-Bild (godot/art/concept-ui/heroes-v5.png),
+ * godot/data/locales), Kampfbildschirm (godot/art/kampf-redesign: Mondhalle, Plaketten, Karten, Felder, Knöpfe, Symbole), Heldenwahl-Bild (godot/art/concept-ui/heroes-v5.png),
  * App-Symbol, Schriften Cinzel und Inter, Klänge (godot/audio/sfx, experience, actions) und die prozedurale Kampf- und
  * Bossmusik aus audio.js (render-music.cjs). Die Figuren in sprites/ sind aus den 3D-Modellen gerendert
  * (godot/tests/playable_render_helden.gd). Braucht ffmpeg (libmp3lame, libwebp) im PATH.
@@ -29,27 +29,38 @@ const VARIANTS = [
   {
     key: 'waechter', file: 'wuerfel-dungeon-waechter.html', hero: 'warden', upgrade: 'shieldCarryover',
     fights: [
-      { id: 'golem', room: 2, bg: 'bg3', startStep: 1, script: {
+      { id: 'golem', room: 2, startStep: 1, script: {
         1: { roll: [5, 5, 2, 2, 2], hint: 'w1', slot: 'shield' },
         2: { roll: [6, 6, 6, 6, 3], hint: 'w3', ability: true, abilityHint: 'w2', after: 'w3', slot: 'attack' } } },
-      { id: 'maw', room: 4, bg: 'bg4', startStep: 1, startHp: 48 },
+      { id: 'maw', room: 4, startStep: 1, startHp: 48 },
     ],
   },
   {
     key: 'wanderer', file: 'wuerfel-dungeon-wanderer.html', hero: 'wanderer',
     fights: [
-      { id: 'rat', room: 1, bg: 'bg2', script: { 1: { roll: [6, 6, 6, 3, 1], hint: 'a1', slot: 'attack' } } },
-      { id: 'wisp', room: 2, bg: 'bg2', script: {
+      { id: 'rat', room: 1, script: { 1: { roll: [6, 6, 6, 3, 1], hint: 'a1', slot: 'attack' } } },
+      { id: 'wisp', room: 2, script: {
         1: { roll: [2, 3, 4, 5, 5], hint: 'a2', ability: true, abilityHint: 'a2', pick: 4, pickFace: 6, pickHint: 'a3', after: 'a4', slot: 'attack' } } },
-      { id: 'eater', room: 4, bg: 'bg4', startHp: 52 },
+      { id: 'eater', room: 4, startHp: 52 },
     ],
   },
   {
     key: 'heldenwahl', file: 'wuerfel-dungeon-heldenwahl.html', hero: 'choose',
-    fights: [{ id: 'eye', room: 9, bg: 'bg5', startHp: 58, script: { 1: { roll: [6, 6, 6, 6, 2], hint: 'c2', slot: 'attack' } } }],
+    fights: [{ id: 'eye', room: 9, startHp: 58, script: { 1: { roll: [6, 6, 6, 6, 2], hint: 'c2', slot: 'attack' } } }],
   },
 ];
-const BGS = { bg2: 'fight-bg-2', bg3: 'fight-bg-3', bg4: 'fight-bg-4', bg5: 'fight-bg-5' };
+/** Kampfbildschirm des Spiels (Kampf-Redesign 12/2026): Grafiken aus godot/art/kampf-redesign, Name in der Anzeige → Datei. */
+const KR = 'godot/art/kampf-redesign/';
+const UI = {
+  kopf: 'panel-kopfleiste', me: 'panel-spieler', foe: 'panel-gegner', foeB: 'panel-gegner-boss', int: 'panel-absicht', intB: 'panel-absicht-boss',
+  chip: 'chip-status', badge: 'badge-boss', minus: 'badge-minus', quad: 'knopf-quadrat_normal', quadP: 'knopf-quadrat_gedrueckt',
+  kn: 'karte-kombo_normal', ksel: 'karte-kombo_ausgewaehlt', katk: 'karte-kombo_angriff', ksh: 'karte-kombo_schild', kheal: 'karte-kombo_heilung', koff: 'karte-kombo_deaktiviert',
+  fa: 'feld-angriff_normal', faS: 'feld-angriff_ausgewaehlt', faD: 'feld-angriff_deaktiviert', fs: 'feld-schild_normal', fsS: 'feld-schild_ausgewaehlt', fsD: 'feld-schild_deaktiviert',
+  fh: 'feld-heilung_normal', fhS: 'feld-heilung_ausgewaehlt', fhD: 'feld-heilung_deaktiviert',
+  roll: 'knopf-wuerfeln_normal', rollP: 'knopf-wuerfeln_gedrueckt', rollD: 'knopf-wuerfeln_deaktiviert',
+  lbg: 'leiste-hintergrund', lme: 'leiste-spieler', lfoe: 'leiste-gegner', hatch: 'leiste-schraffur', orn: 'trennlinie-ornament', pop: 'popup-fenster',
+};
+const ICONS = ['angriff', 'angriff-schwer', 'schild', 'heilung', 'block', 'muenze', 'buch', 'raute', 'gift', 'fluch', 'schwach', 'stern', 'wuerfel', 'halten', 'schloss'];
 
 /** Spielbegriffe: Schlüssel in game-data.json (de/en) und englischer Quelltext für locales/<lang>.json. */
 const OFFICIAL = {
@@ -211,15 +222,21 @@ function main() {
     'portrait-wanderer': webp(game('godot/art/concept-ui/heroes-v5.png'), 'p-wanderer', 'crop=iw/2:ih:0:0,scale=420:-1', 70),
     'portrait-warden': webp(game('godot/art/concept-ui/heroes-v5.png'), 'p-warden', 'crop=iw/2:ih:iw/2:0,scale=420:-1', 70),
   };
-  const bgs = {};
-  for (const [k, f] of Object.entries(BGS)) bgs[k] = webp(game(`godot/art/painted/${f}.png`), k, 'scale=900:-1', 58);
+  // Mondhalle (bg-kampf-hoch, oberer Teil = Szene 360 × 440 pt) für alle normalen Kämpfe, Heiligtum für das Auge (bootstrap.gd fight_backdrop).
+  const bgs = {
+    hall: webp(game(KR + 'bg-kampf-hoch.png'), 'hall', 'crop=1080:1320:0:0,scale=600:-1', 62),
+    sanctum: webp(game('godot/art/painted/sanctum.png'), 'sanctum', 'crop=ih*360/437:ih,scale=600:-1', 62),
+  };
+  const ui = { brett: webp(game(KR + 'wuerfelbrett.png'), 'brett', 'scale=720:-1', 72) };
+  for (const [k, f] of Object.entries(UI)) ui[k] = webp(game(KR + f + '.png'), 'ui-' + k, 'null', 85);
+  const icons = Object.fromEntries(ICONS.map((n) => [n, fs.readFileSync(game(`${KR}icon-${n}.svg`), 'utf8').replace(/\s+/g, ' ').trim()]));
   const sounds = {};
   const enc = (name, rel) => (sounds[name] = sounds[name] || mp3(game('godot/audio/' + rel), 'sfx-' + name, 40, ['-af', 'areverse,silenceremove=start_periods=1:start_threshold=-60dB,areverse'], 24000));
   const { music: mus, musicLen } = music();
 
   for (const v of VARIANTS) {
     const heroes = v.hero === 'choose' ? ['warden', 'wanderer'] : [v.hero];
-    const img = { icon: shared.icon };
+    const img = { icon: shared.icon, hall: bgs.hall };
     for (const h of heroes) {
       img['portrait-' + h] = shared['portrait-' + h];
       for (const pose of h === 'warden' ? ['idle', 'cheer', 'block'] : ['idle', 'cheer']) img[`${h}-${pose}`] = sprite(`${h}-${pose}`);
@@ -229,14 +246,15 @@ function main() {
     for (const h of heroes) for (const [name, rel] of Object.entries(SOUNDS[h])) snd[name] = enc(name, rel);
     const fights = v.fights.map((f) => {
       const e = data.enemies.find((x) => x.id === f.id);
-      img[f.id] = sprite(f.id); img[f.bg] = bgs[f.bg];
+      const bg = f.id === 'eye' ? 'sanctum' : 'hall';
+      img[f.id] = sprite(f.id); img[bg] = bgs[bg];
       const name = SOUNDS.enemy[f.id]; snd[name] = enc(name, `actions/${name}.wav`);
-      return { ...f, hp: e.hp, boss: !!e.boss, final: !!e.final, family: e.family, pattern: e.pattern, phase2: e.phase2 || null };
+      return { ...f, bg, hp: e.hp, boss: !!e.boss, final: !!e.final, family: e.family, pattern: e.pattern, phase2: e.phase2 || null };
     });
     const V = { key: v.key, hero: v.hero, upgrade: v.upgrade || null, fights };
     // Nur die Themen, die die Anzeige spielt: Kampf-Thema für normale Gegner, Boss-Thema für Bosse.
     const music = Object.fromEntries([...new Set(fights.map((f) => (f.boss ? 'boss' : 'fight')))].map((s) => [s, mus[s]]));
-    const payload = { i18n, img, fonts, snd, music, musicLen, V };
+    const payload = { i18n, img, ui, icons, fonts, snd, music, musicLen, V };
     const tpl = fs.readFileSync(path.join(HERE, 'template.html'), 'utf8').replace(/\r\n/g, '\n');
     if (!tpl.includes('/*__DATA__*/null')) throw new Error('Platzhalter fehlt');
     const html = tpl.replace('/*__DATA__*/null', () => JSON.stringify(payload));
