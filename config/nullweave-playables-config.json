@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-08",
-  "_hinweis": "NULLWEAVE (de.patrickuhl.nullweave) ab Plugin Werbung / Werbemodul 1.2.0 (versionCode 18+): nur freiwillige Belohnungsanzeigen (Kokon neu würfeln, Belohnung nach 5 s), keine automatischen Einblendungen – das Spiel meldet keine Spielmomente und erlaubt sie nie. Auswahl hier frei änderbar: die spielbaren Demos der anderen Spiele, zufällig je eine. Eigene NULLWEAVE-Anzeigen gehören nicht hinein. Nur HTML-Anzeigen (Playables über GitHub Pages). Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game). Seit 08.12.2026 (Freigabe): die drei Turnstone-Demos doppelt in selectedIds (= doppelt so haeufig bei random). Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0).",
+  "_hinweis": "NULLWEAVE (de.patrickuhl.nullweave) ab Plugin Werbung / Werbemodul 1.2.0 (versionCode 18+): nur freiwillige Belohnungsanzeigen (Kokon neu würfeln, Belohnung nach 5 s), keine automatischen Einblendungen – das Spiel meldet keine Spielmomente und erlaubt sie nie. Auswahl hier frei änderbar: die spielbaren Demos der anderen Spiele, zufällig je eine. Eigene NULLWEAVE-Anzeigen gehören nicht hinein. Nur HTML-Anzeigen (Playables über GitHub Pages). Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game). Seit 08.12.2026 (Freigabe): die drei Turnstone-Demos doppelt in selectedIds (= doppelt so haeufig bei random). Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0). Seit 09.12.2026 zusaetzlich drei Wuerfel-Dungeon-Helden-Demos (Waechter, Wanderer, Heldenwahl; wuerfel-dungeon-waechter-playable, wuerfel-dungeon-wanderer-playable, wuerfel-dungeon-heldenwahl-playable; com.patrickuhl.wuerfeldungeon).",
   "config": {
     "enabled": true,
     "defaultUnlockSeconds": 5,
@@ -69,7 +69,10 @@
       "turnstone-reise-playable",
       "ludo-pop-klassisch-playable",
       "ludo-pop-turbo-playable",
-      "ludo-pop-jahrmarkt-playable"
+      "ludo-pop-jahrmarkt-playable",
+      "wuerfel-dungeon-waechter-playable",
+      "wuerfel-dungeon-wanderer-playable",
+      "wuerfel-dungeon-heldenwahl-playable"
     ]
   },
   "creatives": [
@@ -1421,6 +1424,105 @@
       "tags": [
         "playable",
         "board"
+      ]
+    },
+    {
+      "id": "wuerfel-dungeon-waechter-playable",
+      "kind": "game",
+      "title": {
+        "de": "Würfel Dungeon",
+        "en": "Dice Dungeon"
+      },
+      "tagline": {
+        "de": "Spiel den Wächter: Schild aufbauen, Schildstoß zünden und den Moosgolem zertrümmern – direkt hier.",
+        "en": "Play the Warden: build your shield, unleash Shield Bash and smash the Moss Golem – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/wuerfel-dungeon.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/wuerfel-dungeon-waechter.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/wuerfel-dungeon-waechter.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.wuerfeldungeon"
+      },
+      "accent": "#f2c35a",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "roguelike"
+      ]
+    },
+    {
+      "id": "wuerfel-dungeon-wanderer-playable",
+      "kind": "game",
+      "title": {
+        "de": "Würfel Dungeon",
+        "en": "Dice Dungeon"
+      },
+      "tagline": {
+        "de": "Spiel den Wanderer: alles auf Angriff, Glückswurf für die Große Straße – direkt hier.",
+        "en": "Play the Wanderer: all-in attack and a Lucky Roll for the Large Straight – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/wuerfel-dungeon.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/wuerfel-dungeon-wanderer.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/wuerfel-dungeon-wanderer.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.wuerfeldungeon"
+      },
+      "accent": "#f2c35a",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "roguelike"
+      ]
+    },
+    {
+      "id": "wuerfel-dungeon-heldenwahl-playable",
+      "kind": "game",
+      "title": {
+        "de": "Würfel Dungeon",
+        "en": "Dice Dungeon"
+      },
+      "tagline": {
+        "de": "Wächter oder Wanderer? Wähl deinen Helden und stürz den Endboss – direkt hier.",
+        "en": "Warden or Wanderer? Pick your hero and topple the final boss – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/wuerfel-dungeon.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/wuerfel-dungeon-heldenwahl.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/wuerfel-dungeon-heldenwahl.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.wuerfeldungeon"
+      },
+      "accent": "#f2c35a",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "roguelike"
       ]
     }
   ]

@@ -56,6 +56,18 @@ Eingetragen als `ludo-pop-klassisch-playable`, `ludo-pop-turbo-playable`, `ludo-
 Store ist, führt der Store-Knopf noch zur alten Pop-Order-Fassung.
 Note der drei Anzeigen: unbekannt – noch nicht bewertet (Feld `_note` am Creative, vom Werbemodul ignoriert).
 
+## Würfel Dungeon – Helden (09.12.2026)
+
+Drei weitere spielbare Anzeigen für Würfel Dungeon (`com.patrickuhl.wuerfeldungeon`), jede mit einem anderen Helden:
+`playables/wuerfel-dungeon-waechter.html` (Wächter, Upgrade „Eherne Mauer“, Schildstoß gegen den Moosgolem, dann
+Eisenmaul), `playables/wuerfel-dungeon-wanderer.html` (Wanderer, Alles-auf-Angriff und Glückswurf gegen Rostratte,
+Flüsterling und Würfelfresser) und `playables/wuerfel-dungeon-heldenwahl.html` (Heldenwahl vor dem Endboss „Das Auge
+der Sechs“), siehe `playables/wuerfel-dungeon-helden-README.md`. Eingetragen als `wuerfel-dungeon-waechter-playable`,
+`wuerfel-dungeon-wanderer-playable`, `wuerfel-dungeon-heldenwahl-playable` in allen 24 Configs mit spielbaren Demos
+(Kettro und Zip auch `rewarded`), nicht in `wuerfel-dungeon-werbe-config.json` (eigene App) und nicht in
+`claw-machine-heroes-werbe-config.json`. Die alte Anzeige `wuerfel-dungeon-playable` bleibt unverändert.
+Note der drei Anzeigen: unbekannt – noch nicht bewertet (Feld `_note` am Creative).
+
 ## config/ – Werbeeinstellungen pro Spiel
 
 ### Kampagne vom 23.09.2026
