@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08",
-  "_hinweis": "Werbeeinstellungen fuer BELLMOOR LOST & FOUND / Das Fundbuero von Bellmoor (de.jokerstudios.neonricochet3d, Godot, Werbemodul 1.2.0 ueber das Werbung-Plugin ab Version 2.3.0): nur spielbare HTML-Demos, zufaellig je eine. Keine Bild- oder Videoanzeigen. Werbung nach jeder beendeten Nachtschicht, sobald der Spieler ins Fundbuero zurueckkehrt (nie waehrend einer Suche), erste Schicht werbefrei, mind. 3 Minuten Abstand. Laedt eine Demo nicht (z. B. offline), erscheint die Kachel des Spiels. Playables nur ueber GitHub Pages (absolute Adresse), nie ueber jsDelivr/raw (text/plain). Aenderungen gelten ca. 5 Minuten nach dem naechsten App-Start, ohne neuen Build. Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 14 Demos, zufaellig je 1/14. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 15 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 14 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 22 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle). Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 28 Anzeigen. Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 34 Anzeigen. Seit 29.11.2026 zusaetzlich 3 SILK-FLOW-Demos (Spiegellicht, Patchwork, Segel setzen; com.silkflow.game); jetzt 37 Demos. Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game). Seit 08.12.2026 (Freigabe): die drei Turnstone-Demos doppelt in selectedIds (= doppelt so haeufig bei random). Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0). Seit 09.12.2026 zusaetzlich drei Wuerfel-Dungeon-Helden-Demos (Waechter, Wanderer, Heldenwahl; wuerfel-dungeon-waechter-playable, wuerfel-dungeon-wanderer-playable, wuerfel-dungeon-heldenwahl-playable; com.patrickuhl.wuerfeldungeon).",
+  "updatedAt": "2026-12-09",
+  "_hinweis": "Werbeeinstellungen fuer BELLMOOR LOST & FOUND / Das Fundbuero von Bellmoor (de.jokerstudios.neonricochet3d, Godot, Werbemodul 1.2.0 ueber das Werbung-Plugin ab Version 2.3.0): nur spielbare HTML-Demos, zufaellig je eine. Keine Bild- oder Videoanzeigen. Werbung nach jeder beendeten Nachtschicht, sobald der Spieler ins Fundbuero zurueckkehrt (nie waehrend einer Suche), erste Schicht werbefrei, mind. 3 Minuten Abstand. Laedt eine Demo nicht (z. B. offline), erscheint die Kachel des Spiels. Playables nur ueber GitHub Pages (absolute Adresse), nie ueber jsDelivr/raw (text/plain). Aenderungen gelten ca. 5 Minuten nach dem naechsten App-Start, ohne neuen Build. Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 14 Demos, zufaellig je 1/14. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 15 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 14 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 22 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle). Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 28 Anzeigen. Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 34 Anzeigen. Seit 29.11.2026 zusaetzlich 3 SILK-FLOW-Demos (Spiegellicht, Patchwork, Segel setzen; com.silkflow.game); jetzt 37 Demos. Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game). Seit 08.12.2026 (Freigabe): die drei Turnstone-Demos doppelt in selectedIds (= doppelt so haeufig bei random). Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0). Seit 09.12.2026 zusaetzlich drei Wuerfel-Dungeon-Helden-Demos (Waechter, Wanderer, Heldenwahl; wuerfel-dungeon-waechter-playable, wuerfel-dungeon-wanderer-playable, wuerfel-dungeon-heldenwahl-playable; com.patrickuhl.wuerfeldungeon). Seit 09.12.2026 zusaetzlich fuenf QuizNova-Demos im Spiel-Look (Unglaublich-aber-wahr, Blitzrunde, Wo bin ich?, Zoom-Detektiv, Joker; quiznova-wow-playable, quiznova-blitz-playable, quiznova-wo-bin-ich-playable, quiznova-zoom-playable, quiznova-joker-playable; de.uhl.quiznova).",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -54,7 +54,12 @@
       "ludo-pop-jahrmarkt-playable",
       "wuerfel-dungeon-waechter-playable",
       "wuerfel-dungeon-wanderer-playable",
-      "wuerfel-dungeon-heldenwahl-playable"
+      "wuerfel-dungeon-heldenwahl-playable",
+      "quiznova-wow-playable",
+      "quiznova-blitz-playable",
+      "quiznova-wo-bin-ich-playable",
+      "quiznova-zoom-playable",
+      "quiznova-joker-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -1565,6 +1570,171 @@
       "tags": [
         "playable",
         "roguelike"
+      ]
+    },
+    {
+      "id": "quiznova-wow-playable",
+      "kind": "game",
+      "title": {
+        "de": "QuizNova",
+        "en": "QuizNova"
+      },
+      "tagline": {
+        "de": "Unglaublich, aber wahr? Drei Staun-Fragen gegen die Uhr – Professor Eule erklärt die Antwort.",
+        "en": "Unbelievable but true? Three jaw-dropping questions against the clock – Professor Owl explains."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/quiznova.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-wow.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-wow.html"
+        }
+      },
+      "target": {
+        "android": "de.uhl.quiznova"
+      },
+      "accent": "#8b7bff",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "quiz"
+      ]
+    },
+    {
+      "id": "quiznova-blitz-playable",
+      "kind": "game",
+      "title": {
+        "de": "QuizNova",
+        "en": "QuizNova"
+      },
+      "tagline": {
+        "de": "Blitzrunde: Jede richtige Antwort gibt +3 Sekunden. Wie weit kommst du? Direkt hier spielen.",
+        "en": "Blitz round: every right answer adds +3 seconds. How far can you get? Play it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/quiznova.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-blitz.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-blitz.html"
+        }
+      },
+      "target": {
+        "android": "de.uhl.quiznova"
+      },
+      "accent": "#8b7bff",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "quiz"
+      ]
+    },
+    {
+      "id": "quiznova-wo-bin-ich-playable",
+      "kind": "game",
+      "title": {
+        "de": "QuizNova",
+        "en": "QuizNova"
+      },
+      "tagline": {
+        "de": "Wo bin ich? Erkenne den Ort auf dem Bild – mit weniger Hinweisen gibt es mehr Punkte.",
+        "en": "Where am I? Spot the place in the picture – fewer clues, more points."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/quiznova.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-wo-bin-ich.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-wo-bin-ich.html"
+        }
+      },
+      "target": {
+        "android": "de.uhl.quiznova"
+      },
+      "accent": "#8b7bff",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "quiz"
+      ]
+    },
+    {
+      "id": "quiznova-zoom-playable",
+      "kind": "game",
+      "title": {
+        "de": "QuizNova",
+        "en": "QuizNova"
+      },
+      "tagline": {
+        "de": "Zoom-Detektiv: Was steckt im Bildausschnitt? Rätselspaß für die ganze Familie.",
+        "en": "Zoom detective: what’s hiding in the close-up? Puzzle fun for the whole family."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/quiznova.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-zoom.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-zoom.html"
+        }
+      },
+      "target": {
+        "android": "de.uhl.quiznova"
+      },
+      "accent": "#8b7bff",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "quiz"
+      ]
+    },
+    {
+      "id": "quiznova-joker-playable",
+      "kind": "game",
+      "title": {
+        "de": "QuizNova",
+        "en": "QuizNova"
+      },
+      "tagline": {
+        "de": "Film- und Gaming-Fragen für Kenner – mit 50:50, Zeit-Stopp, Streak-Schutz und Publikum.",
+        "en": "Film and gaming trivia for insiders – with 50:50, Time Freeze, Streak Shield and Audience."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/quiznova.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-joker.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-joker.html"
+        }
+      },
+      "target": {
+        "android": "de.uhl.quiznova"
+      },
+      "accent": "#8b7bff",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "quiz"
       ]
     }
   ]

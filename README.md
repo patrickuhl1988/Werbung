@@ -68,6 +68,17 @@ der Sechs“), siehe `playables/wuerfel-dungeon-helden-README.md`. Eingetragen a
 `claw-machine-heroes-werbe-config.json`. Die alte Anzeige `wuerfel-dungeon-playable` bleibt unverändert.
 Note der drei Anzeigen: unbekannt – noch nicht bewertet (Feld `_note` am Creative).
 
+## QuizNova – fünf Spiel-Look-Anzeigen (09.12.2026)
+
+Fünf weitere spielbare Anzeigen für QuizNova (`de.uhl.quiznova`), jede mit einer anderen Spielart aus dem Spiel:
+`playables/quiznova-wow.html` (Klassisch, „Unglaublich, aber wahr?“), `playables/quiznova-blitz.html` (Blitzrunde, +3 s
+pro richtiger Antwort), `playables/quiznova-wo-bin-ich.html` (Bildrätsel mit Hinweisen), `playables/quiznova-zoom.html`
+(Zoom-Detektiv, Familien-Motiv) und `playables/quiznova-joker.html` (3 Leben und vier Joker), siehe
+`playables/quiznova-varianten-README.md`. Eingetragen als `quiznova-wow-playable`, `quiznova-blitz-playable`,
+`quiznova-wo-bin-ich-playable`, `quiznova-zoom-playable`, `quiznova-joker-playable` in allen 24 Configs mit spielbaren
+Demos außer QuizNova selbst (Kettro und Zip auch `rewarded`). Die alte Anzeige `quiznova-playable` bleibt unverändert.
+Note der fünf Anzeigen: unbekannt – noch nicht bewertet (Feld `_note` am Creative).
+
 ## config/ – Werbeeinstellungen pro Spiel
 
 ### Kampagne vom 23.09.2026
