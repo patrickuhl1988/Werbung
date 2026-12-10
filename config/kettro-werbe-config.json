@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09",
-  "_hinweis": "Kettro: je 1/9 Arrow Puzzle, Sort Rush, Königinnen, Claw Machine Heroes, QuizNova, Mühle Meister, TOWER 100, SONARIS und FUNDFIEBER, alle spielbar. Claw Machine Heroes, QuizNova, Mühle Meister, TOWER 100, SONARIS und FUNDFIEBER erst ab dem Kettro-Build mit Ordner-Freigabe (nach 2.2.0/26: jede Demo aus /Werbung/playables/ wie Werbemodul 1.2.0). Ältere Builds kennen nur ihre bisher erlaubten Spiele und zeigen weiter je 1/3 Arrow Puzzle, Sort Rush und Königinnen. Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 12 Demos, zufaellig je 1/12. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 13 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 12 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 20 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle). Seit 29.11.2026 ohne das alte Null-Weave-Tower-Defense-Motiv. Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 26 Anzeigen. Seit 29.11.2026 zusaetzlich Das Fundbuero von Bellmoor (bellmoor-playable, playables/bellmoor.html; de.jokerstudios.neonricochet3d) – auch bei den Belohnungsanzeigen; jetzt 27 Anzeigen. Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 33 Anzeigen. Seit 29.11.2026 zusaetzlich 3 SILK-FLOW-Demos (Spiegellicht, Patchwork, Segel setzen; com.silkflow.game); jetzt 36 Demos. Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game). Seit 08.12.2026 (Freigabe): die drei Turnstone-Demos doppelt in selectedIds (= doppelt so haeufig bei random). Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0). Seit 09.12.2026 zusaetzlich drei Wuerfel-Dungeon-Helden-Demos (Waechter, Wanderer, Heldenwahl; wuerfel-dungeon-waechter-playable, wuerfel-dungeon-wanderer-playable, wuerfel-dungeon-heldenwahl-playable; com.patrickuhl.wuerfeldungeon). Seit 09.12.2026 zusaetzlich fuenf QuizNova-Demos im Spiel-Look (Unglaublich-aber-wahr, Blitzrunde, Wo bin ich?, Zoom-Detektiv, Joker; quiznova-wow-playable, quiznova-blitz-playable, quiznova-wo-bin-ich-playable, quiznova-zoom-playable, quiznova-joker-playable; de.uhl.quiznova).",
+  "updatedAt": "2026-12-10",
+  "_hinweis": "Kettro: je 1/9 Arrow Puzzle, Sort Rush, Königinnen, Claw Machine Heroes, QuizNova, Mühle Meister, TOWER 100, SONARIS und FUNDFIEBER, alle spielbar. Claw Machine Heroes, QuizNova, Mühle Meister, TOWER 100, SONARIS und FUNDFIEBER erst ab dem Kettro-Build mit Ordner-Freigabe (nach 2.2.0/26: jede Demo aus /Werbung/playables/ wie Werbemodul 1.2.0). Ältere Builds kennen nur ihre bisher erlaubten Spiele und zeigen weiter je 1/3 Arrow Puzzle, Sort Rush und Königinnen. Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 12 Demos, zufaellig je 1/12. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 13 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 12 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 20 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle). Seit 29.11.2026 ohne das alte Null-Weave-Tower-Defense-Motiv. Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 26 Anzeigen. Seit 29.11.2026 zusaetzlich Das Fundbuero von Bellmoor (bellmoor-playable, playables/bellmoor.html; de.jokerstudios.neonricochet3d) – auch bei den Belohnungsanzeigen; jetzt 27 Anzeigen. Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 33 Anzeigen. Seit 29.11.2026 zusaetzlich 3 SILK-FLOW-Demos (Spiegellicht, Patchwork, Segel setzen; com.silkflow.game); jetzt 36 Demos. Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game). Seit 08.12.2026 (Freigabe): die drei Turnstone-Demos doppelt in selectedIds (= doppelt so haeufig bei random). Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0). Seit 09.12.2026 zusaetzlich drei Wuerfel-Dungeon-Helden-Demos (Waechter, Wanderer, Heldenwahl; wuerfel-dungeon-waechter-playable, wuerfel-dungeon-wanderer-playable, wuerfel-dungeon-heldenwahl-playable; com.patrickuhl.wuerfeldungeon). Seit 09.12.2026 zusaetzlich fuenf QuizNova-Demos im Spiel-Look (Unglaublich-aber-wahr, Blitzrunde, Wo bin ich?, Zoom-Detektiv, Joker; quiznova-wow-playable, quiznova-blitz-playable, quiznova-wo-bin-ich-playable, quiznova-zoom-playable, quiznova-joker-playable; de.uhl.quiznova). Seit 10.12.2026 zusaetzlich fuenf weitere Bellmoor-Demos (Taschenlampe im Leuchtturm, Silhouetten im Wartesaal, Kundschaft in der Baeckerei, Renovierung des Fundbueros, Raetsel im Nachtbus; bellmoor-taschenlampe-playable, bellmoor-silhouetten-playable, bellmoor-kundschaft-playable, bellmoor-renovierung-playable, bellmoor-raetsel-playable; de.jokerstudios.neonricochet3d). Jetzt 49 Anzeigen.",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -58,7 +58,12 @@
       "quiznova-blitz-playable",
       "quiznova-wo-bin-ich-playable",
       "quiznova-zoom-playable",
-      "quiznova-joker-playable"
+      "quiznova-joker-playable",
+      "bellmoor-taschenlampe-playable",
+      "bellmoor-silhouetten-playable",
+      "bellmoor-kundschaft-playable",
+      "bellmoor-renovierung-playable",
+      "bellmoor-raetsel-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -2271,6 +2276,176 @@
         "playable",
         "quiz"
       ]
+    },
+    {
+      "id": "bellmoor-taschenlampe-playable",
+      "kind": "game",
+      "title": {
+        "de": "Das Fundbüro von Bellmoor",
+        "en": "Bellmoor Lost & Found"
+      },
+      "tagline": {
+        "de": "Licht aus im Leuchtturm: Finde alles im Lichtkegel – direkt hier.",
+        "en": "Lights out in the lighthouse: find it all by torchlight – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/bellmoor.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-taschenlampe.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-taschenlampe.html"
+        }
+      },
+      "target": {
+        "android": "de.jokerstudios.neonricochet3d"
+      },
+      "accent": "#F2A65A",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "hidden-object",
+        "flashlight"
+      ]
+    },
+    {
+      "id": "bellmoor-silhouetten-playable",
+      "kind": "game",
+      "title": {
+        "de": "Das Fundbüro von Bellmoor",
+        "en": "Bellmoor Lost & Found"
+      },
+      "tagline": {
+        "de": "Erkennst du verlorene Dinge nur am Umriss? – direkt hier.",
+        "en": "Can you spot lost things by shape alone? – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/bellmoor.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-silhouetten.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-silhouetten.html"
+        }
+      },
+      "target": {
+        "android": "de.jokerstudios.neonricochet3d"
+      },
+      "accent": "#8193B8",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "hidden-object",
+        "silhouette"
+      ]
+    },
+    {
+      "id": "bellmoor-kundschaft-playable",
+      "kind": "game",
+      "title": {
+        "de": "Das Fundbüro von Bellmoor",
+        "en": "Bellmoor Lost & Found"
+      },
+      "tagline": {
+        "de": "Die Kundschaft wartet: Finde, was Bellmoor vermisst – direkt hier.",
+        "en": "Customers are waiting: find what Bellmoor misses – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/bellmoor.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-kundschaft.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-kundschaft.html"
+        }
+      },
+      "target": {
+        "android": "de.jokerstudios.neonricochet3d"
+      },
+      "accent": "#D98C8C",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "hidden-object",
+        "customers"
+      ]
+    },
+    {
+      "id": "bellmoor-renovierung-playable",
+      "kind": "game",
+      "title": {
+        "de": "Das Fundbüro von Bellmoor",
+        "en": "Bellmoor Lost & Found"
+      },
+      "tagline": {
+        "de": "Bring das staubige Fundbüro zum Leuchten – direkt hier.",
+        "en": "Make the dusty Lost & Found shine – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/bellmoor.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-renovierung.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-renovierung.html"
+        }
+      },
+      "target": {
+        "android": "de.jokerstudios.neonricochet3d"
+      },
+      "accent": "#E0A63C",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "hidden-object",
+        "makeover"
+      ]
+    },
+    {
+      "id": "bellmoor-raetsel-playable",
+      "kind": "game",
+      "title": {
+        "de": "Das Fundbüro von Bellmoor",
+        "en": "Bellmoor Lost & Found"
+      },
+      "tagline": {
+        "de": "Löse Rätsel im Nachtbus und fall nicht auf Doppelgänger rein – direkt hier.",
+        "en": "Solve riddles on the Night Bus and don't fall for lookalikes – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/bellmoor.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-raetsel.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-raetsel.html"
+        }
+      },
+      "target": {
+        "android": "de.jokerstudios.neonricochet3d"
+      },
+      "accent": "#E0A63C",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "hidden-object",
+        "riddle"
+      ]
     }
   ],
   "rewarded": {
@@ -2324,7 +2499,12 @@
       "quiznova-blitz-playable",
       "quiznova-wo-bin-ich-playable",
       "quiznova-zoom-playable",
-      "quiznova-joker-playable"
+      "quiznova-joker-playable",
+      "bellmoor-taschenlampe-playable",
+      "bellmoor-silhouetten-playable",
+      "bellmoor-kundschaft-playable",
+      "bellmoor-renovierung-playable",
+      "bellmoor-raetsel-playable"
     ]
   }
 }
