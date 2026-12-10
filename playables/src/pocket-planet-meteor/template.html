@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#071A26"><title>Pocket Planet · Play now</title>
+<style>
+/*__KIT_CSS__*/
+#bg{filter:saturate(1.15) brightness(.92);transform:scale(1.04)}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(30,60,110,.0),rgba(4,12,24,.45) 80%)}
+#meter{gap:calc(var(--u)*1.6)}
+#slots{flex:1;display:flex;justify-content:center;gap:calc(var(--u)*2.4)}
+.slot{width:calc(var(--u)*9.5);height:calc(var(--u)*9.5);border-radius:50%;border:calc(var(--u)*.45) dashed rgba(95,227,242,.42);background:rgba(95,227,242,.06) center/72% no-repeat;opacity:.9;transition:border-color .3s}
+.slot.ice{background-size:64%}
+.slot.now{border-color:var(--gold);box-shadow:0 0 0 calc(var(--u)*.6) rgba(245,198,87,.22)}
+.slot.got{border:calc(var(--u)*.45) solid var(--gold);background-size:108%;background-color:transparent;box-shadow:0 0 calc(var(--u)*2.4) rgba(95,227,242,.55);animation:got .55s cubic-bezier(.3,1.7,.5,1);opacity:1}
+@keyframes got{0%{transform:scale(.3)}100%{transform:scale(1)}}
+#mo{position:fixed;left:0;top:0;z-index:3;pointer-events:none;width:60px;height:60px;opacity:0;transition:opacity .4s}
+#mo.on{opacity:1}
+#mo img{width:100%;height:100%;display:block;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 0 calc(var(--u)*2) rgba(150,220,255,.4))}
+@keyframes bob{50%{transform:translateY(-7%) rotate(-6deg)}}
+#mo-say{position:absolute;bottom:96%;left:0;background:#FFF9EA;color:#103E46;border-radius:calc(var(--u)*3);padding:calc(var(--u)*1.3) calc(var(--u)*2.6);font-weight:800;font-size:calc(var(--u)*3.5);line-height:1.15;box-shadow:0 calc(var(--u)*.6) calc(var(--u)*2.4) rgba(0,10,30,.45);opacity:0;transform:scale(.6);transform-origin:50% 100%;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1);white-space:nowrap}
+#mo-say.on{opacity:1;transform:none}
+#r-thumbs img.pl{width:calc(var(--u)*15);height:calc(var(--u)*15);border-radius:50%;box-shadow:0 0 calc(var(--u)*2.4) rgba(95,180,242,.55)}
+@media (orientation:landscape){
+  #meter{position:absolute;left:0;bottom:0;width:min(38%,calc(var(--u)*78));z-index:1}
+  .slot{width:calc(var(--u)*8.5);height:calc(var(--u)*8.5)}
+}
+@media (orientation:portrait){#meter{order:-1}}
+</style><!--__KIT_HEAD__--></head><body>
+<div id="main">
+  <div class="panel meter" id="meter"><b id="m-label"></b><div id="slots"><i class="slot"></i><i class="slot"></i><i class="slot"></i></div><span id="m-count">0/3</span></div>
+  <div id="stage"></div>
+</div>
+<div id="mo"><img alt="Mo"><div id="mo-say"></div></div>
+<script>
+"use strict";
+(function () {
+  var DATA = /*__DATA__*/;
+  var GAME = "pocket-planet-meteor";
+  /* Texte aus dem Spiel (data/i18n: „Ziehe nach hinten und lass los …“, „Wasser marsch!“, „Leben, überall!“, „Perfekt!“),
+     Niederländisch und die übrigen Zeilen selbst übersetzt. */
+  var TEXT = {
+    title: ["Forme deinen Planeten", "Shape your planet", "Da forma a tu planeta", "Façonne ta planète", "Plasma il tuo pianeta", "Vorm je planeet", "Molde seu planeta"],
+    goal: ["Ziehe nach hinten und lass los. Triff den goldenen Ring!", "Pull back and let go. Hit the golden ring!", "Tira hacia atrás y suelta. ¡Dale al anillo dorado!", "Tire en arrière et lâche. Vise l’anneau doré !", "Tira indietro e lascia andare. Colpisci l’anello d’oro!", "Trek naar achteren en laat los. Raak de gouden ring!", "Puxe para trás e solte. Acerte o anel dourado!"],
+    planet: ["Planet", "Planet", "Planeta", "Planète", "Pianeta", "Planeet", "Planeta"],
+    ice: ["Eiskomet", "Ice comet", "Cometa de hielo", "Comète de glace", "Cometa di ghiaccio", "IJskomeet", "Cometa de gelo"],
+    rock: ["Fels-Meteorit", "Rock meteor", "Meteorito de roca", "Météorite de roche", "Meteorite di roccia", "Rotsmeteoriet", "Meteoro de rocha"],
+    spark: ["Lebensfunke", "Life spark", "Chispa de vida", "Étincelle de vie", "Scintilla di vita", "Levensvonk", "Faísca de vida"],
+    oceans: ["Ozeane entstehen!", "Oceans appear!", "¡Nacen océanos!", "Des océans naissent !", "Nascono gli oceani!", "Er ontstaan oceanen!", "Surgem oceanos!"],
+    land: ["Neues Land steigt auf!", "New land rises!", "¡Surge tierra nueva!", "Une nouvelle terre surgit !", "Nuova terra emerge!", "Nieuw land rijst op!", "Surge terra nova!"],
+    life: ["Leben erwacht!", "Life awakens!", "¡Despierta la vida!", "La vie s’éveille !", "La vita si risveglia!", "Het leven ontwaakt!", "A vida desperta!"],
+    perfect: ["Perfekt!", "Perfect!", "¡Perfecto!", "Parfait !", "Perfetto!", "Perfect!", "Perfeito!"],
+    hit: ["Treffer!", "Hit!", "¡Acierto!", "Touché !", "Colpito!", "Raak!", "Acertou!"],
+    almost: ["Fast!", "Almost!", "¡Casi!", "Presque !", "Quasi!", "Bijna!", "Quase!"],
+    retry: ["Gleich nochmal!", "Try again!", "¡Otra vez!", "Encore une fois !", "Riprova!", "Nog een keer!", "De novo!"],
+    mo0: ["Noch ganz kahl …", "Still so bare …", "Todavía tan pelado…", "Encore tout nu…", "Ancora così spoglio…", "Nog zo kaal …", "Ainda tão vazio…"],
+    mo1: ["Wasser marsch!", "Water, ho!", "¡Agua va!", "De l’eau à volonté !", "Acqua a volontà!", "Daar komt het water!", "Água à vista!"],
+    mo2: ["Berge! Und Inseln!", "Mountains! And islands!", "¡Montañas! ¡E islas!", "Des montagnes ! Et des îles !", "Montagne! E isole!", "Bergen! En eilanden!", "Montanhas! E ilhas!"],
+    mo3: ["Leben, überall!", "Life everywhere!", "¡Vida por todas partes!", "De la vie partout !", "Vita ovunque!", "Overal leven!", "Vida por toda parte!"],
+    alive: ["Dein Planet lebt!", "Your planet is alive!", "¡Tu planeta vive!", "Ta planète est vivante !", "Il tuo pianeta è vivo!", "Je planeet leeft!", "Seu planeta está vivo!"],
+    win: [["Vom kahlen Fels", "zum lebendigen Planeten."], ["From bare rock", "to a living planet."], ["De roca desnuda", "a planeta vivo."], ["Du rocher nu", "à la planète vivante."], ["Dalla roccia spoglia", "al pianeta vivo."], ["Van kale rots", "tot levende planeet."], ["Da rocha nua", "ao planeta vivo."]],
+    pitch: ["Forme deinen eigenen kleinen Planeten mit Meteoriten, Regen und Klima – über 100 Lebensformen, Dinos, Menschen und Städte warten.", "Shape your own little planet with meteors, rain and climate – over 100 life forms, dinosaurs, people and cities await.", "Da forma a tu propio planeta con meteoritos, lluvia y clima: más de 100 formas de vida, dinosaurios, personas y ciudades te esperan.", "Façonne ta propre petite planète avec des météorites, la pluie et le climat : plus de 100 formes de vie, des dinosaures, des peuples et des villes t’attendent.", "Plasma il tuo piccolo pianeta con meteoriti, pioggia e clima: oltre 100 forme di vita, dinosauri, popoli e città ti aspettano.", "Vorm je eigen kleine planeet met meteorieten, regen en klimaat – meer dan 100 levensvormen, dino’s, mensen en steden wachten.", "Molde seu próprio pequeno planeta com meteoros, chuva e clima: mais de 100 formas de vida, dinossauros, pessoas e cidades esperam por você."]
+  };
+  var LEVEL = { meteor_rock: .5, meteor_ice: .55, land_raise: .8, volcano_erupt: .28, life_spark: .7, lifeform_new: .55, epoch_complete: .75, goal_done: .8, ui_tap: .25, music: .95 };
+  /*__KIT_JS__*/
+
+  /* ---------- Regeln nach sling_session.gd: zurückziehen, loslassen, Landepunkt = Stein − Zug · RANGE,
+     Ring HIT 46 / PERFECT 17 (Raster 540), Flug 0,55 s, der Planet wiegt sich (bewegliches Ziel). ---------- */
+  var FLIGHT = .6, RING = .4, PERF = 17 / 46, SWAY = .24, AUTO_PULL = .95;
+  /* Drei Würfe: Ziel in Planetenkoordinaten (Einheit = Radius), Farbe des Schweifs, Ergebnis. */
+  var SHOTS = [
+    { k: "ice", at: [-.36, -.3], rgb: "150,230,255", col: "#9EE8FF", res: "oceans", mo: "mo1", front: "rgba(200,245,255,.95)" },
+    { k: "rock", at: [.38, -.08], rgb: "255,190,110", col: "#F5C657", res: "land", mo: "mo2", front: "rgba(255,214,150,.95)" },
+    { k: "spark", at: [-.06, .3], rgb: "150,255,170", col: "#9BF0A6", res: "life", mo: "", front: "rgba(190,255,190,.95)" }
+  ];
+  /* Leben am Planetenrand (Winkel in Grad, -90 = oben), auf dem Meer und im Orbit. Figuren aus den Atlanten des Spiels. */
+  var LIFE = [
+    { k: "baum", ang: -150, s: .44 }, { k: "langhals", ang: -118, s: .56 }, { k: "palme", ang: -86, s: .46 },
+    { k: "herde", ang: -54, s: .36 }, { k: "tanne", ang: -24, s: .4 }, { k: "wal", face: [-.34, .24], s: .38 },
+    { k: "giraffe", ang: 122, s: .44 }, { k: "fisch", face: [.3, .36], s: .26 }, { k: "vogel", orbit: true, s: .3 }
+  ];
+  var HEAD = [.19, .69], HEAD_ANG = 142 * Math.PI / 180;
+  var st = {}, P = { cx: 0, cy: 0, R: 50, rx: 0, ry: 0, S: 20, need: 60, range: 2.6, maxPull: 100, minPull: 18, land: false };
+  var PL = [], TINT = {}, SLOTICON = [], STARS = [], made = false;
+
+  /* ---------- Bilder vorbereiten: Planetenscheiben ausschneiden, kahles Land, eingefärbte Effekte ---------- */
+  function disc(im) {
+    var n = 372, c = canvas(n, n), x = c.getContext("2d"), k = im.width / 512;
+    x.beginPath(); x.arc(n / 2, n / 2, n / 2, 0, TAU); x.clip();
+    x.drawImage(im, (256 - 186) * k, (256 - 186) * k, 372 * k, 372 * k, 0, 0, n, n);
+    return c;
+  }
+  /* Das grüne Land des Endplaneten als frisch gehobenes, kahles Land (Braun statt Grün). */
+  function bare(src) {
+    var c = canvas(src.width, src.height), x = c.getContext("2d");
+    x.drawImage(src, 0, 0);
+    var d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+    for (var i = 0; i < p.length; i += 4) {
+      var r = p[i], gg = p[i + 1], b = p[i + 2], k = clamp((gg - b) / 40, 0, 1);
+      if (k <= 0) continue;
+      var l = .3 * r + .59 * gg + .11 * b;
+      p[i] = lerp(r, Math.min(255, l * 1.05 + 28), k); p[i + 1] = lerp(gg, l * .82 + 14, k); p[i + 2] = lerp(b, l * .55, k);
+    }
+    x.putImageData(d, 0, 0);
+    return c;
+  }
+  /* Effektbild (schwarzer Grund) → durchsichtiger Grund, wahlweise umgefärbt (heller Kern bleibt weiß). Die Leinwand liegt
+     durchsichtig über dem CSS-Hintergrund, additiv gezeichnetes Schwarz wäre dort sichtbar. */
+  function tint(im, rgb, n) {
+    n = n || im.width;
+    var c = canvas(n, n), x = c.getContext("2d");
+    x.drawImage(im, 0, 0, n, n);
+    var d = x.getImageData(0, 0, n, n), p = d.data, t = rgb ? rgb.split(",").map(Number) : null;
+    for (var i = 0; i < p.length; i += 4) {
+      var l = Math.max(p[i], p[i + 1], p[i + 2]) / 255, w = l * l * l;
+      if (!rgb) { if (l > 0) { p[i] /= l; p[i + 1] /= l; p[i + 2] /= l; } }
+      else { p[i] = 255 * (t[0] / 255 * (1 - w) + w); p[i + 1] = 255 * (t[1] / 255 * (1 - w) + w); p[i + 2] = 255 * (t[2] / 255 * (1 - w) + w); }
+      p[i + 3] = Math.min(255, l * 300);
+    }
+    x.putImageData(d, 0, 0);
+    return c;
+  }
+  /* Eisbrocken: der Wurfstein des Spiels in kaltem Blauweiß. */
+  function icy(im) {
+    var n = im.width, c = canvas(n, im.height), x = c.getContext("2d");
+    x.drawImage(im, 0, 0);
+    var d = x.getImageData(0, 0, n, im.height), p = d.data;
+    for (var i = 0; i < p.length; i += 4) {
+      var l = .3 * p[i] + .59 * p[i + 1] + .11 * p[i + 2];
+      p[i] = Math.min(255, l * .8 + 70); p[i + 1] = Math.min(255, l * .95 + 80); p[i + 2] = Math.min(255, l * .9 + 120);
+    }
+    x.putImageData(d, 0, 0);
+    return c;
+  }
+  function small(src, n) { var c = canvas(n, n); c.getContext("2d").drawImage(src, 0, 0, n, n); return c.toDataURL(); }
+  function prepare() {
+    if (made) return;
+    made = true;
+    var gruen = disc(IMG["p-gruen"]);
+    PL = [disc(IMG["p-fels"]), disc(IMG["p-ozean"]), bare(gruen), gruen];
+    TINT = {
+      tail: { ice: tint(IMG.schweif, "120,215,255"), rock: tint(IMG.schweif), spark: tint(IMG.schweif, "120,255,150") },
+      boom: { ice: tint(IMG.einschlag, "130,220,255"), rock: tint(IMG.einschlag), spark: tint(IMG.einschlag, "140,255,160") },
+      ring: { ice: tint(IMG.ring, "140,225,255"), rock: tint(IMG.ring), spark: tint(IMG.ring, "150,255,170") },
+      funke: tint(IMG.funke), dampf: tint(IMG.dampf), rauch: tint(IMG.rauch),
+      iceRock: icy(IMG.stein)
+    };
+    SLOTICON = [TINT.iceRock.toDataURL(), webp("stein"), small(TINT.funke, 96)];
+    st.discUrl = PL.map(function (c) { return small(c, 96); });
+    var r = rng(7);
+    for (var i = 0; i < 46; i++) STARS.push({ x: r(), y: r(), s: .6 + r() * 1.3, p: r() * TAU, v: .8 + r() * 2 });
+  }
+
+  /* ---------- Zustand ---------- */
+  function reset() {
+    prepare();
+    st = { discUrl: st.discUrl, time: 0, t: 0, stage: 0, shot: 0, phase: "aim", aiming: false, pull: { x: 0, y: 0 }, start: { x: 0, y: 0 },
+      snap: null, fly: null, miss: null, morph: null, life: null, auto: null, autoMoves: 0, touchedSince: true, tension: 0,
+      throws: 0, perfects: 0, misses: 0, load: 0, clouds: [], mtn: [], items: [], booms: [], mo: 0, said0: false, finalAt: -1, hint: false };
+    $("bg").style.backgroundImage = "url(" + webp("bg") + ")";
+    moFace("mo"); $("mo-say").classList.remove("on");
+    slots();
+  }
+  function slots() {
+    var el = document.querySelectorAll(".slot");
+    for (var i = 0; i < 3; i++) {
+      var got = i < st.stage;
+      el[i].classList.toggle("got", got); el[i].classList.toggle("now", !got && i === st.shot && st.phase !== "life");
+      el[i].classList.toggle("ice", !got && i === 0);
+      el[i].style.backgroundImage = "url(" + (got ? st.discUrl[i + 1] : SLOTICON[i]) + ")";
+      el[i].style.opacity = got || i === st.shot ? "" : ".45";
+    }
+    $("m-count").textContent = st.stage + "/3";
+  }
+
+  /* ---------- Geometrie: Planet wiegt sich, der Ring sitzt auf ihm ---------- */
+  function planetAt(t) { return { x: P.cx, y: P.cy + Math.sin(t * 1.3) * P.R * .025, a: SWAY * Math.sin(t * .9) }; }
+  function toScreen(lx, ly, pa) { var c = Math.cos(pa.a), s = Math.sin(pa.a); return { x: pa.x + (lx * c - ly * s) * P.R, y: pa.y + (lx * s + ly * c) * P.R }; }
+  function toLocal(x, y, pa) { var c = Math.cos(pa.a), s = Math.sin(pa.a), dx = (x - pa.x) / P.R, dy = (y - pa.y) / P.R; return { x: dx * c + dy * s, y: -dx * s + dy * c }; }
+  function ringAt(t) { var sh = SHOTS[Math.min(st.shot, 2)]; return toScreen(sh.at[0], sh.at[1], planetAt(t)); }
+  function ringR() { return Math.max(20, P.R * RING); }
+  function rockPos() {
+    var p = st.aiming || st.auto ? st.pull : st.snap ? { x: st.snap.x * st.snap.k, y: st.snap.y * st.snap.k } : { x: 0, y: 0 };
+    return { x: P.rx + p.x * .45, y: P.ry + p.y * .45 };
+  }
+  function landing(pull) { return { x: P.rx - pull.x * P.range, y: P.ry - pull.y * P.range }; }
+  /* Flugbahn wie im Spiel: gerade Linie plus Bogen (hier quer zur Flugrichtung, damit er auch im Querformat trägt). */
+  function path(f, u) {
+    var dx = f.to.x - f.from.x, dy = f.to.y - f.from.y, l = Math.hypot(dx, dy) || 1, nx = dy / l, ny = -dx / l;
+    if (ny > 0 || (ny === 0 && nx > 0)) { nx = -nx; ny = -ny; }
+    var b = Math.sin(u * Math.PI) * l * .13;
+    return { x: lerp(f.from.x, f.to.x, u) + nx * b, y: lerp(f.from.y, f.to.y, u) + ny * b };
+  }
+  function slingDir() { var dx = P.cx - P.rx, dy = P.cy - P.ry, l = Math.hypot(dx, dy) || 1; return { x: dx / l, y: dy / l }; }
+
+  /* hand("") lässt nach einer Zieh-Geste die Deckkraft als Inline-Stil stehen (kitPlaceHand) – hier mit zurücksetzen. */
+  function handOff() { hand(""); $("hand").style.opacity = ""; }
+
+  /* ---------- Eingabe ---------- */
+  function down(x, y) {
+    handOff(); st.hint = false;
+    if (st.phase !== "aim" || st.load < 1) return;
+    if (st.auto) st.auto = null;
+    st.touchedSince = true;
+    st.aiming = true; st.start = { x: x, y: y }; st.pull = { x: 0, y: 0 }; st.tension = 0; st.snap = null;
+    cue("ui_tap", .8, .6);
+  }
+  function move(x, y) {
+    if (!st.aiming) return;
+    var vx = x - st.start.x, vy = y - st.start.y, l = Math.hypot(vx, vy);
+    if (l > P.maxPull) { vx *= P.maxPull / l; vy *= P.maxPull / l; }
+    setPull(vx, vy);
+  }
+  function up() { if (!st.aiming) return; st.aiming = false; fire(); }
+  function setPull(vx, vy) {
+    st.pull = { x: vx, y: vy };
+    var k = Math.min(9, Math.floor(Math.hypot(vx, vy) / P.need * 6));
+    if (k > st.tension) { synth.step(k, { gain: .045, dur: .09, bright: 2400, oct: -12 }); if (k % 2) synth.noise({ from: 900, to: 1500, dur: .06, gain: .03, q: 3 }); }
+    st.tension = k;
+  }
+  function fire() {
+    var l = Math.hypot(st.pull.x, st.pull.y);
+    if (l < P.minPull) { st.snap = { x: st.pull.x, y: st.pull.y, k: 1 }; st.pull = { x: 0, y: 0 }; synth.pop(1, .1); return; }
+    var sh = SHOTS[st.shot], from = rockPos();
+    st.fly = { t: 0, from: from, to: landing(st.pull), shot: sh };
+    st.pull = { x: 0, y: 0 }; st.phase = "fly"; st.throws++; st.auto = null; handOff(); st.hint = false;
+    if (sh.k === "ice") cue("meteor_ice", 1, .8); else if (sh.k === "rock") cue("meteor_rock", 1, .8); else { synth.sparkle(.07); cue("life_spark", 1.25, .35); }
+    synth.whoosh(.15); shake(3);
+    var d = slingDir();
+    burst(from.x, from.y, 10, { kind: "glow", col: sh.rgb, speed: 160, grav: 0, size: 5, life: .45, dir: Math.atan2(-d.y, -d.x), spread: 1.6 });
+  }
+
+  /* ---------- Selbstspiel: zielt mit Vorhalt auf den wandernden Ring ---------- */
+  function autoPull(left) {
+    var ring = ringAt(st.time + left + FLIGHT), o = st.auto.off;
+    return { x: (P.rx - ring.x - o.x * ringR()) / P.range, y: (P.ry - ring.y - o.y * ringR()) / P.range };
+  }
+  function startAuto() {
+    st.autoMoves++; st.touchedSince = false; lastInput = clock; st.hint = false;
+    var a = Math.random() * TAU, r = Math.random() * .25;
+    st.auto = { t: 0, off: { x: Math.cos(a) * r, y: Math.sin(a) * r } }; st.tension = 0;
+    setHandDir(); cue("ui_tap", .8, .5);
+  }
+  function stepAuto(dt) {
+    var a = st.auto; a.t += dt;
+    var want = autoPull(Math.max(0, AUTO_PULL - a.t)), k = smooth(a.t / .72);
+    setPull(want.x * k, want.y * k);
+    var s = handState.size;
+    hand("drive", P.rx + st.pull.x - s * .46, P.ry + st.pull.y - s * .22);
+    lastInput = clock;
+    if (a.t >= AUTO_PULL) fire();
+  }
+  /* Wisch-Hand des Spiels so drehen, dass ihr Pfeil in Zugrichtung zeigt (Drehpunkt = Fingerspitze). */
+  function setHandDir() {
+    var d = slingDir(), th = Math.atan2(-d.y, -d.x), im = $("hand").firstChild, deg = 180 / Math.PI;
+    im.style.transformOrigin = "76% 32%";
+    im.style.transform = -d.x < -.5 ? "rotate(" + ((th - Math.PI) * deg).toFixed(1) + "deg) scaleX(-1)" : "rotate(" + (th * deg).toFixed(1) + "deg)";
+  }
+  function showHint() {
+    var d = slingDir(), s = handState.size, ox = -s * .46, oy = -s * .22;
+    if (!st.hint) { st.hint = true; setHandDir(); }
+    hand("drag", P.rx + ox, P.ry + oy, P.rx - d.x * P.need * 1.05 + ox, P.ry - d.y * P.need * 1.05 + oy);
+  }
+
+  /* ---------- Treffer, Fehlwurf, Verwandlung ---------- */
+  function land() {
+    var f = st.fly, ring = ringAt(st.time), d = Math.hypot(f.to.x - ring.x, f.to.y - ring.y), rr = ringR(), sh = f.shot;
+    st.fly = null;
+    if (d <= rr * 1.1) impact(f, d <= rr * PERF * 1.15);
+    else {
+      var a = path(f, .97), dx = f.to.x - a.x, dy = f.to.y - a.y, l = Math.hypot(dx, dy) || 1, pa = planetAt(st.time);
+      var ox = f.to.x - pa.x, oy = f.to.y - pa.y, ol = Math.hypot(ox, oy) || 1, sp = Math.hypot(f.to.x - f.from.x, f.to.y - f.from.y) / FLIGHT;
+      st.miss = { t: 0, x: f.to.x, y: f.to.y, vx: dx / l * sp * .8 + ox / ol * sp * .45, vy: dy / l * sp * .8 + oy / ol * sp * .45, shot: sh };
+      st.misses++; st.phase = "miss"; st.t = 0;
+      tag(L("almost"), f.to.x, f.to.y - P.S * 1.6);
+      synth.note(7, { gain: .08, dur: .25 }); synth.note(4, { gain: .07, dur: .35, delay: .12 });
+      burst(f.to.x, f.to.y, 10, { kind: "glow", col: sh.rgb, speed: 140, grav: 0, size: 4, life: .5 });
+      say(L("retry"));
+    }
+  }
+  function impact(f, perfect) {
+    var sh = f.shot, pa = planetAt(st.time), loc = toLocal(f.to.x, f.to.y, pa), x = f.to.x, y = f.to.y;
+    st.phase = "hit"; st.t = 0; if (perfect) st.perfects++;
+    st.morph = { t: 0, from: st.stage, to: st.stage + 1, loc: loc, shot: sh, perfect: perfect };
+    st.booms.push({ t: 0, x: x, y: y, k: sh.k, ang: Math.atan2(y - pa.y, x - pa.x) });
+    flash(perfect ? .6 : .45, sh.k === "ice" ? "#E6FBFF" : sh.k === "rock" ? "#FFF1D6" : "#EFFFE6");
+    shake(perfect ? 15 : 11); synth.boom(.42);
+    banner(perfect ? L("perfect") : L("hit"), L(sh.res));
+    if (perfect) synth.chord(7 + st.stage * 2, .07);
+    if (sh.k === "ice") {
+      cue("meteor_ice", .8, .5); synth.noise({ type: "highpass", from: 5000, to: 1200, dur: 1.3, gain: .07, attack: .15 });
+      burst(x, y, 26, { cols: ["#FFFFFF", "#CFF6FF", "#7FD8F5"], speed: 420, grav: 220, size: 5, life: 1 });
+      burst(x, y, 10, { kind: "glow", col: "160,235,255", speed: 200, grav: 0, size: 7, life: .8 });
+      for (var i = 0; i < 9; i++) cloud("dampf", x, y, i);
+    } else if (sh.k === "rock") {
+      cue("land_raise"); cue("volcano_erupt", 1, 1, .12);
+      burst(x, y, 30, { cols: ["#8A6A4A", "#B48A5E", "#5E4430", "#D9B98A"], speed: 440, grav: 320, size: 6, life: 1.1 });
+      burst(x, y, 12, { kind: "star", col: "#FFE3A0", speed: 260, grav: 0, size: 8, life: .8 });
+      for (var j = 0; j < 7; j++) cloud("rauch", x, y, j);
+      var a0 = Math.atan2(loc.y, loc.x);
+      st.mtn.push({ ang: a0 - .5, t: -.3, k: "fels2", s: .3, flip: true }, { ang: a0 + .02, t: -.1, k: "fels1", s: .4 }, { ang: a0 + .52, t: -.45, k: "fels2", s: .27 });
+    } else {
+      cue("life_spark"); synth.sparkle(.08);
+      burst(x, y, 24, { kind: "star", cols: ["#B6FF9E", "#FFF6D6", "#7CE38A"], speed: 330, grav: 0, size: 9, life: 1.1 });
+      burst(x, y, 14, { kind: "glow", col: "150,255,170", speed: 220, grav: 0, size: 8, life: 1 });
+    }
+  }
+  function cloud(kind, x, y, i) {
+    var pa = planetAt(st.time), a = i === 0 ? 0 : Math.random() * TAU, d = i === 0 ? 0 : P.R * (.2 + Math.random() * .7);
+    var px = x + Math.cos(a) * d * (kind === "dampf" ? 1.2 : .7), py = y + Math.sin(a) * d * (kind === "dampf" ? 1.2 : .7);
+    var ox = px - pa.x, oy = py - pa.y, ol = Math.hypot(ox, oy) || 1;
+    st.clouds.push({ k: kind, x: px, y: py, vx: ox / ol * P.R * .22, vy: oy / ol * P.R * .22 - P.R * .08, s0: P.R * (.35 + Math.random() * .2), s1: P.R * (.8 + Math.random() * .4),
+      t: -i * .09, life: 1.7 + Math.random() * .9, rot: Math.random() * TAU, flip: Math.random() < .5 });
+  }
+  function say(text) {
+    var s = $("mo-say"); s.textContent = text; s.classList.remove("on"); P.sayW = s.offsetWidth; s.classList.add("on"); st.mo = 2.3; placeMo();
+  }
+  function moFace(k) { var im = $("mo").firstChild; if (im.dataset.k !== k) { im.dataset.k = k; im.src = webp(k); } }
+  function reload() {
+    st.phase = "aim"; st.t = 0; st.load = 0; st.tension = 0; st.hint = false;
+    if (!st.touchedSince) lastInput = clock;
+    slots();
+  }
+
+  /* ---------- Ablauf ---------- */
+  function step(dt) {
+    st.time += dt; st.t += dt;
+    if (st.load < 1) st.load = Math.min(1, st.load + dt * 2.4);
+    if (st.snap) { st.snap.k -= dt * 6; if (st.snap.k <= 0) st.snap = null; }
+    if (!st.said0 && st.time > 1.3 && st.throws === 0 && !st.aiming && !st.auto && !touched) { st.said0 = true; say(L("mo0")); }
+    if (st.phase === "aim" && !st.aiming) {
+      if (st.auto) stepAuto(dt);
+      else {
+        var wait = QA ? .6 : st.autoMoves > 0 && !st.touchedSince ? 3.2 : 6, id = idle();
+        if (id > wait && st.t > .8 && st.load >= 1) startAuto();
+        else if (st.t > .7 && st.load >= 1 && id > (touched ? 2.4 : .7)) showHint();
+        else if (st.hint) { st.hint = false; handOff(); }
+      }
+    }
+    if (st.phase === "fly") {
+      var f = st.fly; f.t += dt;
+      var p = path(f, Math.min(1, f.t / FLIGHT));
+      if (Math.random() < dt * 30) burst(p.x, p.y, 1, { kind: "glow", col: f.shot.rgb, speed: 30, grav: 0, size: 4 + P.S * .1, life: .35 });
+      if (f.t >= FLIGHT) land();
+    }
+    if (st.phase === "miss") {
+      var m = st.miss; m.t += dt; m.x += m.vx * dt; m.y += m.vy * dt;
+      if (m.t > .75) { st.miss = null; reload(); }
+    }
+    if (st.phase === "hit") {
+      var mo = st.morph; mo.t += dt;
+      if (mo.t > .55 && !mo.said) { mo.said = true; if (mo.shot.mo) { say(L(mo.shot.mo)); moFace("mo-froh"); } }
+      if (mo.t > 1.35 && !mo.done) {
+        mo.done = true; st.stage = mo.to;
+        var el = document.querySelectorAll(".slot")[mo.from], pa = planetAt(st.time);
+        flyTo(PL[mo.to], pa.x, pa.y, el, P.R * .7, function () { slots(); synth.step(4 + mo.from * 2, { gain: .09 }); $("meter").classList.remove("bump"); void $("meter").offsetWidth; $("meter").classList.add("bump"); }, .65);
+      }
+      if (mo.t > 2.3) {
+        st.morph = null;
+        if (mo.from >= 2) { st.phase = "life"; st.life = { t: 0, next: 0 }; }
+        else { st.shot++; reload(); moFace("mo"); }
+      }
+    }
+    if (st.phase === "life") {
+      var lf = st.life; lf.t += dt;
+      while (lf.next < LIFE.length && lf.t > .2 + lf.next * .3) {
+        var it = LIFE[lf.next], q = itemPos(it, planetAt(st.time));
+        st.items.push({ it: it, t: 0 });
+        synth.pop(lf.next + 1, .18);
+        if (lf.next === 1 || lf.next === 6) cue("lifeform_new", 1 + lf.next * .03, .8);
+        burst(q.x, q.y, 10, { kind: "star", col: "#FFF6D6", speed: 180, grav: 0, size: 7, life: .7 });
+        lf.next++;
+      }
+      var fin = .2 + LIFE.length * .3 + .35;
+      if (lf.t > fin && st.finalAt < 0) {
+        st.finalAt = st.time; flash(.65, "#F0FFE8"); shake(8);
+        cue("epoch_complete"); synth.chord(12, .09); banner(L("alive"));
+        moFace("mo-froh"); say(L("mo3"));
+        var pa2 = planetAt(st.time);
+        burst(pa2.x, pa2.y - P.R * .2, 60, { kind: "confetti", cols: ["#F5C657", "#FFF6D8", "#7ED38A", "#5FE3F2", "#F28C6B"], speed: 560, grav: 480, size: 7, life: 1.5 });
+        burst(pa2.x, pa2.y, 18, { kind: "star", col: "#FFF6D6", speed: 320, grav: 0, size: 10, life: 1 });
+      }
+      if (st.finalAt >= 0) {
+        var since = st.time - st.finalAt;
+        if (since > .6 && !clearedSent) cleared({ level: 1, throws: st.throws, perfect: st.perfects, misses: st.misses });
+        if (since > .8 && Math.random() < dt * 5) burst(Math.random() * W, H * .05, 3, { kind: "confetti", cols: ["#F5C657", "#7ED38A", "#5FE3F2", "#F28C6B"], speed: 60, grav: 150, size: 6, life: 2.2 });
+        if (since > (QA ? 1.9 : 2.5)) showEnd();
+      }
+    }
+    for (var i = st.clouds.length - 1; i >= 0; i--) { var c = st.clouds[i]; c.t += dt; c.x += c.vx * dt; c.y += c.vy * dt; if (c.t > c.life) st.clouds.splice(i, 1); }
+    for (var b = st.booms.length - 1; b >= 0; b--) { st.booms[b].t += dt; if (st.booms[b].t > 1.4) st.booms.splice(b, 1); }
+    st.mtn.forEach(function (m) { m.t += dt; });
+    st.items.forEach(function (m) { m.t += dt; });
+    if (st.mo > 0) { st.mo -= dt; if (st.mo <= 0) $("mo-say").classList.remove("on"); }
+  }
+  function showEnd() {
+    var u = st.discUrl, html = '<img class="pl" src="' + u[0] + '" alt=""><i>›</i><img class="pl" src="' + u[1] + '" alt=""><i>›</i><img class="pl" src="' + u[3] + '" alt="">';
+    endCard({ title: L("win"), thumbs: html, pitch: L("pitch") });
+  }
+
+  /* ---------- Zeichnen ---------- */
+  function resize() {
+    var r = $("stage").getBoundingClientRect();
+    P.land = W > H;
+    if (P.land) {
+      P.R = Math.min(r.height * .37, r.width * .22);
+      P.cx = r.left + r.width * .64; P.cy = r.top + r.height * .5;
+      P.rx = r.left + Math.max(r.width * .19, P.R * .9); P.ry = r.top + r.height * .42;
+    } else {
+      P.R = Math.min(r.width * .4, r.height * .29);
+      P.cx = r.left + r.width / 2; P.cy = r.top + r.height * lerp(.37, .43, clamp((r.height / r.width - 1) / .6, 0, 1));
+      P.rx = P.cx; P.ry = r.top + r.height * .79;
+    }
+    P.S = clamp(P.R * .28, 18, 40);
+    var D = Math.hypot(P.cx - P.rx, P.cy - P.ry);
+    P.need = clamp(D * .4, 56, 150); P.range = D / P.need; P.maxPull = P.need * 1.6; P.minPull = Math.max(16, P.need * .25);
+    var ms = clamp(P.R * .58, 44, 96); $("mo").style.width = $("mo").style.height = ms + "px"; P.mo = ms;
+    placeMo();
+    if (st.hint) { st.hint = false; handOff(); }
+  }
+  function moPos() {
+    var pa = planetAt(st.time || 0), bob = Math.sin((st.time || 0) * 1.7) * P.R * .05;
+    return P.land ? { x: pa.x + P.R * 1.38, y: pa.y + P.R * .5 + bob } : { x: pa.x - P.R * 1.22, y: pa.y + P.R * .28 + bob };
+  }
+  function placeMo() {
+    var m = $("mo"), p = moPos(), s = P.mo || 60, x = clamp(p.x, s / 2 + 4, W - s / 2 - 4);
+    m.style.transform = "translate(" + (x - s / 2).toFixed(1) + "px," + (p.y - s / 2).toFixed(1) + "px)";
+    m.classList.add("on");
+    var b = $("mo-say"), bw = P.sayW || 0, left = s / 2 - bw / 2;
+    left = clamp(left, 6 - (x - s / 2), W - 6 - bw - (x - s / 2));
+    b.style.left = left.toFixed(1) + "px";
+  }
+  function stars() {
+    g.fillStyle = "#FFF6E0";
+    STARS.forEach(function (s) {
+      g.globalAlpha = .35 + .45 * (.5 + .5 * Math.sin(st.time * s.v + s.p));
+      g.beginPath(); g.arc(s.x * W, s.y * H, s.s, 0, TAU); g.fill();
+    });
+    g.globalAlpha = 1;
+  }
+  function itemPos(it, pa) {
+    if (it.face) return toScreen(it.face[0], it.face[1], pa);
+    if (it.orbit) { var w = st.time * .8; return { x: pa.x + Math.cos(w) * P.R * 1.32, y: pa.y + Math.sin(w) * P.R * .62 - P.R * .25 }; }
+    var a = it.ang * Math.PI / 180;
+    return toScreen(Math.cos(a), Math.sin(a), pa);
+  }
+  /* Gehobenes Land: Felsen des Spiels wachsen am Planetenrand heraus (dreht sich mit dem Planeten). */
+  function mountain(m) {
+    if (m.t <= 0) return;
+    var R = P.R, k = back(m.t / .55);
+    g.save(); g.rotate(m.ang); g.translate(R * .97, 0); g.rotate(Math.PI / 2);
+    drawStand(g, IMG[m.k], 0, R * .08, R * m.s * k, 1, m.flip);
+    g.restore();
+  }
+  function planet() {
+    var pa = planetAt(st.time), R = P.R, m = st.morph, cur = st.stage, bounce = 1;
+    if (m && m.shot.k === "rock") bounce = 1 + Math.sin(clamp(m.t / .7, 0, 1) * Math.PI) * .045;
+    if (m) bounce *= 1 + Math.max(0, .03 - m.t * .06) * Math.sin(m.t * 40);
+    /* Atmosphäre */
+    var halo = [["255,190,150", .2], ["110,205,255", .42], ["150,210,230", .38], ["120,235,200", .48]][m && m.t > .5 ? m.to : cur];
+    g.globalCompositeOperation = "lighter";
+    glow(g, pa.x, pa.y, R * 1.38 * bounce, halo[1] + (st.finalAt >= 0 ? .12 * Math.sin(st.time * 3) + .1 : 0), halo[0]);
+    g.globalCompositeOperation = "source-over";
+    g.save(); g.translate(pa.x, pa.y); g.rotate(pa.a); g.scale(bounce, bounce);
+    if (m && !m.done) g.drawImage(PL[m.from], -R, -R, R * 2, R * 2); else g.drawImage(PL[cur], -R, -R, R * 2, R * 2);
+    if (m && !m.done) {
+      var rr = smooth(m.t / 1.3) * R * 2.2, lx = m.loc.x * R, ly = m.loc.y * R;
+      if (rr > 1) {
+        g.save(); g.beginPath(); g.arc(lx, ly, rr, 0, TAU); g.clip();
+        g.drawImage(PL[m.to], -R, -R, R * 2, R * 2); g.restore();
+        g.save(); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.clip();
+        g.globalCompositeOperation = "lighter";
+        g.strokeStyle = m.shot.front; g.lineWidth = Math.max(3, R * .06) * (1 - smooth(m.t / 1.3) * .6);
+        g.shadowColor = m.shot.front; g.shadowBlur = 12;
+        g.beginPath(); g.arc(lx, ly, rr, 0, TAU); g.stroke(); g.restore();
+      }
+    }
+    /* Randlicht */
+    g.strokeStyle = cur > 0 || (m && m.t > .4) ? "rgba(170,235,255,.55)" : "rgba(255,210,180,.3)"; g.lineWidth = Math.max(1.5, R * .018);
+    g.beginPath(); g.arc(0, 0, R * 1.003, 0, TAU); g.stroke();
+    st.mtn.forEach(mountain);
+    g.restore();
+  }
+  function lifeItems() {
+    var pa = planetAt(st.time), R = P.R;
+    st.items.forEach(function (o) {
+      var it = o.it, k = back(o.t / .45), im = IMG[it.k], sz = R * it.s * k;
+      if (k <= 0) return;
+      if (it.orbit) {
+        var p = itemPos(it, pa), flip = -Math.sin(st.time * .8) < 0;
+        drawFit(g, im, p.x, p.y + Math.sin(st.time * 6) * R * .02, sz, 0, 1, flip); return;
+      }
+      g.save(); g.translate(pa.x, pa.y); g.rotate(pa.a);
+      if (it.face) {
+        var bob = Math.sin(st.time * 2.4 + it.s * 9) * R * .03;
+        g.globalAlpha = .5 * k; g.strokeStyle = "rgba(255,255,255,.8)"; g.lineWidth = 1.5;
+        g.beginPath(); g.ellipse(it.face[0] * R, it.face[1] * R + sz * .32, sz * .45 * (1 + o.t % 1.2 * .3), sz * .12, 0, 0, TAU); g.stroke(); g.globalAlpha = 1;
+        drawStand(g, im, it.face[0] * R, it.face[1] * R + sz * .32 + bob, sz, 1, it.k === "wal");
+      } else {
+        var a = it.ang * Math.PI / 180, sq = Math.sin(st.time * 3 + it.ang) * .025;
+        g.rotate(a); g.translate(R * .97, 0); g.rotate(Math.PI / 2);
+        drawStand(g, im, 0, R * .03, sz, 1, it.ang > 90 || it.ang < -100, sq);
+      }
+      g.restore();
+    });
+  }
+  function clouds() {
+    st.clouds.forEach(function (c) {
+      if (c.t <= 0) return;
+      var u = c.t / c.life, a = Math.sin(u * Math.PI) * (c.k === "dampf" ? .85 : .75);
+      drawFit(g, TINT[c.k], c.x, c.y, lerp(c.s0, c.s1, outCubic(u)), c.rot + u * .4, a, c.flip);
+    });
+  }
+  function booms() {
+    g.globalCompositeOperation = "lighter";
+    st.booms.forEach(function (b) {
+      var u = b.t / 1.4, R = P.R;
+      drawFit(g, TINT.ring[b.k], b.x, b.y, R * lerp(.3, 2.4, outCubic(b.t / .9)), 0, Math.max(0, 1 - b.t / .9));
+      if (b.k === "spark") drawFit(g, TINT.funke, b.x, b.y, R * lerp(.6, 1.9, outCubic(u)), b.t * 1.5, Math.max(0, 1 - u) * .9);
+      if (b.t < .75) drawFit(g, TINT.boom[b.k], b.x, b.y - 0, R * lerp(.5, 1.3, outCubic(b.t / .75)), b.ang + Math.PI / 2, (1 - b.t / .75) * .95);
+      glow(g, b.x, b.y, R * .9, .5 * Math.max(0, 1 - b.t / .6), b.k === "ice" ? "170,235,255" : b.k === "rock" ? "255,200,130" : "160,255,170");
+    });
+    g.globalCompositeOperation = "source-over";
+  }
+  function targetRing() {
+    if (st.phase !== "aim" && st.phase !== "fly" && st.phase !== "miss") return;
+    var p = ringAt(st.time), k = back(st.load * 1.1), rr = ringR() * k, pulse = Math.sin(st.time * 5) * P.R * .025;
+    if (k <= 0) return;
+    g.globalCompositeOperation = "lighter";
+    drawFit(g, TINT.ring.rock, p.x, p.y, (rr + pulse) * 2.5, st.time * .3, .45);
+    g.globalCompositeOperation = "source-over";
+    g.lineWidth = Math.max(3, P.R * .035); g.strokeStyle = "#F5C657"; g.shadowColor = "rgba(245,198,87,.9)"; g.shadowBlur = 10;
+    g.beginPath(); g.arc(p.x, p.y, rr + pulse, 0, TAU); g.stroke(); g.shadowBlur = 0;
+    g.lineWidth = Math.max(2, P.R * .022); g.strokeStyle = "rgba(255,255,255,.85)";
+    g.beginPath(); g.arc(p.x, p.y, rr * PERF, 0, TAU); g.stroke();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(p.x, p.y, Math.max(2.5, P.R * .025), 0, TAU); g.fill();
+  }
+  function rockPic(sh, x, y, size, rot, a) {
+    if (sh.k === "spark") {
+      g.globalCompositeOperation = "lighter";
+      glow(g, x, y, size * .9, .55 * (a == null ? 1 : a), sh.rgb);
+      drawFit(g, TINT.funke, x, y, size * 1.5 * (1 + Math.sin(st.time * 6) * .06), rot * .3, a);
+      g.globalCompositeOperation = "source-over"; return;
+    }
+    g.globalCompositeOperation = "lighter"; glow(g, x, y, size * .95, .32 * (a == null ? 1 : a), sh.rgb); g.globalCompositeOperation = "source-over";
+    drawFit(g, sh.k === "ice" ? TINT.iceRock : IMG.stein, x, y, size, rot, a);
+  }
+  function tail(sh, x, y, ang, len, a) {
+    g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = a;
+    g.translate(x, y); g.rotate(ang - HEAD_ANG);
+    g.drawImage(TINT.tail[sh.k], -HEAD[0] * len, -HEAD[1] * len, len, len);
+    g.restore();
+  }
+  function sling() {
+    var d = slingDir(), S = P.S, rp = rockPos(), sh = SHOTS[Math.min(st.shot, 2)];
+    var show = st.phase === "aim" || st.phase === "miss";
+    var ang = Math.atan2(d.y, d.x) + Math.PI / 2;
+    /* Gabel in Zielrichtung gedreht: Stiel hinten, zwei Arme vorn */
+    var tip = function (s) { return { x: P.rx + d.x * S * .35 + (-d.y) * S * 1.15 * s, y: P.ry + d.y * S * .35 + d.x * S * 1.15 * s }; };
+    var L1 = tip(-1), R1 = tip(1);
+    g.save(); g.translate(P.rx, P.ry); g.rotate(ang);
+    g.lineCap = "round"; g.lineJoin = "round";
+    var fork = function (col, wd) {
+      g.strokeStyle = col; g.lineWidth = wd;
+      g.beginPath(); g.moveTo(0, S * 1.75); g.lineTo(0, S * .95); g.quadraticCurveTo(0, S * .45, -S * 1.15, -S * .35); g.stroke();
+      g.beginPath(); g.moveTo(0, S * .95); g.quadraticCurveTo(0, S * .45, S * 1.15, -S * .35); g.stroke();
+    };
+    fork("#4A2E18", S * .42); fork("#9A6534", S * .3);
+    g.strokeStyle = "rgba(255,220,160,.55)"; g.lineWidth = S * .08;
+    g.beginPath(); g.moveTo(-S * .06, S * 1.65); g.lineTo(-S * .06, S * 1.0); g.stroke();
+    g.restore();
+    var band = function (p) {
+      g.strokeStyle = "rgba(255,206,120,.95)"; g.lineWidth = Math.max(2.5, S * .14); g.lineCap = "round";
+      g.shadowColor = "rgba(255,190,90,.8)"; g.shadowBlur = 6;
+      g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(show ? rp.x - d.x * S * .55 : P.rx, show ? rp.y - d.y * S * .55 : P.ry); g.stroke(); g.shadowBlur = 0;
+    };
+    band(L1);
+    if (show && st.load > 0) {
+      var k = back(st.load), wob = st.aiming || st.auto ? Math.sin(st.time * 40) * .04 * st.tension / 9 : Math.sin(st.time * 2) * .08;
+      rockPic(sh, rp.x, rp.y, S * 2.1 * k, wob + st.time * (st.aiming ? 0 : .15), 1);
+    }
+    band(R1);
+    g.fillStyle = "#F5C657";
+    [L1, R1].forEach(function (p) { g.beginPath(); g.arc(p.x, p.y, Math.max(3, S * .2), 0, TAU); g.fill(); });
+    /* Was liegt in der Schleuder? */
+    if (show && st.stage < 3 && !st.aiming && !st.auto) {
+      var fs = clamp(P.R * .13, 11, 17), ly = P.land ? P.ry + S * 2.45 : P.ry + S * 2.25;
+      g.font = "800 " + fs + "px Nunito, system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+      var txt = L(sh.k), tw = g.measureText(txt).width + fs * 1.4;
+      g.fillStyle = "rgba(10,34,48,.72)"; g.strokeStyle = "rgba(95,227,242,.38)"; g.lineWidth = 1;
+      var bx = clamp(P.rx, tw / 2 + 4, W - tw / 2 - 4);
+      g.beginPath(); if (g.roundRect) g.roundRect(bx - tw / 2, ly - fs * .85, tw, fs * 1.7, fs * .85); else g.rect(bx - tw / 2, ly - fs * .85, tw, fs * 1.7); g.fill(); g.stroke();
+      g.fillStyle = sh.col; g.fillText(txt, bx, ly + 1);
+    }
+  }
+  function preview() {
+    var l = Math.hypot(st.pull.x, st.pull.y);
+    if (!(st.aiming || st.auto) || l < 6) return;
+    var f = { from: rockPos(), to: landing(st.pull) }, k = clamp(P.R / 90, .8, 1.5);
+    for (var i = 1; i < 13; i++) {
+      var u = i / 13, p = path(f, u);
+      g.fillStyle = "rgba(255,255,255," + (.85 - u * .4) + ")"; g.beginPath(); g.arc(p.x, p.y, (3.6 - u * 1.4) * k, 0, TAU); g.fill();
+    }
+    var ring = ringAt(st.time), inside = Math.hypot(f.to.x - ring.x, f.to.y - ring.y) <= ringR();
+    g.lineWidth = 2.5 * k; g.strokeStyle = inside ? "#9BF0A6" : "#FFBF66";
+    g.beginPath(); g.arc(f.to.x, f.to.y, 13 * k, 0, TAU); g.stroke();
+  }
+  function flight() {
+    var f = st.fly;
+    if (f) {
+      var u = Math.min(1, f.t / FLIGHT), p = path(f, u), q = path(f, Math.max(0, u - .04)), ang = Math.atan2(p.y - q.y, p.x - q.x);
+      var size = lerp(P.S * 2.1, P.S * 1.05, u);
+      tail(f.shot, p.x, p.y, ang, size * 3.4, .95);
+      rockPic(f.shot, p.x, p.y, size, u * 6, 1);
+    }
+    var m = st.miss;
+    if (m) {
+      var a = 1 - m.t / .75, s = P.S * 1.05 * (1 - m.t * .5);
+      tail(m.shot, m.x, m.y, Math.atan2(m.vy, m.vx), s * 3.4, a * .9);
+      rockPic(m.shot, m.x, m.y, s, m.t * 8, a);
+    }
+  }
+  function draw() {
+    stars();
+    planet();
+    lifeItems();
+    clouds();
+    booms();
+    targetRing();
+    sling();
+    preview();
+    flight();
+    placeMo();
+  }
+  function qa() {
+    var ring = ringAt(st.time || 0);
+    return { phase: st.phase, stage: st.stage, shot: st.shot, throws: st.throws, perfects: st.perfects, misses: st.misses, autoMoves: st.autoMoves, load: st.load,
+      rock: [Math.round(P.rx), Math.round(P.ry)], ring: [Math.round(ring.x), Math.round(ring.y)], need: Math.round(P.need), range: +P.range.toFixed(2), R: Math.round(P.R) };
+  }
+
+  document.body.classList.add("dark");
+  $("m-label").textContent = L("planet");
+  head(L("title"), L("goal"));
+  kit.run({ reset: reset, step: step, draw: draw, resize: resize, down: down, move: move, up: up, qa: qa });
+})();
+</script></body></html>

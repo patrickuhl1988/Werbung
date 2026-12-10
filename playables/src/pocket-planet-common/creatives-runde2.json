@@ -1,0 +1,168 @@
+[
+  {
+    "id": "pocket-planet-evolution-playable",
+    "kind": "game",
+    "title": {
+      "de": "Pocket Planet",
+      "en": "Pocket Planet"
+    },
+    "tagline": {
+      "de": "Fisch oder Qualle, Dino oder Langhals: Lenke die Evolution bis zum ersten Dorf – direkt hier.",
+      "en": "Fish or jellyfish, raptor or long-neck: guide evolution all the way to the first village – right here."
+    },
+    "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+    "media": {
+      "portrait": {
+        "type": "playable",
+        "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-evolution.html"
+      },
+      "landscape": {
+        "type": "playable",
+        "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-evolution.html"
+      }
+    },
+    "target": {
+      "android": "de.bridgeroyale.app"
+    },
+    "accent": "#f5c657",
+    "status": "live",
+    "_note": "unbekannt – noch nicht bewertet",
+    "tags": [
+      "playable",
+      "simulation"
+    ]
+  },
+  {
+    "id": "pocket-planet-feuer-playable",
+    "kind": "game",
+    "title": {
+      "de": "Pocket Planet",
+      "en": "Pocket Planet"
+    },
+    "tagline": {
+      "de": "Waldbrand! Zieh die Regenwolke über die Flammen und rette die Tiere – direkt hier.",
+      "en": "Wildfire! Drag the rain cloud over the flames and save the animals – right here."
+    },
+    "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+    "media": {
+      "portrait": {
+        "type": "playable",
+        "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-feuer.html"
+      },
+      "landscape": {
+        "type": "playable",
+        "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-feuer.html"
+      }
+    },
+    "target": {
+      "android": "de.bridgeroyale.app"
+    },
+    "accent": "#f28c3b",
+    "status": "live",
+    "_note": "unbekannt – noch nicht bewertet",
+    "tags": [
+      "playable",
+      "simulation"
+    ]
+  },
+  {
+    "id": "pocket-planet-fluss-playable",
+    "kind": "game",
+    "title": {
+      "de": "Pocket Planet",
+      "en": "Pocket Planet"
+    },
+    "tagline": {
+      "de": "Zieh einen Fluss durchs trockene Tal und lass alles grün werden – direkt hier.",
+      "en": "Draw a river through the dry valley and watch it all turn green – right here."
+    },
+    "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+    "media": {
+      "portrait": {
+        "type": "playable",
+        "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-fluss.html"
+      },
+      "landscape": {
+        "type": "playable",
+        "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-fluss.html"
+      }
+    },
+    "target": {
+      "android": "de.bridgeroyale.app"
+    },
+    "accent": "#4AAEE0",
+    "status": "live",
+    "_note": "unbekannt – noch nicht bewertet",
+    "tags": [
+      "playable",
+      "simulation",
+      "puzzle"
+    ]
+  },
+  {
+    "id": "pocket-planet-meteor-playable",
+    "kind": "game",
+    "title": {
+      "de": "Pocket Planet",
+      "en": "Pocket Planet"
+    },
+    "tagline": {
+      "de": "Schleudere Kometen und Meteoriten auf einen kahlen Planeten – und erweck ihn zum Leben, direkt hier.",
+      "en": "Sling comets and meteors at a bare planet – and bring it to life, right here."
+    },
+    "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+    "media": {
+      "portrait": {
+        "type": "playable",
+        "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-meteor.html"
+      },
+      "landscape": {
+        "type": "playable",
+        "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-meteor.html"
+      }
+    },
+    "target": {
+      "android": "de.bridgeroyale.app"
+    },
+    "accent": "#5fe3f2",
+    "status": "live",
+    "_note": "unbekannt – noch nicht bewertet",
+    "tags": [
+      "playable",
+      "simulation"
+    ]
+  },
+  {
+    "id": "pocket-planet-tiefsee-playable",
+    "kind": "game",
+    "title": {
+      "de": "Pocket Planet",
+      "en": "Pocket Planet"
+    },
+    "tagline": {
+      "de": "Tauch mit Mo bis zu den Schwarzen Rauchern und finde leuchtende Tiefseewesen – direkt hier.",
+      "en": "Dive with Mo down to the black smokers and find glowing deep-sea creatures – right here."
+    },
+    "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+    "media": {
+      "portrait": {
+        "type": "playable",
+        "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-tiefsee.html"
+      },
+      "landscape": {
+        "type": "playable",
+        "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-tiefsee.html"
+      }
+    },
+    "target": {
+      "android": "de.bridgeroyale.app"
+    },
+    "accent": "#3FB6D8",
+    "status": "live",
+    "_note": "unbekannt – noch nicht bewertet",
+    "tags": [
+      "playable",
+      "simulation"
+    ]
+  }
+]

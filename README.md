@@ -79,6 +79,26 @@ pro richtiger Antwort), `playables/quiznova-wo-bin-ich.html` (Bildrätsel mit Hi
 Demos außer QuizNova selbst (Kettro und Zip auch `rewarded`). Die alte Anzeige `quiznova-playable` bleibt unverändert.
 Note der fünf Anzeigen: unbekannt – noch nicht bewertet (Feld `_note` am Creative).
 
+## Pocket Planet – Runde 2 (10.12.2026)
+
+Fünf neue spielbare Anzeigen für Pocket Planet (`de.bridgeroyale.app`), alle unter 800 KB, mit Musik und Klängen aus
+dem Spiel (stumm bis zum ersten Tippen), eigenem Hoch- und Querformat und sieben Sprachen:
+
+- `playables/pocket-planet-evolution.html` – Bauplan-Karten wählen: Fisch oder Qualle bis Feuerhüter oder
+  Neandertaler, am Ende wächst das erste Dorf.
+- `playables/pocket-planet-feuer.html` – Waldbrand: Regenwolke über die Flammen ziehen, Tiere retten, das Land wächst nach.
+- `playables/pocket-planet-fluss.html` – einen Fluss von der Quelle zum See zeichnen, das Tal wird grün, dann das Dorf.
+- `playables/pocket-planet-meteor.html` – Meteor-Schleuder: Eiskomet, Fels-Meteorit und Lebensfunke machen aus dem
+  kahlen Fels einen lebendigen Planeten.
+- `playables/pocket-planet-tiefsee.html` – Mo in der Tauchkugel bis zu den Schwarzen Rauchern lenken und
+  Tiefseewesen finden.
+
+Je ein README neben der Anzeige. Gebaut mit dem gemeinsamen Baukasten in `playables/src/pocket-planet-common/`
+(`kit.py`, `kit.js`, `kit.css`, `kit-head.html`, Prüfung `kit-qa.cjs`). Eingetragen mit
+`add_runde2_to_configs.py` als `pocket-planet-{evolution,feuer,fluss,meteor,tiefsee}-playable` in allen 24 Configs
+mit spielbaren Demos (Kettro und Zip auch `rewarded`), nicht in `pocket-planet-playables-config.json` (eigene App)
+und nicht in `claw-machine-heroes-werbe-config.json`. Note: unbekannt – noch nicht bewertet (Feld `_note`).
+
 ## config/ – Werbeeinstellungen pro Spiel
 
 ### Kampagne vom 23.09.2026

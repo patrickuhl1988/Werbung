@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#cfe7e1"><title>Pocket Planet · Play now</title>
+<style>
+/*__KIT_CSS__*/
+#bg{filter:saturate(1.05)}
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.12),rgba(255,250,236,.28) 60%,rgba(238,230,214,.45))}
+#meter{gap:calc(var(--u)*1.4)}
+#slots{flex:1;display:flex;justify-content:space-between;gap:calc(var(--u)*.8);min-width:0}
+.slot{flex:1;max-width:calc(var(--u)*9.5);aspect-ratio:1;border-radius:50%;border:calc(var(--u)*.45) dashed rgba(130,85,21,.35);background:rgba(130,85,21,.05) center/76% no-repeat;filter:grayscale(1);opacity:.5;transition:opacity .3s}
+.slot.risk{filter:none;opacity:.95;border-color:#E8743B;border-style:solid;animation:risk .7s ease-in-out infinite}
+.slot.got{border-style:solid;border-color:var(--gold);background-color:rgba(245,198,87,.28);filter:none;opacity:1;animation:got .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes risk{50%{box-shadow:0 0 0 calc(var(--u)*.9) rgba(232,116,59,.35)}}
+@keyframes got{0%{transform:scale(.4)}100%{transform:scale(1)}}
+#m-fire{display:flex;align-items:center;gap:calc(var(--u)*.5);padding-left:calc(var(--u)*1.4);border-left:1px solid var(--line);color:#B4461A;transition:opacity .3s}
+#m-fire i{width:calc(var(--u)*5.4);height:calc(var(--u)*5.4);background:center/contain no-repeat;display:block}
+#m-fire em{font-style:normal}
+#m-fire.none{opacity:.3}
+#hand.mirror img{transform:scaleX(-1)}
+@media (orientation:landscape){
+  #main{flex-direction:row}
+  #meter{flex-direction:column;justify-content:center;align-self:center;width:calc(var(--u)*27);padding:calc(var(--u)*2.4) calc(var(--u)*2.2);gap:calc(var(--u)*1.8)}
+  #slots{flex:0 0 auto;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.2)}
+  .slot{max-width:none;width:100%}
+  #m-fire{border-left:0;padding-left:0}
+}
+</style><!--__KIT_HEAD__--></head><body>
+<div id="main">
+  <div class="panel meter" id="meter"><b id="m-label"></b><div id="slots"></div><span id="m-count">0/6</span><span id="m-fire"><i></i><em id="m-fires">1</em></span></div>
+  <div id="stage"></div>
+</div>
+<script>
+"use strict";
+(function () {
+  var DATA = /*__DATA__*/;
+  var GAME = "pocket-planet-feuer";
+  /* „Gelöscht!“, „Ein Blitz! … Regen löscht das Feuer.“, „Das Land atmet auf.“ und die Wolken-Anleitung stammen aus
+     data/i18n (Waldbrand-Wetter und Dürre-Minispiel); Niederländisch und die übrigen Zeilen selbst übersetzt. */
+  var TEXT = {
+    title: ["Waldbrand! Rette die Tiere", "Wildfire! Save the animals", "¡Incendio! Salva a los animales", "Feu de forêt ! Sauve les animaux", "Incendio! Salva gli animali", "Bosbrand! Red de dieren", "Incêndio! Salve os animais"],
+    goal: ["Ziehe die Wolke über das Feuer und halte sie dort.", "Pull the cloud over the fire and hold it there.", "Arrastra la nube sobre el fuego y mantenla ahí.", "Tire le nuage sur le feu et garde-le là.", "Trascina la nuvola sul fuoco e tienila lì.", "Sleep de wolk boven het vuur en houd hem daar.", "Arraste a nuvem sobre o fogo e segure ali."],
+    saved: ["Gerettet", "Saved", "A salvo", "Sauvés", "Salvati", "Gered", "Salvos"],
+    drag: ["Wolke aufs Feuer ziehen!", "Drag the cloud onto the fire!", "¡Lleva la nube al fuego!", "Glisse le nuage sur le feu !", "Porta la nuvola sul fuoco!", "Sleep de wolk naar het vuur!", "Leve a nuvem até o fogo!"],
+    out: ["Gelöscht!", "Put out!", "¡Apagado!", "Éteint !", "Spento!", "Geblust!", "Apagado!"],
+    combo: ["Kombi", "Combo", "Combo", "Combo", "Combo", "Combo", "Combo"],
+    rescued: ["Gerettet!", "Saved!", "¡A salvo!", "Sauvé !", "Salvo!", "Gered!", "Salvo!"],
+    bolt: ["Ein Blitz!", "Lightning!", "¡Un rayo!", "Un éclair !", "Un fulmine!", "Bliksem!", "Um raio!"],
+    bolt2: ["Regen löscht das Feuer.", "Rain puts the fire out.", "La lluvia apaga el fuego.", "La pluie éteint le feu.", "La pioggia spegne il fuoco.", "Regen blust het vuur.", "A chuva apaga o fogo."],
+    forest: ["Wald gerettet!", "Forest saved!", "¡Bosque salvado!", "Forêt sauvée !", "Bosco salvato!", "Bos gered!", "Floresta salva!"],
+    breathe: ["Das Land atmet auf.", "The land can breathe again.", "La tierra respira aliviada.", "La terre respire à nouveau.", "La terra respira di nuovo.", "Het land haalt opgelucht adem.", "A terra respira aliviada."],
+    win1: ["Alle Feuer gelöscht!", "All fires out!", "¡Todos los fuegos apagados!", "Tous les feux sont éteints !", "Tutti i fuochi spenti!", "Alle vuren geblust!", "Todos os fogos apagados!"],
+    win2: ["%d von 6 Tieren gerettet", "%d of 6 animals saved", "%d de 6 animales a salvo", "%d animaux sur 6 sauvés", "%d animali su 6 salvati", "%d van de 6 dieren gered", "%d de 6 animais salvos"],
+    pitch: ["Lenke Regen, Blitz und Jahreszeiten auf deinem eigenen kleinen Planeten – über 100 Tiere und Pflanzen warten auf dich.", "Command rain, lightning and seasons on your own little planet – over 100 animals and plants are waiting for you.", "Controla la lluvia, los rayos y las estaciones en tu propio pequeño planeta: más de 100 animales y plantas te esperan.", "Commande la pluie, la foudre et les saisons sur ta propre petite planète – plus de 100 animaux et plantes t’attendent.", "Comanda pioggia, fulmini e stagioni sul tuo piccolo pianeta: oltre 100 animali e piante ti aspettano.", "Bestuur regen, bliksem en seizoenen op je eigen kleine planeet – meer dan 100 dieren en planten wachten op je.", "Comande chuva, raios e estações no seu próprio pequeno planeta: mais de 100 animais e plantas esperam por você."]
+  };
+  var LEVEL = { fire_crackle: .42, rain: .4, fire_doused: .72, thunder: .7, rainbow: .8, goal_done: .75, lifeform_new: .7, ui_tap: .18, music: .85 };
+  /*__KIT_JS__*/
+
+  /* ---------- Die Insel: Bäume links und in der Mitte, rechts Wiese mit Teich (die sichere Seite) ----------
+     u/v = Lage auf der Inselellipse (-1..1). Jedes Tier wohnt vor „seinen“ Bäumen und flieht zu einem Platz am Teich. */
+  var TREES = [
+    { k: "t-laub1", u: -.64, v: -.56, s: 1 }, { k: "t-nadel1", u: -.28, v: -.66, s: 1 }, { k: "t-laub2", u: .08, v: -.6, s: .94 },
+    { k: "t-nadel2", u: -.86, v: -.08, s: .88 }, { k: "t-frucht", u: -.5, v: -.14, s: .9 }, { k: "t-laub3", u: -.12, v: -.1, s: .9 },
+    { k: "t-nadel1", u: .22, v: -.22, s: .8, flip: true }
+  ];
+  var ANIMALS = [
+    { k: "a-vogel", u: -.84, v: .3, s: .22, safe: [.7, -.56], fly: true },
+    { k: "a-baer", u: -.56, v: .42, s: .27, safe: [.84, .46] },
+    { k: "a-hirsch", u: -.3, v: .26, s: .3, safe: [.46, -.5], face: -1 },
+    { k: "a-fuchs", u: -.1, v: .56, s: .28, safe: [.36, .56] },
+    { k: "a-luchs", u: .18, v: .18, s: .22, safe: [.88, -.32], face: -1 },
+    { k: "a-otter", u: .2, v: .5, s: .2, safe: [.58, .66] }
+  ];
+  var DECOR = [
+    { k: "schilf", u: .48, v: -.26, s: .2 }, { k: "schilf", u: .82, v: -.02, s: .17, flip: true }, { k: "gras", u: .22, v: .84, s: .12 },
+    { k: "farn", u: -.66, v: .72, s: .19 }, { k: "gras", u: -.36, v: .84, s: .11, flip: true }, { k: "farn", u: -.98, v: .16, s: .15, flip: true }
+  ];
+  var POND = { u: .63, v: -.05, ru: .18, rv: .27 };
+  var SPREAD = 3, HOLD = .6, R_THREAT = .45, R_SPREAD = .56;
+  var st = null, I = { sx: 0, sy: 0, sw: 100, sh: 100, U: 100, rx: 100, ry: 44, cx: 50, gy: 80, CW: 70, D: 50, FO: 30 }, AL = {}, DARK = {};
+
+  /* ---------- Bilder vorbereiten: Wetterbilder auf Schwarz → mit Transparenz, verkohlte Bäume ---------- */
+  function unblack(k, mode, rgb) {
+    var im = IMG[k], c = canvas(im.width, im.height), x = c.getContext("2d");
+    x.drawImage(im, 0, 0);
+    var d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+    for (var i = 0; i < p.length; i += 4) {
+      var m = Math.max(p[i], p[i + 1], p[i + 2]), a = clamp((m - 6) * 1.025, 0, 255);
+      if (mode === "solid") p[i + 3] = clamp((m - 8) * 3.4, 0, 255);
+      else if (rgb) { p[i] = rgb[0]; p[i + 1] = rgb[1]; p[i + 2] = rgb[2]; p[i + 3] = a; }
+      else { if (m > 0) { p[i] = p[i] * 255 / m; p[i + 1] = p[i + 1] * 255 / m; p[i + 2] = p[i + 2] * 255 / m; } p[i + 3] = a; }
+    }
+    x.putImageData(d, 0, 0);
+    return c;
+  }
+  function charred(k) {
+    var im = IMG[k], c = canvas(im.width, im.height), x = c.getContext("2d");
+    x.drawImage(im, 0, 0);
+    var d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+    for (var i = 0; i < p.length; i += 4) {
+      var l = (p[i] * .3 + p[i + 1] * .59 + p[i + 2] * .11) / 255;
+      p[i] = 40 + l * 72; p[i + 1] = 31 + l * 50; p[i + 2] = 28 + l * 40;
+    }
+    x.putImageData(d, 0, 0);
+    return c;
+  }
+  function prep() {
+    AL.feuer = unblack("feuer"); AL.regen = unblack("regen"); AL.blitz = unblack("blitz"); AL.bogen = unblack("regenbogen");
+    AL.dampf = unblack("dampf", null, [246, 249, 252]); AL.rauch = unblack("rauch", "solid"); AL.sturm = unblack("sturm", "solid");
+    TREES.forEach(function (t) { if (!DARK[t.k]) DARK[t.k] = charred(t.k); });
+    var ic = canvas(64, 64); ic.getContext("2d").drawImage(AL.feuer, 0, 0, 64, 64);
+    document.querySelector("#m-fire i").style.backgroundImage = "url(" + ic.toDataURL() + ")";
+  }
+
+  /* ---------- Hilfen ---------- */
+  function P(u, v) { return [I.cx + u * I.rx, I.gy + v * I.ry]; }
+  function far(a, b) { var du = a.u - b.u, dv = (a.v - b.v) * .6; return Math.sqrt(du * du + dv * dv); }
+  function th(tr) { return I.U * .56 * tr.def.s; }
+  function flameAt(tr) { var p = P(tr.u, tr.v); return [p[0], p[1] - th(tr) * .52]; }
+  function burning() { return st.trees.filter(function (t) { return t.fire === 1; }); }
+  function threats(a) { return st.trees.filter(function (t) { return t.fire === 1 && far(a.def, t) < R_THREAT; }); }
+  function restPos() { var p = P(.62, 0); return [p[0], Math.max(I.sy + I.CW * .36, I.gy - I.U * .98)]; }
+  function savedCount() { return st.animals.filter(function (a) { return a.saved; }).length; }
+  function stars() { var b = st.trees.filter(function (t) { return t.burnt; }).length; return b <= 2 ? 3 : b <= 4 ? 2 : 1; }
+
+  /* ---------- Start ---------- */
+  function reset() {
+    st = {
+      phase: "fire", t: 0, wave: 1, budget: 1, doused: 0, combo: 0, lastDouse: -9, autoMoves: 0, touchedSince: true, down: false,
+      heat: .3, storm: 0, rain: 0, rainbow: 0, shown: 0, fin: null, strikes: [], bolts: [], smoke: [], steam: [], embers: [], pending: [], later: [],
+      trees: TREES.map(function (d, i) { return { def: d, i: i, u: d.u, v: d.v, fire: 0, int: 0, prog: 0, char: 0, wet: 0, spreadT: 0, smokeT: 0, flick: i * 1.7, burnt: false, grow: -1, pop: 0 }; }),
+      animals: ANIMALS.map(function (d, i) { return { def: d, i: i, u: d.u, v: d.v, state: "home", t: i * .4, threat: false, saved: false, face: d.face || 1 }; }),
+      cloud: { x: 0, y: 0, mode: "rest", fire: null, auto: false, fx: 0, fy: 0, ox: 0, oy: 0, hit: null, tilt: 0 }
+    };
+    var r = restPos(); st.cloud.x = r[0]; st.cloud.y = r[1];
+    $("bg").style.backgroundImage = "url(" + webp("himmel") + ")";
+    var slots = $("slots"); slots.innerHTML = "";
+    ANIMALS.forEach(function (d) { var s = document.createElement("i"); s.className = "slot"; s.style.backgroundImage = "url(" + webp(d.k) + ")"; slots.appendChild(s); });
+    ignite(st.trees[3], .62, true);
+    meter();
+  }
+  function meter() {
+    $("m-count").textContent = st.shown + "/6";
+    var n = burning().length;
+    $("m-fires").textContent = n; $("m-fire").classList.toggle("none", n === 0);
+    var slots = document.querySelectorAll(".slot");
+    st.animals.forEach(function (a, i) { slots[i].classList.toggle("risk", a.threat && !a.saved); });
+  }
+  function bump() { $("meter").classList.remove("bump"); void $("meter").offsetWidth; $("meter").classList.add("bump"); }
+
+  /* ---------- Feuer ---------- */
+  function ignite(tr, strength, quiet) {
+    tr.fire = 1; tr.int = strength; tr.prog = 0; tr.spreadT = 0;
+    if (!quiet) {
+      var f = flameAt(tr);
+      burst(f[0], f[1], 16, { cols: ["#FFD36B", "#FF8A3D", "#FFF1C2"], speed: 260, grav: 260, size: 4, life: .7 });
+      cue("fire_crackle", 1.05, .7);
+    }
+    meter();
+  }
+  function spreadTarget(tr) {
+    var best = null, bs = -99;
+    st.trees.forEach(function (o) {
+      if (o.fire !== 0) return;
+      var d = far(tr, o);
+      if (d > R_SPREAD) return;
+      var sc = st.animals.filter(function (a) { return !a.saved && !a.threat && far(a.def, o) < R_THREAT; }).length * 2 - d;
+      if (sc > bs) { bs = sc; best = o; }
+    });
+    return best;
+  }
+  function jump(a, b) {
+    var p = flameAt(a), q = flameAt(b), ang = Math.atan2(q[1] - p[1], q[0] - p[0]);
+    burst(p[0], p[1], 12, { cols: ["#FFD36B", "#FF8A3D"], speed: Math.hypot(q[0] - p[0], q[1] - p[1]) * 1.6, grav: 120, dir: ang, spread: .5, size: 4, life: .6 });
+    st.later.push({ at: clock + .26, fn: function () { if (b.fire === 0) ignite(b, .3); } });
+  }
+  function pickStrikes() {
+    var out = [], need = st.animals.filter(function (a) { return !a.saved && !a.threat; });
+    while (out.length < 3) {
+      var best = null, bs = -1;
+      st.trees.forEach(function (t) {
+        if (t.fire !== 0 || out.indexOf(t) >= 0) return;
+        var sc = need.filter(function (a) { return far(a.def, t) < R_THREAT; }).length + (t.v < -.4 ? .1 : 0);
+        if (sc > bs) { bs = sc; best = t; }
+      });
+      if (!best) break;
+      out.push(best);
+      need = need.filter(function (a) { return far(a.def, best) >= R_THREAT; });
+    }
+    return out;
+  }
+  function douse(tr) {
+    var f = flameAt(tr), h = th(tr);
+    tr.fire = 2; tr.prog = 0; tr.wet = 1; st.doused++;
+    st.combo = clock - st.lastDouse < 4.2 ? st.combo + 1 : 1; st.lastDouse = clock;
+    cue("fire_doused", .96 + st.combo * .04); synth.step(Math.min(10, st.combo + 1), { gain: .13, dur: .4 });
+    if (st.combo >= 2) { tag(L("combo") + " ×" + st.combo, f[0], f[1] - h * .55); synth.sparkle(.05); }
+    else tag(L("out"), f[0], f[1] - h * .55, true);
+    shake(5);
+    burst(f[0], f[1], 18, { cols: ["#CFF3FF", "#7FD3F7", "#FFFFFF"], speed: 280, grav: 520, size: 4, life: .75, dir: -Math.PI / 2, spread: 2.6 });
+    for (var i = 0; i < 5; i++) puff(st.steam, f[0] + (Math.random() - .5) * h * .5, f[1] + (Math.random() - .3) * h * .25, h * (.3 + Math.random() * .2), 1.4);
+    var k = 0;
+    st.animals.forEach(function (a) {
+      if (a.threat && !a.saved && !threats(a).length) { rescue(a, .3 + k * .28); k++; }
+    });
+    meter();
+    if (!burning().length && st.phase === "fire") {
+      if (st.wave === 1) { st.phase = "calm"; st.t = 0; }
+      else startFinale();
+    }
+  }
+  function rescue(a, delay) { a.saved = true; st.pending.push({ a: a, at: clock + delay }); }
+  function rescueFx(a) {
+    var p = P(a.u, a.v), s = I.U * a.def.s, k = st.shown, slot = document.querySelectorAll(".slot")[a.i];
+    burst(p[0], p[1] - s * .5, 12, { kind: "star", col: "#FFF6D6", speed: 220, grav: 0, size: 8, life: .8 });
+    burst(p[0], p[1] - s * .5, 14, { kind: "confetti", cols: ["#F5C657", "#7ED38A", "#5FE3F2"], speed: 300, grav: 420, size: 5, life: 1 });
+    tag(L("rescued"), p[0], p[1] - s * 1.25, true);
+    cue("lifeform_new", 1.02 + k * .05, .5);
+    flyTo(IMG[a.def.k], p[0], p[1] - s * .5, slot, s, function () {
+      st.shown++; slot.classList.remove("risk"); slot.classList.add("got"); meter(); bump(); synth.pop(Math.min(10, st.shown + 2), .16);
+    }, .65);
+  }
+
+  /* ---------- Gewitter, Finale ---------- */
+  function startStorm() {
+    st.phase = "storm"; st.t = 0; st.strikes = pickStrikes();
+    synth.noise({ type: "lowpass", from: 900, to: 200, dur: 1.2, gain: .12, attack: .6 });
+  }
+  function strike(tr, i) {
+    tr.struck = true; st.bolts.push({ tr: tr, t: 0 });
+    ignite(tr, .72);
+    flash(.85, "#F4F8FF"); shake(14);
+    if (i === 0) { cue("thunder"); banner(L("bolt"), L("bolt2")); }
+    else cue("thunder", 1.08 + i * .08, .45);
+  }
+  function startFinale() {
+    st.phase = "finale"; st.t = 0;
+    var c = st.cloud; c.mode = "rest"; c.fire = null; c.auto = false; noHand(); bubble("");
+    st.fin = { list: st.trees.filter(function (t) { return t.char > .03; }).sort(function (a, b) { return a.u - b.u; }), next: 0, back: false, ban: false };
+    cue("rainbow"); synth.chord(7, .07);
+    st.animals.forEach(function (a, i) { if (!a.saved) rescue(a, .5 + i * .2); });
+  }
+  function regrow(tr, i) {
+    tr.grow = 0; tr.char0 = tr.char; tr.pop = 1;
+    var p = P(tr.u, tr.v), h = th(tr);
+    burst(p[0], p[1] - h * .55, 14, { kind: "star", cols: ["#FFF6D6", "#C9F59A"], speed: 200, grav: 0, size: 8, life: .8 });
+    burst(p[0], p[1] - h * .5, 10, { cols: ["#7ED38A", "#B5E585", "#F5C657"], speed: 240, grav: 380, size: 4, life: .8 });
+    synth.pop(Math.min(10, i + 2), .18);
+  }
+  function run(a, to, back) {
+    var d = Math.hypot(to[0] - a.u, to[1] - a.v);
+    a.from = [a.u, a.v]; a.to = to; a.dur = .75 + d * .85; a.hops = Math.max(3, Math.round(d * 6)); a.t = 0;
+    a.state = back ? "back" : "run"; a.face = to[0] >= a.u ? 1 : -1;
+  }
+  function showEnd() {
+    var n = savedCount(), s = stars(), html = '<span class="score">' + "★★★".slice(0, s) + (s < 3 ? '<span style="opacity:.25">' + "★★★".slice(0, 3 - s) + "</span>" : "") + "</span>";
+    ANIMALS.forEach(function (d) { html += '<img src="' + webp(d.k) + '" alt="">'; });
+    endCard({ title: [L("win1"), L("win2").replace("%d", n)], thumbs: html, pitch: L("pitch") });
+  }
+
+  /* ---------- Wolke ---------- */
+  function fireUnder(c) {
+    var best = null, bd = 1e9;
+    burning().forEach(function (tr) {
+      var f = flameAt(tr), dx = Math.abs(f[0] - c.x), dy = f[1] - c.y;
+      if (dx > I.CW * .42 || dy < I.U * .12 || dy > I.U * 1.15) return;
+      var d = dx + Math.abs(dy - I.D) * .6;
+      if (d < bd) { bd = d; best = tr; }
+    });
+    return best;
+  }
+  function fireAt(x, y) {
+    var best = null, bd = 1e9;
+    burning().forEach(function (tr) {
+      var p = P(tr.u, tr.v), h = th(tr), d = Math.hypot(x - p[0], (y - (p[1] - h * .5)) * .8);
+      if (d < h * .5 && d < bd) { bd = d; best = tr; }
+    });
+    return best;
+  }
+  function clampCloud(c) {
+    c.x = clamp(c.x, I.sx + I.CW * .42, I.sx + I.sw - I.CW * .42);
+    c.y = clamp(c.y, I.sy + I.CW * .2, I.gy + I.ry * .3 - I.D);
+  }
+  /* hand("") lässt nach einer Wisch-Vorführung die eingesetzte Deckkraft stehen – hier mit zurücksetzen. */
+  function noHand() { hand(""); if ($("hand").style.opacity) $("hand").style.opacity = ""; }
+  /* Der Wisch-Finger zeigt mit der Fingerspitze (im Bild bei 57 % / 30 %) auf den Punkt. */
+  function finger(mode, x, y, x1, y1) {
+    var s = handState.size, mir = x1 != null && x1 < x, ox = (mir ? .13 : .27) * s, oy = .2 * s;
+    $("hand").classList.toggle("mirror", !!mir);
+    hand(mode, x - ox, y - oy, x1 == null ? null : x1 - ox, y1 == null ? null : y1 - oy);
+  }
+  function target(list) {
+    var best = list[0], bs = -1;
+    list.forEach(function (tr) {
+      var sc = st.animals.filter(function (a) { return !a.saved && far(a.def, tr) < R_THREAT; }).length + tr.int * .5;
+      if (sc > bs) { bs = sc; best = tr; }
+    });
+    return best;
+  }
+  function autoMove(list) {
+    var c = st.cloud;
+    st.autoMoves++; st.touchedSince = false; lastInput = clock; bubble("");
+    c.mode = "fly"; c.fire = target(list); c.auto = true;
+  }
+
+  /* ---------- Ablauf ---------- */
+  function puff(list, x, y, s, max) {
+    if (list.length > 30) return;
+    list.push({ x: x, y: y, vx: (Math.random() - .4) * I.U * .1, vy: -I.U * (.2 + Math.random() * .12), s: s, life: 0, max: max * (.8 + Math.random() * .4), r: Math.random() * TAU });
+  }
+  function stepPuffs(list, dt) {
+    for (var i = list.length - 1; i >= 0; i--) { var p = list[i]; p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.life >= p.max) list.splice(i, 1); }
+  }
+  function step(dt) {
+    if (!st) return;
+    st.t += dt;
+    var c = st.cloud, fires = burning(), i;
+    /* Feuer wachsen, verkohlen ihren Baum und springen über */
+    fires.forEach(function (tr) {
+      tr.int = Math.min(1, tr.int + dt * .45);
+      tr.char = Math.min(1, tr.char + dt / 7);
+      if (tr.char > .75) tr.burnt = true;
+      tr.spreadT += dt;
+      if (st.phase === "fire" && st.budget > 0 && tr.spreadT > SPREAD && tr.prog < .2) {
+        tr.spreadT = 0;
+        var nb = spreadTarget(tr);
+        if (nb) { st.budget--; jump(tr, nb); }
+      }
+      var f = flameAt(tr), h = th(tr);
+      if (Math.random() < dt * 9 && st.embers.length < 70) st.embers.push({ x: f[0] + (Math.random() - .5) * h * .5, y: f[1] - h * .05, vx: (Math.random() - .5) * 30, vy: -40 - Math.random() * 60, life: 0, max: .8 + Math.random() * .7, r: 1.2 + Math.random() * 1.8 });
+      tr.smokeT += dt;
+      if (tr.smokeT > .5) { tr.smokeT = 0; puff(st.smoke, f[0] + (Math.random() - .5) * h * .3, f[1] - h * .35, h * (.22 + Math.random() * .1), 2); }
+    });
+    st.trees.forEach(function (tr) {
+      if (tr.wet > 0) { tr.wet = Math.max(0, tr.wet - dt * .5); if (Math.random() < dt * 3 * tr.wet) { var f = flameAt(tr); puff(st.steam, f[0], f[1] + th(tr) * .1, th(tr) * .18, 1.2); } }
+      if (tr.grow >= 0) { tr.grow += dt; tr.char = tr.char0 * (1 - smooth(tr.grow / .7)); tr.pop = Math.max(0, 1 - tr.grow / .5); if (tr.grow > .7) { tr.grow = -1; tr.char = 0; } }
+    });
+    for (i = st.embers.length - 1; i >= 0; i--) { var e = st.embers[i]; e.life += dt; e.x += (e.vx + Math.sin(e.life * 6 + i) * 18) * dt; e.y += e.vy * dt; if (e.life > e.max) st.embers.splice(i, 1); }
+    stepPuffs(st.smoke, dt); stepPuffs(st.steam, dt);
+    for (i = st.bolts.length - 1; i >= 0; i--) { st.bolts[i].t += dt; if (st.bolts[i].t > .45) st.bolts.splice(i, 1); }
+    for (i = st.pending.length - 1; i >= 0; i--) if (clock >= st.pending[i].at) { var pa = st.pending[i].a; st.pending.splice(i, 1); rescueFx(pa); }
+    for (i = st.later.length - 1; i >= 0; i--) if (clock >= st.later[i].at) { var fn = st.later[i].fn; st.later.splice(i, 1); fn(); }
+
+    /* Wolke: ziehen, hinfliegen, regnen */
+    var x0 = c.x;
+    if (c.mode === "drag") { var k = Math.min(1, dt * 22); c.x += (c.fx + c.ox - c.x) * k; c.y += (c.fy + c.oy - c.y) * k; }
+    else if (c.mode === "fly") {
+      if (!c.fire || c.fire.fire !== 1) { c.mode = "rest"; c.fire = null; if (c.auto) { c.auto = false; noHand(); } }
+      else {
+        var ff = flameAt(c.fire), aim = { x: ff[0], y: ff[1] - I.D };
+        clampCloud(aim);
+        var dx = aim.x - c.x, dy = aim.y - c.y, d = Math.hypot(dx, dy), sp = Math.max(I.U * 2.4, d * 6) * dt;
+        if (d <= sp) { c.x = aim.x; c.y = aim.y; } else { c.x += dx / d * sp; c.y += dy / d * sp; }
+        c.near = d < I.CW * .3;
+      }
+    }
+    clampCloud(c);
+    c.tilt += (clamp((c.x - x0) / Math.max(dt, .001) / (I.U * 8), -.25, .25) - c.tilt) * Math.min(1, dt * 8);
+    var raining = st.phase !== "finale" && (c.mode === "drag" || (c.mode === "fly" && c.fire && c.near));
+    var hit = raining ? (c.mode === "fly" ? c.fire : fireUnder(c)) : null;
+    c.hit = hit; c.raining = raining;
+    st.trees.forEach(function (tr) {
+      if (tr.fire !== 1) return;
+      if (tr === hit) tr.prog += dt / HOLD; else tr.prog = Math.max(0, tr.prog - dt * .7);
+    });
+    if (hit) {
+      var hf = flameAt(hit), hh = th(hit);
+      if (Math.random() < dt * 7) puff(st.steam, hf[0] + (Math.random() - .5) * hh * .4, hf[1], hh * .22, 1);
+      if (Math.random() < dt * 14) burst(hf[0] + (Math.random() - .5) * hh * .4, hf[1] + hh * .1, 2, { cols: ["#CFF3FF", "#FFFFFF"], speed: 120, grav: 400, size: 2.4, life: .4, dir: -Math.PI / 2, spread: 2 });
+      if (hit.prog >= 1) douse(hit);
+    }
+    st.rain += ((raining ? 1 : 0) - st.rain) * Math.min(1, dt * 10);
+
+    /* Tiere: erschrecken, fliehen zur sicheren Seite, kommen am Ende zurück */
+    st.animals.forEach(function (a) {
+      a.t += dt;
+      if (a.state === "home" && st.phase !== "finale" && threats(a).length) { a.state = "scared"; a.t = 0; a.threat = true; synth.pop(4 + a.i % 3, .1); meter(); }
+      if (a.state === "scared" && a.t > .62) run(a, a.def.safe, false);
+      if (a.state === "run" || a.state === "back") {
+        var q = Math.min(1, a.t / a.dur), e2 = a.def.fly ? smooth(q) : q;
+        a.u = lerp(a.from[0], a.to[0], e2); a.v = lerp(a.from[1], a.to[1], e2);
+        if (q >= 1) { a.state = a.state === "run" ? "safe" : "happy"; a.t = 0; if (a.state === "safe") a.face = a.def.safe[0] > .7 ? -1 : 1; }
+      }
+    });
+
+    /* Wellen */
+    if (st.phase === "calm" && st.t > (QA ? .5 : 1.1)) startStorm();
+    if (st.phase === "storm") {
+      st.storm = Math.min(1, st.storm + dt * 2.4);
+      st.strikes.forEach(function (tr, j) { if (!tr.struck && st.t > .6 + j * .38) strike(tr, j); });
+      if (st.t > .6 + st.strikes.length * .38 + .25) { st.phase = "fire"; st.wave = 2; st.budget = 1; st.t = 0; }
+    } else st.storm = Math.max(0, st.storm - dt * .5);
+    var heat = st.phase === "finale" ? 0 : Math.min(1, burning().length / 3);
+    st.heat += (heat - st.heat) * Math.min(1, dt * 1.6);
+    if (st.phase === "finale") {
+      var F = st.fin;
+      st.rainbow = smooth(st.t / 1.3);
+      while (F.next < F.list.length && st.t > .45 + F.next * .3) { regrow(F.list[F.next], F.next); F.next++; }
+      var tb = .55 + F.list.length * .3 + .25;
+      if (!F.back && st.t > .7) { F.back = true; st.animals.forEach(function (a) { run(a, [a.def.u, a.def.v], true); }); }
+      if (!F.ban && st.t > tb) {
+        F.ban = true; banner(L("forest"), L("breathe")); cue("lifeform_new", 1.1, .8); flash(.4); synth.chord(12, .08);
+        burst(I.cx, I.gy - I.U * .45, 50, { kind: "confetti", cols: ["#F5C657", "#7ED38A", "#5FE3F2", "#F28C6B", "#FFF6D8"], speed: 560, grav: 520, size: 7, life: 1.4 });
+      }
+      if (F.ban && Math.random() < dt * 5) burst(I.sx + Math.random() * I.sw, I.sy + I.sh * .05, 3, { kind: "confetti", cols: ["#F5C657", "#7ED38A", "#5FE3F2", "#F28C6B"], speed: 60, grav: 160, size: 6, life: 2 });
+      if (st.t > tb + .7 && !clearedSent) cleared({ level: 1, rescued: savedCount(), doused: st.doused, burnt: st.trees.filter(function (t) { return t.burnt; }).length, stars: stars() });
+      if (st.t > tb + .7 + (QA ? 1.3 : 2.1)) showEnd();
+    }
+
+    /* Klänge */
+    var n = burning().length;
+    loop("fire_crackle", n ? Math.min(1, .4 + n * .2) : 0);
+    loop("rain", st.rain > .4 ? 1 : 0);
+
+    /* Hinweis-Finger und Selbstspiel */
+    if (c.auto && c.mode === "fly") finger("drive", c.x, c.y + I.FO);
+    else if (st.phase === "fire" && !st.down && c.mode !== "fly" && n) {
+      var wait = QA ? .55 : st.autoMoves > 0 && !st.touchedSince ? 3.2 : 6, id = idle();
+      if (id > wait && st.t > .4) autoMove(burning());
+      else if (id > (touched ? 2.4 : .7) && st.t > .3) {
+        var tg = flameAt(target(burning()));
+        finger("drag", c.x, c.y + I.FO, tg[0], tg[1] - I.D + I.FO);
+        if (!touched && st.wave === 1) bubble(L("drag"), c.x, c.y - I.CW * .3);
+      } else noHand();
+    } else if (!c.auto) noHand();
+  }
+
+  /* ---------- Eingabe ---------- */
+  function down(x, y) {
+    if (!st || st.phase === "finale") return;
+    var c = st.cloud;
+    st.touchedSince = true; st.down = true; c.auto = false; noHand(); bubble("");
+    var onCloud = Math.abs(x - c.x) < I.CW * .5 && Math.abs(y - c.y) < I.CW * .34, f = onCloud ? null : fireAt(x, y);
+    cue("ui_tap");
+    if (f) { c.mode = "fly"; c.fire = f; st.down = false; synth.whoosh(.07); return; }
+    c.mode = "drag"; c.fx = x; c.fy = y;
+    if (onCloud) { c.ox = c.x - x; c.oy = c.y - y; } else { c.ox = 0; c.oy = -I.FO; }
+  }
+  function move(x, y) { if (st && st.cloud.mode === "drag") { st.cloud.fx = x; st.cloud.fy = y; } }
+  function up() {
+    if (!st) return;
+    var c = st.cloud; st.down = false;
+    if (c.mode === "drag") { if (c.hit) { c.mode = "fly"; c.fire = c.hit; } else c.mode = "rest"; }
+  }
+
+  /* ---------- Zeichnen ---------- */
+  function resize() {
+    var r = $("stage").getBoundingClientRect();
+    I.sx = r.left; I.sy = r.top; I.sw = r.width; I.sh = r.height;
+    var U = Math.min(r.width * .5, r.height / 1.9);
+    I.U = U; I.rx = Math.min(r.width * .48, U * 1.5); I.ry = U * .44; I.cx = r.left + r.width / 2;
+    I.gy = r.top + Math.min(r.height, (r.height + U * 1.9) / 2 + (r.height - U * 1.9) * .2) - I.ry * 1.5;
+    I.CW = U * .74; I.D = U * .5; I.FO = U * .3;
+    if (!AL.feuer) prep();
+    if (st) { var c = st.cloud, p = restPos(); if (c.mode === "rest") { c.x = p[0]; c.y = p[1]; } clampCloud(c); }
+  }
+  function island() {
+    var cx = I.cx, gy = I.gy, rx = I.rx, ry = I.ry;
+    g.fillStyle = "rgba(16,62,70,.14)"; g.beginPath(); g.ellipse(cx, gy + ry * 1.56, rx * .7, ry * .22, 0, 0, TAU); g.fill();
+    var gr = g.createLinearGradient(0, gy, 0, gy + ry * 1.5); gr.addColorStop(0, "#9A6A3E"); gr.addColorStop(1, "#5E3B22");
+    g.fillStyle = gr; g.beginPath(); g.moveTo(cx - rx, gy);
+    g.bezierCurveTo(cx - rx * .96, gy + ry * 1.05, cx - rx * .4, gy + ry * 1.55, cx, gy + ry * 1.5);
+    g.bezierCurveTo(cx + rx * .4, gy + ry * 1.55, cx + rx * .96, gy + ry * 1.05, cx + rx, gy); g.closePath(); g.fill();
+    g.fillStyle = "rgba(255,255,255,.08)"; g.beginPath(); g.ellipse(cx - rx * .35, gy + ry * .55, rx * .3, ry * .18, -.2, 0, TAU); g.fill();
+    var gg = g.createRadialGradient(cx - rx * .3, gy - ry * .5, rx * .1, cx, gy, rx * 1.05); gg.addColorStop(0, "#B5E585"); gg.addColorStop(1, "#4E9A46");
+    g.fillStyle = gg; g.beginPath(); g.ellipse(cx, gy, rx, ry, 0, 0, TAU); g.fill();
+    g.strokeStyle = "rgba(38,96,44,.5)"; g.lineWidth = Math.max(2, ry * .07); g.beginPath(); g.ellipse(cx, gy + ry * .02, rx * .995, ry, 0, .15, Math.PI - .15); g.stroke();
+    g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 2; g.beginPath(); g.ellipse(cx, gy - 1, rx * .96, ry * .9, 0, Math.PI * 1.1, Math.PI * 1.7); g.stroke();
+    /* Asche unter verkohlten Bäumen */
+    st.trees.forEach(function (tr) {
+      if (tr.char < .02) return;
+      var p = P(tr.u, tr.v), h = th(tr);
+      g.fillStyle = "rgba(58,44,36," + (.42 * tr.char) + ")"; g.beginPath(); g.ellipse(p[0], p[1], h * .42, h * .13, 0, 0, TAU); g.fill();
+    });
+    /* Teich */
+    var pc = P(POND.u, POND.v), pr = POND.ru * rx, pv = POND.rv * ry;
+    g.fillStyle = "#D8C98F"; g.beginPath(); g.ellipse(pc[0], pc[1] + pv * .06, pr * 1.1, pv * 1.12, 0, 0, TAU); g.fill();
+    var wg = g.createLinearGradient(0, pc[1] - pv, 0, pc[1] + pv); wg.addColorStop(0, "#2E9DB4"); wg.addColorStop(1, "#8BE3E6");
+    g.fillStyle = wg; g.beginPath(); g.ellipse(pc[0], pc[1], pr, pv, 0, 0, TAU); g.fill();
+    var rp = (clock * .5) % 1;
+    g.strokeStyle = "rgba(255,255,255," + (.5 * (1 - rp)) + ")"; g.lineWidth = 1.5; g.beginPath(); g.ellipse(pc[0] - pr * .2, pc[1] + pv * .1, pr * (.2 + rp * .4), pv * (.2 + rp * .4), 0, 0, TAU); g.stroke();
+    g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = Math.max(2, pv * .1); g.beginPath(); g.ellipse(pc[0], pc[1], pr * .8, pv * .72, 0, Math.PI * 1.15, Math.PI * 1.55); g.stroke();
+  }
+  function flameImg(x, y, s, t, ph) {
+    if (s < 3) return;
+    var sy = 1 + .14 * Math.sin(t * 11 + ph) + .06 * Math.sin(t * 23 + ph * 1.7), sx = 1 - .08 * Math.sin(t * 8 + ph);
+    g.save(); g.translate(x, y); g.scale(sx, sy); g.drawImage(AL.feuer, -s / 2, -s * .8, s, s); g.restore();
+  }
+  function drawTree(tr) {
+    var p = P(tr.u, tr.v), d = tr.def, h = th(tr), im = IMG[d.k], pop = tr.pop > 0 ? 1 + Math.sin(tr.pop * Math.PI) * .12 : 1;
+    var sway = tr.fire === 1 ? Math.sin(clock * 9 + tr.flick) * .014 : Math.sin(clock * 1.3 + tr.flick) * .008;
+    g.fillStyle = "rgba(20,60,30,.2)"; g.beginPath(); g.ellipse(p[0], p[1], h * .3, h * .07, 0, 0, TAU); g.fill();
+    g.save(); g.translate(p[0], p[1]); g.rotate(sway);
+    drawStand(g, im, 0, 0, h * pop, 1, d.flip);
+    if (tr.char > .01) drawStand(g, DARK[d.k], 0, 0, h * pop, Math.min(1, tr.char * 1.15), d.flip);
+    g.restore();
+    if (tr.fire === 1) {
+      var k = tr.int * (1 - tr.prog * .55), t = clock + tr.flick, base = p[1] - h * .28;
+      g.globalCompositeOperation = "lighter"; glow(g, p[0], p[1] - h * .5, h * .75, .3 * k, "255,120,40"); g.globalCompositeOperation = "source-over";
+      flameImg(p[0] - h * .2, base - h * .14, h * .46 * k, t * 1.1, 1.3);
+      flameImg(p[0] + h * .2, base - h * .1, h * .5 * k, t * .95, 2.6);
+      flameImg(p[0], base, h * .76 * k, t, 0);
+      if (tr.prog > .01) {
+        var f = flameAt(tr), rr = h * .42;
+        g.lineCap = "round"; g.lineWidth = Math.max(3, I.U * .03);
+        g.strokeStyle = "rgba(255,255,255,.55)"; g.beginPath(); g.arc(f[0], f[1], rr, 0, TAU); g.stroke();
+        g.strokeStyle = "#4FC3F7"; g.beginPath(); g.arc(f[0], f[1], rr, -Math.PI / 2, -Math.PI / 2 + TAU * Math.min(1, tr.prog)); g.stroke();
+      }
+    }
+  }
+  function alarm(x, y, s, a) {
+    g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(1 + Math.sin(clock * 18) * .06, 1 + Math.sin(clock * 18) * .06);
+    g.fillStyle = "#FFD23F"; g.strokeStyle = "#7A4A0C"; g.lineWidth = Math.max(1.5, s * .12);
+    g.beginPath(); g.arc(0, 0, s * .5, 0, TAU); g.fill(); g.stroke();
+    g.fillStyle = "#7A4A0C"; g.font = "800 " + Math.round(s * .78) + "px Nunito, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("!", 0, s * .04);
+    g.restore();
+  }
+  function drawAnimal(a) {
+    var p = P(a.u, a.v), d = a.def, s = I.U * d.s, lift = 0, sq = Math.sin(clock * 3 + a.i * 1.3) * .02;
+    if (a.state === "run" || a.state === "back") {
+      var q = clamp(a.t / a.dur, 0, 1);
+      lift = d.fly ? Math.sin(q * Math.PI) * I.U * .35 : Math.abs(Math.sin(q * a.hops * Math.PI)) * I.U * .07; sq = 0;
+    } else if (a.state === "scared") { lift = Math.abs(Math.sin(Math.min(a.t, .5) * TAU)) * I.U * .1; sq = 0; }
+    else if (a.state === "happy") { lift = Math.abs(Math.sin(a.t * 6.5 + a.i)) * I.U * .07; sq = 0; }
+    else if (a.state === "safe" && a.saved) { var w = (a.t + a.i * .7) % 2.4; lift = w < .6 ? Math.abs(Math.sin(w / .6 * TAU)) * I.U * .05 : 0; }
+    g.fillStyle = "rgba(20,50,30," + (.24 * (1 - Math.min(.8, lift / (I.U * .4)))) + ")"; g.beginPath(); g.ellipse(p[0], p[1], s * .3, s * .07, 0, 0, TAU); g.fill();
+    drawStand(g, IMG[d.k], p[0], p[1] - lift, s, 1, a.face < 0, sq);
+    if (a.state === "scared" || (a.state === "run" && a.t < .45)) alarm(p[0] + s * .12 * a.face, p[1] - lift - s * 1.05, I.U * .12, 1);
+  }
+  function drawPuffs(list, im, amax) {
+    list.forEach(function (p) {
+      var k = p.life / p.max, a = (k < .15 ? k / .15 : 1 - (k - .15) / .85) * amax;
+      drawFit(g, im, p.x, p.y, p.s * (1 + k * 1.3), p.r + k * .6, a);
+    });
+  }
+  function drawRain(c) {
+    var top = c.y + I.CW * .1, end = c.hit ? flameAt(c.hit)[1] + th(c.hit) * .1 : c.y + I.D * 1.35, len = end - top, w = I.CW * .62;
+    if (len < 8) return;
+    g.save(); g.globalAlpha = st.rain;
+    g.beginPath(); g.rect(c.x - w / 2, top, w, len); g.clip();
+    var tile = w * 1.1, off = (clock * I.U * 3.4) % tile;
+    for (var yy = top - tile + off; yy < end; yy += tile) g.drawImage(AL.regen, c.x - tile / 2, yy, tile, tile);
+    g.strokeStyle = "rgba(160,220,255,.85)"; g.lineWidth = Math.max(1.5, I.U * .014); g.lineCap = "round";
+    g.beginPath();
+    for (var i = 0; i < 12; i++) {
+      var x = c.x + (i - 5.5) * w / 12 + Math.sin(i * 12.3) * 3, y = top + ((clock * I.U * 4 + i * 37) % (len + 20)) - 10;
+      g.moveTo(x, y); g.lineTo(x - 2, y + I.U * .07);
+    }
+    g.stroke(); g.restore();
+  }
+  function drawCloud(c) {
+    var bob = c.mode === "rest" ? Math.sin(clock * 1.6) * I.U * .02 : 0, s = I.CW * (1 + (c.raining ? Math.sin(clock * 9) * .015 : 0));
+    drawFit(g, IMG.wolke, c.x, c.y + bob, s, c.tilt * .4, 1);
+  }
+  function draw() {
+    if (!st) return;
+    if (st.heat > .01) {
+      var gr = g.createLinearGradient(0, 0, 0, H);
+      gr.addColorStop(0, "rgba(110,72,58," + (.34 * st.heat) + ")"); gr.addColorStop(.55, "rgba(255,136,60," + (.2 * st.heat) + ")"); gr.addColorStop(1, "rgba(255,170,90," + (.1 * st.heat) + ")");
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    }
+    if (st.storm > .01) { g.fillStyle = "rgba(34,44,78," + (.4 * st.storm) + ")"; g.fillRect(0, 0, W, H); }
+    if (st.rainbow > .01) { var bw = Math.min(I.rx * 2.6, I.U * 2.5); drawFit(g, AL.bogen, I.cx, I.gy - I.ry * .3 - bw * .22, bw, 0, st.rainbow); }
+    if (st.storm > .01) {
+      var sy = I.sy + I.U * .34 - (1 - st.storm) * I.U * .3;
+      drawFit(g, AL.sturm, I.cx - I.rx * .38, sy, I.U * .78, 0, st.storm);
+      drawFit(g, AL.sturm, I.cx + I.rx * .28, sy - I.U * .05, I.U * .66, 0, st.storm * .9);
+    }
+    island();
+    var list = [];
+    st.trees.forEach(function (tr) { list.push({ y: P(tr.u, tr.v)[1], tr: tr }); });
+    st.animals.forEach(function (a) { list.push({ y: P(a.u, a.v)[1] + (a.def.fly && a.state === "run" ? 999 : 0), an: a }); });
+    DECOR.forEach(function (d) { list.push({ y: P(d.u, d.v)[1], de: d }); });
+    list.sort(function (a, b) { return a.y - b.y; });
+    list.forEach(function (it) {
+      if (it.tr) drawTree(it.tr);
+      else if (it.an) drawAnimal(it.an);
+      else { var p = P(it.de.u, it.de.v); drawStand(g, IMG[it.de.k], p[0], p[1], I.U * it.de.s, 1, it.de.flip); }
+    });
+    drawPuffs(st.smoke, AL.rauch, .55); drawPuffs(st.steam, AL.dampf, .8);
+    g.globalCompositeOperation = "lighter";
+    st.embers.forEach(function (e) { var a = 1 - e.life / e.max; g.fillStyle = "rgba(255," + (150 + (e.r * 30 | 0)) + ",60," + a.toFixed(2) + ")"; g.beginPath(); g.arc(e.x, e.y, e.r, 0, TAU); g.fill(); });
+    g.globalCompositeOperation = "source-over";
+    st.bolts.forEach(function (b) {
+      var f = flameAt(b.tr), top = I.sy + I.U * .22, a = 1 - b.t / .45, w = I.U * .42;
+      g.save(); g.globalAlpha = a; g.drawImage(AL.blitz, f[0] - w * .55, top, w, f[1] - top + th(b.tr) * .1); g.restore();
+      g.globalCompositeOperation = "lighter"; glow(g, f[0], f[1], I.U * .45, .7 * a, "220,235,255"); g.globalCompositeOperation = "source-over";
+    });
+    var c = st.cloud;
+    if (st.rain > .02) drawRain(c);
+    drawCloud(c);
+  }
+  function qa() {
+    var c = st.cloud;
+    return { phase: st.phase, wave: st.wave, U: Math.round(I.U), fires: burning().length, doused: st.doused, saved: savedCount(), shown: st.shown, burnt: st.trees.filter(function (t) { return t.burnt; }).length,
+      combo: st.combo, autoMoves: st.autoMoves, cloud: [Math.round(c.x), Math.round(c.y)], mode: c.mode, at: burning().map(function (t) { var f = flameAt(t); return [Math.round(f[0]), Math.round(f[1])]; }),
+      animals: st.animals.map(function (a) { return a.state[0] + (a.saved ? "+" : ""); }).join("") };
+  }
+
+  $("m-label").textContent = L("saved");
+  head(L("title"), L("goal"));
+  kit.run({ reset: reset, step: step, draw: draw, resize: resize, down: down, move: move, up: up, qa: qa });
+})();
+</script></body></html>

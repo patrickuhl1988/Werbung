@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#d4ab72"><title>Pocket Planet · Play now</title>
+<style>
+/*__KIT_CSS__*/
+html,body,#bg{background-color:#d4ab72}
+#meter{order:2;gap:calc(var(--u)*1.4)}
+#meter .bar i{background:linear-gradient(90deg,#B8E07A,#4FB04A)}
+.goal{flex:none;width:calc(var(--u)*8.6);height:calc(var(--u)*8.6);border-radius:50%;border:calc(var(--u)*.45) dashed rgba(130,85,21,.45);background:rgba(130,85,21,.07) center/76% no-repeat;filter:grayscale(.9);opacity:.7;transition:opacity .3s,filter .3s}
+.goal.now{border-color:var(--teal);opacity:.95;filter:grayscale(.5)}
+.goal.got{border-style:solid;border-color:var(--gold);background-color:rgba(245,198,87,.3);filter:none;opacity:1;animation:got .55s cubic-bezier(.3,1.7,.5,1)}
+@keyframes got{0%{transform:scale(.4)}100%{transform:scale(1)}}
+#r-thumbs .snapw{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.6)}
+#r-thumbs img.snap{height:calc(var(--u)*20);width:auto;max-width:calc(var(--u)*30);object-fit:cover;border-radius:calc(var(--u)*2.2);border:calc(var(--u)*.5) solid #fff;box-shadow:0 calc(var(--u)*.8) calc(var(--u)*2.4) rgba(16,62,70,.3)}
+#r-thumbs em{font-style:normal;font-weight:800;font-size:calc(var(--u)*2.8);color:#825515;text-transform:uppercase;letter-spacing:.06em}
+#hand img{transform-origin:77% 32%;transition:transform .25s}
+@media (orientation:landscape){
+  #meter{align-self:center;width:min(100%,calc(var(--u)*120));padding:calc(var(--u)*1) calc(var(--u)*2.6)}
+  .goal{width:calc(var(--u)*7);height:calc(var(--u)*7)}
+  #r-thumbs img.snap{height:calc(var(--u)*17)}
+}
+</style><!--__KIT_HEAD__--></head><body>
+<div id="main">
+  <div id="stage"></div>
+  <div class="panel meter" id="meter"><b id="m-label"></b><div class="bar"><i id="m-bar"></i></div><span id="m-count">0 %</span><i class="goal now" id="g-lake"></i><i class="goal" id="g-village"></i></div>
+</div>
+<script>
+"use strict";
+(function () {
+  var DATA = /*__DATA__*/;
+  var GAME = "pocket-planet-fluss";
+  /* Texte: „Fluss ziehen“, „Ein neuer Fluss!“, „Grünes Land“ aus data/i18n (Pocket Planet); Niederländisch und Rest selbst übersetzt. */
+  var TEXT = {
+    title: ["Zeichne einen Fluss", "Draw a river", "Traza un río", "Trace un fleuve", "Traccia un fiume", "Teken een rivier", "Desenhe um rio"],
+    goal1: ["Zieh von der Quelle zum See.", "Draw from the spring to the lake.", "Traza desde el manantial hasta el lago.", "Trace de la source jusqu’au lac.", "Traccia dalla sorgente fino al lago.", "Trek van de bron naar het meer.", "Trace da nascente até o lago."],
+    goal2: ["Bring Wasser ins Dorf!", "Bring water to the village!", "¡Lleva agua a la aldea!", "Apporte de l’eau au village !", "Porta l’acqua al villaggio!", "Breng water naar het dorp!", "Leve água para a vila!"],
+    goal3: ["Das ganze Tal wird grün.", "The whole valley turns green.", "Todo el valle se vuelve verde.", "Toute la vallée devient verte.", "Tutta la valle diventa verde.", "De hele vallei wordt groen.", "O vale inteiro fica verde."],
+    draw: ["Zieh mit dem Finger!", "Draw with your finger!", "¡Traza con el dedo!", "Trace avec ton doigt !", "Traccia con il dito!", "Teken met je vinger!", "Trace com o dedo!"],
+    start: ["Hier weiterziehen!", "Keep drawing here!", "¡Sigue trazando aquí!", "Continue ici !", "Continua da qui!", "Teken hier verder!", "Continue daqui!"],
+    almost: ["Fast!", "Almost!", "¡Casi!", "Presque !", "Quasi!", "Bijna!", "Quase!"],
+    around: ["Um den Fels herum!", "Go around the rock!", "¡Rodea la roca!", "Contourne le rocher !", "Gira intorno alla roccia!", "Om de rots heen!", "Contorne a rocha!"],
+    green: ["Grünes Land", "Green land", "Tierra verde", "Terre verte", "Terra verde", "Groen land", "Terra verde"],
+    river: ["Ein neuer Fluss!", "A new river!", "¡Un nuevo río!", "Un nouveau fleuve !", "Un nuovo fiume!", "Een nieuwe rivier!", "Um novo rio!"],
+    lake: ["Der See ist voll!", "The lake is full!", "¡El lago está lleno!", "Le lac est plein !", "Il lago è pieno!", "Het meer is vol!", "O lago está cheio!"],
+    spring: ["Eine neue Quelle!", "A new spring!", "¡Un nuevo manantial!", "Une nouvelle source !", "Una nuova sorgente!", "Een nieuwe bron!", "Uma nova nascente!"],
+    thirst: ["Wir brauchen Wasser!", "We need water!", "¡Necesitamos agua!", "Il nous faut de l’eau !", "Ci serve acqua!", "We hebben water nodig!", "Precisamos de água!"],
+    village: ["Das Dorf wächst!", "The village grows!", "¡La aldea crece!", "Le village grandit !", "Il villaggio cresce!", "Het dorp groeit!", "A vila cresce!"],
+    valley: ["Das Tal ist grün!", "The valley is green!", "¡El valle está verde!", "La vallée est verte !", "La valle è verde!", "De vallei is groen!", "O vale está verde!"],
+    before: ["Vorher", "Before", "Antes", "Avant", "Prima", "Voor", "Antes"],
+    after: ["Nachher", "After", "Después", "Après", "Dopo", "Na", "Depois"],
+    win: [["Aus Dürre", "wird ein grünes Tal."], ["From drought", "to a green valley."], ["De la sequía", "a un valle verde."], ["De la sécheresse", "à une vallée verte."], ["Dalla siccità", "a una valle verde."], ["Van droogte", "naar een groene vallei."], ["Da seca", "a um vale verde."]],
+    pitch: ["Zieh Flüsse, lass Wälder wachsen und lenke die Evolution auf deinem eigenen kleinen Planeten.", "Draw rivers, grow forests and guide evolution on your very own little planet.", "Traza ríos, haz crecer bosques y guía la evolución en tu propio planeta.", "Trace des fleuves, fais pousser des forêts et guide l’évolution sur ta propre petite planète.", "Traccia fiumi, fai crescere foreste e guida l’evoluzione sul tuo piccolo pianeta.", "Teken rivieren, laat bossen groeien en stuur de evolutie op je eigen kleine planeet.", "Trace rios, faça florestas crescerem e guie a evolução no seu próprio pequeno planeta."]
+  };
+  var LEVEL = { water: .55, birds: .32, land_lower: .32, arrow_blocked: .45, life_spark: .5, lifeform_new: .75, goal_done: .75, rainbow: .6, ui_tap: .18, music: .85 };
+  /*__KIT_JS__*/
+
+  /* ---------- Karte: zwei Aufteilungen (hoch / quer), Lagen in Anteilen der Bühne, Größen in m = kürzere Bühnenkante ---------- */
+  var LAYOUT = {
+    p: { src: [[.16, .15], [.86, .13]], lake: [.5, .87, .28, .13], vil: [.76, .45],
+      rock: [[.3, .42, "fels1", .25, .085], [.41, .63, "fels2", .23, .08], [.84, .29, "fels1", .2, .072, 1]],
+      /* Tiere: Name, Ufer u/v, Wartepunkt u/v, Größe, Blick des Bildes (1 = rechts), watet */
+      animals: [["herdentier", .15, .86, .08, .76, .17, 1], ["giraffe", .31, .77, .19, .64, .25, 1], ["hirsch", .67, .78, .69, .68, .16, 1], ["flamingo", .77, .91, .92, .86, .15, -1, 1]],
+      props: [["duerre", .07, .4], ["steppe", .13, .55], ["steppe", .52, .44], ["duerre", .6, .27], ["steppe", .06, .26], ["duerre", .95, .66],
+        ["steppe", .9, .93], ["duerre", .45, .2], ["steppe", .58, .62], ["duerre", .27, .57], ["steppe", .97, .4], ["duerre", .64, .12], ["steppe", .36, .1]] },
+    l: { src: [[.06, .27], [.08, .74]], lake: [.68, .63, .3, .15], vil: [.42, .78],
+      rock: [[.24, .37, "fels1", .25, .085], [.46, .49, "fels2", .23, .08], [.25, .77, "fels1", .2, .072, 1]],
+      animals: [["hirsch", .61, .51, .55, .33, .16, 1], ["giraffe", .75, .5, .8, .36, .25, 1], ["herdentier", .82, .66, .91, .62, .17, 1], ["flamingo", .7, .8, .62, .93, .15, -1, 1]],
+      props: [["duerre", .15, .1], ["steppe", .35, .12], ["duerre", .55, .2], ["steppe", .7, .15], ["duerre", .9, .2], ["steppe", .97, .45],
+        ["duerre", .95, .9], ["steppe", .8, .95], ["steppe", .55, .92], ["duerre", .27, .55], ["steppe", .12, .5], ["duerre", .6, .7], ["steppe", .4, .3], ["duerre", .03, .95]] }
+  };
+  var SRC, ROCK, LAKE, VIL, PROPS, ANIMALS, LAY = "";
+  function useLayout(k) {
+    var d = LAYOUT[k]; LAY = k;
+    SRC = d.src.map(function (s) { return { u: s[0], v: s[1] }; });
+    ROCK = d.rock.map(function (r) { return { u: r[0], v: r[1], k: r[2], s: r[3], r: r[4], flip: !!r[5], hit: -9 }; });
+    LAKE = { u: d.lake[0], v: d.lake[1], a: d.lake[2], b: d.lake[3] };
+    VIL = { u: d.vil[0], v: d.vil[1] };
+    PROPS = d.props;
+    ANIMALS = d.animals.map(function (a) { return { k: a[0], su: a[1], sv: a[2], hu: a[3], hv: a[4], s: a[5], face: a[6], wade: !!a[7] }; });
+  }
+  var MORPH = { duerre: ["beeren", "bluehmoos", "farn"], steppe: ["gras", "gras", "puste"] };
+  var VITEMS = [
+    { k: "flussdorf", dx: -.13, dy: -.05, s: .26, grow: 1 }, { k: "huette", dx: 0, dy: 0, s: .16, dry: true },
+    { k: "huette", dx: .13, dy: -.07, s: .13, grow: 2, flip: true }, { k: "feld", dx: .12, dy: .06, s: .14, dry: true },
+    { k: "bew1", dx: -.03, dy: .1, s: .085, dry: true }, { k: "bew2", dx: .04, dy: .11, s: .08, grow: 3 }, { k: "bew3", dx: -.19, dy: .07, s: .085, grow: 4, flip: true }];
+  var NEAR = ["schilf", "gras", "schilf", "bluehmoos"], MID = ["beeren", "farn", "bluehmoos", "gras", "puste"], FAR = ["baum1", "baum2", "frucht", "baum1"];
+  var SIZE = { schilf: .12, gras: .1, bluehmoos: .1, beeren: .11, farn: .12, puste: .09, baum1: .21, baum2: .2, frucht: .2, seerosen: .1, duerre: .11, steppe: .1 };
+
+  var S = { x: 0, y: 0, w: 100, h: 100, m: 100 }, PORT = true, T = 0;
+  var st = {}, rivers = [], plants = [], props = [], animals = [], vill = null, seeds = [], active = [], auto = null, drawing = null, bloom = null, lake = null;
+  var dryC = null, lushC = null, compC = null, compX = null, Q2 = 1, grey = {};
+  var G = { c: 5, w: 1, h: 1, n: 1, green: null, wet: null, grain: null, dist: null, dirty: true, built: -1 }, maskC, maskX, maskD, wetC, wetX, wetD;
+  var hintPath = null, hintKey = "";
+
+  function P(u, v) { return [S.x + u * S.w, S.y + v * S.h]; }
+  function UV(x, y) { return [(x - S.x) / S.w, (y - S.y) / S.h]; }
+  function dist(ax, ay, bx, by) { return Math.sqrt((ax - bx) * (ax - bx) + (ay - by) * (ay - by)); }
+  function rockAt(rk) { var p = P(rk.u, rk.v); return [p[0], p[1], rk.r * S.m]; }
+  function lakeAt() { var p = P(LAKE.u, LAKE.v); return [p[0], p[1], LAKE.a * S.m, LAKE.b * S.m]; }
+  function inLake(x, y, f) { var l = lakeAt(), dx = (x - l[0]) / (l[2] * f), dy = (y - l[1]) / (l[3] * f); return dx * dx + dy * dy < 1; }
+  function vilAt() { return P(VIL.u, VIL.v); }
+  function flowWidth() { return Math.max(9, S.m * .058); }
+  function spacing() { return Math.max(4, S.m * .018); }
+
+  /* ---------- Gelände: trockene Erde mit Rissen und grüne Wiese, beide einmal je Größe gebacken ---------- */
+  function blotch(x, r, cols, a, cell) {
+    var bw = Math.ceil(W / cell) + 1, bh = Math.ceil(H / cell) + 1, b = canvas(bw, bh), bx = b.getContext("2d");
+    for (var i = 0; i < bw * bh; i++) { bx.fillStyle = cols[(r() * cols.length) | 0]; bx.fillRect(i % bw, (i / bw) | 0, 1, 1); }
+    x.save(); x.globalAlpha = a; x.imageSmoothingEnabled = true; x.drawImage(b, 0, 0, bw * cell, bh * cell); x.restore();
+  }
+  function grainTile(r, rgb, amp) {
+    var t = canvas(96, 96), tx = t.getContext("2d"), d = tx.createImageData(96, 96), p = d.data;
+    for (var i = 0; i < p.length; i += 4) { p[i] = rgb[0]; p[i + 1] = rgb[1]; p[i + 2] = rgb[2]; p[i + 3] = r() * amp; }
+    tx.putImageData(d, 0, 0); return t;
+  }
+  function crack(x, r, x0, y0, len, w, col, hi) {
+    var a = r() * TAU, px = x0, py = y0, pts = [[px, py]];
+    for (var k = 0; k < len; k++) { a += (r() - .5) * 1.1; var l = 6 + r() * 12; px += Math.cos(a) * l; py += Math.sin(a) * l; pts.push([px, py]); }
+    [[hi, .9, w * .7], [col, 0, w]].forEach(function (c) {
+      x.strokeStyle = c[0]; x.lineWidth = c[2]; x.beginPath(); x.moveTo(pts[0][0] + c[1], pts[0][1] + c[1]);
+      for (var i = 1; i < pts.length; i++) x.lineTo(pts[i][0] + c[1], pts[i][1] + c[1]);
+      x.stroke();
+    });
+    return pts;
+  }
+  function makeTerrain() {
+    Q2 = Math.min(dpr, 1.5);
+    var w = Math.ceil(W * Q2), h = Math.ceil(H * Q2), r = rng(4242), x, i, gr;
+    dryC = canvas(w, h); lushC = canvas(w, h); compC = canvas(w, h); compX = compC.getContext("2d");
+    /* trocken */
+    x = dryC.getContext("2d"); x.scale(Q2, Q2); x.lineCap = x.lineJoin = "round";
+    gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#DDB97F"); gr.addColorStop(1, "#CB9C5F"); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+    blotch(x, r, ["#E6C690", "#C38F55", "#D6AA6E", "#BC8549", "#DDB477"], .6, Math.max(18, Math.min(W, H) / 14));
+    x.fillStyle = x.createPattern(grainTile(r, [90, 58, 28], 46), "repeat"); x.fillRect(0, 0, W, H);
+    x.fillStyle = x.createPattern(grainTile(r, [255, 238, 205], 34), "repeat"); x.fillRect(0, 0, W, H);
+    var n = Math.round(W * H / 5200);
+    for (i = 0; i < n; i++) {
+      var pts = crack(x, r, r() * W, r() * H, 4 + (r() * 9 | 0), 1.3 + r() * 1.2, "rgba(112,70,36,.5)", "rgba(255,236,200,.35)");
+      if (r() < .5) { var p = pts[(r() * pts.length) | 0]; crack(x, r, p[0], p[1], 2 + (r() * 4 | 0), 1, "rgba(112,70,36,.42)", "rgba(255,236,200,.28)"); }
+    }
+    for (i = 0; i < n * 1.6; i++) {
+      var px = r() * W, py = r() * H, pr = 1.2 + r() * 2.6;
+      x.fillStyle = r() < .5 ? "rgba(120,84,50,.45)" : "rgba(240,215,170,.55)"; x.beginPath(); x.ellipse(px, py, pr * 1.3, pr, r() * 3, 0, TAU); x.fill();
+    }
+    /* ausgetrockneter See: heller Schlamm mit Schollen */
+    var l = lakeAt();
+    x.save(); x.translate(l[0], l[1]);
+    x.fillStyle = "rgba(120,80,44,.28)"; x.beginPath(); x.ellipse(0, 0, l[2] * 1.07, l[3] * 1.1, 0, 0, TAU); x.fill();
+    gr = x.createRadialGradient(0, -l[3] * .3, l[3] * .2, 0, 0, l[2]); gr.addColorStop(0, "#EED7AE"); gr.addColorStop(1, "#D2AE7C");
+    x.fillStyle = gr; x.beginPath(); x.ellipse(0, 0, l[2], l[3], 0, 0, TAU); x.fill();
+    x.clip();
+    for (i = 0; i < 26; i++) crack(x, r, (r() - .5) * l[2] * 2, (r() - .5) * l[3] * 2, 5 + (r() * 6 | 0), 1.6, "rgba(130,88,50,.6)", "rgba(255,246,220,.5)");
+    x.restore();
+    x.strokeStyle = "rgba(140,96,56,.45)"; x.lineWidth = 2.5; x.beginPath(); x.ellipse(l[0], l[1], l[2], l[3], 0, 0, TAU); x.stroke();
+    gr = x.createRadialGradient(W / 2, H * .45, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .78); gr.addColorStop(0, "rgba(90,50,20,0)"); gr.addColorStop(1, "rgba(90,50,20,.28)");
+    x.fillStyle = gr; x.fillRect(0, 0, W, H);
+    /* grün */
+    r = rng(777); x = lushC.getContext("2d"); x.scale(Q2, Q2); x.lineCap = "round";
+    gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#8CCD5C"); gr.addColorStop(1, "#68B24C"); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+    blotch(x, r, ["#98D865", "#5CA645", "#7DC457", "#6BB84F", "#A3DB6E"], .6, Math.max(16, Math.min(W, H) / 16));
+    x.fillStyle = x.createPattern(grainTile(r, [30, 70, 20], 40), "repeat"); x.fillRect(0, 0, W, H);
+    var tufts = Math.round(W * H / 230), cols = ["rgba(56,120,40,.7)", "rgba(70,140,48,.65)", "rgba(170,225,120,.6)", "rgba(46,104,36,.6)"];
+    for (i = 0; i < tufts; i++) {
+      var tx = r() * W, ty = r() * H, s = 3 + r() * 4; x.strokeStyle = cols[(r() * 4) | 0]; x.lineWidth = 1.1 + r() * .6;
+      x.beginPath(); x.moveTo(tx - s * .6, ty - s); x.lineTo(tx, ty); x.lineTo(tx + s * .6, ty - s); x.moveTo(tx, ty); x.lineTo(tx + (r() - .5) * 2, ty - s * 1.25); x.stroke();
+    }
+    var fl = ["#FFFFFF", "#FFE45C", "#FF9EC4", "#FFFFFF", "#C9A5FF"];
+    for (i = 0; i < W * H / 1500; i++) {
+      var fx0 = r() * W, fy0 = r() * H; x.fillStyle = fl[(r() * fl.length) | 0];
+      x.beginPath(); x.arc(fx0, fy0, 1.5 + r() * 1.1, 0, TAU); x.fill(); x.fillStyle = "rgba(255,200,40,.9)"; x.beginPath(); x.arc(fx0, fy0, .7, 0, TAU); x.fill();
+    }
+    gr = x.createRadialGradient(W / 2, H * .45, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .78); gr.addColorStop(0, "rgba(20,60,30,0)"); gr.addColorStop(1, "rgba(20,60,30,.25)");
+    x.fillStyle = gr; x.fillRect(0, 0, W, H);
+  }
+
+  /* ---------- Raster: wo es grün und feucht ist (weiche Ränder, körnig wie echtes Gras) ---------- */
+  function gridSetup() {
+    G.c = Math.max(4, Math.max(W, H) / 110); G.w = Math.ceil(W / G.c) + 1; G.h = Math.ceil(H / G.c) + 1; G.n = G.w * G.h;
+    G.green = new Float32Array(G.n); G.wet = new Float32Array(G.n); G.grain = new Float32Array(G.n); G.dist = null;
+    var r = rng(31), K = 12, base = [], i, x, y;
+    for (i = 0; i < (K + 1) * (K + 1); i++) base.push(r());
+    for (y = 0; y < G.h; y++) for (x = 0; x < G.w; x++) {
+      var fx0 = x / G.w * K, fy0 = y / G.h * K, ix = Math.floor(fx0), iy = Math.floor(fy0), tx = smooth(fx0 - ix), ty = smooth(fy0 - iy);
+      var a = lerp(base[iy * (K + 1) + ix], base[iy * (K + 1) + ix + 1], tx), b = lerp(base[(iy + 1) * (K + 1) + ix], base[(iy + 1) * (K + 1) + ix + 1], tx);
+      G.grain[y * G.w + x] = clamp(lerp(a, b, ty) * .6 + r() * .4, 0, 1);
+    }
+    maskC = canvas(G.w, G.h); maskX = maskC.getContext("2d"); maskD = maskX.createImageData(G.w, G.h);
+    wetC = canvas(G.w, G.h); wetX = wetC.getContext("2d"); wetD = wetX.createImageData(G.w, G.h);
+    seeds.forEach(function (sd) { if (T >= sd.t0) stamp(sd, T - sd.t0); });
+    if (bloom) { bloomDist(); bloomStep(); }
+    G.dirty = true; gridBuild();
+  }
+  function addSeed(u, v, r, delay) { var sd = { u: u, v: v, r: r, t0: T + (delay || 0) }; seeds.push(sd); active.push(sd); }
+  function stamp(sd, age) {
+    var p = P(sd.u, sd.v), k = outCubic(age / 1.3), r = sd.r * S.m * (.15 + .85 * k) / G.c, rw = r * 1.5;
+    if (r <= .2) return;
+    var gx = p[0] / G.c, gy = p[1] / G.c, x0 = Math.max(0, Math.floor(gx - rw)), x1 = Math.min(G.w - 1, Math.ceil(gx + rw)), y0 = Math.max(0, Math.floor(gy - rw)), y1 = Math.min(G.h - 1, Math.ceil(gy + rw));
+    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+      var d = dist(x + .5, y + .5, gx, gy), i = y * G.w + x, v;
+      if (d < rw) { v = Math.min(1, (1 - d / rw) * 2.2); if (v > G.wet[i]) G.wet[i] = v; }
+      if (d < r) { v = Math.min(1, (1 - d / r) * 2) * (.35 + .65 * k); if (v > G.green[i]) G.green[i] = v; }
+    }
+    G.dirty = true;
+  }
+  function gridBuild() {
+    var m = maskD.data, wd = wetD.data, sum = 0, cnt = 0, vw = Math.floor(W / G.c), vh = Math.floor(H / G.c);
+    for (var i = 0; i < G.n; i++) {
+      var gn = G.grain[i], vg = clamp((G.green[i] - .2 - .42 * gn) / .14, 0, 1), we = clamp((G.wet[i] - .12 - .3 * gn) / .25, 0, 1) * (1 - vg), j = i * 4;
+      m[j] = m[j + 1] = m[j + 2] = 255; m[j + 3] = vg * 255;
+      wd[j] = 98; wd[j + 1] = 66; wd[j + 2] = 36; wd[j + 3] = we * 105;
+      if (i % G.w < vw && i / G.w < vh) { sum += vg; cnt++; }
+    }
+    maskX.putImageData(maskD, 0, 0); wetX.putImageData(wetD, 0, 0);
+    compX.globalCompositeOperation = "copy"; compX.imageSmoothingEnabled = true;
+    compX.drawImage(maskC, 0, 0, G.w * G.c * Q2, G.h * G.c * Q2);
+    compX.globalCompositeOperation = "source-in"; compX.drawImage(lushC, 0, 0);
+    compX.globalCompositeOperation = "source-over";
+    G.dirty = false; G.built = T;
+    st.pct = cnt ? sum / cnt * 100 : 0;
+  }
+  function gridStep() {
+    for (var i = active.length - 1; i >= 0; i--) {
+      var sd = active[i];
+      if (T < sd.t0) continue;
+      stamp(sd, T - sd.t0);
+      if (T - sd.t0 > 1.4) active.splice(i, 1);
+    }
+    if (bloom) bloomStep();
+    if (G.dirty && T - G.built > .05) gridBuild();
+  }
+  function bloomDist() {
+    var pts = seeds.map(function (sd) { var p = P(sd.u, sd.v); return [p[0] / G.c, p[1] / G.c]; });
+    G.dist = new Float32Array(G.n); var mx = 0;
+    for (var i = 0; i < G.n; i++) {
+      var x = i % G.w + .5, y = (i / G.w | 0) + .5, best = 1e9;
+      for (var k = 0; k < pts.length; k += 2) { var dx = pts[k][0] - x, dy = pts[k][1] - y, d = dx * dx + dy * dy; if (d < best) best = d; }
+      G.dist[i] = Math.sqrt(best) + G.grain[i] * 5; if (G.dist[i] > mx) mx = G.dist[i];
+    }
+    bloom.max = mx + 10;
+  }
+  function bloomStep() {
+    var R = smooth((T - bloom.t0) / 2.1) * bloom.max;
+    if (R <= 0 || bloom.doneR >= bloom.max) return;
+    for (var i = 0; i < G.n; i++) { var v = clamp((R - G.dist[i]) / 7, 0, 1); if (v > G.green[i]) { G.green[i] = v; if (v > G.wet[i]) G.wet[i] = v; } }
+    bloom.doneR = R; G.dirty = true;
+  }
+
+  /* ---------- Spielstand ---------- */
+  function newRiver(i) {
+    var s = SRC[i], p = P(s.u, s.v);
+    return { i: i, pts: [{ u: s.u, v: s.v, x: p[0], y: p[1] }], wetAt: [0], fi: 0, connected: false, arrived: false, open: i === 0 ? 1 : 0, openT: i === 0 ? -9 : -1,
+      nextSeed: 0, nextPlant: .12, side: 1, puddle: 0, lastBlock: -9 };
+  }
+  function reset() {
+    T = 0; useLayout(PORT ? "p" : "l");
+    st = { phase: "r1", pt: 0, autoMoves: 0, touchedSince: true, popK: 0, popT: -9, popSnd: -9, pct: 0, shown: -1, lakeT: -1, joyT: -1, villT: -1, finT: -1,
+      before: null, after: null, hintA: 0, force: 0, digT: 0, sparkT: 0, bubT: 0, blocks: 0, firstHint: false, flow: 0, endAt: 0 };
+    rivers = [newRiver(0), newRiver(1)];
+    plants = []; seeds = []; active = []; auto = null; drawing = null; bloom = null; hintPath = null; hintKey = "";
+    lake = { level: 0, inflow: null, lily: false };
+    props = PROPS.filter(freeSpot).map(function (p, i) { return { k: p[0], u: p[1], v: p[2], to: MORPH[p[0]][i % 3], t: -1, flip: i % 2 === 1 }; });
+    animals = ANIMALS.map(function (a) { var o = {}; for (var k in a) o[k] = a[k]; o.heart = false; return o; });
+    vill = { t: -1, items: VITEMS.map(function (it) { return { k: it.k, dx: it.dx, dy: it.dy, s: it.s, grow: it.grow, dry: it.dry, flip: it.flip, t: it.grow ? -1 : 0 }; }) };
+    if (!grey.huette) ["huette", "feld", "bew1"].forEach(function (k) { grey[k] = desat(IMG[k]); });
+    head(L("title"), L("goal1"));
+    $("g-lake").className = "goal now"; $("g-village").className = "goal";
+    bubble(""); noHand();
+    if (G.green) { G.green.fill(0); G.wet.fill(0); G.dist = null; G.dirty = true; gridBuild(); }
+    meter(true);
+  }
+  /* Trockene Büsche nur dort, wo sie nichts verdecken (See, Felsen, Quellen, Dorf, Tiere). */
+  function freeSpot(pr) {
+    var p = P(pr[1], pr[2]), x = p[0], y = p[1], m = S.m, k, q;
+    if (inLake(x, y, 1.25)) return false;
+    for (k = 0; k < ROCK.length; k++) { q = rockAt(ROCK[k]); if (dist(x, y, q[0], q[1]) < q[2] * 1.5) return false; }
+    for (k = 0; k < SRC.length; k++) { q = P(SRC[k].u, SRC[k].v); if (dist(x, y, q[0], q[1]) < m * .16) return false; }
+    q = vilAt(); if (dist(x, y, q[0], q[1]) < m * .27) return false;
+    for (k = 0; k < ANIMALS.length; k++) { var a = ANIMALS[k], h = P(a.hu, a.hv), sh = P(a.su, a.sv); if (dist(x, y, h[0], h[1]) < m * .09 || dist(x, y, sh[0], sh[1]) < m * .09) return false; }
+    return true;
+  }
+  function desat(im) {
+    var c = canvas(im.width, im.height), x = c.getContext("2d"); x.drawImage(im, 0, 0);
+    var d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+    for (var i = 0; i < p.length; i += 4) { var l = p[i] * .3 + p[i + 1] * .55 + p[i + 2] * .15; p[i] = lerp(l, 196, .25) * .92; p[i + 1] = lerp(l, 170, .25) * .88; p[i + 2] = lerp(l, 140, .25) * .8; }
+    x.putImageData(d, 0, 0); return c;
+  }
+  function meter(force) {
+    var v = Math.round(st.pct);
+    if (v === st.shown && !force) return;
+    var bump = Math.floor(v / 10) > Math.floor(Math.max(0, st.shown) / 10);
+    st.shown = v; $("m-count").textContent = v + " %"; $("m-bar").style.width = v + "%";
+    if (bump && !force) { $("meter").classList.remove("bump"); void $("meter").offsetWidth; $("meter").classList.add("bump"); }
+  }
+  function cur() { return st.phase === "r1" ? rivers[0] : st.phase === "r2" ? rivers[1] : null; }
+  function playable() { var r = cur(); return r && !r.connected && r.open >= 1 && !ended; }
+  function tip(r) { return r.pts[r.pts.length - 1]; }
+
+  /* ---------- Zeichnen mit dem Finger: Punkte im festen Abstand, Felsen halten an, Ziel verbindet ---------- */
+  function pushPoint(r, x, y) {
+    x = clamp(x, S.x + 4, S.x + S.w - 4); y = clamp(y, S.y + 4, S.y + S.h - 4);
+    for (var k = 0; k < ROCK.length; k++) {
+      var c = rockAt(ROCK[k]);
+      if (dist(x, y, c[0], c[1]) < c[2]) { blocked(r, ROCK[k]); return "rock"; }
+    }
+    var uv = UV(x, y); r.pts.push({ u: uv[0], v: uv[1], x: x, y: y });
+    var hit = r.i === 0 ? inLake(x, y, .82) : dist(x, y, vilAt()[0], vilAt()[1]) < S.m * .1;
+    if (hit) { r.connected = true; connectedNow(r); return "goal"; }
+    return "";
+  }
+  function addTo(r, x, y) {
+    var t = tip(r), d = dist(t.x, t.y, x, y), sp = spacing(), n = Math.floor(d / sp);
+    for (var k = 1; k <= n; k++) {
+      var res = pushPoint(r, lerp(t.x, x, k * sp / d), lerp(t.y, y, k * sp / d));
+      if (res) return res;
+    }
+    return "";
+  }
+  function blocked(r, rk) {
+    if (drawing) drawing.stop = true;
+    if (auto) auto = null;
+    var t = tip(r), c = rockAt(rk);
+    rk.hit = T; st.blocks++; st.force = 2.6; r.lastBlock = T;
+    shake(5); cue("arrow_blocked", .9); synth.note(4, { dur: .25, gain: .08 });
+    burst(t.x, t.y, 10, { cols: ["#A87A4A", "#C9A16E", "#7A5532"], speed: 160, grav: 420, size: 4, life: .6 });
+    tag(L("almost"), c[0], c[1] - c[2] * 1.9);
+    setTimeout(function () { if (!ended && cur() === r && !r.connected) bubble(L("around"), tip(r).x, tip(r).y - S.m * .07); st.bubT = 2; }, 450);
+  }
+  function connectedNow(r) {
+    if (drawing) drawing.stop = true;
+    auto = null; noHand(); bubble("");
+    var t = tip(r);
+    synth.chord(r.i ? 7 : 2, .07); cue("life_spark", 1.1, .7);
+    burst(t.x, t.y, 18, { kind: "star", col: "#E8FBFF", speed: 220, grav: 0, size: 7, life: .8 });
+    tag(L("river"), t.x, t.y - S.m * .14);
+  }
+  function down(x, y) {
+    st.touchedSince = true; bubble(""); st.bubT = 0;
+    if (auto) { auto = null; noHand(); }
+    if (!playable()) {
+      /* Zwischen den Stufen: kleines Glitzern statt nichts */
+      burst(x, y, 6, { kind: "star", col: "#FFF6D6", speed: 140, grav: 0, size: 5, life: .5 }); synth.pop(3 + ((Math.random() * 4) | 0), .08);
+      return;
+    }
+    var r = cur(), t = tip(r), reach = Math.max(42, S.m * .15);
+    if (dist(x, y, t.x, t.y) > reach) {
+      bubble(L("start"), t.x, t.y - S.m * .08); st.bubT = 1.8; st.force = 1.8; cue("ui_tap", 1.2, 1.5);
+      return;
+    }
+    noHand(); drawing = { r: r, fx: x, fy: y, stop: false };
+    if (r.pts.length === 1) addTo(r, x, y);
+    synth.whoosh(.05);
+  }
+  function move(x, y) {
+    if (!drawing || drawing.stop) return;
+    drawing.fx = lerp(drawing.fx, x, .6); drawing.fy = lerp(drawing.fy, y, .6);
+    dig(drawing.r, drawing.fx, drawing.fy);
+  }
+  function up(x, y) {
+    if (drawing && !drawing.stop) dig(drawing.r, x, y);
+    drawing = null;
+  }
+  function dig(r, x, y) {
+    var n0 = r.pts.length, res = addTo(r, x, y);
+    if (r.pts.length > n0) {
+      var t = tip(r);
+      if (T - st.digT > .15) { st.digT = T; cue("land_lower", .9 + Math.random() * .35, .55); }
+      if (Math.random() < .6) burst(t.x, t.y, 2, { cols: ["#A87A4A", "#C9A16E", "#8A5E36"], speed: 90, grav: 260, size: 3, life: .45 });
+    }
+    return res;
+  }
+
+  /* ---------- Vorschlagsweg: vom Ende der Linie zum Ziel, weich um die Felsen herum ---------- */
+  function aim(r) {
+    if (r.i === 1) return vilAt();
+    var l = lakeAt(), t = tip(r), dx = t.x - l[0], dy = t.y - l[1], k = Math.sqrt(dx * dx / (l[2] * l[2]) + dy * dy / (l[3] * l[3])) || 1;
+    return [l[0] + dx / k * .55, l[1] + dy / k * .55];
+  }
+  function plan(r) {
+    var t = tip(r), goal = aim(r), x = t.x, y = t.y, sp = spacing(), pts = [[x, y]], hx = null, hy = null;
+    var sides = ROCK.map(function (rk) { var c = rockAt(rk); return ((goal[0] - x) * (c[1] - y) - (goal[1] - y) * (c[0] - x)) > 0 ? 1 : -1; });
+    for (var k = 0; k < 900; k++) {
+      var tx = goal[0] - x, ty = goal[1] - y, d = Math.sqrt(tx * tx + ty * ty);
+      if (d < sp * 1.2) { pts.push([goal[0], goal[1]]); break; }
+      var dx = tx / d, dy = ty / d;
+      ROCK.forEach(function (rk, j) {
+        var c = rockAt(rk), ox = x - c[0], oy = y - c[1], od = Math.sqrt(ox * ox + oy * oy) || 1, inf = c[2] * 2.6;
+        if (od >= inf) return;
+        var w = Math.pow((inf - od) / (inf - c[2]), 2) * 2.4, nx = ox / od, ny = oy / od, s = sides[j];
+        dx += (nx * .5 + ny * s) * w; dy += (ny * .5 - nx * s) * w;
+      });
+      var l = Math.sqrt(dx * dx + dy * dy) || 1; dx /= l; dy /= l;
+      if (hx != null) { dx = lerp(hx, dx, .3); dy = lerp(hy, dy, .3); l = Math.sqrt(dx * dx + dy * dy) || 1; dx /= l; dy /= l; }
+      hx = dx; hy = dy; x += dx * sp; y += dy * sp;
+      ROCK.forEach(function (rk) { var c = rockAt(rk), ox = x - c[0], oy = y - c[1], od = Math.sqrt(ox * ox + oy * oy) || 1; if (od < c[2] * 1.2) { x = c[0] + ox / od * c[2] * 1.2; y = c[1] + oy / od * c[2] * 1.2; } });
+      x = clamp(x, S.x + 6, S.x + S.w - 6); y = clamp(y, S.y + 6, S.y + S.h - 6);
+      pts.push([x, y]);
+    }
+    return pts;
+  }
+  function suggestion(r) {
+    var t = tip(r), key = st.phase + ":" + r.pts.length + ":" + Math.round(t.x) + ":" + Math.round(t.y) + ":" + W + ":" + H;
+    if (key !== hintKey) { hintKey = key; hintPath = plan(r); }
+    return hintPath;
+  }
+  function along(path, f) {
+    var tot = 0, i; for (i = 1; i < path.length; i++) tot += dist(path[i - 1][0], path[i - 1][1], path[i][0], path[i][1]);
+    var want = tot * clamp(f, 0, 1);
+    for (i = 1; i < path.length; i++) {
+      var l = dist(path[i - 1][0], path[i - 1][1], path[i][0], path[i][1]);
+      if (want <= l) { var k = l ? want / l : 0; return [lerp(path[i - 1][0], path[i][0], k), lerp(path[i - 1][1], path[i][1], k), Math.atan2(path[i][1] - path[i - 1][1], path[i][0] - path[i - 1][0])]; }
+      want -= l;
+    }
+    var e = path[path.length - 1]; return [e[0], e[1], 0];
+  }
+  /* Kit-Hand zeigt die Wisch-Geste: Fingerspitze sitzt bei 77 % / 32 % des Bildes, Bild dreht sich mit der Zugrichtung. */
+  function noHand() { if (handState.mode) hand(""); if ($("hand").style.opacity) $("hand").style.opacity = ""; }
+  function finger(mode, x, y, ang, alpha) {
+    var s = handState.size;
+    hand(mode, x - s * .47, y - s * .22);
+    var deg = clamp(ang * 180 / Math.PI, -40, 70);
+    $("hand").firstChild.style.transform = "rotate(" + deg.toFixed(1) + "deg)";
+    if (alpha != null) $("hand").style.opacity = alpha.toFixed(2);
+  }
+
+  /* ---------- Ablauf ---------- */
+  function step(dt) {
+    T += dt;
+    var r = cur();
+    if (playable()) st.pt += dt;
+    /* Selbstspiel oder Hinweis */
+    if (playable() && !drawing && !auto) {
+      var wait = QA ? .5 : st.autoMoves > 0 && !st.touchedSince ? 3.2 : 6, id = Math.min(idle(), st.pt);
+      if (id > wait && st.pt > .8) {
+        st.autoMoves++; st.touchedSince = false; lastInput = clock;
+        auto = { r: r, path: plan(r), f: 0, len: 0 };
+        for (var i = 1; i < auto.path.length; i++) auto.len += dist(auto.path[i - 1][0], auto.path[i - 1][1], auto.path[i][0], auto.path[i][1]);
+        bubble(""); st.bubT = 0; synth.whoosh(.05);
+      }
+    }
+    var hintOn = playable() && !drawing && !auto && (Math.min(idle(), st.pt) > (touched ? 2.4 : .7) || st.force > 0);
+    st.force = Math.max(0, st.force - dt);
+    st.hintA = clamp(st.hintA + (hintOn ? dt * 3 : -dt * 5), 0, 1);
+    if (auto) {
+      var a = auto, spd = Math.max(S.w, S.h) * .62;
+      /* in kleinen Schritten dem Plan folgen, damit lange Bilder keine Felsecken schneiden */
+      var f1 = Math.min(1, a.f + spd * dt / Math.max(1, a.len)), ns = Math.max(1, Math.ceil((f1 - a.f) * a.len / (spacing() * 1.5))), f0 = a.f, p, res = "";
+      for (var j = 1; j <= ns && !res && auto; j++) { a.f = lerp(f0, f1, j / ns); p = along(a.path, a.f); res = dig(a.r, p[0], p[1]); }
+      if (auto) finger("drive", p[0], p[1], p[2], 1);
+      if (auto && (a.f >= 1 || res)) { auto = null; noHand(); }
+    } else if (hintOn && st.hintA > .05) {
+      var path = suggestion(r), cyc = (T % 2.3) / 2.3, q = along(path, Math.min(.6, smooth((cyc - .12) / .66) * .6));
+      var op = cyc < .1 ? cyc / .1 : cyc > .86 ? (1 - cyc) / .14 : 1;
+      finger("drive", q[0], q[1], q[2], op * st.hintA);
+      if (!touched && st.phase === "r1" && !st.firstHint) { st.firstHint = true; var s0 = tip(r); bubble(L("draw"), s0.x + S.m * .12, s0.y - S.m * .07); st.bubT = 2.6; }
+    } else if (!auto) noHand();
+    if (st.bubT > 0) { st.bubT -= dt; if (st.bubT <= 0) bubble(""); }
+
+    rivers.forEach(function (rv) { flowRiver(rv, dt); });
+    events(dt);
+    /* Pflanzen, Felsen, Tiere */
+    plants.forEach(function (pl) {
+      if (pl.popped || T < pl.t0) return;
+      pl.popped = true; var p = P(pl.u, pl.v);
+      if (T - st.popT > 1.1) st.popK = 0;
+      st.popT = T;
+      if (!pl.quiet && T - st.popSnd > .07) { st.popSnd = T; synth.pop(Math.min(10, st.popK++), .14); }
+      burst(p[0], p[1] - SIZE[pl.k] * S.m * .4, 5, { cols: ["#8FD460", "#C8F08A", "#5DA544", "#FFF6D6"], speed: 130, grav: 160, size: 3.5, life: .6 });
+    });
+    props.forEach(function (pr) {
+      if (pr.t >= 0) return;
+      var p = P(pr.u, pr.v), gx = Math.floor(p[0] / G.c), gy = Math.floor(p[1] / G.c), i = gy * G.w + gx;
+      if (gx >= 0 && gy >= 0 && gx < G.w && gy < G.h && G.green[i] > .75) {
+        pr.t = T; if (T - st.popSnd > .07) { st.popSnd = T; synth.pop(Math.min(10, st.popK++), .12); st.popT = T; }
+        burst(p[0], p[1] - S.m * .05, 8, { kind: "star", col: "#FFF6D6", speed: 120, grav: 0, size: 5, life: .6 });
+      }
+    });
+    gridStep();
+    meter();
+    /* Klang: Wasser nach Fließen, Vögel nach Grün */
+    var flowing = rivers.some(function (rv) { return rv.fi < rv.pts.length - 1.01 && rv.pts.length > 1; }) || (st.lakeT >= 0 && lake.level < 1);
+    var anyWater = rivers[0].pts.length > 1 || rivers[1].open > 0;
+    st.flow = lerp(st.flow, flowing ? 1 : anyWater ? .4 : .12, Math.min(1, dt * 2.5));
+    loop("water", st.flow, .92 + st.flow * .12);
+    loop("birds", clamp((st.pct - 15) / 70, 0, 1), 1);
+  }
+  function flowRiver(rv, dt) {
+    if (rv.open < 1 && rv.openT >= 0) rv.open = Math.min(1, (T - rv.openT) / .5);
+    var cap = rv.pts.length - 1;
+    if (rv.open < 1 || cap < 1) return;
+    var adv = Math.max(260, Math.max(S.w, S.h) * .75) * dt, m = S.m, sp = spacing();
+    while (adv > 0 && rv.fi < cap) {
+      var i = Math.floor(rv.fi), a = rv.pts[i], b = rv.pts[i + 1], seg = Math.max(.5, dist(a.x, a.y, b.x, b.y)), rem = (1 - (rv.fi - i)) * seg;
+      if (adv >= rem) { rv.fi = i + 1; adv -= rem; rv.wetAt[i + 1] = T; reached(rv, i + 1); } else { rv.fi += adv / seg; adv = 0; }
+    }
+    if (rv.fi >= cap - .001) {
+      if (rv.connected && !rv.arrived) { rv.arrived = true; arrive(rv); }
+      if (!rv.connected) rv.puddle = Math.min(1, rv.puddle + dt * .8);
+    } else rv.puddle = Math.max(0, rv.puddle - dt * 2);
+    /* Funkeln an der Wasserfront */
+    if (rv.fi < cap - .01 && T - st.sparkT > .05) {
+      st.sparkT = T; var f = frontPos(rv);
+      burst(f[0], f[1], 1, { kind: "star", col: "#F2FCFF", speed: 70, grav: 0, size: 4.5, life: .5 });
+      burst(f[0], f[1], 1, { cols: ["#9FE3FA", "#E8FBFF"], speed: 110, grav: 200, size: 2.6, life: .45 });
+    }
+  }
+  function frontPos(rv) {
+    var i = Math.floor(rv.fi), k = rv.fi - i, a = rv.pts[i], b = rv.pts[Math.min(rv.pts.length - 1, i + 1)];
+    return [lerp(a.x, b.x, k), lerp(a.y, b.y, k)];
+  }
+  /* Wasser erreicht Punkt i: Ufer werden grün, Pflanzen sprießen. */
+  function reached(rv, i) {
+    var pt = rv.pts[i], prev = rv.pts[i - 1], sp = spacing(), m = S.m, len = i * sp;
+    if (len >= rv.nextSeed) {
+      rv.nextSeed = len + m * .05;
+      var nx = -(pt.y - prev.y), ny = pt.x - prev.x, nl = Math.sqrt(nx * nx + ny * ny) || 1, j = (Math.random() - .5) * m * .06;
+      var uv = UV(pt.x + nx / nl * j, pt.y + ny / nl * j);
+      addSeed(uv[0], uv[1], .12 + Math.random() * .05, .05);
+    }
+    if (len >= rv.nextPlant * m) {
+      rv.nextPlant = len / m + .14 + Math.random() * .08;
+      var ax = -(pt.y - prev.y), ay = pt.x - prev.x, al = Math.sqrt(ax * ax + ay * ay) || 1;
+      rv.side = -rv.side;
+      var roll = Math.random(), kind, off;
+      if (roll < .45) { kind = NEAR[(Math.random() * NEAR.length) | 0]; off = flowWidth() * .75 + m * .02 + Math.random() * m * .03; }
+      else if (roll < .8) { kind = MID[(Math.random() * MID.length) | 0]; off = m * (.09 + Math.random() * .05); }
+      else { kind = FAR[(Math.random() * FAR.length) | 0]; off = m * (.13 + Math.random() * .06); }
+      var px = pt.x + ax / al * off * rv.side, py = pt.y + ay / al * off * rv.side;
+      if (okPlace(px, py, kind)) { var q = UV(px, py); plants.push({ k: kind, u: q[0], v: q[1], s: SIZE[kind] * (.85 + Math.random() * .3), t0: T + .15, flip: Math.random() < .5, popped: false }); }
+    }
+  }
+  function okPlace(x, y, kind) {
+    var m = S.m, big = FAR.indexOf(kind) >= 0;
+    if (x < S.x + m * .04 || x > S.x + S.w - m * .04 || y < S.y + m * (big ? .14 : .06) || y > S.y + S.h - m * .01) return false;
+    if (inLake(x, y, 1.12) || inLake(x, y - SIZE[kind] * m * .45, 1.15)) return false;
+    var v = vilAt(); if (dist(x, y, v[0], v[1]) < m * .26) return false;
+    var cy = y - SIZE[kind] * m * .5;
+    for (var k = 0; k < ROCK.length; k++) { var c = rockAt(ROCK[k]); if (dist(x, y, c[0], c[1]) < c[2] * 1.5 || dist(x, cy, c[0], c[1]) < c[2] * 1.3) return false; }
+    for (k = 0; k < SRC.length; k++) { var s = P(SRC[k].u, SRC[k].v); if (dist(x, y, s[0], s[1]) < m * .14 || dist(x, cy, s[0], s[1] - m * .08) < m * .14) return false; }
+    var w = flowWidth() * .7;
+    for (var j = 0; j < rivers.length; j++) for (var i = 0; i < rivers[j].pts.length; i += 2) if (dist(x, y, rivers[j].pts[i].x, rivers[j].pts[i].y) < w + m * .01) return false;
+    for (k = 0; k < plants.length; k++) { var p = P(plants[k].u, plants[k].v); if (dist(x, y, p[0], p[1]) < m * (big ? .09 : .05)) return false; }
+    return true;
+  }
+  function arrive(rv) {
+    var t = tip(rv);
+    if (rv.i === 0) {
+      st.lakeT = T; lake.inflow = UV(t.x, t.y);
+      synth.whoosh(.12); cue("life_spark", .9, .8); shake(4);
+      burst(t.x, t.y, 22, { cols: ["#9FE3FA", "#E8FBFF", "#49B3E3"], speed: 260, grav: 380, size: 4, life: .8 });
+    } else {
+      st.villT = T; vill.t = T;
+      cue("lifeform_new", 1.05); synth.chord(9, .08); flash(.35); shake(5);
+      banner(L("village"));
+      burst(t.x, t.y, 22, { cols: ["#9FE3FA", "#E8FBFF", "#49B3E3"], speed: 240, grav: 380, size: 4, life: .8 });
+      var v = UV(vilAt()[0], vilAt()[1]);
+      for (var k = 0; k < 8; k++) { var a = k / 8 * TAU, pp = UV(vilAt()[0] + Math.cos(a) * S.m * .14, vilAt()[1] + Math.sin(a) * S.m * .1); addSeed(pp[0], pp[1], .14, k * .06); }
+      addSeed(v[0], v[1], .2, 0);
+      vill.items.forEach(function (it) { if (it.grow) it.t = T + .25 + (it.grow - 1) * .34; });
+      $("g-village").className = "goal got"; cue("goal_done", 1.1, .7);
+    }
+  }
+  function events(dt) {
+    var l = lakeAt(), k;
+    if (st.lakeT >= 0) {
+      var lt = T - st.lakeT;
+      lake.level = smooth(lt / 2.2);
+      if (lt > .2 && !lake.seeded) {
+        lake.seeded = true;
+        for (k = 0; k < 16; k++) { var a = k / 16 * TAU, pp = UV(l[0] + Math.cos(a) * l[2] * 1.12, l[1] + Math.sin(a) * l[3] * 1.18); addSeed(pp[0], pp[1], .1 + Math.random() * .05, .2 + k * .08); }
+      }
+      if (lt > 1.6 && !lake.lily) {
+        lake.lily = true;
+        [[-.45, .2], [.35, .35], [.05, -.35]].forEach(function (o, i) { var q = UV(l[0] + o[0] * l[2], l[1] + o[1] * l[3]); plants.push({ k: "seerosen", u: q[0], v: q[1], s: SIZE.seerosen, t0: T + i * .2, flip: i === 1, popped: false, lily: true }); });
+      }
+      if (lt > 2.2 && st.joyT < 0) {
+        st.joyT = T; banner(L("lake")); cue("goal_done"); flash(.35); synth.chord(5, .08);
+        burst(l[0], l[1], 30, { kind: "confetti", cols: ["#F5C657", "#7ED38A", "#5FE3F2", "#FFF6D8"], speed: 420, grav: 520, size: 6, life: 1.2 });
+        $("g-lake").className = "goal got"; $("g-village").className = "goal now";
+      }
+      if (st.joyT >= 0) {
+        var jt = T - st.joyT;
+        animals.forEach(function (an, i) {
+          if (!an.heart && jt > 1.5 + i * .3) {
+            an.heart = true; var p = animalPos(an, 1); synth.step(3 + i, { gain: .1 });
+            burst(p[0], p[1] - an.s * S.m * .8, 4, { kind: "star", col: "#FFD1E0", speed: 90, grav: -60, size: 6, life: 1 });
+          }
+        });
+        if (jt > 2.9 && st.phase === "r1") startR2();
+      }
+    }
+    if (st.villT >= 0) {
+      var vt = T - st.villT;
+      vill.items.forEach(function (it) {
+        if (it.grow && it.t >= 0 && T >= it.t && !it.popped) {
+          it.popped = true; var p = itemPos(it); synth.pop(Math.min(10, 2 + it.grow * 2), .18); cue("ui_tap", 1.4, 1.2);
+          burst(p[0], p[1] - it.s * S.m * .4, 12, { kind: "star", col: "#FFF6D6", speed: 180, grav: 0, size: 6, life: .7 });
+        }
+      });
+      if (vt > 2.6 && st.phase === "r2") startFinale();
+    }
+    if (st.phase === "fin") {
+      var ft = T - st.finT;
+      if (ft > .35 && !st.ban) { st.ban = true; banner(L("valley")); flash(.6); cue("rainbow", 1, 1); synth.chord(12, .1); }
+      if (ft > .9 && !st.conf) {
+        st.conf = true;
+        for (k = 0; k < 3; k++) burst(S.x + S.w * (.2 + k * .3), S.y + S.h * .3, 22, { kind: "confetti", cols: ["#F5C657", "#7ED38A", "#5FE3F2", "#F28C6B", "#FFF6D8"], speed: 380, grav: 480, size: 6, life: 1.4 });
+      }
+      if (ft > 2.1) cleared({ level: 1, rivers: 2, green: Math.round(st.pct), blocked: st.blocks });
+      if (ft > 2.9 && !st.after) st.wantAfter = true;
+      if (ft > (QA ? 3.6 : 4.6) && st.after && !ended) showEnd();
+    }
+  }
+  function startR2() {
+    st.phase = "r2"; st.pt = 0; st.firstHint = true;
+    var r = rivers[1], s = P(SRC[1].u, SRC[1].v), v = vilAt();
+    r.openT = T; head(L("title"), L("goal2"));
+    cue("life_spark", 1.15, .8); synth.whoosh(.1); shake(3);
+    burst(s[0], s[1], 26, { cols: ["#9FE3FA", "#E8FBFF", "#49B3E3"], speed: 280, grav: 420, size: 4, life: .9, dir: -Math.PI / 2, spread: 2 });
+    /* unter die Quelle: oben liegt die Kopfzeile */
+    tag(L("spring"), Math.min(s[0], S.x + S.w - S.m * .2), s[1] + S.m * .14);
+    setTimeout(function () { if (st.phase === "r2" && !rivers[1].connected && !drawing && !auto) { bubble(L("thirst"), v[0], v[1] - S.m * .2); st.bubT = 2.6; } }, 900);
+  }
+  function startFinale() {
+    st.phase = "fin"; st.finT = T; head(L("title"), L("goal3"));
+    bloom = { t0: T + .2, max: 1, doneR: 0 }; bloomDist();
+    /* Blumen und Bäume überall im Tal, von den Flüssen nach außen */
+    var r = rng(55), m = S.m, n = 0;
+    for (var k = 0; k < 160 && n < 16; k++) {
+      var x = S.x + r() * S.w, y = S.y + r() * S.h, kind = r() < .4 ? FAR[(r() * FAR.length) | 0] : MID[(r() * MID.length) | 0];
+      if (!okPlace(x, y, kind)) continue;
+      var gi = Math.floor(y / G.c) * G.w + Math.floor(x / G.c), d = G.dist && G.dist[gi] != null ? G.dist[gi] / bloom.max : .5, q = UV(x, y);
+      plants.push({ k: kind, u: q[0], v: q[1], s: SIZE[kind] * (.85 + r() * .3), t0: T + .3 + d * 1.9, flip: r() < .5, popped: false }); n++;
+    }
+  }
+  function showEnd() {
+    var html = '<span class="snapw"><img class="snap" src="' + st.before + '" alt=""><em>' + L("before") + '</em></span><i>›</i><span class="snapw"><img class="snap" src="' + st.after + '" alt=""><em>' + L("after") + "</em></span>";
+    noHand(); endCard({ title: L("win"), thumbs: html, pitch: L("pitch") });
+  }
+  function snap() {
+    var a = clamp(S.w / S.h, .7, 2), sw = S.w, sh = S.h;
+    if (sw / sh > a) sw = sh * a; else sh = sw / a;
+    var tw = a >= 1 ? 300 : Math.round(260 * a), th = Math.round(tw / a), c = canvas(tw, th);
+    c.getContext("2d").drawImage(cv, (S.x + (S.w - sw) / 2) * dpr, (S.y + (S.h - sh) / 2) * dpr, sw * dpr, sh * dpr, 0, 0, tw, th);
+    return c.toDataURL("image/jpeg", .82);
+  }
+
+  /* ---------- Zeichnen ---------- */
+  function resize() {
+    var r = $("stage").getBoundingClientRect();
+    S = { x: r.left, y: r.top, w: r.width, h: r.height, m: Math.max(60, Math.min(r.width, r.height)) };
+    var was = PORT; PORT = S.w < S.h * 1.3;
+    if (!LAY) useLayout(PORT ? "p" : "l");
+    else if (was !== PORT && !ended) { useLayout(PORT ? "p" : "l"); makeTerrain(); gridSetup(); reset(); return; }
+    rivers.forEach(function (rv) { rv.pts.forEach(function (p) { var q = P(p.u, p.v); p.x = q[0]; p.y = q[1]; }); });
+    hintKey = "";
+    makeTerrain(); gridSetup();
+  }
+  function animalPos(an, k) {
+    var sh = P(an.su, an.sv), ho = P(an.hu, an.hv);
+    return [lerp(ho[0], sh[0], k), lerp(ho[1], sh[1], k)];
+  }
+  function itemPos(it) { var v = vilAt(); return [v[0] + it.dx * S.m, v[1] + it.dy * S.m]; }
+  function strokePts(pts, i0, i1) {
+    g.beginPath(); g.moveTo(pts[i0].x, pts[i0].y);
+    for (var i = i0 + 1; i <= i1; i++) g.lineTo(pts[i].x, pts[i].y);
+  }
+  function drawGroove(rv) {
+    if (rv.pts.length < 2) return;
+    var w = flowWidth(), n = rv.pts.length - 1;
+    g.strokeStyle = "rgba(122,80,42,.5)"; g.lineWidth = w * .9; strokePts(rv.pts, 0, n); g.stroke();
+    g.strokeStyle = "rgba(88,56,30,.45)"; g.lineWidth = w * .45; strokePts(rv.pts, 0, n); g.stroke();
+  }
+  var LAYERS = [["#2B7FB0", 1], ["#46ADE0", .76], ["#86D8F4", .36]];
+  function drawWater(rv) {
+    if (rv.pts.length < 2 || rv.fi <= 0) return;
+    var w = flowWidth(), i, full = 0, n = Math.floor(rv.fi), f = frontPos(rv), pts = rv.pts;
+    for (i = n; i > 0; i--) if (T - rv.wetAt[i] > .9) { full = i; break; }
+    if (full > 0) LAYERS.forEach(function (L2) { g.strokeStyle = L2[0]; g.lineWidth = w * L2[1]; strokePts(pts, 0, full); g.stroke(); });
+    /* junges Stück an der Front: dünner, wächst in die Breite (Schicht für Schicht, damit keine Perlen entstehen) */
+    var segs = [];
+    for (i = full; i < n || (i === n && rv.fi > n); i++) {
+      var b = i + 1 <= n ? pts[i + 1] : { x: f[0], y: f[1] }, age = i + 1 <= n ? T - rv.wetAt[i + 1] : 0;
+      segs.push([pts[i], b, .4 + .6 * outCubic(age / .9)]);
+    }
+    LAYERS.forEach(function (L2) {
+      g.strokeStyle = L2[0];
+      for (var j = 0; j < segs.length; j++) { g.lineWidth = w * L2[1] * segs[j][2]; g.beginPath(); g.moveTo(segs[j][0].x, segs[j][0].y); g.lineTo(segs[j][1].x, segs[j][1].y); g.stroke(); }
+    });
+    /* Strömung: helle Striche wandern flussabwärts */
+    if (full > 1) {
+      g.save(); g.setLineDash([w * .55, w * 1.5]); g.lineDashOffset = -T * w * 3.2;
+      g.strokeStyle = "rgba(255,255,255,.62)"; g.lineWidth = Math.max(1.5, w * .13); strokePts(pts, 0, full); g.stroke(); g.restore();
+    }
+    /* Front: heller Schaum und Glanz */
+    if (rv.fi < pts.length - 1.01) {
+      g.globalCompositeOperation = "lighter"; glow(g, f[0], f[1], w * 1.5, .55, "170,235,255"); g.globalCompositeOperation = "source-over";
+      g.fillStyle = "rgba(240,252,255,.9)"; g.beginPath(); g.arc(f[0], f[1], w * .32 + Math.sin(T * 20) * w * .05, 0, TAU); g.fill();
+    }
+    /* Dorfteich am Ende des zweiten Flusses */
+    if (rv.i === 1 && rv.arrived) {
+      var e = tip(rv), k2 = outCubic((T - st.villT) / .6), pw = w * 1.25 * k2, pg = g.createRadialGradient(e.x - pw * .3, e.y - pw * .3, pw * .1, e.x, e.y, pw * 1.2);
+      pg.addColorStop(0, "#8FDDF5"); pg.addColorStop(1, "#2E86BA");
+      g.fillStyle = "#2B7FB0"; g.beginPath(); g.ellipse(e.x, e.y, pw * 1.3, pw * .95, 0, 0, TAU); g.fill();
+      g.fillStyle = pg; g.beginPath(); g.ellipse(e.x, e.y, pw * 1.18, pw * .84, 0, 0, TAU); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 1.6; g.beginPath(); g.ellipse(e.x, e.y, pw * 1.18, pw * .84, 0, Math.PI * 1.1, Math.PI * 1.8); g.stroke();
+    }
+    /* Pfütze, wo die Linie endet */
+    if (rv.puddle > 0) {
+      var t = tip(rv), pr = w * (.5 + .75 * smooth(rv.puddle));
+      g.fillStyle = "#2B7FB0"; g.beginPath(); g.ellipse(t.x, t.y, pr * 1.15, pr, 0, 0, TAU); g.fill();
+      g.fillStyle = "#58BCE8"; g.beginPath(); g.ellipse(t.x, t.y, pr * .9, pr * .75, 0, 0, TAU); g.fill();
+      g.strokeStyle = "rgba(255,255,255," + (.5 + .3 * Math.sin(T * 5)) + ")"; g.lineWidth = 1.5; g.beginPath(); g.ellipse(t.x, t.y, pr * (1 + .15 * ((T * .8) % 1)), pr * .85 * (1 + .15 * ((T * .8) % 1)), 0, 0, TAU); g.stroke();
+    }
+  }
+  function drawLake() {
+    if (lake.level <= 0) return;
+    var l = lakeAt(), lv = lake.level, inf = lake.inflow ? P(lake.inflow[0], lake.inflow[1]) : [l[0], l[1]];
+    var k = .2 + .8 * lv, cx = lerp(inf[0], l[0], smooth(lv * 1.4)), cy = lerp(inf[1], l[1], smooth(lv * 1.4)), ax = l[2] * k, ay = l[3] * k;
+    var gr = g.createRadialGradient(cx - ax * .2, cy - ay * .3, ay * .2, cx, cy, ax);
+    gr.addColorStop(0, "#8FDDF5"); gr.addColorStop(.6, "#4AAEE0"); gr.addColorStop(1, "#2A7DB0");
+    g.fillStyle = "rgba(60,40,20,.18)"; g.beginPath(); g.ellipse(cx, cy + 2, ax * 1.03, ay * 1.06, 0, 0, TAU); g.fill();
+    g.fillStyle = gr; g.beginPath(); g.ellipse(cx, cy, ax, ay, 0, 0, TAU); g.fill();
+    g.save(); g.beginPath(); g.ellipse(cx, cy, ax, ay, 0, 0, TAU); g.clip();
+    g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 1.6;
+    for (var i = 0; i < 3; i++) { var rr = ((T * .35 + i / 3) % 1); g.globalAlpha = 1 - rr; g.beginPath(); g.ellipse(inf[0], inf[1], ay * 1.6 * rr, ay * rr, 0, 0, TAU); g.stroke(); }
+    g.globalAlpha = 1;
+    g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 2;
+    for (i = 0; i < 4; i++) { var gx = cx + Math.sin(T * .7 + i * 2.1) * ax * .5, gy = cy + Math.cos(T * .5 + i * 1.7) * ay * .45; g.beginPath(); g.moveTo(gx - ax * .08, gy); g.lineTo(gx + ax * .08, gy); g.stroke(); }
+    g.restore();
+    g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 2.2; g.beginPath(); g.ellipse(cx, cy, ax, ay, 0, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
+  }
+  function drawSource(i) {
+    var rv = rivers[i], s = P(SRC[i].u, SRC[i].v), m = S.m, o = rv.open, pr = m * .065;
+    /* Felsen hinter der Quelle */
+    g.fillStyle = "rgba(60,40,20,.25)"; g.beginPath(); g.ellipse(s[0], s[1] - m * .02, m * .17, m * .07, 0, 0, TAU); g.fill();
+    drawFit(g, IMG.fels1, s[0] - m * .085, s[1] - m * .085, m * .2, 0, 1, false);
+    drawFit(g, IMG.fels2, s[0] + m * .09, s[1] - m * .07, m * .17, 0, 1, true);
+    /* Becken */
+    g.fillStyle = "rgba(96,64,36,.55)"; g.beginPath(); g.ellipse(s[0], s[1], pr * 1.25, pr * .95, 0, 0, TAU); g.fill();
+    if (o > 0) {
+      var k = back(o), gr = g.createRadialGradient(s[0] - pr * .3, s[1] - pr * .3, pr * .1, s[0], s[1], pr);
+      gr.addColorStop(0, "#A8E8FA"); gr.addColorStop(1, "#2E86BA");
+      g.fillStyle = gr; g.beginPath(); g.ellipse(s[0], s[1], pr * 1.1 * k, pr * .82 * k, 0, 0, TAU); g.fill();
+      /* kleiner Wasserfall aus den Felsen */
+      var fw = m * .036, top = s[1] - m * .12, h0 = s[1] - top;
+      var wg = g.createLinearGradient(0, top, 0, s[1]); wg.addColorStop(0, "rgba(220,248,255,.95)"); wg.addColorStop(1, "rgba(120,200,240,.9)");
+      g.fillStyle = wg; g.globalAlpha = o; g.beginPath(); g.moveTo(s[0] - fw * .5, top); g.lineTo(s[0] + fw * .5, top); g.lineTo(s[0] + fw * .7, s[1]); g.lineTo(s[0] - fw * .7, s[1]); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 1.4;
+      for (var j = 0; j < 3; j++) { var yy = top + ((T * 1.6 + j / 3) % 1) * h0; g.beginPath(); g.moveTo(s[0] - fw * .3 + j * fw * .3, yy); g.lineTo(s[0] - fw * .3 + j * fw * .3, Math.min(s[1], yy + h0 * .25)); g.stroke(); }
+      g.globalAlpha = 1;
+      for (j = 0; j < 3; j++) { var rr = (T * .9 + j / 3) % 1; g.strokeStyle = "rgba(255,255,255," + (.6 * (1 - rr)) + ")"; g.beginPath(); g.ellipse(s[0], s[1] + pr * .1, pr * (.3 + .8 * rr), pr * (.2 + .55 * rr), 0, 0, TAU); g.stroke(); }
+      g.globalCompositeOperation = "lighter"; glow(g, s[0], s[1] - pr * .3, pr * 1.4, .25 + .1 * Math.sin(T * 3), "190,240,255"); g.globalCompositeOperation = "source-over";
+    }
+  }
+  function drawRock(rk) {
+    var c = rockAt(rk), ht = T - rk.hit, wob = ht < .6 ? Math.sin(ht * 40) * .12 * (1 - ht / .6) : 0, s = rk.s * S.m;
+    g.fillStyle = "rgba(60,40,20,.28)"; g.beginPath(); g.ellipse(c[0], c[1] + c[2] * .45, c[2] * 1.15, c[2] * .45, 0, 0, TAU); g.fill();
+    drawFit(g, IMG[rk.k], c[0], c[1] - c[2] * .05, s, wob, 1, rk.flip);
+    if (ht < .5) { g.globalCompositeOperation = "lighter"; glow(g, c[0], c[1], c[2] * 1.6, .35 * (1 - ht / .5), "255,200,120"); g.globalCompositeOperation = "source-over"; }
+  }
+  function shadow(x, y, w) { g.fillStyle = "rgba(50,35,15,.22)"; g.beginPath(); g.ellipse(x, y, w * .36, w * .1, 0, 0, TAU); g.fill(); }
+  function thirsty(x, y, sz, t) {
+    var bob = Math.sin(T * 3 + t) * sz * .04, r = sz * .2, bx = x + sz * .18, by = y - sz * 1.05 + bob;
+    g.fillStyle = "rgba(255,255,255,.95)"; g.beginPath(); g.arc(bx, by, r, 0, TAU); g.fill();
+    g.beginPath(); g.moveTo(bx - r * .5, by + r * .7); g.lineTo(bx - r * .9, by + r * 1.4); g.lineTo(bx - r * .05, by + r * .9); g.fill();
+    g.fillStyle = "#3EA6E0"; g.beginPath(); g.moveTo(bx, by - r * .62); g.quadraticCurveTo(bx + r * .5, by + r * .05, bx + r * .4, by + r * .25);
+    g.arc(bx, by + r * .22, r * .4, 0, Math.PI); g.quadraticCurveTo(bx - r * .5, by + r * .05, bx, by - r * .62); g.fill();
+  }
+  function draw() {
+    if (!dryC) return;
+    var m = S.m;
+    g.drawImage(dryC, 0, 0, W, H);
+    g.drawImage(wetC, 0, 0, G.w * G.c, G.h * G.c);
+    g.drawImage(compC, 0, 0, W, H);
+    g.lineCap = g.lineJoin = "round";
+    rivers.forEach(drawGroove);
+    rivers.forEach(drawWater);
+    drawLake();
+    drawSource(0); drawSource(1);
+    /* Regenbogen über dem See (hinter den Tieren) */
+    if (st.phase === "fin") {
+      var ra = smooth((T - st.finT - .4) / 1.2), l = lakeAt();
+      if (ra > 0) { g.save(); g.globalCompositeOperation = "screen"; g.globalAlpha = ra; drawFit(g, IMG.rainbow, l[0], l[1] - l[3] * 1.25, l[2] * 2.1); g.restore(); }
+    }
+    /* Alles, was steht, nach Fußpunkt sortiert */
+    var list = [];
+    ROCK.forEach(function (rk) { var c = rockAt(rk); list.push([c[1] + c[2] * .4, function () { drawRock(rk); }]); });
+    props.forEach(function (pr) {
+      var p = P(pr.u, pr.v);
+      list.push([p[1], function () {
+        var k = pr.t < 0 ? 0 : clamp((T - pr.t) / .4, 0, 1), sz = SIZE[pr.k] * m;
+        if (k < 1) drawStand(g, IMG[pr.k], p[0], p[1], sz * (1 - k * .6), 1 - k, pr.flip);
+        if (k > 0) drawStand(g, IMG[pr.to], p[0], p[1], SIZE[pr.to] * m * back(k), 1, pr.flip, Math.sin(T * 2 + pr.u * 9) * .015);
+      }]);
+    });
+    plants.forEach(function (pl) {
+      if (T < pl.t0) return;
+      var p = P(pl.u, pl.v), sz = pl.s * m * back((T - pl.t0) / .45);
+      list.push([pl.lily ? -1 : p[1], function () {
+        if (!pl.lily) shadow(p[0], p[1], sz * .9);
+        drawStand(g, IMG[pl.k], p[0], p[1] + (pl.lily ? sz * .3 : 0), sz, 1, pl.flip, pl.lily ? 0 : Math.sin(T * 1.8 + pl.u * 11) * .02);
+      }]);
+    });
+    animals.forEach(function (an, i) {
+      var jt = st.joyT >= 0 ? T - st.joyT : -1, walk = jt < 0 ? 0 : smooth((jt - .2) / 1.2), p = animalPos(an, walk), sz = an.s * m;
+      var l = lakeAt(), flip = (l[0] < p[0] - 2) === (an.face === 1);
+      list.push([p[1], function () {
+        var hop = 0, sq = 0;
+        if (jt < 0) sq = .03 + Math.sin(T * 1.5 + i) * .015;
+        else if (walk < 1) hop = Math.abs(Math.sin(jt * 9)) * sz * .05;
+        else if (jt < 2.6) sq = Math.max(0, Math.sin((jt - 1.4) * 5)) * .07;
+        else hop = Math.max(0, Math.sin((jt - 2.6) * 6 + i)) * sz * .12;
+        if (!an.wade || walk < .9) shadow(p[0], p[1], sz);
+        drawStand(g, IMG[an.k], p[0], p[1] - hop, sz, 1, flip, sq);
+        if (jt < 0) thirsty(p[0], p[1], sz, i);
+      }]);
+    });
+    var vl = vilAt();
+    vill.items.forEach(function (it) {
+      var p = itemPos(it);
+      if (it.grow && !it.popped) return;
+      list.push([p[1], function () {
+        var sz = it.s * m, k = it.grow ? back((T - it.t) / .45) : 1, wet = vill.t >= 0 ? clamp((T - vill.t) / .8, 0, 1) : 0, sq = 0;
+        if (it.k.indexOf("bew") === 0 && vill.t >= 0) sq = Math.max(0, Math.sin(T * 7 + it.dx * 20)) * .05;
+        if (it.k.indexOf("bew") !== 0) shadow(p[0], p[1], sz);
+        if (it.dry && wet < 1) drawStand(g, grey[it.k], p[0], p[1], sz, 1, it.flip);
+        if (!it.dry || wet > 0) drawStand(g, IMG[it.k], p[0], p[1], sz * k, it.dry ? wet : 1, it.flip, sq);
+        if (it.k === "bew1" && vill.t < 0 && st.phase !== "r1") thirsty(p[0], p[1], sz * 1.6, 2);
+      }]);
+    });
+    list.sort(function (a, b) { return a[0] - b[0]; });
+    for (var i = 0; i < list.length; i++) list[i][1]();
+    drawHint();
+    if (!st.before && T > .05) st.before = snap();
+    if (st.wantAfter && !st.after) st.after = snap();
+  }
+  function drawHint() {
+    var r = cur();
+    if (!r || st.hintA <= 0 || r.connected) return;
+    var t = tip(r), a = st.hintA, pulse = (T * 1.3) % 1, m = S.m;
+    /* Startpunkt pulsiert */
+    g.strokeStyle = "rgba(255,255,255," + (a * (1 - pulse) * .9) + ")"; g.lineWidth = 3; g.beginPath(); g.arc(t.x, t.y, m * (.05 + .07 * pulse), 0, TAU); g.stroke();
+    if (auto || drawing) return;
+    var path = suggestion(r), goal = path[path.length - 1];
+    g.save(); g.globalAlpha = a * .9; g.setLineDash([m * .035, m * .03]); g.lineDashOffset = -T * m * .12;
+    g.strokeStyle = "rgba(60,40,20,.35)"; g.lineWidth = Math.max(3, m * .018) + 2;
+    g.beginPath(); g.moveTo(path[0][0], path[0][1] + 1.5); for (var i = 1; i < path.length; i++) g.lineTo(path[i][0], path[i][1] + 1.5); g.stroke();
+    g.strokeStyle = "#FFFFFF"; g.lineWidth = Math.max(3, m * .018);
+    g.beginPath(); g.moveTo(path[0][0], path[0][1]); for (i = 1; i < path.length; i++) g.lineTo(path[i][0], path[i][1]); g.stroke();
+    g.restore();
+    /* Ziel pulsiert golden */
+    var gr = r.i === 0 ? m * .1 : m * .12;
+    g.strokeStyle = "rgba(245,198,87," + (a * (.5 + .5 * Math.sin(T * 5))) + ")"; g.lineWidth = 4; g.beginPath(); g.arc(goal[0], goal[1], gr, 0, TAU); g.stroke();
+  }
+  function qa() {
+    return { phase: st.phase, pct: Math.round(st.pct), autoMoves: st.autoMoves, blocks: st.blocks, lake: Math.round(lake.level * 100) / 100,
+      r1: rivers[0].pts.length + (rivers[0].connected ? "c" : "") + (rivers[0].arrived ? "a" : ""), r2: rivers[1].pts.length + (rivers[1].connected ? "c" : "") + (rivers[1].arrived ? "a" : ""),
+      plants: plants.length, drawing: !!drawing, port: PORT, stage: [Math.round(S.x), Math.round(S.y), Math.round(S.w), Math.round(S.h)] };
+  }
+  /* Für Tests mit echter Eingabe: Bildschirmpunkte der Quelle, des Ziels, der Felsen und des Vorschlagswegs. */
+  window.__fluss = {
+    tip: function () { var r = cur(); return r ? [tip(r).x, tip(r).y] : null; },
+    rocks: function () { return ROCK.map(rockAt); },
+    plan: function () { var r = cur(); return r ? plan(r) : null; },
+    lake: lakeAt, village: vilAt
+  };
+
+  $("m-label").textContent = L("green");
+  $("g-lake").style.backgroundImage = "url(" + webp("seerosen") + ")"; $("g-village").style.backgroundImage = "url(" + webp("huette") + ")";
+  head(L("title"), L("goal1"));
+  kit.run({ reset: reset, step: step, draw: draw, resize: resize, down: down, move: move, up: up, qa: qa });
+})();
+</script></body></html>
