@@ -184,7 +184,7 @@ function main() {
   const snd = {};
   for (const name of SFX) snd[name] = mp3(game(`assets/audio/sfx/${name}.ogg`), name === 'cat_purr' || name === 'renovate_done' ? ['-t', '1.8', '-af', 'afade=t=out:st=1.3:d=0.5'] : [], 32);
   /** Musik: 18 s „Regennacht-Jazz“ (radio_1) ab 0:08, weich ein- und ausgeblendet, auf ~ -36 LUFS wie die übrigen Anzeigen. */
-  const music = mp3(game('assets/audio/music/radio_1.ogg'), ['-ss', '8', '-t', '18', '-af', 'afade=t=in:d=1.2,afade=t=out:st=16.6:d=1.4,loudnorm=I=-36:TP=-6:LRA=11'], 32);
+  const music = mp3(game('assets/audio/music/radio_1.ogg'), ['-af', 'atrim=start=8:duration=18,asetpts=PTS-STARTPTS,afade=t=in:d=1.2,afade=t=out:st=16.6:d=1.4,loudnorm=I=-36:TP=-6:LRA=11'], 32);
   /** Büro-Atmosphäre (amb_office) wie Sfx.ambient, aber leiser: 6 s Schleife auf -34 LUFS, gespielt mit -12 dB. */
   const amb = mp3(game('assets/audio/sfx/amb_office.ogg'), ['-t', '6', '-af', 'afade=t=in:d=0.5,afade=t=out:st=5.4:d=0.6,loudnorm=I=-34:TP=-8:LRA=11'], 24);
 

@@ -859,8 +859,8 @@ function pawTrail(target) {
 
 /* ===== Finger für Zuschauer ===== */
 let fingerItem = null;
-function showFinger(it) { fingerItem = it; $('finger').hidden = false; }
-function hideFinger() { fingerItem = null; $('finger').hidden = true; }
+function showFinger(it) { fingerItem = it; $('finger').removeAttribute('hidden'); }
+function hideFinger() { fingerItem = null; $('finger').setAttribute('hidden', ''); }
 function placeFinger() {
   if (!fingerItem) return;
   const p = toScreen(fingerItem.px, fingerItem.py);

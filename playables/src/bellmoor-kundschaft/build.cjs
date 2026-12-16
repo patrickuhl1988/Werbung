@@ -228,7 +228,7 @@ function main() {
   const snd = {};
   for (const name of SFX) snd[name] = mp3(game(`assets/audio/sfx/${name}.ogg`), [], 48);
   /** Musik: 20 s „Swing im Nebel“ ab 0:08, weich ein- und ausgeblendet, ~ -36 LUFS wie die übrigen Anzeigen. */
-  const music = mp3(game(`assets/audio/music/${RADIO}.ogg`), ['-ss', '8', '-t', '20', '-af', 'afade=t=in:d=1.2,afade=t=out:st=18.5:d=1.5,loudnorm=I=-36:TP=-6:LRA=11'], 40);
+  const music = mp3(game(`assets/audio/music/${RADIO}.ogg`), ['-af', 'atrim=start=8:duration=20,asetpts=PTS-STARTPTS,afade=t=in:d=1.2,afade=t=out:st=18.5:d=1.5,loudnorm=I=-36:TP=-6:LRA=11'], 40);
   /** Ortsatmosphäre aus world.json (Bäckerei: amb_office), 8 s Schleife, auf -34 LUFS, gespielt mit -10 dB. */
   const amb = mp3(game(`assets/audio/sfx/${loc.ambience}.ogg`), ['-t', '8', '-af', 'afade=t=in:d=0.6,afade=t=out:st=7.3:d=0.7,loudnorm=I=-34:TP=-8:LRA=11'], 24);
 

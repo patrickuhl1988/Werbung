@@ -165,7 +165,7 @@ function main() {
   const snd = {};
   for (const name of SFX) snd[name] = mp3(game(`assets/audio/sfx/${name}.ogg`), [], 48);
   /** Musik: 22 s „Klavier am Hafen“ ab 0:12, weich ein- und ausgeblendet, auf ~ -36 LUFS wie die übrigen Anzeigen. */
-  const music = mp3(game('assets/audio/music/radio_2.ogg'), ['-ss', '12', '-t', '22', '-af', 'afade=t=in:d=1.2,afade=t=out:st=20.4:d=1.6,loudnorm=I=-36:TP=-6:LRA=11'], 48);
+  const music = mp3(game('assets/audio/music/radio_2.ogg'), ['-af', 'atrim=start=12:duration=22,asetpts=PTS-STARTPTS,afade=t=in:d=1.2,afade=t=out:st=20.4:d=1.6,loudnorm=I=-36:TP=-6:LRA=11'], 48);
   /** Kneipen-Atmosphäre wie Sfx.ambient (-8 dB unter der Musik): 10 s Schleife, auf -34 LUFS, gespielt mit -8 dB. */
   const amb = mp3(game('assets/audio/sfx/amb_pub.ogg'), ['-t', '10', '-af', 'afade=t=in:d=0.6,afade=t=out:st=9.2:d=0.8,loudnorm=I=-34:TP=-8:LRA=11'], 32);
 
