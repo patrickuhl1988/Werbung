@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10",
-  "_hinweis": "Drop n Match ab Version 1.10.0 (versionCode 11, Werbemodul 1.2.0): nur spielbare Demos (Arrow Puzzle, Sort Rush, Königinnen, Mühle Meister (Variante Zwickmühle, playables/muehle-meister.html), Calm Arrow Puzzle, TOWER 100, SONARIS, FUNDFIEBER), zufällig. Timing wie in drop-match-werbe-config.json (alle 10 Minuten beim nächsten Spielende). Lädt eine Demo nicht, erscheint die Kachel des Spiels. Ältere Builds lesen weiter drop-match-werbe-config.json. Playables nur über GitHub Pages (absolute Adresse), nie über jsDelivr/raw (text/plain). Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 11 Demos, zufaellig je 1/11. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 12 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 11 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 19 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle). Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 25 Anzeigen. Seit 29.11.2026 zusaetzlich Das Fundbuero von Bellmoor (bellmoor-playable, playables/bellmoor.html; de.jokerstudios.neonricochet3d); jetzt 26 Anzeigen. Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 31 Anzeigen. Seit 29.11.2026 zusaetzlich 3 SILK-FLOW-Demos (Spiegellicht, Patchwork, Segel setzen; com.silkflow.game); jetzt 34 Demos. Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game). Seit 08.12.2026 (Freigabe): die drei Turnstone-Demos doppelt in selectedIds (= doppelt so haeufig bei random). Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0). Seit 09.12.2026 zusaetzlich drei Wuerfel-Dungeon-Helden-Demos (Waechter, Wanderer, Heldenwahl; wuerfel-dungeon-waechter-playable, wuerfel-dungeon-wanderer-playable, wuerfel-dungeon-heldenwahl-playable; com.patrickuhl.wuerfeldungeon). Seit 09.12.2026 zusaetzlich fuenf QuizNova-Demos im Spiel-Look (Unglaublich-aber-wahr, Blitzrunde, Wo bin ich?, Zoom-Detektiv, Joker; quiznova-wow-playable, quiznova-blitz-playable, quiznova-wo-bin-ich-playable, quiznova-zoom-playable, quiznova-joker-playable; de.uhl.quiznova). Seit 10.12.2026 zusaetzlich fuenf weitere Bellmoor-Demos (Taschenlampe im Leuchtturm, Silhouetten im Wartesaal, Kundschaft in der Baeckerei, Renovierung des Fundbueros, Raetsel im Nachtbus; bellmoor-taschenlampe-playable, bellmoor-silhouetten-playable, bellmoor-kundschaft-playable, bellmoor-renovierung-playable, bellmoor-raetsel-playable; de.jokerstudios.neonricochet3d). Jetzt 48 Anzeigen. Seit 10.12.2026 zusaetzlich fuenf Pocket-Planet-Demos der Runde 2 (Evolution, Waldbrand, Fluss, Meteor-Schleuder, Tiefsee; pocket-planet-evolution-playable, pocket-planet-feuer-playable, pocket-planet-fluss-playable, pocket-planet-meteor-playable, pocket-planet-tiefsee-playable; de.bridgeroyale.app).",
+  "updatedAt": "2026-12-16",
+  "_hinweis": "Drop n Match ab Version 1.10.0 (versionCode 11, Werbemodul 1.2.0): nur spielbare Demos (Arrow Puzzle, Sort Rush, Königinnen, Mühle Meister (Variante Zwickmühle, playables/muehle-meister.html), Calm Arrow Puzzle, TOWER 100, SONARIS, FUNDFIEBER), zufällig. Timing wie in drop-match-werbe-config.json (alle 10 Minuten beim nächsten Spielende). Lädt eine Demo nicht, erscheint die Kachel des Spiels. Ältere Builds lesen weiter drop-match-werbe-config.json. Playables nur über GitHub Pages (absolute Adresse), nie über jsDelivr/raw (text/plain). Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 11 Demos, zufaellig je 1/11. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 12 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 11 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 19 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle). Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 25 Anzeigen. Seit 29.11.2026 zusaetzlich Das Fundbuero von Bellmoor (bellmoor-playable, playables/bellmoor.html; de.jokerstudios.neonricochet3d); jetzt 26 Anzeigen. Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 31 Anzeigen. Seit 29.11.2026 zusaetzlich 3 SILK-FLOW-Demos (Spiegellicht, Patchwork, Segel setzen; com.silkflow.game); jetzt 34 Demos. Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game). Seit 08.12.2026 (Freigabe): die drei Turnstone-Demos doppelt in selectedIds (= doppelt so haeufig bei random). Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0). Seit 09.12.2026 zusaetzlich drei Wuerfel-Dungeon-Helden-Demos (Waechter, Wanderer, Heldenwahl; wuerfel-dungeon-waechter-playable, wuerfel-dungeon-wanderer-playable, wuerfel-dungeon-heldenwahl-playable; com.patrickuhl.wuerfeldungeon). Seit 09.12.2026 zusaetzlich fuenf QuizNova-Demos im Spiel-Look (Unglaublich-aber-wahr, Blitzrunde, Wo bin ich?, Zoom-Detektiv, Joker; quiznova-wow-playable, quiznova-blitz-playable, quiznova-wo-bin-ich-playable, quiznova-zoom-playable, quiznova-joker-playable; de.uhl.quiznova). Seit 10.12.2026 zusaetzlich fuenf weitere Bellmoor-Demos (Taschenlampe im Leuchtturm, Silhouetten im Wartesaal, Kundschaft in der Baeckerei, Renovierung des Fundbueros, Raetsel im Nachtbus; bellmoor-taschenlampe-playable, bellmoor-silhouetten-playable, bellmoor-kundschaft-playable, bellmoor-renovierung-playable, bellmoor-raetsel-playable; de.jokerstudios.neonricochet3d). Jetzt 48 Anzeigen. Seit 10.12.2026 zusaetzlich fuenf Pocket-Planet-Demos der Runde 2 (Evolution, Waldbrand, Fluss, Meteor-Schleuder, Tiefsee; pocket-planet-evolution-playable, pocket-planet-feuer-playable, pocket-planet-fluss-playable, pocket-planet-meteor-playable, pocket-planet-tiefsee-playable; de.bridgeroyale.app). Seit 16.12.2026 zusaetzlich zwei Pablo-Beat-Runner-Demos (Strand-Beatlauf, Welttournee; pablo-strand-playable, pablo-welttournee-playable; de.patrickuhl.feierabendrush).",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -67,7 +67,9 @@
       "pocket-planet-feuer-playable",
       "pocket-planet-fluss-playable",
       "pocket-planet-meteor-playable",
-      "pocket-planet-tiefsee-playable"
+      "pocket-planet-tiefsee-playable",
+      "pablo-strand-playable",
+      "pablo-welttournee-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -1985,6 +1987,72 @@
       "tags": [
         "playable",
         "simulation"
+      ]
+    },
+    {
+      "id": "pablo-strand-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pablo: Beat Runner",
+        "en": "Pablo: Beat Runner"
+      },
+      "tagline": {
+        "de": "Renn mit Pinguin Pablo im Takt über die Strandpromenade: springen, rutschen, Noten sammeln, Bass-Drop zünden – direkt hier.",
+        "en": "Run to the beat with Pablo the penguin: jump, slide, grab notes and trigger the bass drop – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pablo-beat-runner.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pablo-strand.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pablo-strand.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.feierabendrush"
+      },
+      "accent": "#FF5FA2",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "runner"
+      ]
+    },
+    {
+      "id": "pablo-welttournee-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pablo: Beat Runner",
+        "en": "Pablo: Beat Runner"
+      },
+      "tagline": {
+        "de": "Welttournee: Strand, Neon-Nachtmarkt und Mondstation – nach jeder Welt eine Remix-Karte wählen. Direkt hier spielen.",
+        "en": "World tour: beach, neon night market and moon station – pick a remix card after each world. Play it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pablo-beat-runner.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pablo-welttournee.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pablo-welttournee.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.feierabendrush"
+      },
+      "accent": "#FF5FA2",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "runner"
       ]
     }
   ]

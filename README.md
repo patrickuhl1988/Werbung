@@ -99,6 +99,15 @@ Je ein README neben der Anzeige. Gebaut mit dem gemeinsamen Baukasten in `playab
 mit spielbaren Demos (Kettro und Zip auch `rewarded`), nicht in `pocket-planet-playables-config.json` (eigene App)
 und nicht in `claw-machine-heroes-werbe-config.json`. Note: unbekannt – noch nicht bewertet (Feld `_note`).
 
+## Pablo: Beat Runner (16.12.2026)
+
+Zwei spielbare Anzeigen für den Runner mit Pinguin Pablo (`de.patrickuhl.feierabendrush`, früher Feierabend Rush):
+`playables/pablo-strand.html` (Strand-Beatlauf mit geführtem Springen/Doppelsprung/Rutschen, Bass-Drop, Ziel-Bühne)
+und `playables/pablo-welttournee.html` (Strand → Neon-Nachtmarkt → Mondstation, Remix-Karte nach jeder Welt), siehe
+`playables/pablo-README.md`. Eingetragen als `pablo-strand-playable` und `pablo-welttournee-playable` in allen 23
+Configs mit spielbaren Demos (Kettro und Zip auch `rewarded`), nicht in `feierabend-rush-playables-config.json`
+(eigene App). Symbol `images/icons/pablo-beat-runner.png`. Note: unbekannt – noch nicht bewertet.
+
 ## config/ – Werbeeinstellungen pro Spiel
 
 ### Kampagne vom 23.09.2026
