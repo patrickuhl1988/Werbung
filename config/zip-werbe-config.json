@@ -336,12 +336,12 @@
       "id": "arrow-puzzle-bild-1",
       "kind": "game",
       "title": {
-        "de": "Arrow Puzzle",
-        "en": "Arrow Puzzle"
+        "de": "Wind Isle: Tap & Reveal",
+        "en": "Wind Isle: Tap & Reveal"
       },
       "tagline": {
-        "de": "Entspanntes ASMR-Puzzle: Pfeile befreien und über 100 ruhige Bilder lösen.",
-        "en": "Relaxing ASMR puzzle: free the arrows and reveal over 100 calming pictures."
+        "de": "Entspanntes ASMR-Puzzle: Pfeile abräumen und über 100 ruhige Bilder aufdecken.",
+        "en": "Relaxing ASMR puzzle: clear the arrows and reveal over 100 calming pictures."
       },
       "icon": "icons/arrow-puzzle.png",
       "media": {
@@ -669,8 +669,8 @@
       "id": "arrow-puzzle-playable",
       "kind": "game",
       "title": {
-        "de": "Arrow Puzzle",
-        "en": "Arrow Puzzle"
+        "de": "Wind Isle: Tap & Reveal",
+        "en": "Wind Isle: Tap & Reveal"
       },
       "tagline": {
         "de": "Probier es gleich hier: Tippe die freien Pfeile an und löse den Fuchs.",
@@ -701,8 +701,8 @@
       "id": "arrow-puzzle-reverse-playable",
       "kind": "game",
       "title": {
-        "de": "Arrow Puzzle",
-        "en": "Arrow Puzzle"
+        "de": "Wind Isle: Tap & Reveal",
+        "en": "Wind Isle: Tap & Reveal"
       },
       "tagline": {
         "de": "Rückwärtsmodus: Tippe die Plätze an und lass die Pfeile hereinfliegen – direkt hier.",
@@ -733,8 +733,8 @@
       "id": "arrow-puzzle-homeward-playable",
       "kind": "game",
       "title": {
-        "de": "Arrow Puzzle",
-        "en": "Arrow Puzzle"
+        "de": "Wind Isle: Tap & Reveal",
+        "en": "Wind Isle: Tap & Reveal"
       },
       "tagline": {
         "de": "Heimweg: Zieh Mo und Pip eine Linie nach Hause – direkt hier spielen.",
@@ -765,12 +765,12 @@
       "id": "arrow-puzzle-xmas-tree-playable",
       "kind": "game",
       "title": {
-        "de": "Arrow Puzzle",
-        "en": "Arrow Puzzle"
+        "de": "Wind Isle: Tap & Reveal",
+        "en": "Wind Isle: Tap & Reveal"
       },
       "tagline": {
-        "de": "Advents-Rätsel: Befreie die Pfeile und bring den Tannenbaum zum Leuchten.",
-        "en": "Advent puzzle: free the arrows and light up the Christmas tree."
+        "de": "Advents-Rätsel: Räum die Pfeile ab und bring den Tannenbaum zum Leuchten.",
+        "en": "Advent puzzle: clear the arrows and light up the Christmas tree."
       },
       "icon": "icons/arrow-puzzle.png",
       "media": {

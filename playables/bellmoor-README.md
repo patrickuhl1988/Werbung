@@ -87,10 +87,10 @@ in allen 22 Configs mit spielbaren Demos: `arrow-puzzle-werbe`, `calm-arrow-puzz
 `fundfieber-playables`, `kettro-werbe` (auch `rewarded`), `koeniginnen-playables`, `lucky-catch-playables`,
 `lumenfall-werbe`, `muehle-playables`, `neon-ricochet-playables`, `pocket-planet-playables`, `pop-order-playables`,
 `quiznova-playables`, `relic-tower-playables`, `sonaris-playables`, `sort-rush-playables`, `tiefsee-tempel-playables`,
-`wuerfel-dungeon-werbe` und `zip-werbe` (nur `config`; die Belohnungsliste dort bleibt bei Arrow Puzzle).
+`wuerfel-dungeon-werbe` und `zip-werbe` (nur `config`; die Belohnungsliste dort bleibt bei Wind Isle: Tap & Reveal).
 
 Nicht eingetragen: `bellmoor-playables-config.json` (das ist die App selbst, `excludeSelf`) und
-`claw-machine-heroes-werbe-config.json` (feste Auswahl aus Arrow Puzzle, Sort Rush, Königinnen und Mühle Meister).
+`claw-machine-heroes-werbe-config.json` (feste Auswahl aus Wind Isle: Tap & Reveal, Sort Rush, Königinnen und Mühle Meister).
 Bild-/Video-Configs bleiben unverändert. Eintrag für `creatives`:
 
 ```json

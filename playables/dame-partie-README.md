@@ -61,5 +61,5 @@ Install-Leiste (`wm-embed`, `?chrome=1` erzwingt sie).
 Seit 29.11.2026 als `dame-partie-playable` in allen 22 Configs mit spielbaren Demos, direkt hinter
 `dame-meister-playable` (sonst hinter der Mühle-Partie), bei Kettro und Zip auch in `rewarded`. Nicht in
 `dame-playables-config.json` (die App selbst) und nicht in `claw-machine-heroes-werbe-config.json` (feste Auswahl
-alter Builds). Arrow Puzzle und Claw Machine Heroes sperren ihre Auswahl im Code (`lockedConfig`): dort erst mit dem
+alter Builds). Wind Isle: Tap & Reveal und Claw Machine Heroes sperren ihre Auswahl im Code (`lockedConfig`): dort erst mit dem
 nächsten App-Build.

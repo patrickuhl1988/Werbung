@@ -64,7 +64,7 @@ eigene Install-Leiste (`wm-embed`, `?chrome=1` erzwingt sie).
 Seit 08.12.2026 als `ludo-pop-klassisch-playable`, `ludo-pop-turbo-playable`, `ludo-pop-jahrmarkt-playable` in allen
 24 Configs mit spielbaren Demos (inkl. Turnstone/Reversi), bei Kettro und Zip auch in `rewarded`. Nicht in
 `pop-order-playables-config.json` (das ist die App selbst) und nicht in `claw-machine-heroes-werbe-config.json`
-(feste Auswahl alter Builds). Arrow Puzzle und Claw Machine Heroes sperren ihre Auswahl im Code (`lockedConfig`):
+(feste Auswahl alter Builds). Wind Isle: Tap & Reveal und Claw Machine Heroes sperren ihre Auswahl im Code (`lockedConfig`):
 dort erst mit dem nächsten App-Build. Das alte Creative `pop-order-playable` (Quiz) bleibt in Reserve; es passt
 nach dem Ludo-Pop-Release nicht mehr zum Store-Eintrag und kann dann ganz raus.
 

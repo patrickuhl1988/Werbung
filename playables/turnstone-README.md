@@ -60,5 +60,5 @@ Ohne Wirt fällt der Store-Knopf auf `mraid.open` / `FbPlayableAd` / `dapi` / Li
 Seit 08.12.2026 in allen 24 Configs mit spielbaren Demos, jede ID **doppelt** in `selectedIds` (Gewicht 2 = doppelt so
 häufig wie eine einfache Anzeige; bei Kettro zusätzlich einfach in `rewarded`), Icon
 `images/icons/turnstone.png`. Nicht in `reversi-playables-config.json` (die App selbst) und nicht in
-`claw-machine-heroes-werbe-config.json` (feste Auswahl alter Builds). Arrow Puzzle und Claw Machine Heroes sperren ihre
+`claw-machine-heroes-werbe-config.json` (feste Auswahl alter Builds). Wind Isle: Tap & Reveal und Claw Machine Heroes sperren ihre
 Auswahl im Code (`lockedConfig`): dort erst mit dem nächsten App-Build.

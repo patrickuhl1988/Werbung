@@ -1,4 +1,4 @@
-# Arrow Puzzle – drei Modus-Anzeigen
+# Wind Isle: Tap & Reveal – drei Modus-Anzeigen
 
 Live:
 - https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-reverse.html (72 KB)

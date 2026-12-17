@@ -48,11 +48,11 @@ Seit 23.11.2026 in allen Configs, die schon spielbare Anzeigen führen (22 Datei
 `drop-match-playables`, `feierabend-rush-playables`, `fundfieber-playables`, `kettro-werbe` (auch `rewarded`),
 `koeniginnen-playables`, `lumenfall-werbe`, `muehle-playables`, `neon-ricochet-playables`, `pocket-planet-playables`,
 `pop-order-playables`, `quiznova-playables`, `relic-tower-playables`, `sonaris-playables`, `sort-rush-playables`,
-`tiefsee-tempel-playables`, `wuerfel-dungeon-werbe`, `zip-werbe` (nur `config`; die Belohnungsliste dort bleibt bei Arrow Puzzle).
+`tiefsee-tempel-playables`, `wuerfel-dungeon-werbe`, `zip-werbe` (nur `config`; die Belohnungsliste dort bleibt bei Wind Isle: Tap & Reveal).
 
 Nicht eingetragen: `lucky-catch-*` (das ist die App selbst) und `claw-machine-heroes-werbe-config.json`
 (Werbemodul 1.0.0 kann keine Demos darstellen). Apps, die ihre Auswahl im Code sperren (z. B. Mühle Meister,
-Arrow Puzzle bis 1.14.0), zeigen die Demo erst mit einem Build, der die Auswahl aus der Config übernimmt.
+Wind Isle: Tap & Reveal bis 1.14.0), zeigen die Demo erst mit einem Build, der die Auswahl aus der Config übernimmt.
 
 Eintrag für `creatives`:
 

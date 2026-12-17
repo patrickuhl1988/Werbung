@@ -34,5 +34,5 @@ Ausgehend: `wm:ready`, `wm:cleared` (nur bei Sieg, `game: "muehle-meister"`, `le
 
 Eingetragen seit 29.11.2026 in allen 22 Configs, die `muehle-meister-playable` führen, jeweils direkt dahinter
 (Creative + `selectedIds`, bei Kettro auch `rewarded.selectedIds`). Nicht in `muehle-playables-config.json`
-(die App selbst). Arrow Puzzle und Claw Machine Heroes sperren ihre Auswahl im Code (`lockedConfig`): dort erst mit
+(die App selbst). Wind Isle: Tap & Reveal und Claw Machine Heroes sperren ihre Auswahl im Code (`lockedConfig`): dort erst mit
 dem nächsten App-Build.

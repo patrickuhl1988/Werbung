@@ -34,7 +34,7 @@ etwa 36 s, beim Spielen 25–35 s.
 - **Grafik** aus `assets/`: Hintergrund `hintergrund-leben`, Eier `ei-moos`/`ei-sand`, Nester `nest`/`nest-sand`,
   Jungtiere aus dem Tieratlas, Mo (`mo-staunend`, `mo-froh`), Tipp-Geste, Energiestern, Schrift Nunito; App-Symbol und
   Planetenbild (`pocket-planet-common/maps/planet-gruen-thumb.png`) aus diesem Repo.
-- **Klänge**: die Pfeil-Klänge des Spiels (`arrow_*.ogg`, aus dem eigenen Arrow Puzzle, Wasseraufnahme CC0, siehe
+- **Klänge**: die Pfeil-Klänge des Spiels (`arrow_*.ogg`, aus dem eigenen Wind Isle: Tap & Reveal, Wasseraufnahme CC0, siehe
   `assets/audio/sfx/QUELLEN-pfeile.md`) sowie `lifeform_new`, `card_appear`, `goal_done`, `ui_tap`, als MP3 mono 56 kbit/s.
 - **Musik**: 34-s-Schleife aus „Where a Mythical Creature Lives – Instrumental“ von UniqueCreativeAudio (Pixabay
   Content License, im Spiel Radiosender 3 „Funkenflug“, `assets/audio/music/QUELLEN.md`), auf −36 LUFS (ffmpeg loudnorm),

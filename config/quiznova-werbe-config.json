@@ -267,12 +267,12 @@
       "id": "arrow-puzzle-bild-1",
       "kind": "game",
       "title": {
-        "de": "Arrow Puzzle",
-        "en": "Arrow Puzzle"
+        "de": "Wind Isle: Tap & Reveal",
+        "en": "Wind Isle: Tap & Reveal"
       },
       "tagline": {
-        "de": "Entspanntes ASMR-Puzzle: Pfeile befreien und über 100 ruhige Bilder lösen.",
-        "en": "Relaxing ASMR puzzle: free the arrows and reveal over 100 calming pictures."
+        "de": "Entspanntes ASMR-Puzzle: Pfeile abräumen und über 100 ruhige Bilder aufdecken.",
+        "en": "Relaxing ASMR puzzle: clear the arrows and reveal over 100 calming pictures."
       },
       "icon": "icons/arrow-puzzle.png",
       "media": {

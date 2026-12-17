@@ -46,7 +46,7 @@ App: Pocket Planet: Göttersimulator (`de.bridgeroyale.app`).
 - **Texte** „Fluss ziehen“/„Zeichne einen Fluss“, „Ein neuer Fluss!“, „Grünes Land“ aus `data/i18n/*.tres`; übrige
   Sätze und Niederländisch selbst übersetzt (de, en, es, fr, it, nl, pt).
 - **Klänge** aus `assets/audio/sfx` (im Spiel mit ElevenLabs Sound Effects auf bezahltem Plan erzeugt, kommerziell nutzbar;
-  `arrow_blocked` aus dem eigenen Arrow Puzzle, CC0-Wasseraufnahme), mit ffmpeg auf Mono-MP3 verkleinert:
+  `arrow_blocked` aus dem eigenen Wind Isle: Tap & Reveal, CC0-Wasseraufnahme), mit ffmpeg auf Mono-MP3 verkleinert:
   `amb_layer_wellen_loop` (7 s, Ende in den Anfang überblendet → nahtlose Wasser-Schleife, Pegel folgt dem Fließen),
   `amb_layer_voegel_loop` (7 s, nahtlos, Vögel werden mit dem Grün lauter), `land_lower` (auf 0,4 s gekürzt, leises Graben
   beim Zeichnen), `arrow_blocked` (Fels), `life_spark` (Fluss verbunden, Quelle bricht auf), `lifeform_new` (Dorf),
