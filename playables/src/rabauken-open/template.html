@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#94dcff">
+<title>__TITLE__</title>
+<style>
+@font-face{font-family:RO;src:url(__FONT__) format("woff2");font-weight:900;font-style:normal;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#94dcff;color:#142956;font-family:RO,"Arial Rounded MT Bold","Trebuchet MS","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-weight:900;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#stage{position:relative;flex:1;min-height:0;min-width:0;overflow:hidden;background:#94dcff}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.hidden{display:none!important}
+.sound{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(20,41,86,.22);display:grid;place-items:center;z-index:5}
+.sound svg{width:22px;height:22px;fill:none;stroke:#142956;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* Fußzeile (nur direkt im Browser; eingebettet zeichnet das Werbemodul Icon, Titel und Store-Knopf selbst) */
+footer.foot{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#fff;border-top:3px solid #142956}
+.foot-icon{width:46px;height:46px;border-radius:12px;box-shadow:0 3px 0 rgba(20,41,86,.25)}
+.foot-txt{flex:1;min-width:0;line-height:1.15}
+.foot-txt b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot-txt small{display:block;font-size:10px;color:#536988;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cta{background:#ffda3b;color:#142956;font-size:17px;padding:11px 17px;border-radius:999px;box-shadow:0 5px 0 #142956,0 9px 16px rgba(20,41,86,.25);border:3px solid #142956;white-space:nowrap;animation:ctaPulse 1.5s ease-in-out infinite}
+.cta:active{transform:translateY(4px);box-shadow:0 1px 0 #142956}
+@keyframes ctaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (orientation:landscape) and (max-height:600px){
+  #app{flex-direction:row}
+  footer.foot{flex-direction:column;justify-content:center;width:172px;border-top:0;border-left:3px solid #142956;text-align:center;padding:12px 10px}
+  .foot-icon{width:66px;height:66px;border-radius:16px}
+  .foot-txt{flex:0 0 auto;max-width:100%}
+  .foot-txt b,.foot-txt small{white-space:normal}
+}
+@media (max-width:350px) and (orientation:portrait){.foot-icon{width:40px;height:40px}.foot-txt b{font-size:14px}.foot-txt small{font-size:9px}.cta{font-size:15px;padding:10px 12px}footer.foot{gap:8px;padding-left:8px;padding-right:8px}}
+/* Überlagerungen: Figurenwahl und Endkarte */
+.ov{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;background:rgba(20,41,86,.5);animation:fadeIn .25s ease-out}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{transform:translateY(30px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+.pick-title{font-size:clamp(20px,6.2vmin,34px);color:#fff;text-align:center;text-shadow:0 3px 0 #142956,0 0 2px #142956,2px 0 0 #142956,-2px 0 0 #142956,0 -2px 0 #142956;margin-bottom:clamp(8px,2.6vmin,18px);animation:popIn .35s cubic-bezier(.2,1.5,.5,1) both}
+.pick-row{display:flex;gap:min(2.6vw,14px);justify-content:center;align-items:stretch;width:100%}
+.pcard{position:relative;display:flex;flex-direction:column;align-items:center;width:min(30.5vw,42vh,170px);padding:0 0 clamp(6px,1.6vmin,12px);background:#fff;border:3px solid #142956;border-radius:clamp(14px,4vmin,24px);box-shadow:0 6px 0 #142956,0 12px 20px rgba(20,41,86,.3);animation:popIn .45s cubic-bezier(.2,1.5,.5,1) both;transition:transform .16s,opacity .2s;overflow:hidden}
+.pcard:nth-child(2){animation-delay:.08s}.pcard:nth-child(3){animation-delay:.16s}
+.pimg{display:block;width:100%;aspect-ratio:1/1.02;background:radial-gradient(circle at 50% 62%,#fff 0,var(--acc) 130%);border-bottom:3px solid #142956;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:contain;transform:scale(1.12) translateY(3%);pointer-events:none}
+.pcard b{font-size:clamp(13px,4vmin,20px);margin-top:clamp(4px,1.2vmin,8px);line-height:1.1}
+.pcard i{font-style:normal;font-size:clamp(9px,2.7vmin,13px);background:#ffda3b;border-radius:999px;padding:2px 8px;margin-top:3px;max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard small{font-size:clamp(8px,2.35vmin,11.5px);color:#536988;line-height:1.15;margin-top:4px;padding:0 5px;text-align:center}
+.pcard:hover{transform:translateY(-5px)}
+.pcard:active{transform:translateY(3px)}
+.pcard.picked{transform:translateY(-10px) scale(1.07);box-shadow:0 6px 0 #142956,0 0 0 5px #ffda3b,0 14px 24px rgba(20,41,86,.35)}
+.pick-row.done .pcard:not(.picked){opacity:.3;transform:scale(.92)}
+@media (max-height:330px){.pcard small{display:none}}
+.end-card{width:min(94%,372px);max-height:100%;background:#fff;border:3px solid #142956;border-radius:26px;box-shadow:0 7px 0 #142956,0 16px 30px rgba(20,41,86,.4);display:flex;flex-direction:column;overflow:hidden;animation:popIn .5s cubic-bezier(.2,1.4,.5,1) both}
+.end-hero{position:relative;flex:1 1 150px;min-height:74px;max-height:36vh;background:#94dcff;border-bottom:3px solid #142956;overflow:hidden}
+.end-hero .hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 46%}
+.end-body .logo{width:min(60%,210px);margin-top:calc(-1*clamp(34px,11vmin,58px));position:relative;filter:drop-shadow(0 3px 0 rgba(20,41,86,.22))}
+.end-body{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:clamp(4px,1.5vmin,9px);padding:clamp(8px,2.6vmin,16px) clamp(10px,3vmin,18px) clamp(12px,3.2vmin,18px)}
+.end-title{font-size:clamp(22px,7.4vmin,38px);line-height:1.02;text-align:center;color:#2668ee}
+.lost .end-title{color:#ff6757}
+.end-sub{font-size:clamp(12px,3.6vmin,16.5px);line-height:1.2;text-align:center;color:#142956}
+.chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.chips span{background:#eaf2ff;color:#2668ee;border-radius:999px;padding:3px 10px;font-size:clamp(10.5px,3vmin,13.5px);white-space:nowrap}
+.cta.big{font-size:clamp(18px,5.6vmin,25px);padding:clamp(9px,2.8vmin,15px) clamp(22px,8vmin,42px);margin-top:2px}
+.replay{font-size:clamp(12px,3.4vmin,15px);color:#536988;padding:4px 14px;text-decoration:underline;text-underline-offset:3px}
+@media (orientation:landscape) and (max-height:520px){
+  .end-card{flex-direction:row;width:min(96%,620px);height:min(92%,300px)}
+  .end-hero{flex:0 0 40%;max-height:none;border-bottom:0;border-right:3px solid #142956}
+  .end-body .logo{width:min(70%,190px);margin-top:0}
+  .end-body{flex:1;justify-content:center}
+}
+</style>
+<!-- wm-embed --><script>/* In der App zeigt das Werbemodul Icon, Titel und Store-Knopf schon unter der Demo.
+Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-Leiste.
+?chrome=1 erzwingt die volle Fassung, ?chrome=0 die eingebettete. */
+(function(){try{var c=new URLSearchParams(location.search).get('chrome');var e=c==='1'?false:(c==='0'||window.self!==window.top||!!window.ReactNativeWebView||/; wv\)/.test(navigator.userAgent));window.WM_EMBED=e;if(e)document.documentElement.classList.add('wm-embed')}catch(_){window.WM_EMBED=false}})();</script><style>.wm-embed footer.foot{display:none!important}</style><!-- /wm-embed --><!-- wm-brand --><style>.wm-brand.wm-ro{position:absolute;left:50%;bottom:max(5px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:2px 9px 1px calc(9px + .42em);border-radius:999px;background:rgba(255,255,255,.78);font:900 9px/1.4 RO,"Trebuchet MS",system-ui,sans-serif;letter-spacing:.42em;color:#2668ee;pointer-events:none;z-index:4}</style><script>window.wmBrand=function(sel,make){var run=function(){document.querySelectorAll(sel).forEach(function(el){if(el.querySelector(':scope > .wm-brand'))return;var n=make(el);if(!n)return;n.classList.add('wm-brand');if(el!==document.body&&getComputedStyle(el).position==='static')el.style.position='relative';el.appendChild(n)})};var go=function(){run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()};
+window.wmEl=function(html){var t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild};
+wmBrand('#stage',function(){return wmEl('<div class="wm-ro" aria-hidden="true">JOCULUS</div>')});</script><!-- /wm-brand -->
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <button id="sound" class="sound" type="button"></button>
+    <div id="pick" class="ov hidden">
+      <div id="pickTitle" class="pick-title"></div>
+      <div id="pickRow" class="pick-row"></div>
+    </div>
+    <div id="end" class="ov hidden">
+      <div class="end-card">
+        <div class="end-hero"><img class="hero" alt="" src="__HERO__"></div>
+        <div class="end-body">
+          <img class="logo" alt="Rabauken Open" src="__LOGO__">
+          <div id="endTitle" class="end-title"></div>
+          <div id="endSub" class="end-sub"></div>
+          <div id="endChips" class="chips"></div>
+          <button class="cta big" type="button" data-cta></button>
+          <button id="replay" class="replay" type="button"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="foot">
+    <img class="foot-icon" alt="" src="__ICON__">
+    <div class="foot-txt"><b id="footName">Rabauken Open</b><small id="footAd"></small></div>
+    <button class="cta" type="button" data-cta></button>
+  </footer>
+</div>
+<script>
+(function(){
+"use strict";
+/*__SCRIPT__*/
+})();
+</script>
+</body>
+</html>
