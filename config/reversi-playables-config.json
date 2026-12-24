@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-24",
-  "_hinweis": "Turnstone – Reversi (com.pitbreakers.game, ab versionCode 17). Freiwillige spielbare Anzeige für einen Hinweis, eine Rücknahme oder eine zweite Chance. Die Belohnung wird nach fünf Sekunden freigegeben. Keine automatischen Einblendungen. Die Auswahl und ihre Gewichtung entsprechen der NULLWEAVE-Playables-Config vom 08.12.2026. Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0). Seit 09.12.2026 zusaetzlich drei Wuerfel-Dungeon-Helden-Demos (Waechter, Wanderer, Heldenwahl; wuerfel-dungeon-waechter-playable, wuerfel-dungeon-wanderer-playable, wuerfel-dungeon-heldenwahl-playable; com.patrickuhl.wuerfeldungeon). Seit 09.12.2026 zusaetzlich fuenf QuizNova-Demos im Spiel-Look (Unglaublich-aber-wahr, Blitzrunde, Wo bin ich?, Zoom-Detektiv, Joker; quiznova-wow-playable, quiznova-blitz-playable, quiznova-wo-bin-ich-playable, quiznova-zoom-playable, quiznova-joker-playable; de.uhl.quiznova). Seit 10.12.2026 zusaetzlich fuenf weitere Bellmoor-Demos (Taschenlampe im Leuchtturm, Silhouetten im Wartesaal, Kundschaft in der Baeckerei, Renovierung des Fundbueros, Raetsel im Nachtbus; bellmoor-taschenlampe-playable, bellmoor-silhouetten-playable, bellmoor-kundschaft-playable, bellmoor-renovierung-playable, bellmoor-raetsel-playable; de.jokerstudios.neonricochet3d). Jetzt 46 Anzeigen. Seit 10.12.2026 zusaetzlich fuenf Pocket-Planet-Demos der Runde 2 (Evolution, Waldbrand, Fluss, Meteor-Schleuder, Tiefsee; pocket-planet-evolution-playable, pocket-planet-feuer-playable, pocket-planet-fluss-playable, pocket-planet-meteor-playable, pocket-planet-tiefsee-playable; de.bridgeroyale.app). Seit 16.12.2026 zusaetzlich zwei Pablo-Beat-Runner-Demos (Strand-Beatlauf, Welttournee; pablo-strand-playable, pablo-welttournee-playable; de.patrickuhl.feierabendrush). Seit 24.12.2026 zusaetzlich drei Pizza-Mafia-Quattro-Demos (Der erste Coup, Tagescoup, Die Donna; pizza-mafia-coup-playable, pizza-mafia-tagescoup-playable, pizza-mafia-boss-playable; com.pizzamafia.famiglia).",
+  "_hinweis": "Turnstone – Reversi (com.pitbreakers.game, ab versionCode 17). Freiwillige spielbare Anzeige für einen Hinweis, eine Rücknahme oder eine zweite Chance. Die Belohnung wird nach fünf Sekunden freigegeben. Keine automatischen Einblendungen. Die Auswahl und ihre Gewichtung entsprechen der NULLWEAVE-Playables-Config vom 08.12.2026. Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0). Seit 09.12.2026 zusaetzlich drei Wuerfel-Dungeon-Helden-Demos (Waechter, Wanderer, Heldenwahl; wuerfel-dungeon-waechter-playable, wuerfel-dungeon-wanderer-playable, wuerfel-dungeon-heldenwahl-playable; com.patrickuhl.wuerfeldungeon). Seit 09.12.2026 zusaetzlich fuenf QuizNova-Demos im Spiel-Look (Unglaublich-aber-wahr, Blitzrunde, Wo bin ich?, Zoom-Detektiv, Joker; quiznova-wow-playable, quiznova-blitz-playable, quiznova-wo-bin-ich-playable, quiznova-zoom-playable, quiznova-joker-playable; de.uhl.quiznova). Seit 10.12.2026 zusaetzlich fuenf weitere Bellmoor-Demos (Taschenlampe im Leuchtturm, Silhouetten im Wartesaal, Kundschaft in der Baeckerei, Renovierung des Fundbueros, Raetsel im Nachtbus; bellmoor-taschenlampe-playable, bellmoor-silhouetten-playable, bellmoor-kundschaft-playable, bellmoor-renovierung-playable, bellmoor-raetsel-playable; de.jokerstudios.neonricochet3d). Jetzt 46 Anzeigen. Seit 10.12.2026 zusaetzlich fuenf Pocket-Planet-Demos der Runde 2 (Evolution, Waldbrand, Fluss, Meteor-Schleuder, Tiefsee; pocket-planet-evolution-playable, pocket-planet-feuer-playable, pocket-planet-fluss-playable, pocket-planet-meteor-playable, pocket-planet-tiefsee-playable; de.bridgeroyale.app). Seit 16.12.2026 zusaetzlich zwei Pablo-Beat-Runner-Demos (Strand-Beatlauf, Welttournee; pablo-strand-playable, pablo-welttournee-playable; de.patrickuhl.feierabendrush). Seit 24.12.2026 zusaetzlich drei Pizza-Mafia-Quattro-Demos (Der erste Coup, Tagescoup, Die Donna; pizza-mafia-coup-playable, pizza-mafia-tagescoup-playable, pizza-mafia-boss-playable; com.pizzamafia.famiglia). Seit 24.12.2026 zusaetzlich drei Rabauken-Open-Demos (Match auf dem Dorfplatz, Dosen abraeumen, Spezialschlag; rabauken-open-match-playable, rabauken-open-dosen-playable, rabauken-open-spezial-playable; de.lumenfall.app). Jetzt 58 Anzeigen.",
   "config": {
     "enabled": true,
     "defaultUnlockSeconds": 5,
@@ -85,7 +85,10 @@
       "pablo-welttournee-playable",
       "pizza-mafia-coup-playable",
       "pizza-mafia-tagescoup-playable",
-      "pizza-mafia-boss-playable"
+      "pizza-mafia-boss-playable",
+      "rabauken-open-match-playable",
+      "rabauken-open-dosen-playable",
+      "rabauken-open-spezial-playable"
     ]
   },
   "creatives": [
@@ -2076,6 +2079,108 @@
         "playable",
         "strategy",
         "roguelite"
+      ]
+    },
+    {
+      "id": "rabauken-open-match-playable",
+      "kind": "game",
+      "title": {
+        "de": "Rabauken Open: Arcade-Tennis",
+        "en": "Rabauken Open: Arcade Tennis"
+      },
+      "tagline": {
+        "de": "Wisch den Ball am Bäcker vorbei und hol dir das Spiel – direkt hier.",
+        "en": "Swipe the ball past the baker and win the game – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/rabauken-open.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-match.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-match.html"
+        }
+      },
+      "target": {
+        "android": "de.lumenfall.app"
+      },
+      "accent": "#2668EE",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "sports",
+        "tennis"
+      ]
+    },
+    {
+      "id": "rabauken-open-dosen-playable",
+      "kind": "game",
+      "title": {
+        "de": "Rabauken Open: Arcade-Tennis",
+        "en": "Rabauken Open: Arcade Tennis"
+      },
+      "tagline": {
+        "de": "Neun Bälle, sechs Dosentürme: Räum alles ab – direkt hier.",
+        "en": "Nine balls, six can towers: knock them all down – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/rabauken-open.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-dosen.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-dosen.html"
+        }
+      },
+      "target": {
+        "android": "de.lumenfall.app"
+      },
+      "accent": "#38D7AC",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "sports",
+        "cans"
+      ]
+    },
+    {
+      "id": "rabauken-open-spezial-playable",
+      "kind": "game",
+      "title": {
+        "de": "Rabauken Open: Arcade-Tennis",
+        "en": "Rabauken Open: Arcade Tennis"
+      },
+      "tagline": {
+        "de": "Wähl deinen Rabauken und zünde den Spezialschlag – direkt hier.",
+        "en": "Pick your rascal and unleash the special shot – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/rabauken-open.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-spezial.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-spezial.html"
+        }
+      },
+      "target": {
+        "android": "de.lumenfall.app"
+      },
+      "accent": "#FF6757",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "sports",
+        "special"
       ]
     }
   ]

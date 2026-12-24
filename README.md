@@ -119,6 +119,18 @@ Drei spielbare Anzeigen für das Vier-gewinnt-Roguelite (`com.pizzamafia.famigli
 `pizza-mafia-playables-config.json` (eigene App). Symbol `images/icons/pizza-mafia.png`. Note: unbekannt – noch nicht
 bewertet.
 
+## Rabauken Open (24.12.2026)
+
+Drei spielbare Anzeigen für das Arcade-Tennis (`de.lumenfall.app`, früher Candlerift):
+`playables/rabauken-open-match.html` (Juna gegen Timo auf dem Dorfplatz, ein Spiel ab 15:15, Spezialschlag),
+`playables/rabauken-open-dosen.html` (sechs Dosentürme mit neun Bällen abräumen) und
+`playables/rabauken-open-spezial.html` (Figur wählen, Stern antippen, Spezialschlag gegen Oma Hilde), siehe
+`playables/rabauken-open-README.md`. Eingetragen als `rabauken-open-match-playable`, `rabauken-open-dosen-playable`
+und `rabauken-open-spezial-playable` in allen 25 Configs mit spielbaren Demos (Kettro und Zip auch `rewarded`),
+nicht in `lumenfall-werbe-config.json` (eigene App). Symbol `images/icons/rabauken-open.png`.
+Note: unbekannt – noch nicht bewertet. Die ältere Anzeige `candlerift-playable` (gleiches Store-Ziel, altes Spiel)
+ist unverändert.
+
 ## config/ – Werbeeinstellungen pro Spiel
 
 ### Kampagne vom 23.09.2026

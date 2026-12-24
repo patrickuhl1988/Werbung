@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23",
-  "_hinweis": "Pizza Mafia ab 0.24.0: nur spielbare HTML-Anzeigen (Werbemodul 1.2.0), Auswahl wie Sort Rush. Aeltere Builds lesen weiter pizza-mafia-werbe-config.json. Playables nur ueber GitHub Pages (absolute Adresse).",
+  "updatedAt": "2026-12-24",
+  "_hinweis": "Pizza Mafia ab 0.24.0: nur spielbare HTML-Anzeigen (Werbemodul 1.2.0), Auswahl wie Sort Rush. Aeltere Builds lesen weiter pizza-mafia-werbe-config.json. Playables nur ueber GitHub Pages (absolute Adresse). Seit 24.12.2026 zusaetzlich drei Rabauken-Open-Demos (Match auf dem Dorfplatz, Dosen abraeumen, Spezialschlag; rabauken-open-match-playable, rabauken-open-dosen-playable, rabauken-open-spezial-playable; de.lumenfall.app). Jetzt 58 Anzeigen.",
   "config": {
     "enabled": true,
     "defaultUnlockSeconds": 5,
@@ -101,7 +101,10 @@
       "pocket-planet-meteor-playable",
       "pocket-planet-tiefsee-playable",
       "pablo-strand-playable",
-      "pablo-welttournee-playable"
+      "pablo-welttournee-playable",
+      "rabauken-open-match-playable",
+      "rabauken-open-dosen-playable",
+      "rabauken-open-spezial-playable"
     ]
   },
   "creatives": [
@@ -2086,6 +2089,108 @@
       "tags": [
         "playable",
         "runner"
+      ]
+    },
+    {
+      "id": "rabauken-open-match-playable",
+      "kind": "game",
+      "title": {
+        "de": "Rabauken Open: Arcade-Tennis",
+        "en": "Rabauken Open: Arcade Tennis"
+      },
+      "tagline": {
+        "de": "Wisch den Ball am Bäcker vorbei und hol dir das Spiel – direkt hier.",
+        "en": "Swipe the ball past the baker and win the game – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/rabauken-open.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-match.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-match.html"
+        }
+      },
+      "target": {
+        "android": "de.lumenfall.app"
+      },
+      "accent": "#2668EE",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "sports",
+        "tennis"
+      ]
+    },
+    {
+      "id": "rabauken-open-dosen-playable",
+      "kind": "game",
+      "title": {
+        "de": "Rabauken Open: Arcade-Tennis",
+        "en": "Rabauken Open: Arcade Tennis"
+      },
+      "tagline": {
+        "de": "Neun Bälle, sechs Dosentürme: Räum alles ab – direkt hier.",
+        "en": "Nine balls, six can towers: knock them all down – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/rabauken-open.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-dosen.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-dosen.html"
+        }
+      },
+      "target": {
+        "android": "de.lumenfall.app"
+      },
+      "accent": "#38D7AC",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "sports",
+        "cans"
+      ]
+    },
+    {
+      "id": "rabauken-open-spezial-playable",
+      "kind": "game",
+      "title": {
+        "de": "Rabauken Open: Arcade-Tennis",
+        "en": "Rabauken Open: Arcade Tennis"
+      },
+      "tagline": {
+        "de": "Wähl deinen Rabauken und zünde den Spezialschlag – direkt hier.",
+        "en": "Pick your rascal and unleash the special shot – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/rabauken-open.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-spezial.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-spezial.html"
+        }
+      },
+      "target": {
+        "android": "de.lumenfall.app"
+      },
+      "accent": "#FF6757",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "sports",
+        "special"
       ]
     }
   ]
