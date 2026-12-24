@@ -1,4 +1,43 @@
-# Rabauken Open – drei spielbare Anzeigen
+# Rabauken Open – sechs spielbare Anzeigen
+
+## Dorfkirmes, Feuerwehrhof und Sägewerk
+
+Die drei neuen Demos nutzen die Plätze und Figuren aus Rabauken Open 2.2.0. Jede HTML-Datei bleibt unter 1 MB
+und enthält alle Bilder, Schriften und Töne. Die Kurzaufgaben mit Ballons und Zeitbalken sind für die Werbung
+entwickelt. Die Aufsprünge auf der Matte, im Wasser und auf den Rollen folgen den Regeln aus dem Spiel.
+
+| Anzeige | Steuerung und Ziel |
+|---|---|
+| [Ballonblitz](https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-kirmes.html?lang=de) | Tippe mit Timo den goldenen Ballon an oder wische in seine Richtung. Vier Treffer mit sechs Bällen gewinnen die Runde. |
+| [Wasserduell](https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-feuerwehr.html?lang=de) | Juna gegen Kasimir ab 15:15. Wische in die freie Ecke oder tippe links oder rechts. Wassertreffer laden die Eilzustellung für den nächsten Schlag auf. Kurze Wischer spielen einen Stopp, lange Topspin, nach unten einen Lob. |
+| [Rollentreffer](https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-saegewerk.html?lang=de) | Tippe, sobald der Zeiger im grünen Bereich ist. Brunhild muss mit fünf Bällen dreimal die markierte Rollenbahn treffen. Die Seite wechselt nach jedem Versuch. |
+
+Die erste Berührung aktiviert den Ton. Die Anzeigen nutzen die Schläge, Aufsprünge, Zuschauer und Signale aus
+`assets/sfx/`. Die drei zusätzlichen Geräusche stammen aus einer Sound-Aufnahme, zugeschnitten und als
+MP3 unter `src/rabauken-open/courts/fx/` abgelegt. Die Musik wird bei Treffern kurz leiser. Das Bauskript
+schneidet die Schleifen aus den lokalen Platzstücken und überblendet die Übergänge.
+
+| Platz | Quelle aus `assets/music/` | Musik laut `CREDITS.md` des Spiels |
+|---|---|---|
+| Dorfkirmes | `dorf.ogg` | Kevin MacLeod, The Britons (Pixabay 127687) |
+| Feuerwehrhof | `dach.ogg` | JonasBlakewood, Classic Rock – Classic Rock Music (Pixabay 313995) |
+| Sägewerk | `wiese.ogg` | alex-morgan, Stride Piano Rainy Night (Pixabay 568152) |
+
+Die Parameter und Nachrichten des Werbemoduls entsprechen dem ersten Set. Die Varianten heißen `kirmes`,
+`feuerwehr` und `saegewerk`. Mit `window.__ro.state()` lassen sich Spielstand, Ziel, Eingabefenster
+und Audiostatus prüfen. Die Demo-Hand übernimmt nach 4,5 Sekunden ohne erste Eingabe, später nach 6,5 Sekunden.
+
+```
+node playables/src/rabauken-open/courts/build.cjs
+node playables/src/rabauken-open/courts/configs.cjs --check
+node --test playables/src/rabauken-open/test.cjs playables/src/rabauken-open/courts/test.cjs
+```
+
+Zum Bauen gelten dieselben Voraussetzungen wie unten. `RABAUKEN_GAME` muss auf das Projekt mit den acht Plätzen
+zeigen. Ohne `--check` ergänzt das Konfigurationsskript die drei neuen IDs einmalig in den gleichen Listen wie
+`rabauken-open-match-playable`, auch in den zugehörigen Belohnungslisten.
+
+## Erste drei Anzeigen
 
 Live:
 - https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-match.html
@@ -26,8 +65,8 @@ Steuerung: Wischen = Schlag (Richtung = Ziel, Länge = Tiefe; kurzer Wisch = Sto
 gebogener Wisch = Topspin), Tippen genügt auch (Schlag in die freie Ecke bzw. auf den angetippten Turm).
 Stern unten rechts = Spezialschlag. Laufen übernimmt die Lauf-Hilfe.
 
-Ton: Die Geräusche stammen aus dem Spiel (`assets/sfx/*.ogg`, als Mono-MP3 eingebettet). Musik hat das Spiel noch
-keine; die Anzeigen erzeugen sie live mit WebAudio (`js/audio.js`, drei Stücke: Disco-Funk, Marimba-Shuffle, Elektro).
+Ton: Die Geräusche stammen aus dem Spiel (`assets/sfx/*.ogg`, als Mono-MP3 eingebettet). Die ersten drei Anzeigen
+verwenden ihre bisherige Musik aus `js/audio.js` (Disco-Funk, Marimba-Shuffle, Elektro).
 Ton startet erst nach der ersten Berührung und stoppt bei Stumm, Pause und verdecktem Tab.
 
 Vorführmodus: Nach 4,5 s ohne Eingabe (später 6,5 s) spielt eine Zeigehand weiter, bis zur Endkarte. Jede Berührung

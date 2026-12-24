@@ -64,7 +64,7 @@ test('Spieldaten stammen aus dem Spiel', { skip: !hasGame && 'Spielprojekt nicht
   assert.strictEqual(D.K.HALF_L, 11.9);
   assert.strictEqual(D.K.NET_H, 0.95);
   assert.strictEqual(Object.keys(D.CHARS).length, 5);
-  assert.strictEqual(Object.keys(D.COURTS).length, 5);
+  for (const id of ['dorf', 'eis', 'dach', 'strand', 'wiese']) assert.ok(D.COURTS[id], id);
   for (const v of VARIANTS) {
     for (const id of [v.sim.player, v.sim.opp].concat(v.picks || [])) if (id) assert.ok(D.CHARS[id], 'Figur unbekannt: ' + id);
     if (v.sim.court) assert.ok(D.COURTS[v.sim.court], 'Platz unbekannt: ' + v.sim.court);

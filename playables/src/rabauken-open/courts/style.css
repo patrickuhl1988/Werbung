@@ -1,0 +1,29 @@
+/* Platz für die zweite Schaltfläche und die Spielwerte auch bei sehr niedrigen WebViews. */
+#stage{background:#75c5fa}
+.sound{border:2px solid #142956;box-shadow:0 3px 0 #142956}
+.sound:active{transform:translateY(2px);box-shadow:none}
+.foot-txt small{font-size:11px}
+.cta{animation:none}
+.cta:hover{background:#ffea79}
+.end-card{box-shadow:0 6px 0 #142956,0 15px 44px #07183e55}
+.end-sub{max-width:31ch}
+.end-title{font-size:clamp(20px,7vmin,32px)}
+.replay{min-height:36px}
+@media (max-height:420px) and (orientation:landscape){
+ .end-body{gap:4px;padding:8px}
+ .end-body .logo{width:auto;height:min(17vh,60px)}
+ .end-title{font-size:21px}
+ .cta.big{font-size:18px;padding:7px 22px}
+ .end-sub{font-size:13px}
+ .chips span{font-size:11px}
+ .replay{min-height:30px}
+}
+@media (max-height:320px){
+ .end-body .logo,.chips{display:none}
+}
+@media (max-width:530px) and (orientation:landscape){
+ footer.foot{width:128px}
+ .foot .cta{font-size:14px;padding:8px}
+ .end-hero{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}

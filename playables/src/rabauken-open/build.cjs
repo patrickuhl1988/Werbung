@@ -173,4 +173,4 @@ function build() {
 }
 
 if (require.main === module) build();
-module.exports = { VARIANTS, gameData, GAME };
+module.exports = { VARIANTS, gameData, GAME, A, TMP, webp, mp3, font, SFX_GAIN, gdNum };

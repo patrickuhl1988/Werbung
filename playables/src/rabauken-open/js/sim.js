@@ -77,7 +77,7 @@ function createSim(cfg) {
     me.meter = cfg.meterStart || 0;
     opp.is_ai = true;
     applyAi(opp, cfg.diff || 0);
-    if (S.mode === 'cans') setupCans(); else startPoint();
+    if (S.mode !== 'match') setupTraining(); else startPoint();
   }
 
   // ---------------------------------------------------------------- Aufschlag
@@ -157,9 +157,13 @@ function createSim(cfg) {
     }
     if (b.z <= 0 && b.vz < 0) {
       b.z = 0;
-      b.vz = -b.vz * court.e * b.e_mul;
-      const f = court.fr * b.fr_mul * b.boost;
+      // Dieselbe Oberfläche für echte Aufsprünge, Laufhilfe und gegnerische Flugbahnprognose.
+      b.surface = cfg.surface ? cfg.surface(b, S.is_serve) : '';
+      b.bounced = true;
+      b.vz = -b.vz * (b.surface === 'water' ? 0.60 : court.e) * b.e_mul;
+      const f = (b.surface === 'water' ? 0.92 : court.fr) * b.fr_mul * b.boost;
       b.vx *= f; b.vy *= f;
+      if (b.surface === 'rollers') b.vx += Math.sign(b.x) * K.ROLLER_KICK;
       b.boost = 1; b.curve = 0; b.e_mul = lerp(b.e_mul, 1, 0.5); b.g_mul = 1;
       if (real && court.jitter > 0) b.vx += rng.range(-1, 1) * court.jitter;
       if (b.vz < 0.7) { b.vz = 0; b.vx *= 0.9; b.vy *= 0.9; }
@@ -191,6 +195,10 @@ function createSim(cfg) {
     if (S.mode !== 'match' && !S.ball_live) {
       S.feed_t -= dt;
       if (S.feed_t <= 0) {
+        if (S.mode === 'drill' && (S.balls_left <= 0 || S.score >= cfg.goal)) {
+          finish(S.score >= cfg.goal ? 0 : 1);
+          return;
+        }
         if (S.mode === 'cans' && (S.balls_left <= 0 || S.cans.every((c) => c.down))) { finish(0); return; }
         feed();
       }
@@ -210,8 +218,12 @@ function createSim(cfg) {
   function onBounce() {
     S.bounces += 1;
     const inside = inCourt(S.ball.x, S.ball.y, 1 - S.last_hitter, S.is_serve);
-    ev({ type: 'bounce', x: S.ball.x, y: S.ball.y, z: S.ball.z, first: S.bounces === 1, in: inside });
+    ev({ type: 'bounce', x: S.ball.x, y: S.ball.y, z: S.ball.z, first: S.bounces === 1, in: inside, surface: S.ball.surface });
     for (const p of S.players) { p.plan = null; if (!p.is_ai) p.plan_serial = -1; p.react_t = 0; }
+    if (S.mode === 'drill' && S.last_hitter === 0 && S.bounces === 1) {
+      award(inside && cfg.onTarget(S) ? 0 : 1, 'target');
+      return;
+    }
     if (S.bounces === 1) { if (!inside) fault(S.last_hitter, 'out'); }
     else award(S.last_hitter, S.is_serve ? 'ace' : 'winner');
   }
@@ -251,6 +263,13 @@ function createSim(cfg) {
     if (S.phase !== RALLY) return;
     S.ball_live = false;
     S.stats.longest = Math.max(S.stats.longest, S.rally);
+    if (S.mode === 'drill') {
+      const success = winner === 0 && reason === 'target';
+      if (success) S.score++;
+      S.feed_t = cfg.feedGap;
+      ev({ type: 'result', success, reason, x: S.ball.x, y: S.ball.y });
+      return;
+    }
     if (S.mode === 'cans') { S.feed_t = cfg.feedGap || 0.8; ev({ type: 'ball_dead', reason }); return; }
     S.points[winner] += 1;
     const p = S.players[winner];
@@ -404,7 +423,7 @@ function createSim(cfg) {
     p.cheer = Math.max(0, p.cheer - dt);
     p.lag = Math.max(0, p.lag - dt);
     p.auto_now = false;
-    if ((S.phase === RALLY && S.mode !== 'cans') || (S.phase === RALLY && p.side === 0)) {
+    if (S.phase === RALLY && (S.mode === 'match' || p.side === 0)) {
       if (p.is_ai) aiThink(p, dt);
       else if (p.assist && S.time >= p.manual_until) autoMove(p);
     } else if (S.phase !== RALLY) p.has_target = false;
@@ -562,11 +581,11 @@ function createSim(cfg) {
   }
 
   // ---------------------------------------------------------------- Dosen abräumen
-  function setupCans() {
+  function setupTraining() {
     S.balls_left = cfg.balls || 20;
     S.score = 0;
     S.cans = [];
-    for (const y of [-4.4, -9.2]) for (const x of [-2.7, 0, 2.7]) S.cans.push({ x, y, down: false });
+    if (S.mode === 'cans') for (const y of [-4.4, -9.2]) for (const x of [-2.7, 0, 2.7]) S.cans.push({ x, y, down: false });
     S.phase = RALLY; S.ball_shown = false; S.feed_t = cfg.firstFeed || 1.4;
     S.players[1].is_ai = false;
     resetPlayer(S.players[0], 0, HALF_L - 0.5);
@@ -581,7 +600,7 @@ function createSim(cfg) {
     launch(nb, rng.range(-2.8, 2.8), rng.range(6.5, 9.8), cfg.feedSpeed || 12.5, 0.6, true);
     S.ball = nb; S.ball_live = true; S.ball_shown = true; S.last_hitter = 1; S.bounces = 0; S.is_serve = false;
     S.rally = 0; S.hit_serial += 1;
-    if (S.mode === 'cans') S.balls_left -= 1;
+    S.balls_left -= 1;
     ev({ type: 'feed' });
   }
 

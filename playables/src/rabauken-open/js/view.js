@@ -6,10 +6,11 @@
 const Proj = (() => {
   const P = { k: 1, cx: 270, hz: 0, camH: 23.8, W: 540, H: 960, yFar: 250, yNear: 800 };
   const K = () => DATA.PROJ;
-  P.fit = function (W, H) {
+  P.fit = function (W, H, margins) {
     const c = K(), hl = DATA.K.HALF_L;
     const sFar = c.F / (c.CAM_Y + hl), sNear = c.F / (c.CAM_Y - hl), span = sNear - sFar;
-    const top = Math.max(H * 0.2, 54), bottom = Math.max(H * 0.17, 56);
+    const top = margins ? margins.top : Math.max(H * 0.2, 54);
+    const bottom = margins ? margins.bottom : Math.max(H * 0.17, 56);
     const avail = Math.max(60, H - top - bottom);
     const MIN = 12;
     P.k = Math.min(W / 524, avail / (MIN * span));
@@ -137,6 +138,7 @@ function createView(sim) {
     const gr = g.createLinearGradient(0, a[1], 0, d[1]);
     gr.addColorStop(0, 'rgba(255,255,255,0.09)'); gr.addColorStop(0.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, col(INK, 0.08));
     dPoly([a, b, d, e], gr);
+    if (V.surface) V.surface(quad);
     const lc = '#' + c.line;
     cline(-hw, -hl, hw, -hl, lc); cline(-hw, hl, hw, hl, lc); cline(-hw, -hl, -hw, hl, lc); cline(hw, -hl, hw, hl, lc);
     cline(-hw, -SERVICE, hw, -SERVICE, lc); cline(-hw, SERVICE, hw, SERVICE, lc); cline(0, -SERVICE, 0, SERVICE, lc);
@@ -473,6 +475,7 @@ function createView(sim) {
       const sc = Math.max(W / img.width, hz / img.height);
       const bw = img.width * sc, bh = img.height * sc;
       g.drawImage(img, (W - bw) * 0.5, hz - bh, bw, bh);
+      if (V.scenery) V.scenery(hz, bw, bh);
     }
     dRect(0, hz - 0.5, W, H - hz + 1, '#' + c.ground);
   }
@@ -484,7 +487,7 @@ function createView(sim) {
     for (const f of V.fx) if (f.type === 'dust') drawBounce(f);
     // Von hinten nach vorn zeichnen
     const items = [[0, 'net']];
-    if (sim.mode === 'cans') {
+    if (sim.mode !== 'match') {
       items.push([sim.players[1].y, 'machine']);
       sim.cans.forEach((c, i) => items.push([c.y, 'can', i]));
     } else items.push([sim.players[1].y, 'p', 1]);
@@ -497,7 +500,7 @@ function createView(sim) {
     for (const it of items) {
       if (it[1] === 'net') drawNet();
       else if (it[1] === 'ball') drawBall();
-      else if (it[1] === 'machine') drawMachine();
+      else if (it[1] === 'machine') { drawMachine(); if (V.targets) V.targets(); }
       else if (it[1] === 'can') drawCan(sim.cans[it[2]]);
       else drawPlayer(sim.players[it[2]]);
     }
