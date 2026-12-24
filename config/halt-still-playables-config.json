@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-24",
-  "_hinweis": "Halt still! (Godot, Paket de.patrickuhl.dropandmatch) ab versionCode 23, Werbemodul 1.2.0: nur spielbare HTML-Anzeigen, zufaellig. Eigene Datei seit 24.12.2026, damit der Takt nicht mehr an der alten Capacitor-App 2.x haengt (die liest weiter drop-match-playables-config.json; versionCode 21 und 22 ebenfalls). Takt: Modus games, nach JEDEM fertigen Abend (level_complete, z. B. Gesicht) ein Block, sobald der Spieler das Ergebnis verlaesst oder das Spiel etwa 4 s nach dem Ergebnis result_action meldet; kein Mindestabstand, keine Schonfrist (der allererste Abend eines neuen Spielers meldet im Spiel ohnehin kein Ende). Nur Modus games verwenden: die WebView ist ausserhalb eines Blocks unsichtbar, im Modus minutes laeuft die Spielzeit nie. Auswahl und creatives am 24.12.2026 aus drop-match-playables-config.json uebernommen (62 Anzeigen); neue Anzeigen kuenftig auch hier eintragen. Halt-still-Anzeigen (halt-still-*) gehoeren hier NICHT hinein (eigene App).",
+  "_hinweis": "Halt still! (Godot, Paket de.patrickuhl.dropandmatch) ab versionCode 23, Werbemodul 1.2.0: nur spielbare HTML-Anzeigen, zufaellig. Eigene Datei seit 24.12.2026, damit der Takt nicht mehr an der alten Capacitor-App 2.x haengt (die liest weiter drop-match-playables-config.json; versionCode 21 und 22 ebenfalls). Takt: Modus games, nach JEDEM fertigen Abend (level_complete, z. B. Gesicht) ein Block, sobald der Spieler das Ergebnis verlaesst oder das Spiel etwa 4 s nach dem Ergebnis result_action meldet; kein Mindestabstand, keine Schonfrist (der allererste Abend eines neuen Spielers meldet im Spiel ohnehin kein Ende). Nur Modus games verwenden: die WebView ist ausserhalb eines Blocks unsichtbar, im Modus minutes laeuft die Spielzeit nie. Auswahl und creatives am 24.12.2026 aus drop-match-playables-config.json uebernommen (62 Anzeigen); neue Anzeigen kuenftig auch hier eintragen. Halt-still-Anzeigen (halt-still-*) gehoeren hier NICHT hinein (eigene App). Seit 24.12.2026 drei weitere Rabauken-Open-Demos (Ballonblitz, Wasserduell, Rollentreffer, de.lumenfall.app).",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -76,7 +76,10 @@
       "rabauken-open-spezial-playable",
       "stromauf-volldampf-playable",
       "stromauf-werft-playable",
-      "stromauf-blatt-playable"
+      "stromauf-blatt-playable",
+      "rabauken-open-kirmes-playable",
+      "rabauken-open-feuerwehr-playable",
+      "rabauken-open-saegewerk-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -2331,6 +2334,108 @@
         "playable",
         "card",
         "quiz"
+      ]
+    },
+    {
+      "id": "rabauken-open-kirmes-playable",
+      "kind": "game",
+      "title": {
+        "de": "Rabauken Open: Arcade-Tennis",
+        "en": "Rabauken Open: Arcade Tennis"
+      },
+      "tagline": {
+        "de": "Vier goldene Ballons, sechs Bälle. Wie viele triffst du in Folge?",
+        "en": "Four golden balloons, six balls. How long can you keep your streak?"
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/rabauken-open.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-kirmes.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-kirmes.html"
+        }
+      },
+      "target": {
+        "android": "de.lumenfall.app"
+      },
+      "accent": "#2668EE",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "sports",
+        "tennis"
+      ]
+    },
+    {
+      "id": "rabauken-open-feuerwehr-playable",
+      "kind": "game",
+      "title": {
+        "de": "Rabauken Open: Arcade-Tennis",
+        "en": "Rabauken Open: Arcade Tennis"
+      },
+      "tagline": {
+        "de": "Wisch zum Wasserstreifen und lade Junas Eilzustellung auf!",
+        "en": "Swipe for the water strip to charge Juna’s Express Delivery!"
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/rabauken-open.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-feuerwehr.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-feuerwehr.html"
+        }
+      },
+      "target": {
+        "android": "de.lumenfall.app"
+      },
+      "accent": "#2668EE",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "sports",
+        "tennis"
+      ]
+    },
+    {
+      "id": "rabauken-open-saegewerk-playable",
+      "kind": "game",
+      "title": {
+        "de": "Rabauken Open: Arcade-Tennis",
+        "en": "Rabauken Open: Arcade Tennis"
+      },
+      "tagline": {
+        "de": "Ein Tipp im richtigen Moment schickt den Ball über die Rollen.",
+        "en": "Time your tap to send the ball across the rollers."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/rabauken-open.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-saegewerk.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-saegewerk.html"
+        }
+      },
+      "target": {
+        "android": "de.lumenfall.app"
+      },
+      "accent": "#2668EE",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "sports",
+        "tennis"
       ]
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-24",
-  "_hinweis": "Pizza Mafia ab 0.24.0: nur spielbare HTML-Anzeigen (Werbemodul 1.2.0), Auswahl wie Sort Rush. Aeltere Builds lesen weiter pizza-mafia-werbe-config.json. Playables nur ueber GitHub Pages (absolute Adresse). Seit 24.12.2026 zusaetzlich drei Rabauken-Open-Demos (Match auf dem Dorfplatz, Dosen abraeumen, Spezialschlag; rabauken-open-match-playable, rabauken-open-dosen-playable, rabauken-open-spezial-playable; de.lumenfall.app). Jetzt 58 Anzeigen. Seit 24.12.2026 zusaetzlich drei Stromauf-Demos (Volldampf, Werft, Welche Karte fehlt?; stromauf-volldampf-playable, stromauf-werft-playable, stromauf-blatt-playable; de.patrickuhl.tiefseetempel, Tile Reef – Stromauf Poker). Seit 24.12.2026 ist candlerift-playable in Reserve (aus selectedIds entfernt, Eintrag bleibt): Die Demo zeigt das alte Spiel, das Store-Ziel de.lumenfall.app ist jetzt Rabauken Open. Jetzt 60 Anzeigen.",
+  "_hinweis": "Pizza Mafia ab 0.24.0: nur spielbare HTML-Anzeigen (Werbemodul 1.2.0), Auswahl wie Sort Rush. Aeltere Builds lesen weiter pizza-mafia-werbe-config.json. Playables nur ueber GitHub Pages (absolute Adresse). Seit 24.12.2026 zusaetzlich drei Rabauken-Open-Demos (Match auf dem Dorfplatz, Dosen abraeumen, Spezialschlag; rabauken-open-match-playable, rabauken-open-dosen-playable, rabauken-open-spezial-playable; de.lumenfall.app). Jetzt 58 Anzeigen. Seit 24.12.2026 zusaetzlich drei Stromauf-Demos (Volldampf, Werft, Welche Karte fehlt?; stromauf-volldampf-playable, stromauf-werft-playable, stromauf-blatt-playable; de.patrickuhl.tiefseetempel, Tile Reef – Stromauf Poker). Seit 24.12.2026 ist candlerift-playable in Reserve (aus selectedIds entfernt, Eintrag bleibt): Die Demo zeigt das alte Spiel, das Store-Ziel de.lumenfall.app ist jetzt Rabauken Open. Jetzt 60 Anzeigen. Seit 24.12.2026 drei weitere Rabauken-Open-Demos (Ballonblitz, Wasserduell, Rollentreffer, de.lumenfall.app).",
   "config": {
     "enabled": true,
     "defaultUnlockSeconds": 5,
@@ -106,7 +106,10 @@
       "rabauken-open-spezial-playable",
       "stromauf-volldampf-playable",
       "stromauf-werft-playable",
-      "stromauf-blatt-playable"
+      "stromauf-blatt-playable",
+      "rabauken-open-kirmes-playable",
+      "rabauken-open-feuerwehr-playable",
+      "rabauken-open-saegewerk-playable"
     ]
   },
   "creatives": [
@@ -2295,6 +2298,108 @@
         "playable",
         "card",
         "quiz"
+      ]
+    },
+    {
+      "id": "rabauken-open-kirmes-playable",
+      "kind": "game",
+      "title": {
+        "de": "Rabauken Open: Arcade-Tennis",
+        "en": "Rabauken Open: Arcade Tennis"
+      },
+      "tagline": {
+        "de": "Vier goldene Ballons, sechs Bälle. Wie viele triffst du in Folge?",
+        "en": "Four golden balloons, six balls. How long can you keep your streak?"
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/rabauken-open.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-kirmes.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-kirmes.html"
+        }
+      },
+      "target": {
+        "android": "de.lumenfall.app"
+      },
+      "accent": "#2668EE",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "sports",
+        "tennis"
+      ]
+    },
+    {
+      "id": "rabauken-open-feuerwehr-playable",
+      "kind": "game",
+      "title": {
+        "de": "Rabauken Open: Arcade-Tennis",
+        "en": "Rabauken Open: Arcade Tennis"
+      },
+      "tagline": {
+        "de": "Wisch zum Wasserstreifen und lade Junas Eilzustellung auf!",
+        "en": "Swipe for the water strip to charge Juna’s Express Delivery!"
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/rabauken-open.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-feuerwehr.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-feuerwehr.html"
+        }
+      },
+      "target": {
+        "android": "de.lumenfall.app"
+      },
+      "accent": "#2668EE",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "sports",
+        "tennis"
+      ]
+    },
+    {
+      "id": "rabauken-open-saegewerk-playable",
+      "kind": "game",
+      "title": {
+        "de": "Rabauken Open: Arcade-Tennis",
+        "en": "Rabauken Open: Arcade Tennis"
+      },
+      "tagline": {
+        "de": "Ein Tipp im richtigen Moment schickt den Ball über die Rollen.",
+        "en": "Time your tap to send the ball across the rollers."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/rabauken-open.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-saegewerk.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-saegewerk.html"
+        }
+      },
+      "target": {
+        "android": "de.lumenfall.app"
+      },
+      "accent": "#2668EE",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "sports",
+        "tennis"
       ]
     }
   ]

@@ -132,6 +132,19 @@ Note: unbekannt – noch nicht bewertet. Die ältere Anzeige `candlerift-playabl
 ist seit 24.12.2026 in allen 24 Configs in Reserve: aus `selectedIds` entfernt (bei Kettro auch aus `rewarded`),
 der Eintrag unter `creatives` und `playables/candlerift.html` bleiben.
 
+### Rabauken Open – drei neue Plätze (24.12.2026)
+
+Auf der [Dorfkirmes](https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-kirmes.html?lang=de)
+trifft Timo goldene Ballons. Auf dem [Feuerwehrhof](https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-feuerwehr.html?lang=de)
+lädt Juna ihren Spezialschlag mit Wassertreffern auf. Im [Sägewerk](https://patrickuhl1988.github.io/Werbung/playables/rabauken-open-saegewerk.html?lang=de)
+entscheidet das Timing, ob Brunhild die richtige Rollenbahn trifft.
+
+Die drei Anzeigen nutzen die Platzmusik aus dem Spiel und zusätzliche Geräusche für Ballons, Wasser und Holz.
+Sie laufen unter `rabauken-open-{kirmes,feuerwehr,saegewerk}-playable` in den 26 Konfigurationen, in denen auch
+das erste Set aktiv ist. Dazu gehören die Belohnungslisten von Kettro und Zip. Die eigenen Konfigurationen
+`rabauken-open-playables` und `lumenfall-werbe` sowie der alte Claw-Machine-Build bleiben ausgenommen.
+Näheres zu Steuerung, Musik und Tests steht in der [Anleitung](playables/rabauken-open-README.md).
+
 ## Tile Reef – Stromauf Poker (24.12.2026)
 
 Drei spielbare Anzeigen für das Poker-Kartenspiel mit dem Flussdampfer (`de.patrickuhl.tiefseetempel`):
