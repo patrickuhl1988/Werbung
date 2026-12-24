@@ -1,0 +1,2135 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-24",
+  "_hinweis": "Rabauken Open (de.lumenfall.app) ab der ersten Version mit dem Godot-Plugin \"Werbung\". Nach jedem Spiel eine zufaellige HTML5-Anzeige, sobald die Ergebnistafel verlassen wird: everyGames 1, kein Mindestabstand, keine Schonfrist, \"Weiter\" nach 5 Sekunden. Nur Modus \"games\" verwenden. dismissMinSeconds bei 0 lassen, das Spiel meldet result_action erst beim Verlassen der Tafel. Alte Candlerift-Versionen lesen weiter lumenfall-werbe-config.json. Aenderungen gelten ohne neuen Build.",
+  "config": {
+    "enabled": true,
+    "selectedIds": [
+      "arrow-puzzle-playable",
+      "arrow-puzzle-reverse-playable",
+      "arrow-puzzle-homeward-playable",
+      "arrow-puzzle-xmas-tree-playable",
+      "arrow-puzzle-xmas-tree-playable",
+      "sort-rush-playable",
+      "koeniginnen-playable",
+      "muehle-meister-playable",
+      "muehle-meister-playable",
+      "muehle-partie-playable",
+      "muehle-partie-playable",
+      "dame-meister-playable",
+      "dame-partie-playable",
+      "dame-partie-playable",
+      "claw-machine-heroes-playable",
+      "tower100-playable",
+      "tower100-polfilter-playable",
+      "tower100-beschlagen-playable",
+      "fundfieber-playable",
+      "quiznova-playable",
+      "wuerfel-dungeon-playable",
+      "wuerfel-dungeon-playable",
+      "plush-parade-playable",
+      "sort-rush-plueschparade-playable",
+      "sort-rush-farbtuerme-playable",
+      "pocket-planet-playable",
+      "pocket-planet-fossil-playable",
+      "silk-flow-plush-parade-playable",
+      "silk-flow-arrow-paths-playable",
+      "silk-flow-light-seed-playable",
+      "nullweave-schlinge-playable",
+      "nullweave-schlinge-playable",
+      "nullweave-boss-playable",
+      "nullweave-boss-playable",
+      "bellmoor-playable",
+      "silk-flow-mirror-light-playable",
+      "silk-flow-patchwork-playable",
+      "turnstone-partie-playable",
+      "turnstone-partie-playable",
+      "turnstone-kaskade-playable",
+      "turnstone-kaskade-playable",
+      "turnstone-reise-playable",
+      "turnstone-reise-playable",
+      "ludo-pop-klassisch-playable",
+      "ludo-pop-turbo-playable",
+      "ludo-pop-jahrmarkt-playable",
+      "wuerfel-dungeon-waechter-playable",
+      "wuerfel-dungeon-wanderer-playable",
+      "wuerfel-dungeon-heldenwahl-playable",
+      "quiznova-wow-playable",
+      "quiznova-blitz-playable",
+      "quiznova-wo-bin-ich-playable",
+      "quiznova-zoom-playable",
+      "quiznova-joker-playable",
+      "bellmoor-taschenlampe-playable",
+      "bellmoor-silhouetten-playable",
+      "bellmoor-kundschaft-playable",
+      "bellmoor-renovierung-playable",
+      "bellmoor-raetsel-playable",
+      "pocket-planet-evolution-playable",
+      "pocket-planet-feuer-playable",
+      "pocket-planet-fluss-playable",
+      "pocket-planet-meteor-playable",
+      "pocket-planet-tiefsee-playable",
+      "pablo-strand-playable",
+      "pablo-welttournee-playable",
+      "pizza-mafia-coup-playable",
+      "pizza-mafia-tagescoup-playable",
+      "pizza-mafia-boss-playable",
+      "stromauf-volldampf-playable",
+      "stromauf-werft-playable",
+      "stromauf-blatt-playable"
+    ],
+    "defaultUnlockSeconds": 5,
+    "advancedTimings": false,
+    "perAdUnlockSeconds": {},
+    "sequenceLength": 1,
+    "rotation": "random",
+    "trigger": {
+      "mode": "games",
+      "everyGames": 1,
+      "gameEvents": [
+        "game_end_offline",
+        "game_end_online"
+      ],
+      "gameEndBehavior": "onDismiss",
+      "dismissMinSeconds": 0,
+      "releaseEvents": [
+        "result_action"
+      ],
+      "everyMinutes": 10,
+      "minutesBehavior": "onEvent",
+      "minuteEvents": [],
+      "playTimeOnlyDuringGame": false
+    },
+    "excludeSelf": true,
+    "frequencyCapMinutes": 0,
+    "graceGames": 0,
+    "muted": true
+  },
+  "creatives": [
+    {
+      "id": "arrow-puzzle-playable",
+      "kind": "game",
+      "title": {
+        "de": "Wind Isle: Tap & Reveal",
+        "en": "Wind Isle: Tap & Reveal"
+      },
+      "tagline": {
+        "de": "Probier es gleich hier: Tippe die freien Pfeile an und löse den Fuchs.",
+        "en": "Try it right here: tap the free arrows and solve the fox."
+      },
+      "icon": "icons/arrow-puzzle.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-fox.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-fox.html"
+        }
+      },
+      "target": {
+        "android": "app.arrowpuzzle"
+      },
+      "accent": "#FF9A4D",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "arrow-puzzle-reverse-playable",
+      "kind": "game",
+      "title": {
+        "de": "Wind Isle: Tap & Reveal",
+        "en": "Wind Isle: Tap & Reveal"
+      },
+      "tagline": {
+        "de": "Rückwärtsmodus: Tippe die Plätze an und lass die Pfeile hereinfliegen – direkt hier.",
+        "en": "Reverse mode: tap the spots and fly the arrows back in – play it right here."
+      },
+      "icon": "icons/arrow-puzzle.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-reverse.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-reverse.html"
+        }
+      },
+      "target": {
+        "android": "app.arrowpuzzle"
+      },
+      "accent": "#FF9A4D",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "arrow-puzzle-homeward-playable",
+      "kind": "game",
+      "title": {
+        "de": "Wind Isle: Tap & Reveal",
+        "en": "Wind Isle: Tap & Reveal"
+      },
+      "tagline": {
+        "de": "Heimweg: Zieh Mo und Pip eine Linie nach Hause – direkt hier spielen.",
+        "en": "Homeward: draw Mo and Pip their way home – play it right here."
+      },
+      "icon": "icons/arrow-puzzle.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-homeward.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-homeward.html"
+        }
+      },
+      "target": {
+        "android": "app.arrowpuzzle"
+      },
+      "accent": "#FF9A4D",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "arrow-puzzle-xmas-tree-playable",
+      "kind": "game",
+      "title": {
+        "de": "Wind Isle: Tap & Reveal",
+        "en": "Wind Isle: Tap & Reveal"
+      },
+      "tagline": {
+        "de": "Advents-Rätsel: Räum die Pfeile ab und bring den Tannenbaum zum Leuchten.",
+        "en": "Advent puzzle: clear the arrows and light up the Christmas tree."
+      },
+      "icon": "icons/arrow-puzzle.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-xmas-tree.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/arrow-puzzle-xmas-tree.html"
+        }
+      },
+      "target": {
+        "android": "app.arrowpuzzle"
+      },
+      "accent": "#FF9A4D",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "sort-rush-playable",
+      "kind": "game",
+      "title": {
+        "de": "Sort Rush",
+        "en": "Sort Rush"
+      },
+      "tagline": {
+        "de": "Jetzt ausprobieren: Sortiere die Farben in ihre Röhren.",
+        "en": "Try it now: sort the colours into their tubes."
+      },
+      "icon": "icons/sort-rush.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/sort-rush.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/sort-rush.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.sortrush"
+      },
+      "accent": "#63d9ae",
+      "status": "live",
+      "tags": [
+        "playable",
+        "sort"
+      ]
+    },
+    {
+      "id": "koeniginnen-playable",
+      "kind": "game",
+      "title": {
+        "de": "Königinnen",
+        "en": "Queens"
+      },
+      "tagline": {
+        "de": "Setze die Kronen. Ein echtes Rätsel – direkt hier spielen.",
+        "en": "Place the crowns. A real puzzle — play it right here."
+      },
+      "icon": "icons/koeniginnen.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/koeniginnen.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/koeniginnen.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.koeniginnen"
+      },
+      "accent": "#527E58",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "muehle-meister-playable",
+      "kind": "game",
+      "title": {
+        "de": "Mühle Meister",
+        "en": "Nine Men's Morris"
+      },
+      "tagline": {
+        "de": "Schließe die Mühle, meistere die Zwickmühle – direkt hier spielen.",
+        "en": "Close the mill, master the double mill – play it right here."
+      },
+      "icon": "icons/muehle-meister.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/muehle-meister.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/muehle-meister.html"
+        }
+      },
+      "target": {
+        "android": "app.muehle.muehle"
+      },
+      "accent": "#e0b15e",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "dame-partie-playable",
+      "kind": "game",
+      "title": {
+        "de": "Dame Meister",
+        "en": "Checkers Master"
+      },
+      "tagline": {
+        "de": "Du bist Weiß und am Zug: Spiel eine ganze Partie Dame gegen den Computer – direkt hier.",
+        "en": "You're White and it's your move: play a full game of checkers against the computer – right here."
+      },
+      "icon": "icons/dame-meister.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/dame-partie.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/dame-partie.html"
+        }
+      },
+      "target": {
+        "android": "de.damemeister.app"
+      },
+      "accent": "#C9A84C",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "muehle-partie-playable",
+      "kind": "game",
+      "title": {
+        "de": "Mühle Meister",
+        "en": "Nine Men's Morris"
+      },
+      "tagline": {
+        "de": "Du bist Weiß und am Zug: Spiel eine ganze Partie Mühle – direkt hier.",
+        "en": "You're White and it's your move: play a full game of Nine Men's Morris right here."
+      },
+      "icon": "icons/muehle-meister.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/muehle-partie.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/muehle-partie.html"
+        }
+      },
+      "target": {
+        "android": "app.muehle.muehle"
+      },
+      "accent": "#e0b15e",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "dame-meister-playable",
+      "kind": "game",
+      "title": {
+        "de": "Dame Meister",
+        "en": "Checkers Master"
+      },
+      "tagline": {
+        "de": "Schlag zu: Drei echte Dame-Rätsel – direkt hier spielen.",
+        "en": "Strike now: three real checkers puzzles – play them right here."
+      },
+      "icon": "icons/dame-meister.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/dame-meister.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/dame-meister.html"
+        }
+      },
+      "target": {
+        "android": "de.damemeister.app"
+      },
+      "accent": "#206A65",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle",
+        "board"
+      ]
+    },
+    {
+      "id": "claw-machine-heroes-playable",
+      "kind": "game",
+      "title": {
+        "de": "Claw Machine Heroes",
+        "en": "Claw Machine Heroes"
+      },
+      "tagline": {
+        "de": "Greifen, ausrüsten, siegen – probier den Greifautomaten direkt hier.",
+        "en": "Grab, gear up, win – try the claw machine right here."
+      },
+      "icon": "icons/claw-machine-heroes.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/claw-machine-heroes.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/claw-machine-heroes.html"
+        }
+      },
+      "target": {
+        "android": "com.uhl.clawmachineheroes"
+      },
+      "accent": "#ff3f8e",
+      "status": "live",
+      "tags": [
+        "playable",
+        "idle"
+      ]
+    },
+    {
+      "id": "tower100-playable",
+      "kind": "game",
+      "title": {
+        "de": "TOWER 100",
+        "en": "TOWER 100"
+      },
+      "tagline": {
+        "de": "Drei echte Escape-Rooms – direkt hier lösen.",
+        "en": "Three real escape rooms – solve them right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/tower100.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100.html"
+        }
+      },
+      "target": {
+        "android": "org.relictower.awakening"
+      },
+      "accent": "#FFB547",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "tower100-polfilter-playable",
+      "kind": "game",
+      "title": {
+        "de": "TOWER 100",
+        "en": "TOWER 100"
+      },
+      "tagline": {
+        "de": "Etage 38: Dreh das Glas – auf dem weißen Monitor erscheint der Code.",
+        "en": "Floor 38: Turn the lens – the code appears on the blank white monitor."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/tower100.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-polfilter.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-polfilter.html"
+        }
+      },
+      "target": {
+        "android": "org.relictower.awakening"
+      },
+      "accent": "#FFB547",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "tower100-beschlagen-playable",
+      "kind": "game",
+      "title": {
+        "de": "TOWER 100",
+        "en": "TOWER 100"
+      },
+      "tagline": {
+        "de": "Etage 9: Dreh das heiße Wasser auf – der Spiegel verrät den Code.",
+        "en": "Floor 9: Turn on the hot water – the mirror reveals the code."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/tower100.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-beschlagen.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/tower100-beschlagen.html"
+        }
+      },
+      "target": {
+        "android": "org.relictower.awakening"
+      },
+      "accent": "#FFB547",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "fundfieber-playable",
+      "kind": "game",
+      "title": {
+        "de": "FUNDFIEBER",
+        "en": "FUNDFIEBER"
+      },
+      "tagline": {
+        "de": "Such mit dem Metalldetektor den Strand ab – direkt hier.",
+        "en": "Sweep the beach with your metal detector – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/fundfieber.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/fundfieber.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/fundfieber.html"
+        }
+      },
+      "target": {
+        "android": "com.novaknock.gravitydemolition"
+      },
+      "accent": "#009F93",
+      "status": "live",
+      "tags": [
+        "playable",
+        "simulation"
+      ]
+    },
+    {
+      "id": "quiznova-playable",
+      "kind": "game",
+      "title": {
+        "de": "QuizNova",
+        "en": "QuizNova"
+      },
+      "tagline": {
+        "de": "Drei Fragen, ein Versuch: Wie viel weißt du? Direkt hier spielen.",
+        "en": "Three questions, one shot: how much do you know? Play it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/quiznova.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova.html"
+        }
+      },
+      "target": {
+        "android": "de.uhl.quiznova"
+      },
+      "accent": "#8b7bff",
+      "status": "live",
+      "tags": [
+        "playable",
+        "quiz"
+      ]
+    },
+    {
+      "id": "wuerfel-dungeon-playable",
+      "kind": "game",
+      "title": {
+        "de": "Würfel Dungeon",
+        "en": "Dice Dungeon"
+      },
+      "tagline": {
+        "de": "Würfle Kombos, besiege den Würfelfresser – direkt hier.",
+        "en": "Roll combos, beat the Dice Devourer – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/wuerfel-dungeon.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/wuerfel-dungeon.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/wuerfel-dungeon.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.wuerfeldungeon"
+      },
+      "accent": "#f2c35a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "roguelike"
+      ]
+    },
+    {
+      "id": "plush-parade-playable",
+      "kind": "game",
+      "title": {
+        "de": "Plush Parade",
+        "en": "Plush Parade"
+      },
+      "tagline": {
+        "de": "Plüschis sortieren, Kapseln füllen – probier den Greifautomaten direkt hier.",
+        "en": "Sort the plushies, fill the capsules – try the claw machine puzzle right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/plush-parade.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/plush-parade.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/plush-parade.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.luckycatch"
+      },
+      "accent": "#ff5c8d",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "sort-rush-plueschparade-playable",
+      "kind": "game",
+      "title": {
+        "de": "Sort Rush: Plüschparade",
+        "en": "Sort Rush: Plush Parade"
+      },
+      "tagline": {
+        "de": "Plüschis sortieren, Kapseln füllen – direkt hier spielen.",
+        "en": "Sort the plushies, fill the capsules – play it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/sort-rush.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/sort-rush-plueschparade.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/sort-rush-plueschparade.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.sortrush"
+      },
+      "accent": "#ff5c8d",
+      "status": "live",
+      "tags": [
+        "playable",
+        "sort"
+      ]
+    },
+    {
+      "id": "sort-rush-farbtuerme-playable",
+      "kind": "game",
+      "title": {
+        "de": "Sort Rush: Farbtürme",
+        "en": "Sort Rush: Color Towers"
+      },
+      "tagline": {
+        "de": "Riesige Röhren, ganze Farbketten – bau die Türme direkt hier.",
+        "en": "Giant tubes, whole colour chains – build the towers right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/sort-rush.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/sort-rush-farbtuerme.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/sort-rush-farbtuerme.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.sortrush"
+      },
+      "accent": "#2D6BFF",
+      "status": "live",
+      "tags": [
+        "playable",
+        "sort"
+      ]
+    },
+    {
+      "id": "pocket-planet-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pocket Planet",
+        "en": "Pocket Planet"
+      },
+      "tagline": {
+        "de": "Regen, Funke, Tiere: Erwecke deinen eigenen kleinen Planeten – direkt hier.",
+        "en": "Rain, a spark, animals: bring your own little planet to life – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet.html"
+        }
+      },
+      "target": {
+        "android": "de.bridgeroyale.app"
+      },
+      "accent": "#f2bf4a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "simulation"
+      ]
+    },
+    {
+      "id": "pocket-planet-fossil-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pocket Planet",
+        "en": "Pocket Planet"
+      },
+      "tagline": {
+        "de": "Wisch die Erde weg, finde Fossilien und weck ein Urzeittier – direkt hier.",
+        "en": "Brush away the earth, dig up fossils and wake a prehistoric beast – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-fossil.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-fossil.html"
+        }
+      },
+      "target": {
+        "android": "de.bridgeroyale.app"
+      },
+      "accent": "#f5c657",
+      "status": "live",
+      "tags": [
+        "playable",
+        "casual"
+      ]
+    },
+    {
+      "id": "silk-flow-plush-parade-playable",
+      "kind": "game",
+      "title": {
+        "de": "Silk Flow",
+        "en": "Silk Flow"
+      },
+      "tagline": {
+        "de": "Plüschparade und viele Rätsel mehr – sortier die Plüschis direkt hier.",
+        "en": "Plush Parade and many more puzzles – sort the plushies right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/silk-flow.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-plush-parade.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-plush-parade.html"
+        }
+      },
+      "target": {
+        "android": "com.silkflow.game"
+      },
+      "accent": "#ffbd7a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "silk-flow-arrow-paths-playable",
+      "kind": "game",
+      "title": {
+        "de": "Silk Flow",
+        "en": "Silk Flow"
+      },
+      "tagline": {
+        "de": "Pfeilpfade und viele Rätsel mehr – tipp die Pfeile frei, direkt hier.",
+        "en": "Arrow Paths and many more puzzles – clear the arrows right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/silk-flow.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-arrow-paths.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-arrow-paths.html"
+        }
+      },
+      "target": {
+        "android": "com.silkflow.game"
+      },
+      "accent": "#ffbd7a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "silk-flow-light-seed-playable",
+      "kind": "game",
+      "title": {
+        "de": "Silk Flow",
+        "en": "Silk Flow"
+      },
+      "tagline": {
+        "de": "Lichtkeim und viele Rätsel mehr – lenk den Keim direkt hier ins Nest.",
+        "en": "Light Seed and many more puzzles – guide the seed home right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/silk-flow.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-light-seed.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-light-seed.html"
+        }
+      },
+      "target": {
+        "android": "com.silkflow.game"
+      },
+      "accent": "#ffbd7a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "nullweave-schlinge-playable",
+      "kind": "game",
+      "title": {
+        "de": "NULLWEAVE",
+        "en": "NULLWEAVE"
+      },
+      "tagline": {
+        "de": "Zieh deinen Faden und vernähe ganze Monster-Horden – direkt hier.",
+        "en": "Pull your thread and stitch whole monster hordes – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/nullweave.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-schlinge.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-schlinge.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.nullweave"
+      },
+      "accent": "#40f2ff",
+      "status": "live",
+      "tags": [
+        "playable",
+        "action"
+      ]
+    },
+    {
+      "id": "nullweave-boss-playable",
+      "kind": "game",
+      "title": {
+        "de": "NULLWEAVE",
+        "en": "NULLWEAVE"
+      },
+      "tagline": {
+        "de": "Nur eine Schlinge bricht den Schild der Aufziehpuppe – probier es direkt hier.",
+        "en": "Only a loop breaks the Wind-up Doll's shield – try it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/nullweave.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-boss.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/nullweave-boss.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.nullweave"
+      },
+      "accent": "#40f2ff",
+      "status": "live",
+      "tags": [
+        "playable",
+        "action"
+      ]
+    },
+    {
+      "id": "bellmoor-playable",
+      "kind": "game",
+      "title": {
+        "de": "Das Fundbüro von Bellmoor",
+        "en": "Bellmoor Lost & Found"
+      },
+      "tagline": {
+        "de": "Finde verlorene Schätze in der Hafenkneipe – direkt hier.",
+        "en": "Find lost treasures in the Harbour Pub – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/bellmoor.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor.html"
+        }
+      },
+      "target": {
+        "android": "de.jokerstudios.neonricochet3d"
+      },
+      "accent": "#F2A65A",
+      "status": "live",
+      "tags": [
+        "playable",
+        "hidden-object"
+      ]
+    },
+    {
+      "id": "silk-flow-mirror-light-playable",
+      "kind": "game",
+      "title": {
+        "de": "Silk Flow",
+        "en": "Silk Flow"
+      },
+      "tagline": {
+        "de": "Spiegellicht und viele Rätsel mehr – lenk das Licht zum Kristall, direkt hier.",
+        "en": "Mirror Light and many more puzzles – guide the light to the crystal, right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/silk-flow.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-mirror-light.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-mirror-light.html"
+        }
+      },
+      "target": {
+        "android": "com.silkflow.game"
+      },
+      "accent": "#ffbd7a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "silk-flow-patchwork-playable",
+      "kind": "game",
+      "title": {
+        "de": "Silk Flow",
+        "en": "Silk Flow"
+      },
+      "tagline": {
+        "de": "Patchwork und viele Rätsel mehr – leg die Stoffstücke in den Quilt, direkt hier.",
+        "en": "Patchwork and many more puzzles – fit the fabric pieces into the quilt, right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/silk-flow.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-patchwork.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/silk-flow-patchwork.html"
+        }
+      },
+      "target": {
+        "android": "com.silkflow.game"
+      },
+      "accent": "#ffbd7a",
+      "status": "live",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "turnstone-partie-playable",
+      "kind": "game",
+      "title": {
+        "de": "Turnstone – Reversi",
+        "en": "Turnstone – Reversi"
+      },
+      "tagline": {
+        "de": "Du bist Schwarz und am Zug: Spiel eine ganze Partie Reversi – direkt hier.",
+        "en": "You're Black and it's your move: play a full game of Reversi right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/turnstone.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/turnstone-partie.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/turnstone-partie.html"
+        }
+      },
+      "target": {
+        "android": "com.pitbreakers.game"
+      },
+      "accent": "#E5BB81",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "turnstone-kaskade-playable",
+      "kind": "game",
+      "title": {
+        "de": "Turnstone – Reversi",
+        "en": "Turnstone – Reversi"
+      },
+      "tagline": {
+        "de": "Drei Kaskaden-Rätsel: Finde den Zug, der die meisten Steine umdreht.",
+        "en": "Three cascade puzzles: find the move that flips the most stones."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/turnstone.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/turnstone-kaskade.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/turnstone-kaskade.html"
+        }
+      },
+      "target": {
+        "android": "com.pitbreakers.game"
+      },
+      "accent": "#E5BB81",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "turnstone-reise-playable",
+      "kind": "game",
+      "title": {
+        "de": "Turnstone – Reversi",
+        "en": "Turnstone – Reversi"
+      },
+      "tagline": {
+        "de": "Bretter-Reise Stufe 51: Löcher, Fels und Anker – gewinne mit 4 Steinen Vorsprung.",
+        "en": "Board Journey level 51: holes, rocks and anchors – win by 4 stones."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/turnstone.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/turnstone-reise.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/turnstone-reise.html"
+        }
+      },
+      "target": {
+        "android": "com.pitbreakers.game"
+      },
+      "accent": "#E5BB81",
+      "status": "live",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "ludo-pop-klassisch-playable",
+      "kind": "game",
+      "title": {
+        "de": "Ludo Pop",
+        "en": "Ludo Pop"
+      },
+      "tagline": {
+        "de": "Endspurt im Klassik-Modus: Würfle, schlag Blau und bring alle 4 Figuren ins Ziel – direkt hier.",
+        "en": "Classic final sprint: roll, knock out Blue and bring all 4 pieces home – play it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/ludo-pop.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-klassisch.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-klassisch.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.poporder"
+      },
+      "accent": "#E8504A",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "ludo-pop-turbo-playable",
+      "kind": "game",
+      "title": {
+        "de": "Ludo Pop",
+        "en": "Ludo Pop"
+      },
+      "tagline": {
+        "de": "Turbo-Hüpfer: 2 Figuren, 2 Würfel – spiel eine ganze schnelle Partie gegen den Computer.",
+        "en": "Turbo Hoppers: 2 pieces, 2 dice – play a whole quick game against the computer."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/ludo-pop.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-turbo.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-turbo.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.poporder"
+      },
+      "accent": "#E8504A",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "ludo-pop-jahrmarkt-playable",
+      "kind": "game",
+      "title": {
+        "de": "Ludo Pop",
+        "en": "Ludo Pop"
+      },
+      "tagline": {
+        "de": "Jahrmarkt-Brett: Rutsche, Karussell, Ballon und Wirbel – würfle dich hier ins Ziel.",
+        "en": "Fairground board: slide, carousel, balloon and swirl – roll your way home right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/ludo-pop.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-jahrmarkt.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/ludo-pop-jahrmarkt.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.poporder"
+      },
+      "accent": "#E8504A",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "board"
+      ]
+    },
+    {
+      "id": "wuerfel-dungeon-waechter-playable",
+      "kind": "game",
+      "title": {
+        "de": "Würfel Dungeon",
+        "en": "Dice Dungeon"
+      },
+      "tagline": {
+        "de": "Spiel den Wächter: Schild aufbauen, Schildstoß zünden und den Moosgolem zertrümmern – direkt hier.",
+        "en": "Play the Warden: build your shield, unleash Shield Bash and smash the Moss Golem – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/wuerfel-dungeon.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/wuerfel-dungeon-waechter.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/wuerfel-dungeon-waechter.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.wuerfeldungeon"
+      },
+      "accent": "#f2c35a",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "roguelike"
+      ]
+    },
+    {
+      "id": "wuerfel-dungeon-wanderer-playable",
+      "kind": "game",
+      "title": {
+        "de": "Würfel Dungeon",
+        "en": "Dice Dungeon"
+      },
+      "tagline": {
+        "de": "Spiel den Wanderer: alles auf Angriff, Glückswurf für die Große Straße – direkt hier.",
+        "en": "Play the Wanderer: all-in attack and a Lucky Roll for the Large Straight – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/wuerfel-dungeon.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/wuerfel-dungeon-wanderer.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/wuerfel-dungeon-wanderer.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.wuerfeldungeon"
+      },
+      "accent": "#f2c35a",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "roguelike"
+      ]
+    },
+    {
+      "id": "wuerfel-dungeon-heldenwahl-playable",
+      "kind": "game",
+      "title": {
+        "de": "Würfel Dungeon",
+        "en": "Dice Dungeon"
+      },
+      "tagline": {
+        "de": "Wächter oder Wanderer? Wähl deinen Helden und stürz den Endboss – direkt hier.",
+        "en": "Warden or Wanderer? Pick your hero and topple the final boss – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/wuerfel-dungeon.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/wuerfel-dungeon-heldenwahl.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/wuerfel-dungeon-heldenwahl.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.wuerfeldungeon"
+      },
+      "accent": "#f2c35a",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "roguelike"
+      ]
+    },
+    {
+      "id": "quiznova-wow-playable",
+      "kind": "game",
+      "title": {
+        "de": "QuizNova",
+        "en": "QuizNova"
+      },
+      "tagline": {
+        "de": "Unglaublich, aber wahr? Drei Staun-Fragen gegen die Uhr – Professor Eule erklärt die Antwort.",
+        "en": "Unbelievable but true? Three jaw-dropping questions against the clock – Professor Owl explains."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/quiznova.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-wow.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-wow.html"
+        }
+      },
+      "target": {
+        "android": "de.uhl.quiznova"
+      },
+      "accent": "#8b7bff",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "quiz"
+      ]
+    },
+    {
+      "id": "quiznova-blitz-playable",
+      "kind": "game",
+      "title": {
+        "de": "QuizNova",
+        "en": "QuizNova"
+      },
+      "tagline": {
+        "de": "Blitzrunde: Jede richtige Antwort gibt +3 Sekunden. Wie weit kommst du? Direkt hier spielen.",
+        "en": "Blitz round: every right answer adds +3 seconds. How far can you get? Play it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/quiznova.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-blitz.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-blitz.html"
+        }
+      },
+      "target": {
+        "android": "de.uhl.quiznova"
+      },
+      "accent": "#8b7bff",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "quiz"
+      ]
+    },
+    {
+      "id": "quiznova-wo-bin-ich-playable",
+      "kind": "game",
+      "title": {
+        "de": "QuizNova",
+        "en": "QuizNova"
+      },
+      "tagline": {
+        "de": "Wo bin ich? Erkenne den Ort auf dem Bild – mit weniger Hinweisen gibt es mehr Punkte.",
+        "en": "Where am I? Spot the place in the picture – fewer clues, more points."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/quiznova.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-wo-bin-ich.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-wo-bin-ich.html"
+        }
+      },
+      "target": {
+        "android": "de.uhl.quiznova"
+      },
+      "accent": "#8b7bff",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "quiz"
+      ]
+    },
+    {
+      "id": "quiznova-zoom-playable",
+      "kind": "game",
+      "title": {
+        "de": "QuizNova",
+        "en": "QuizNova"
+      },
+      "tagline": {
+        "de": "Zoom-Detektiv: Was steckt im Bildausschnitt? Rätselspaß für die ganze Familie.",
+        "en": "Zoom detective: what’s hiding in the close-up? Puzzle fun for the whole family."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/quiznova.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-zoom.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-zoom.html"
+        }
+      },
+      "target": {
+        "android": "de.uhl.quiznova"
+      },
+      "accent": "#8b7bff",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "quiz"
+      ]
+    },
+    {
+      "id": "quiznova-joker-playable",
+      "kind": "game",
+      "title": {
+        "de": "QuizNova",
+        "en": "QuizNova"
+      },
+      "tagline": {
+        "de": "Film- und Gaming-Fragen für Kenner – mit 50:50, Zeit-Stopp, Streak-Schutz und Publikum.",
+        "en": "Film and gaming trivia for insiders – with 50:50, Time Freeze, Streak Shield and Audience."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/quiznova.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-joker.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/quiznova-joker.html"
+        }
+      },
+      "target": {
+        "android": "de.uhl.quiznova"
+      },
+      "accent": "#8b7bff",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "quiz"
+      ]
+    },
+    {
+      "id": "bellmoor-taschenlampe-playable",
+      "kind": "game",
+      "title": {
+        "de": "Das Fundbüro von Bellmoor",
+        "en": "Bellmoor Lost & Found"
+      },
+      "tagline": {
+        "de": "Licht aus im Leuchtturm: Finde alles im Lichtkegel – direkt hier.",
+        "en": "Lights out in the lighthouse: find it all by torchlight – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/bellmoor.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-taschenlampe.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-taschenlampe.html"
+        }
+      },
+      "target": {
+        "android": "de.jokerstudios.neonricochet3d"
+      },
+      "accent": "#F2A65A",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "hidden-object",
+        "flashlight"
+      ]
+    },
+    {
+      "id": "bellmoor-silhouetten-playable",
+      "kind": "game",
+      "title": {
+        "de": "Das Fundbüro von Bellmoor",
+        "en": "Bellmoor Lost & Found"
+      },
+      "tagline": {
+        "de": "Erkennst du verlorene Dinge nur am Umriss? – direkt hier.",
+        "en": "Can you spot lost things by shape alone? – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/bellmoor.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-silhouetten.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-silhouetten.html"
+        }
+      },
+      "target": {
+        "android": "de.jokerstudios.neonricochet3d"
+      },
+      "accent": "#8193B8",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "hidden-object",
+        "silhouette"
+      ]
+    },
+    {
+      "id": "bellmoor-kundschaft-playable",
+      "kind": "game",
+      "title": {
+        "de": "Das Fundbüro von Bellmoor",
+        "en": "Bellmoor Lost & Found"
+      },
+      "tagline": {
+        "de": "Die Kundschaft wartet: Finde, was Bellmoor vermisst – direkt hier.",
+        "en": "Customers are waiting: find what Bellmoor misses – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/bellmoor.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-kundschaft.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-kundschaft.html"
+        }
+      },
+      "target": {
+        "android": "de.jokerstudios.neonricochet3d"
+      },
+      "accent": "#D98C8C",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "hidden-object",
+        "customers"
+      ]
+    },
+    {
+      "id": "bellmoor-renovierung-playable",
+      "kind": "game",
+      "title": {
+        "de": "Das Fundbüro von Bellmoor",
+        "en": "Bellmoor Lost & Found"
+      },
+      "tagline": {
+        "de": "Bring das staubige Fundbüro zum Leuchten – direkt hier.",
+        "en": "Make the dusty Lost & Found shine – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/bellmoor.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-renovierung.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-renovierung.html"
+        }
+      },
+      "target": {
+        "android": "de.jokerstudios.neonricochet3d"
+      },
+      "accent": "#E0A63C",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "hidden-object",
+        "makeover"
+      ]
+    },
+    {
+      "id": "bellmoor-raetsel-playable",
+      "kind": "game",
+      "title": {
+        "de": "Das Fundbüro von Bellmoor",
+        "en": "Bellmoor Lost & Found"
+      },
+      "tagline": {
+        "de": "Löse Rätsel im Nachtbus und fall nicht auf Doppelgänger rein – direkt hier.",
+        "en": "Solve riddles on the Night Bus and don't fall for lookalikes – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/bellmoor.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-raetsel.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/bellmoor-raetsel.html"
+        }
+      },
+      "target": {
+        "android": "de.jokerstudios.neonricochet3d"
+      },
+      "accent": "#E0A63C",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "hidden-object",
+        "riddle"
+      ]
+    },
+    {
+      "id": "pocket-planet-evolution-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pocket Planet",
+        "en": "Pocket Planet"
+      },
+      "tagline": {
+        "de": "Fisch oder Qualle, Dino oder Langhals: Lenke die Evolution bis zum ersten Dorf – direkt hier.",
+        "en": "Fish or jellyfish, raptor or long-neck: guide evolution all the way to the first village – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-evolution.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-evolution.html"
+        }
+      },
+      "target": {
+        "android": "de.bridgeroyale.app"
+      },
+      "accent": "#f5c657",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "simulation"
+      ]
+    },
+    {
+      "id": "pocket-planet-feuer-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pocket Planet",
+        "en": "Pocket Planet"
+      },
+      "tagline": {
+        "de": "Waldbrand! Zieh die Regenwolke über die Flammen und rette die Tiere – direkt hier.",
+        "en": "Wildfire! Drag the rain cloud over the flames and save the animals – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-feuer.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-feuer.html"
+        }
+      },
+      "target": {
+        "android": "de.bridgeroyale.app"
+      },
+      "accent": "#f28c3b",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "simulation"
+      ]
+    },
+    {
+      "id": "pocket-planet-fluss-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pocket Planet",
+        "en": "Pocket Planet"
+      },
+      "tagline": {
+        "de": "Zieh einen Fluss durchs trockene Tal und lass alles grün werden – direkt hier.",
+        "en": "Draw a river through the dry valley and watch it all turn green – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-fluss.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-fluss.html"
+        }
+      },
+      "target": {
+        "android": "de.bridgeroyale.app"
+      },
+      "accent": "#4AAEE0",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "simulation",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "pocket-planet-meteor-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pocket Planet",
+        "en": "Pocket Planet"
+      },
+      "tagline": {
+        "de": "Schleudere Kometen und Meteoriten auf einen kahlen Planeten – und erweck ihn zum Leben, direkt hier.",
+        "en": "Sling comets and meteors at a bare planet – and bring it to life, right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-meteor.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-meteor.html"
+        }
+      },
+      "target": {
+        "android": "de.bridgeroyale.app"
+      },
+      "accent": "#5fe3f2",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "simulation"
+      ]
+    },
+    {
+      "id": "pocket-planet-tiefsee-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pocket Planet",
+        "en": "Pocket Planet"
+      },
+      "tagline": {
+        "de": "Tauch mit Mo bis zu den Schwarzen Rauchern und finde leuchtende Tiefseewesen – direkt hier.",
+        "en": "Dive with Mo down to the black smokers and find glowing deep-sea creatures – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pocket-planet.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-tiefsee.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pocket-planet-tiefsee.html"
+        }
+      },
+      "target": {
+        "android": "de.bridgeroyale.app"
+      },
+      "accent": "#3FB6D8",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "simulation"
+      ]
+    },
+    {
+      "id": "pablo-strand-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pablo: Beat Runner",
+        "en": "Pablo: Beat Runner"
+      },
+      "tagline": {
+        "de": "Renn mit Pinguin Pablo im Takt über die Strandpromenade: springen, rutschen, Noten sammeln, Bass-Drop zünden – direkt hier.",
+        "en": "Run to the beat with Pablo the penguin: jump, slide, grab notes and trigger the bass drop – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pablo-beat-runner.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pablo-strand.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pablo-strand.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.feierabendrush"
+      },
+      "accent": "#FF5FA2",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "runner"
+      ]
+    },
+    {
+      "id": "pablo-welttournee-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pablo: Beat Runner",
+        "en": "Pablo: Beat Runner"
+      },
+      "tagline": {
+        "de": "Welttournee: Strand, Neon-Nachtmarkt und Mondstation – nach jeder Welt eine Remix-Karte wählen. Direkt hier spielen.",
+        "en": "World tour: beach, neon night market and moon station – pick a remix card after each world. Play it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pablo-beat-runner.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pablo-welttournee.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pablo-welttournee.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.feierabendrush"
+      },
+      "accent": "#FF5FA2",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "runner"
+      ]
+    },
+    {
+      "id": "pizza-mafia-coup-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pizza Mafia: Quattro",
+        "en": "Pizza Mafia: Quattro"
+      },
+      "tagline": {
+        "de": "Vier gewinnt, bei dem Reihen kassiert werden: ein Stein, zwei Coups, Kette ×2. Schlag Luigi – direkt hier spielen.",
+        "en": "Four in a row where lines get cashed in: one piece, two coups, chain ×2. Beat Luigi – play it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pizza-mafia.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pizza-mafia-coup.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pizza-mafia-coup.html"
+        }
+      },
+      "target": {
+        "android": "com.pizzamafia.famiglia"
+      },
+      "accent": "#DF3927",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "puzzle",
+        "strategy"
+      ]
+    },
+    {
+      "id": "pizza-mafia-tagescoup-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pizza Mafia: Quattro",
+        "en": "Pizza Mafia: Quattro"
+      },
+      "tagline": {
+        "de": "Tagescoup: drei Stellungen, je ein Stein. Findest du die Spalte für Doppel-Coup, Chili-Kette und Goldstück? Direkt hier spielen.",
+        "en": "Daily coup: three positions, one piece each. Can you find the column for the double coup, the chili chain and the gold piece? Play it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pizza-mafia.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pizza-mafia-tagescoup.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pizza-mafia-tagescoup.html"
+        }
+      },
+      "target": {
+        "android": "com.pizzamafia.famiglia"
+      },
+      "accent": "#FFC848",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "pizza-mafia-boss-playable",
+      "kind": "game",
+      "title": {
+        "de": "Pizza Mafia: Quattro",
+        "en": "Pizza Mafia: Quattro"
+      },
+      "tagline": {
+        "de": "Die Donna bricht die Regeln: Relikt wählen, Chili und Goldstück ausspielen und sie in der Villa schlagen. Direkt hier spielen.",
+        "en": "The Donna breaks the rules: pick a relic, play chili and gold piece and beat her in the villa. Play it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pizza-mafia.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pizza-mafia-boss.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/pizza-mafia-boss.html"
+        }
+      },
+      "target": {
+        "android": "com.pizzamafia.famiglia"
+      },
+      "accent": "#007762",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "strategy",
+        "roguelite"
+      ]
+    },
+    {
+      "id": "stromauf-volldampf-playable",
+      "kind": "game",
+      "title": {
+        "de": "Tile Reef – Stromauf Poker",
+        "en": "Tile Reef – Stromauf Poker"
+      },
+      "tagline": {
+        "de": "Zwei Karten mitnehmen, drei spielen: Treib den Dampfer mit Pokerblättern durch drei Flusskurven – direkt hier.",
+        "en": "Keep two cards, play three: power the steamboat through three river bends with poker hands – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/stromauf.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/stromauf-volldampf.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/stromauf-volldampf.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.tiefseetempel"
+      },
+      "accent": "#FFCE72",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "card",
+        "roguelike"
+      ]
+    },
+    {
+      "id": "stromauf-werft-playable",
+      "kind": "game",
+      "title": {
+        "de": "Tile Reef – Stromauf Poker",
+        "en": "Tile Reef – Stromauf Poker"
+      },
+      "tagline": {
+        "de": "Bauteil wählen, an den Dampfer schrauben und die Schub-Kette zünden: drei Werften bis zum Katarakt – direkt hier.",
+        "en": "Pick a part, bolt it onto the steamer and fire the thrust chain: three shipyards up to the cataract – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/stromauf.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/stromauf-werft.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/stromauf-werft.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.tiefseetempel"
+      },
+      "accent": "#FFCE72",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "card",
+        "roguelike"
+      ]
+    },
+    {
+      "id": "stromauf-blatt-playable",
+      "kind": "game",
+      "title": {
+        "de": "Tile Reef – Stromauf Poker",
+        "en": "Tile Reef – Stromauf Poker"
+      },
+      "tagline": {
+        "de": "Welche Karte fehlt? Vier Runden bis zum Royal Flush – tippe die Karte für das stärkste Blatt, direkt hier.",
+        "en": "Which card is missing? Four rounds up to the royal flush – tap the card that makes the strongest hand, right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/stromauf.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/stromauf-blatt.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/stromauf-blatt.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.tiefseetempel"
+      },
+      "accent": "#FFCE72",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "card",
+        "quiz"
+      ]
+    }
+  ]
+}
