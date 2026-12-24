@@ -129,7 +129,8 @@ Drei spielbare Anzeigen für das Arcade-Tennis (`de.lumenfall.app`, früher Cand
 und `rabauken-open-spezial-playable` in allen 25 Configs mit spielbaren Demos (Kettro und Zip auch `rewarded`),
 nicht in `lumenfall-werbe-config.json` (eigene App). Symbol `images/icons/rabauken-open.png`.
 Note: unbekannt – noch nicht bewertet. Die ältere Anzeige `candlerift-playable` (gleiches Store-Ziel, altes Spiel)
-ist unverändert.
+ist seit 24.12.2026 in allen 24 Configs in Reserve: aus `selectedIds` entfernt (bei Kettro auch aus `rewarded`),
+der Eintrag unter `creatives` und `playables/candlerift.html` bleiben.
 
 ## Tile Reef – Stromauf Poker (24.12.2026)
 
