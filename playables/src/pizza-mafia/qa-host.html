@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Pizza Mafia – Prüfwirt</title>
+<style>body{margin:0;background:#222;color:#eee;font:13px system-ui}iframe{border:0;width:100vw;height:calc(100vh - 28px);display:block}#log{height:28px;line-height:28px;padding:0 8px;white-space:nowrap;overflow:hidden}</style>
+<div id="log">–</div><iframe id="f"></iframe>
+<script>
+var q = new URLSearchParams(location.search), ad = q.get('ad') || 'coup'; q.delete('ad');
+var msgs = []; window.__msgs = msgs;
+addEventListener('message', function (e) { msgs.push(e.data); document.getElementById('log').textContent = msgs.map(function (m) { return m && m.type; }).join(' · '); });
+document.getElementById('f').src = '../../pizza-mafia-' + ad + '.html?' + q.toString();
+</script>

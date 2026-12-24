@@ -1,0 +1,59 @@
+[
+  {
+    "id": "pizza-mafia-coup-playable",
+    "kind": "game",
+    "title": { "de": "Pizza Mafia: Quattro", "en": "Pizza Mafia: Quattro" },
+    "tagline": {
+      "de": "Vier gewinnt, bei dem Reihen kassiert werden: ein Stein, zwei Coups, Kette ×2. Schlag Luigi – direkt hier spielen.",
+      "en": "Four in a row where lines get cashed in: one piece, two coups, chain ×2. Beat Luigi – play it right here."
+    },
+    "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pizza-mafia.png",
+    "media": {
+      "portrait": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/pizza-mafia-coup.html" },
+      "landscape": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/pizza-mafia-coup.html" }
+    },
+    "target": { "android": "com.pizzamafia.famiglia" },
+    "accent": "#DF3927",
+    "status": "live",
+    "_note": "unbekannt – noch nicht bewertet",
+    "tags": ["playable", "puzzle", "strategy"]
+  },
+  {
+    "id": "pizza-mafia-tagescoup-playable",
+    "kind": "game",
+    "title": { "de": "Pizza Mafia: Quattro", "en": "Pizza Mafia: Quattro" },
+    "tagline": {
+      "de": "Tagescoup: drei Stellungen, je ein Stein. Findest du die Spalte für Doppel-Coup, Chili-Kette und Goldstück? Direkt hier spielen.",
+      "en": "Daily coup: three positions, one piece each. Can you find the column for the double coup, the chili chain and the gold piece? Play it right here."
+    },
+    "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pizza-mafia.png",
+    "media": {
+      "portrait": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/pizza-mafia-tagescoup.html" },
+      "landscape": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/pizza-mafia-tagescoup.html" }
+    },
+    "target": { "android": "com.pizzamafia.famiglia" },
+    "accent": "#FFC848",
+    "status": "live",
+    "_note": "unbekannt – noch nicht bewertet",
+    "tags": ["playable", "puzzle"]
+  },
+  {
+    "id": "pizza-mafia-boss-playable",
+    "kind": "game",
+    "title": { "de": "Pizza Mafia: Quattro", "en": "Pizza Mafia: Quattro" },
+    "tagline": {
+      "de": "Die Donna bricht die Regeln: Relikt wählen, Chili und Goldstück ausspielen und sie in der Villa schlagen. Direkt hier spielen.",
+      "en": "The Donna breaks the rules: pick a relic, play chili and gold piece and beat her in the villa. Play it right here."
+    },
+    "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/pizza-mafia.png",
+    "media": {
+      "portrait": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/pizza-mafia-boss.html" },
+      "landscape": { "type": "playable", "src": "https://patrickuhl1988.github.io/Werbung/playables/pizza-mafia-boss.html" }
+    },
+    "target": { "android": "com.pizzamafia.famiglia" },
+    "accent": "#007762",
+    "status": "live",
+    "_note": "unbekannt – noch nicht bewertet",
+    "tags": ["playable", "strategy", "roguelite"]
+  }
+]

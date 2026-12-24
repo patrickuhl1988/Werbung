@@ -108,6 +108,17 @@ und `playables/pablo-welttournee.html` (Strand → Neon-Nachtmarkt → Mondstati
 Configs mit spielbaren Demos (Kettro und Zip auch `rewarded`), nicht in `feierabend-rush-playables-config.json`
 (eigene App). Symbol `images/icons/pablo-beat-runner.png`. Note: unbekannt – noch nicht bewertet.
 
+## Pizza Mafia: Quattro (24.12.2026)
+
+Drei spielbare Anzeigen für das Vier-gewinnt-Roguelite (`com.pizzamafia.famiglia`):
+`playables/pizza-mafia-coup.html` (Partie gegen Luigi, erster Stein löst Kette ×2 aus),
+`playables/pizza-mafia-tagescoup.html` (drei Ein-Stein-Rätsel: Doppel-Coup, Chili-Kette, Goldstück) und
+`playables/pizza-mafia-boss.html` (Donna Quattro Stagioni: Regelbruch, Reliktwahl, Villa mit Spezialsteinen), siehe
+`playables/pizza-mafia-README.md`. Eingetragen als `pizza-mafia-coup-playable`, `pizza-mafia-tagescoup-playable` und
+`pizza-mafia-boss-playable` in allen 25 Configs mit spielbaren Demos (Kettro und Zip auch `rewarded`), nicht in
+`pizza-mafia-playables-config.json` (eigene App). Symbol `images/icons/pizza-mafia.png`. Note: unbekannt – noch nicht
+bewertet.
+
 ## config/ – Werbeeinstellungen pro Spiel
 
 ### Kampagne vom 23.09.2026
