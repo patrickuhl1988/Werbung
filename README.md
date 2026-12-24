@@ -131,6 +131,17 @@ nicht in `lumenfall-werbe-config.json` (eigene App). Symbol `images/icons/rabauk
 Note: unbekannt – noch nicht bewertet. Die ältere Anzeige `candlerift-playable` (gleiches Store-Ziel, altes Spiel)
 ist unverändert.
 
+## Tile Reef – Stromauf Poker (24.12.2026)
+
+Drei spielbare Anzeigen für das Poker-Kartenspiel mit dem Flussdampfer (`de.patrickuhl.tiefseetempel`):
+`playables/stromauf-volldampf.html` (Kernregel in drei Flusskurven: zwei Karten mitnehmen, drei spielen),
+`playables/stromauf-werft.html` (Bauteil wählen, an den Dampfer schrauben, Bonus-Kette) und
+`playables/stromauf-blatt.html` („Welche Karte fehlt?“, vier Runden bis zum Royal Flush), siehe
+`playables/stromauf-README.md`. Eingetragen mit `playables/src/stromauf/add_to_configs.cjs` als
+`stromauf-{volldampf,werft,blatt}-playable` in allen 25 Configs mit spielbaren Demos (Kettro und Zip auch `rewarded`),
+nicht in `tiefsee-tempel-playables-config.json` (eigene App) und nicht in `claw-machine-heroes-werbe-config.json`.
+Symbol `images/icons/stromauf.png`. Note: unbekannt – noch nicht bewertet.
+
 ## config/ – Werbeeinstellungen pro Spiel
 
 ### Kampagne vom 23.09.2026
