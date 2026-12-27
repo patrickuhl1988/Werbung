@@ -164,6 +164,16 @@ Drei spielbare Anzeigen im Format 16:9 für den Ego-Shooter (`com.nullsignal.pro
 `playables/null-signal-arsenal.html` (Waffe und Power-ups wählen, dann der Titan), siehe
 `playables/null-signal-README.md`. **Noch in keiner Config eingetragen.** Symbol `images/icons/null-signal.png`.
 
+## Gezinkt – Poker mit Tricks (27.12.2026)
+
+Drei spielbare Anzeigen für das Märchenwirtshaus-Poker (`com.patrickuhl.luckycatch`, früher Lucky Catch und Plush Parade):
+`playables/gezinkt-aermel.html` (die richtige Karte gegen das Ass im Ärmel tauschen), `playables/gezinkt-marken.html`
+(Rückseiten der Hexe lesen, mitgehen oder aussteigen) und `playables/gezinkt-falschspieler.html` (Wer hat im Dunkeln eine
+Karte getauscht?), siehe `playables/gezinkt-README.md`. Eingetragen mit `playables/src/gezinkt/add_to_configs.cjs` als
+`gezinkt-{aermel,marken,falschspieler}-playable` in allen 27 Configs mit spielbaren Demos (Kettro und Zip auch `rewarded`),
+nicht in `lucky-catch-playables-config.json` (eigene App) und nicht in `claw-machine-heroes-werbe-config.json`.
+Symbol `images/icons/gezinkt.png`. Note: unbekannt – noch nicht bewertet.
+
 ## config/ – Werbeeinstellungen pro Spiel
 
 ### Kampagne vom 23.09.2026

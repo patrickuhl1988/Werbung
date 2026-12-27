@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24",
-  "_hinweis": "Halt still! (Godot, Paket de.patrickuhl.dropandmatch) ab versionCode 23, Werbemodul 1.2.0: nur spielbare HTML-Anzeigen, zufaellig. Eigene Datei seit 24.12.2026, damit der Takt nicht mehr an der alten Capacitor-App 2.x haengt (die liest weiter drop-match-playables-config.json; versionCode 21 und 22 ebenfalls). Takt: Modus games, nach JEDEM fertigen Abend (level_complete, z. B. Gesicht) ein Block, sobald der Spieler das Ergebnis verlaesst oder das Spiel etwa 4 s nach dem Ergebnis result_action meldet; kein Mindestabstand, keine Schonfrist (der allererste Abend eines neuen Spielers meldet im Spiel ohnehin kein Ende). Nur Modus games verwenden: die WebView ist ausserhalb eines Blocks unsichtbar, im Modus minutes laeuft die Spielzeit nie. Auswahl und creatives am 24.12.2026 aus drop-match-playables-config.json uebernommen (62 Anzeigen); neue Anzeigen kuenftig auch hier eintragen. Halt-still-Anzeigen (halt-still-*) gehoeren hier NICHT hinein (eigene App). Seit 24.12.2026 drei weitere Rabauken-Open-Demos (Ballonblitz, Wasserduell, Rollentreffer, de.lumenfall.app).",
+  "updatedAt": "2026-12-27",
+  "_hinweis": "Halt still! (Godot, Paket de.patrickuhl.dropandmatch) ab versionCode 23, Werbemodul 1.2.0: nur spielbare HTML-Anzeigen, zufaellig. Eigene Datei seit 24.12.2026, damit der Takt nicht mehr an der alten Capacitor-App 2.x haengt (die liest weiter drop-match-playables-config.json; versionCode 21 und 22 ebenfalls). Takt: Modus games, nach JEDEM fertigen Abend (level_complete, z. B. Gesicht) ein Block, sobald der Spieler das Ergebnis verlaesst oder das Spiel etwa 4 s nach dem Ergebnis result_action meldet; kein Mindestabstand, keine Schonfrist (der allererste Abend eines neuen Spielers meldet im Spiel ohnehin kein Ende). Nur Modus games verwenden: die WebView ist ausserhalb eines Blocks unsichtbar, im Modus minutes laeuft die Spielzeit nie. Auswahl und creatives am 24.12.2026 aus drop-match-playables-config.json uebernommen (62 Anzeigen); neue Anzeigen kuenftig auch hier eintragen. Halt-still-Anzeigen (halt-still-*) gehoeren hier NICHT hinein (eigene App). Seit 24.12.2026 drei weitere Rabauken-Open-Demos (Ballonblitz, Wasserduell, Rollentreffer, de.lumenfall.app). Seit 27.12.2026 zusaetzlich drei Gezinkt-Demos (Ass im Aermel, Gezinkte Karten, Falschspieler; gezinkt-aermel-playable, gezinkt-marken-playable, gezinkt-falschspieler-playable; com.patrickuhl.luckycatch, Gezinkt – Poker mit Tricks).",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -79,7 +79,10 @@
       "stromauf-blatt-playable",
       "rabauken-open-kirmes-playable",
       "rabauken-open-feuerwehr-playable",
-      "rabauken-open-saegewerk-playable"
+      "rabauken-open-saegewerk-playable",
+      "gezinkt-aermel-playable",
+      "gezinkt-marken-playable",
+      "gezinkt-falschspieler-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -2436,6 +2439,108 @@
         "playable",
         "sports",
         "tennis"
+      ]
+    },
+    {
+      "id": "gezinkt-aermel-playable",
+      "kind": "game",
+      "title": {
+        "de": "Gezinkt – Poker mit Tricks",
+        "en": "Gezinkt – Poker by Candlelight"
+      },
+      "tagline": {
+        "de": "Der Fuchs setzt alles. Tausche die richtige Karte gegen die in deinem Ärmel und lösche sein Licht – direkt hier.",
+        "en": "The Fox goes all in. Swap the right card for the one up your sleeve and snuff out his candle – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/gezinkt.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/gezinkt-aermel.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/gezinkt-aermel.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.luckycatch"
+      },
+      "accent": "#FFBF4D",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "card",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "gezinkt-marken-playable",
+      "kind": "game",
+      "title": {
+        "de": "Gezinkt – Poker mit Tricks",
+        "en": "Gezinkt – Poker by Candlelight"
+      },
+      "tagline": {
+        "de": "Du erkennst ihre Karten an der Rückseite: Blufft die Hexe? Mitgehen oder aussteigen – direkt hier.",
+        "en": "You can read her cards from the back: is the Witch bluffing? Call or fold – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/gezinkt.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/gezinkt-marken.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/gezinkt-marken.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.luckycatch"
+      },
+      "accent": "#FFBF4D",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "card",
+        "bluff"
+      ]
+    },
+    {
+      "id": "gezinkt-falschspieler-playable",
+      "kind": "game",
+      "title": {
+        "de": "Gezinkt – Poker mit Tricks",
+        "en": "Gezinkt – Poker by Candlelight"
+      },
+      "tagline": {
+        "de": "Das Licht geht aus, und jemand tauscht eine Karte. Wer spielt falsch? Vier Tische – direkt hier.",
+        "en": "The light goes out and someone swaps a card. Who is cheating? Four tables – right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/gezinkt.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/gezinkt-falschspieler.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/gezinkt-falschspieler.html"
+        }
+      },
+      "target": {
+        "android": "com.patrickuhl.luckycatch"
+      },
+      "accent": "#FFBF4D",
+      "status": "live",
+      "_note": "unbekannt – noch nicht bewertet",
+      "tags": [
+        "playable",
+        "card",
+        "memory"
       ]
     }
   ]
