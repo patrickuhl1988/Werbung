@@ -1,0 +1,51 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#06141c;color:#ffe6b5;font-family:Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#top{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 0;pointer-events:none;z-index:3}
+#top>*{pointer-events:auto}
+#brand{display:flex;align-items:center;gap:8px;margin-right:auto;padding:4px 14px 4px 4px;border-radius:999px;background:rgba(6,20,28,.82);font:900 16px Fraunces,Georgia,serif;color:#ffe6b5}
+#brand i{width:28px;height:28px;border-radius:8px;background-size:cover;display:block}
+#cta-top{border:0;border-radius:999px;padding:9px 16px;background:linear-gradient(#ffd46a,#f5a421);color:#06141c;font:800 14px Outfit,system-ui,sans-serif;box-shadow:0 3px 0 #784011;cursor:pointer}
+#snd{margin-left:auto;width:36px;height:36px;border:0;border-radius:50%;background:rgba(6,20,28,.82);color:#ffbf4d;display:grid;place-items:center;cursor:pointer;padding:0}
+#snd svg{fill:currentColor}
+#snd #snd-off{display:none}
+#snd.off #snd-on{display:none}
+#snd.off #snd-off{display:inline}
+#ad{position:fixed;left:10px;bottom:calc(4px + env(safe-area-inset-bottom,0px));font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(189,201,195,.6);z-index:2;pointer-events:none}
+#cta-top+#snd{margin-left:0}
+.wm-embed #brand{display:none}
+.wm-embed #cta-top+#snd{margin-left:auto}
+#result{position:fixed;inset:0;display:grid;place-items:center;padding:12px;background:rgba(3,10,14,0);pointer-events:none;opacity:0;transition:opacity .35s,background .35s;z-index:5}
+#result.in{opacity:1;pointer-events:auto;background:rgba(3,10,14,.84)}
+#card{width:min(380px,100%);max-height:100%;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;text-align:center;background:linear-gradient(180deg,#0d232b,#08181f);
+  border:2px solid #cb8840;box-shadow:0 18px 50px rgba(0,0,0,.6);transform:translateY(24px) scale(.94);transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+#result.in #card{transform:none}
+#hero{flex:0 1 auto;height:min(46vh,350px);min-height:80px;background:#0a1a22 50% 0/cover no-repeat;border-bottom:2px solid #cb8840}
+#r-body{flex:none;padding:14px 18px 12px}
+#r-title{font:900 25px/1.1 Fraunces,Georgia,serif;color:#ffbf4d}
+#r-stat{margin:9px auto 0;display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(6,20,28,.8);border:1px solid #89dfc2;font-weight:700;font-size:14.5px;color:#89dfc2}
+#r-stat:empty{display:none}
+#r-pitch{margin:10px 0 13px;font-size:15px;line-height:1.35;color:#ffe6b5;font-weight:500}
+#r-cta{display:block;width:100%;border:0;border-radius:16px;padding:14px 12px;background:linear-gradient(#ffd46a,#f5a421);color:#06141c;font:900 21px Fraunces,Georgia,serif;box-shadow:0 5px 0 #784011;cursor:pointer;animation:cta 1.5s ease-in-out infinite}
+#r-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #784011}
+#r-again{margin-top:11px;border:0;background:none;color:#bdc9c3;font:600 15px Outfit,system-ui,sans-serif;padding:7px 16px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#r-note{font-size:11.5px;color:#9fb0ac;margin-top:2px}
+@keyframes cta{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@media (max-height:600px) and (orientation:portrait){
+  #hero{height:39vh}
+  #r-title{font-size:21px}
+  #r-pitch{font-size:13.5px;margin:7px 0 10px}
+  #r-cta{padding:11px;font-size:18px}
+  #r-again{margin-top:8px;padding:4px 14px}
+}
+@media (orientation:landscape) and (max-height:560px){
+  #card{flex-direction:row;width:min(720px,100%);height:min(340px,100%)}
+  #hero{height:auto;width:42%;flex:none;border-bottom:0;border-right:2px solid #cb8840}
+  #r-body{flex:1;min-width:0;padding:10px 18px;display:flex;flex-direction:column;justify-content:center}
+  #r-title{font-size:22px}
+  #r-stat{align-self:center;font-size:13px;margin-top:6px}
+  #r-pitch{font-size:13.5px;margin:7px 0 10px}
+  #r-cta{padding:10px;font-size:18px}
+  #r-again{margin-top:7px;padding:4px 14px;font-size:14px;align-self:center}
+}
