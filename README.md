@@ -174,6 +174,11 @@ Karte getauscht?), siehe `playables/gezinkt-README.md`. Eingetragen mit `playabl
 nicht in `lucky-catch-playables-config.json` (eigene App) und nicht in `claw-machine-heroes-werbe-config.json`.
 Symbol `images/icons/gezinkt.png`. Note: unbekannt – noch nicht bewertet.
 
+Die älteren Plush-Parade-Anzeigen (gleiches Store-Ziel, altes Spiel) sind seit 27.12.2026 in Reserve: `plush-parade-playable`
+in 27 Configs (bei Kettro auch aus `rewarded`), `plush-parade-bild-1` und `plush-parade-bild-2` in 21 Configs aus `selectedIds`
+entfernt (`playables/src/gezinkt/retire_plush_parade.cjs`). Die Einträge unter `creatives`, `playables/plush-parade.html` und die
+Bilder bleiben. Die Plüsch-Demos von Sort Rush und Silk Flow bewerben andere Spiele und sind davon nicht betroffen.
+
 ## config/ – Werbeeinstellungen pro Spiel
 
 ### Kampagne vom 23.09.2026

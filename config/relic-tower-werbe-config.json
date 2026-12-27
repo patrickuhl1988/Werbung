@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29",
-  "_hinweis": "Relic Tower (org.relictower.awakening): campaign and timing configuration identical to Sort Rush / IONWAKE; independent app identity. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 14 Anzeigen.",
+  "updatedAt": "2026-12-27",
+  "_hinweis": "Relic Tower (org.relictower.awakening): campaign and timing configuration identical to Sort Rush / IONWAKE; independent app identity. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 14 Anzeigen. Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-bild-2 – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt.",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -12,7 +12,6 @@
       "arrow-puzzle-bild-2",
       "muehle-meister-bild-2",
       "kiosk-simulator-bild-2",
-      "plush-parade-bild-2",
       "sonaris-bild-2",
       "dame-meister-bild-2",
       "lumenfall-bild-2",

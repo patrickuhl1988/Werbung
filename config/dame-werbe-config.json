@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29",
-  "_hinweis": "Werbeeinstellungen fuer Dame Meister. Aenderungen hier gelten in der App innerhalb von ca. 5 Minuten nach dem naechsten App-Start - ohne neuen Build. Felder, die fehlen, behalten ihren Wert aus der App. Ungueltige Werte werden ignoriert. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 20 Anzeigen. Seit 29.11.2026 ohne das alte Null-Weave-Tower-Defense-Motiv. Jetzt 18 Anzeigen.",
+  "updatedAt": "2026-12-27",
+  "_hinweis": "Werbeeinstellungen fuer Dame Meister. Aenderungen hier gelten in der App innerhalb von ca. 5 Minuten nach dem naechsten App-Start - ohne neuen Build. Felder, die fehlen, behalten ihren Wert aus der App. Ungueltige Werte werden ignoriert. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 20 Anzeigen. Seit 29.11.2026 ohne das alte Null-Weave-Tower-Defense-Motiv. Jetzt 18 Anzeigen. Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-bild-1 – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt.",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -16,7 +16,6 @@
       "arrow-puzzle-bild-1",
       "muehle-meister-bild-1",
       "kiosk-simulator-bild-1",
-      "plush-parade-bild-1",
       "sonaris-bild-1",
       "lumenfall-bild-1",
       "drop-match-bild-1",

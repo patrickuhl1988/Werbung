@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-27",
-  "_hinweis": "Rabauken Open (de.lumenfall.app) ab der ersten Version mit dem Godot-Plugin \"Werbung\". Nach jedem Spiel eine zufaellige HTML5-Anzeige, sobald die Ergebnistafel verlassen wird: everyGames 1, kein Mindestabstand, keine Schonfrist, \"Weiter\" nach 5 Sekunden. Nur Modus \"games\" verwenden. dismissMinSeconds bei 0 lassen, das Spiel meldet result_action erst beim Verlassen der Tafel. Alte Candlerift-Versionen lesen weiter lumenfall-werbe-config.json. Aenderungen gelten ohne neuen Build. Seit 27.12.2026 zusaetzlich drei Gezinkt-Demos (Ass im Aermel, Gezinkte Karten, Falschspieler; gezinkt-aermel-playable, gezinkt-marken-playable, gezinkt-falschspieler-playable; com.patrickuhl.luckycatch, Gezinkt – Poker mit Tricks).",
+  "_hinweis": "Rabauken Open (de.lumenfall.app) ab der ersten Version mit dem Godot-Plugin \"Werbung\". Nach jedem Spiel eine zufaellige HTML5-Anzeige, sobald die Ergebnistafel verlassen wird: everyGames 1, kein Mindestabstand, keine Schonfrist, \"Weiter\" nach 5 Sekunden. Nur Modus \"games\" verwenden. dismissMinSeconds bei 0 lassen, das Spiel meldet result_action erst beim Verlassen der Tafel. Alte Candlerift-Versionen lesen weiter lumenfall-werbe-config.json. Aenderungen gelten ohne neuen Build. Seit 27.12.2026 zusaetzlich drei Gezinkt-Demos (Ass im Aermel, Gezinkte Karten, Falschspieler; gezinkt-aermel-playable, gezinkt-marken-playable, gezinkt-falschspieler-playable; com.patrickuhl.luckycatch, Gezinkt – Poker mit Tricks). Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-playable – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt.",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -27,7 +27,6 @@
       "quiznova-playable",
       "wuerfel-dungeon-playable",
       "wuerfel-dungeon-playable",
-      "plush-parade-playable",
       "sort-rush-plueschparade-playable",
       "sort-rush-farbtuerme-playable",
       "pocket-planet-playable",
