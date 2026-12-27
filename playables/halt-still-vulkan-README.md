@@ -44,7 +44,7 @@ Ton erst nach der ersten Berührung, Ton-Knopf oben. Eingebettet (`wm-embed`) is
 
 ## Einbinden
 
-Eintrag für `creatives` (noch in keiner Config eingetragen):
+Eintrag für `creatives` (seit 27.12.2026 in den Playable-Configs, 2×):
 
 ```json
 {

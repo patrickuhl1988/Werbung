@@ -51,6 +51,8 @@ App: Das Fundbüro von Bellmoor (`de.jokerstudios.neonricochet3d`).
 
 ## Was vereinfacht ist
 
+- **Fundstücke größer als im Spiel** (Review 27.12.2026): Auf dem Handy waren sie viel zu klein. Größe und Platz stehen in der
+  Tabelle `PLACE` in `template.html` und überschreiben beim Start die Spieldaten; `DATA` selbst bleibt wie im Spiel.
 - Eine feste Szene mit den fünf Funden der Phase (im Spiel kommen Story-Fund, weitere Funde, Aufträge, Ereignisse
   dazu). Das Tuch liegt im Spiel über einem einzelnen Versteck in der Szene und wird per Tippen angehoben; die
   Anzeige hebt es als Einstieg von der Fundkarten-Ablage, ohne Tippen. Keine Kuriositäten, kein Öl, Pip hilft

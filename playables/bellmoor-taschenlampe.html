@@ -155,9 +155,28 @@ const PW = DATA.scene.plate.w, PH = DATA.scene.plate.h;
 
 /* Fundstücke: Spielposition, Größe = s × Bildbreite (größte Kante), Drehung, Stauchung, Tönung wie place_items.
    Gemalte Ziele (native) liegen schon im Bild: unsichtbar, Treffer im Rechteck bounds × Bildgröße. */
+/* Fundstücke größer als im Spiel (Review 27.12.2026: auf dem Handy viel zu klein), passend auf Tisch, Regal oder Boden gestellt.
+   Fundstück: [Größe als Anteil der Bildbreite, x, y der Mitte, Schatten darunter]. Die Spieldaten in DATA bleiben unverändert. */
+const PLACE = {
+  s_laterne: [0.17, 0.64, 0.9083, 1],
+  oelkaennchen: [0.135, 0.41, 0.308, 0],
+  fernglas: [0.15, 0.42, 0.4472, 1],
+  kapitaensmuetze: [0.155, 0.64, 0.4944, 1]
+};
+for (const it of DATA.scene.items) {
+  const p = PLACE[it.id];
+  if (p) { [it.s, it.x, it.y, it.shadow] = p; it.native = false; }
+}
 const ITEMS = DATA.scene.items.map((it) => ({ ...it, px: it.x * PW, py: it.y * PH, size: it.s * PW, bw: it.native ? it.bounds[0] * PW : 0, bh: it.native ? it.bounds[1] * PH : 0 }));
 const BY_ID = Object.fromEntries(ITEMS.map((it) => [it.id, it]));
 const LAMPS = DATA.scene.lamps.map((l) => ({ ...l, px: l.x * PW, py: l.y * PH, pr: l.r * PW }));
+/* Weicher Schatten unter dem Fundstück, in dessen eigenen Bildmaßen */
+function itemShadow(it) {
+  sg.save(); sg.translate(0, it.th * 0.47); sg.scale(1, 0.16);
+  const r = it.tw * 0.56, g = sg.createRadialGradient(0, 0, r * 0.35, 0, 0, r);
+  g.addColorStop(0, 'rgba(24,12,8,.5)'); g.addColorStop(1, 'rgba(24,12,8,0)');
+  sg.fillStyle = g; sg.beginPath(); sg.arc(0, 0, r, 0, 6.2832); sg.fill(); sg.restore();
+}
 function prepItem(it) {
   const im = IMG['obj_' + it.id];
   const w = im.naturalWidth, h = im.naturalHeight;
@@ -511,6 +530,7 @@ function drawScene() {
     if (it.native || it.alpha <= 0) continue;
     sg.save(); sg.globalAlpha = it.alpha; sg.translate(it.px, it.py); sg.rotate(it.rot);
     const k = it.k * it.mul; sg.scale(k, k * it.squash);
+    if (it.shadow) itemShadow(it);
     sg.drawImage(it.tinted, -it.tw / 2, -it.th / 2); sg.restore();
   }
   drawChecks();

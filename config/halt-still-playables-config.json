@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-27",
-  "_hinweis": "Halt still! (Godot, Paket de.patrickuhl.dropandmatch) ab versionCode 23, Werbemodul 1.2.0: nur spielbare HTML-Anzeigen, zufaellig. Eigene Datei seit 24.12.2026, damit der Takt nicht mehr an der alten Capacitor-App 2.x haengt (die liest weiter drop-match-playables-config.json; versionCode 21 und 22 ebenfalls). Takt: Modus games, nach JEDEM fertigen Abend (level_complete, z. B. Gesicht) ein Block, sobald der Spieler das Ergebnis verlaesst oder das Spiel etwa 4 s nach dem Ergebnis result_action meldet; kein Mindestabstand, keine Schonfrist (der allererste Abend eines neuen Spielers meldet im Spiel ohnehin kein Ende). Nur Modus games verwenden: die WebView ist ausserhalb eines Blocks unsichtbar, im Modus minutes laeuft die Spielzeit nie. Auswahl und creatives am 24.12.2026 aus drop-match-playables-config.json uebernommen (62 Anzeigen); neue Anzeigen kuenftig auch hier eintragen. Halt-still-Anzeigen (halt-still-*) gehoeren hier NICHT hinein (eigene App). Seit 24.12.2026 drei weitere Rabauken-Open-Demos (Ballonblitz, Wasserduell, Rollentreffer, de.lumenfall.app). Seit 27.12.2026 zusaetzlich drei Gezinkt-Demos (Ass im Aermel, Gezinkte Karten, Falschspieler; gezinkt-aermel-playable, gezinkt-marken-playable, gezinkt-falschspieler-playable; com.patrickuhl.luckycatch, Gezinkt – Poker mit Tricks). Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-playable – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt.",
+  "_hinweis": "Halt still! (Godot, Paket de.patrickuhl.dropandmatch) ab versionCode 23, Werbemodul 1.2.0: nur spielbare HTML-Anzeigen, zufaellig. Eigene Datei seit 24.12.2026, damit der Takt nicht mehr an der alten Capacitor-App 2.x haengt (die liest weiter drop-match-playables-config.json; versionCode 21 und 22 ebenfalls). Takt: Modus games, nach JEDEM fertigen Abend (level_complete, z. B. Gesicht) ein Block, sobald der Spieler das Ergebnis verlaesst oder das Spiel etwa 4 s nach dem Ergebnis result_action meldet; kein Mindestabstand, keine Schonfrist (der allererste Abend eines neuen Spielers meldet im Spiel ohnehin kein Ende). Nur Modus games verwenden: die WebView ist ausserhalb eines Blocks unsichtbar, im Modus minutes laeuft die Spielzeit nie. Auswahl und creatives am 24.12.2026 aus drop-match-playables-config.json uebernommen (62 Anzeigen); neue Anzeigen kuenftig auch hier eintragen. Halt-still-Anzeigen (halt-still-*) gehoeren hier NICHT hinein (eigene App). Seit 24.12.2026 drei weitere Rabauken-Open-Demos (Ballonblitz, Wasserduell, Rollentreffer, de.lumenfall.app). Seit 27.12.2026 zusaetzlich drei Gezinkt-Demos (Ass im Aermel, Gezinkte Karten, Falschspieler; gezinkt-aermel-playable, gezinkt-marken-playable, gezinkt-falschspieler-playable; com.patrickuhl.luckycatch, Gezinkt – Poker mit Tricks). Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-playable – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt. Review 27.12.2026: plush-parade-playable in Reserve, dame-meister-playable 2x, Turnstone-Demos wieder 1x. Jetzt 67 Anzeigen.",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -39,10 +39,7 @@
       "silk-flow-mirror-light-playable",
       "silk-flow-patchwork-playable",
       "turnstone-partie-playable",
-      "turnstone-partie-playable",
       "turnstone-kaskade-playable",
-      "turnstone-kaskade-playable",
-      "turnstone-reise-playable",
       "turnstone-reise-playable",
       "ludo-pop-klassisch-playable",
       "ludo-pop-turbo-playable",
@@ -145,7 +142,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "arrow-puzzle-reverse-playable",
@@ -177,7 +175,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 4 (Review 27.12.2026)"
     },
     {
       "id": "arrow-puzzle-homeward-playable",
@@ -209,7 +208,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 3 (Review 27.12.2026)"
     },
     {
       "id": "arrow-puzzle-xmas-tree-playable",
@@ -241,7 +241,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 1 (Review 27.12.2026)"
     },
     {
       "id": "sort-rush-playable",
@@ -273,7 +274,8 @@
       "tags": [
         "playable",
         "sort"
-      ]
+      ],
+      "_note": "Note 4 (Review 27.12.2026)"
     },
     {
       "id": "koeniginnen-playable",
@@ -305,7 +307,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "muehle-meister-playable",
@@ -337,7 +340,8 @@
       "tags": [
         "playable",
         "board"
-      ]
+      ],
+      "_note": "Note 1 (Review 27.12.2026)"
     },
     {
       "id": "dame-partie-playable",
@@ -369,7 +373,8 @@
       "tags": [
         "playable",
         "board"
-      ]
+      ],
+      "_note": "Note 1 (Review 27.12.2026)"
     },
     {
       "id": "muehle-partie-playable",
@@ -401,7 +406,8 @@
       "tags": [
         "playable",
         "board"
-      ]
+      ],
+      "_note": "Note 1 (Review 27.12.2026)"
     },
     {
       "id": "tower100-playable",
@@ -433,7 +439,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 3 (Review 27.12.2026)"
     },
     {
       "id": "tower100-polfilter-playable",
@@ -465,7 +472,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 3 (Review 27.12.2026)"
     },
     {
       "id": "tower100-beschlagen-playable",
@@ -497,7 +505,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "tower100-schraeglage-playable",
@@ -593,7 +602,8 @@
       "tags": [
         "playable",
         "simulation"
-      ]
+      ],
+      "_note": "Note 4 (Review 27.12.2026)"
     },
     {
       "id": "candlerift-playable",
@@ -625,7 +635,8 @@
       "tags": [
         "playable",
         "action"
-      ]
+      ],
+      "_note": "Note 3 (Review 27.12.2026)"
     },
     {
       "id": "wuerfel-dungeon-playable",
@@ -657,7 +668,8 @@
       "tags": [
         "playable",
         "roguelike"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "plush-parade-playable",
@@ -721,7 +733,8 @@
       "tags": [
         "playable",
         "sort"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "sort-rush-farbtuerme-playable",
@@ -753,7 +766,8 @@
       "tags": [
         "playable",
         "sort"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "pocket-planet-playable",
@@ -785,7 +799,8 @@
       "tags": [
         "playable",
         "simulation"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "pocket-planet-ei-playable",
@@ -817,7 +832,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "pocket-planet-fossil-playable",
@@ -849,7 +865,8 @@
       "tags": [
         "playable",
         "casual"
-      ]
+      ],
+      "_note": "Note 3 (Review 27.12.2026)"
     },
     {
       "id": "silk-flow-plush-parade-playable",
@@ -881,7 +898,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "silk-flow-arrow-paths-playable",
@@ -913,7 +931,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "silk-flow-light-seed-playable",
@@ -945,7 +964,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 3 (Review 27.12.2026)"
     },
     {
       "id": "nullweave-schlinge-playable",
@@ -977,7 +997,8 @@
       "tags": [
         "playable",
         "action"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "nullweave-boss-playable",
@@ -1009,7 +1030,8 @@
       "tags": [
         "playable",
         "action"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "bellmoor-playable",
@@ -1041,7 +1063,8 @@
       "tags": [
         "playable",
         "hidden-object"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "pop-order-playable",
@@ -1106,7 +1129,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 3 (Review 27.12.2026)"
     },
     {
       "id": "silk-flow-patchwork-playable",
@@ -1138,7 +1162,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "silk-flow-set-sails-playable",
@@ -1202,7 +1227,8 @@
       "tags": [
         "playable",
         "board"
-      ]
+      ],
+      "_note": "Note 4 (Review 27.12.2026)"
     },
     {
       "id": "turnstone-kaskade-playable",
@@ -1234,7 +1260,8 @@
       "tags": [
         "playable",
         "board"
-      ]
+      ],
+      "_note": "Note 4 (Review 27.12.2026)"
     },
     {
       "id": "turnstone-reise-playable",
@@ -1266,7 +1293,8 @@
       "tags": [
         "playable",
         "board"
-      ]
+      ],
+      "_note": "Note 4 (Review 27.12.2026)"
     },
     {
       "id": "ludo-pop-klassisch-playable",
@@ -1295,7 +1323,7 @@
       },
       "accent": "#E8504A",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 3 (Review 27.12.2026)",
       "tags": [
         "playable",
         "board"
@@ -1328,7 +1356,7 @@
       },
       "accent": "#E8504A",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 3 (Review 27.12.2026)",
       "tags": [
         "playable",
         "board"
@@ -1361,7 +1389,7 @@
       },
       "accent": "#E8504A",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 3 (Review 27.12.2026)",
       "tags": [
         "playable",
         "board"
@@ -1394,7 +1422,7 @@
       },
       "accent": "#f2c35a",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "roguelike"
@@ -1427,7 +1455,7 @@
       },
       "accent": "#f2c35a",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "roguelike"
@@ -1460,7 +1488,7 @@
       },
       "accent": "#f2c35a",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "roguelike"
@@ -1493,7 +1521,7 @@
       },
       "accent": "#8b7bff",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "quiz"
@@ -1526,7 +1554,7 @@
       },
       "accent": "#8b7bff",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "quiz"
@@ -1559,7 +1587,7 @@
       },
       "accent": "#8b7bff",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "quiz"
@@ -1625,7 +1653,7 @@
       },
       "accent": "#8b7bff",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "quiz"
@@ -1658,7 +1686,7 @@
       },
       "accent": "#F2A65A",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "noch ohne Note – Fundstücke nach dem Review vom 27.12.2026 vergrößert",
       "tags": [
         "playable",
         "hidden-object",
@@ -1692,7 +1720,7 @@
       },
       "accent": "#8193B8",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "noch ohne Note – Fundstücke nach dem Review vom 27.12.2026 vergrößert",
       "tags": [
         "playable",
         "hidden-object",
@@ -1726,7 +1754,7 @@
       },
       "accent": "#D98C8C",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "noch ohne Note – Fundstücke nach dem Review vom 27.12.2026 vergrößert",
       "tags": [
         "playable",
         "hidden-object",
@@ -1760,7 +1788,7 @@
       },
       "accent": "#E0A63C",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "noch ohne Note – Fundstücke nach dem Review vom 27.12.2026 vergrößert",
       "tags": [
         "playable",
         "hidden-object",
@@ -1794,7 +1822,7 @@
       },
       "accent": "#E0A63C",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "noch ohne Note – Fundstücke nach dem Review vom 27.12.2026 vergrößert",
       "tags": [
         "playable",
         "hidden-object",
@@ -1828,7 +1856,7 @@
       },
       "accent": "#f5c657",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "simulation"
@@ -1861,7 +1889,7 @@
       },
       "accent": "#f28c3b",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "simulation"
@@ -1894,7 +1922,7 @@
       },
       "accent": "#4AAEE0",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "simulation",
@@ -1928,7 +1956,7 @@
       },
       "accent": "#5fe3f2",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "simulation"
@@ -1961,7 +1989,7 @@
       },
       "accent": "#3FB6D8",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 3 (Review 27.12.2026)",
       "tags": [
         "playable",
         "simulation"
@@ -1994,7 +2022,7 @@
       },
       "accent": "#FF5FA2",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "runner"
@@ -2027,7 +2055,7 @@
       },
       "accent": "#FF5FA2",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "runner"
@@ -2060,7 +2088,7 @@
       },
       "accent": "#DF3927",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "puzzle",
@@ -2094,7 +2122,7 @@
       },
       "accent": "#FFC848",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "puzzle"
@@ -2127,7 +2155,7 @@
       },
       "accent": "#007762",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "strategy",
@@ -2161,7 +2189,7 @@
       },
       "accent": "#2668EE",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "sports",
@@ -2195,7 +2223,7 @@
       },
       "accent": "#38D7AC",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "sports",
@@ -2229,7 +2257,7 @@
       },
       "accent": "#FF6757",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "sports",
@@ -2263,7 +2291,7 @@
       },
       "accent": "#FFCE72",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "card",
@@ -2297,7 +2325,7 @@
       },
       "accent": "#FFCE72",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "card",
@@ -2331,7 +2359,7 @@
       },
       "accent": "#FFCE72",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "card",
@@ -2365,7 +2393,7 @@
       },
       "accent": "#2668EE",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "sports",
@@ -2399,7 +2427,7 @@
       },
       "accent": "#2668EE",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "sports",
@@ -2433,7 +2461,7 @@
       },
       "accent": "#2668EE",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "sports",

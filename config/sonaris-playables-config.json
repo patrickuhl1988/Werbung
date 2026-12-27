@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updatedAt": "2026-12-27",
-  "_hinweis": "SONARIS (Godot 3D) ab dem Build mit Werbemodul 1.2.0: nur interaktive Werbung – die spielbaren Demos aller Spiele, für die es eine gibt, zufällig gleich oft (je ein Zehntel): Wind Isle: Tap & Reveal, Sort Rush, Königinnen, Mühle Meister, Claw Machine Heroes, TOWER 100, Dame Meister, QuizNova und FUNDFIEBER. Timing wie in sonaris-werbe-config.json. Lädt eine Demo nicht (z. B. offline), erscheint die Joculus-Kachel. Ältere Builds lesen weiter sonaris-werbe-config.json. Playables nur über GitHub Pages (absolute Adresse), nie über jsDelivr/raw (text/plain). SONARIS selbst nie eintragen (excludeSelf). Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 13 Demos, zufaellig je 1/13. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 14 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 13 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 21 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle). Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 27 Anzeigen. Seit 29.11.2026 zusaetzlich Das Fundbuero von Bellmoor (bellmoor-playable, playables/bellmoor.html; de.jokerstudios.neonricochet3d); jetzt 28 Anzeigen. Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 34 Anzeigen. Seit 29.11.2026 zusaetzlich 3 SILK-FLOW-Demos (Spiegellicht, Patchwork, Segel setzen; com.silkflow.game); jetzt 37 Demos. Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game). Seit 08.12.2026 (Freigabe): die drei Turnstone-Demos doppelt in selectedIds (= doppelt so haeufig bei random). Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0). Seit 09.12.2026 zusaetzlich drei Wuerfel-Dungeon-Helden-Demos (Waechter, Wanderer, Heldenwahl; wuerfel-dungeon-waechter-playable, wuerfel-dungeon-wanderer-playable, wuerfel-dungeon-heldenwahl-playable; com.patrickuhl.wuerfeldungeon). Seit 09.12.2026 zusaetzlich fuenf QuizNova-Demos im Spiel-Look (Unglaublich-aber-wahr, Blitzrunde, Wo bin ich?, Zoom-Detektiv, Joker; quiznova-wow-playable, quiznova-blitz-playable, quiznova-wo-bin-ich-playable, quiznova-zoom-playable, quiznova-joker-playable; de.uhl.quiznova). Seit 10.12.2026 zusaetzlich fuenf weitere Bellmoor-Demos (Taschenlampe im Leuchtturm, Silhouetten im Wartesaal, Kundschaft in der Baeckerei, Renovierung des Fundbueros, Raetsel im Nachtbus; bellmoor-taschenlampe-playable, bellmoor-silhouetten-playable, bellmoor-kundschaft-playable, bellmoor-renovierung-playable, bellmoor-raetsel-playable; de.jokerstudios.neonricochet3d). Jetzt 51 Anzeigen. Seit 10.12.2026 zusaetzlich fuenf Pocket-Planet-Demos der Runde 2 (Evolution, Waldbrand, Fluss, Meteor-Schleuder, Tiefsee; pocket-planet-evolution-playable, pocket-planet-feuer-playable, pocket-planet-fluss-playable, pocket-planet-meteor-playable, pocket-planet-tiefsee-playable; de.bridgeroyale.app). Seit 16.12.2026 zusaetzlich zwei Pablo-Beat-Runner-Demos (Strand-Beatlauf, Welttournee; pablo-strand-playable, pablo-welttournee-playable; de.patrickuhl.feierabendrush). Seit 24.12.2026 zusaetzlich drei Pizza-Mafia-Quattro-Demos (Der erste Coup, Tagescoup, Die Donna; pizza-mafia-coup-playable, pizza-mafia-tagescoup-playable, pizza-mafia-boss-playable; com.pizzamafia.famiglia). Seit 24.12.2026 zusaetzlich drei Rabauken-Open-Demos (Match auf dem Dorfplatz, Dosen abraeumen, Spezialschlag; rabauken-open-match-playable, rabauken-open-dosen-playable, rabauken-open-spezial-playable; de.lumenfall.app). Jetzt 63 Anzeigen. Seit 24.12.2026 zusaetzlich drei Stromauf-Demos (Volldampf, Werft, Welche Karte fehlt?; stromauf-volldampf-playable, stromauf-werft-playable, stromauf-blatt-playable; de.patrickuhl.tiefseetempel, Tile Reef – Stromauf Poker). Seit 24.12.2026 ist candlerift-playable in Reserve (aus selectedIds entfernt, Eintrag bleibt): Die Demo zeigt das alte Spiel, das Store-Ziel de.lumenfall.app ist jetzt Rabauken Open. Jetzt 65 Anzeigen. Seit 24.12.2026 drei weitere Rabauken-Open-Demos (Ballonblitz, Wasserduell, Rollentreffer, de.lumenfall.app). Seit 27.12.2026 zusaetzlich drei Gezinkt-Demos (Ass im Aermel, Gezinkte Karten, Falschspieler; gezinkt-aermel-playable, gezinkt-marken-playable, gezinkt-falschspieler-playable; com.patrickuhl.luckycatch, Gezinkt – Poker mit Tricks). Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-playable – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt.",
+  "_hinweis": "SONARIS (Godot 3D) ab dem Build mit Werbemodul 1.2.0: nur interaktive Werbung – die spielbaren Demos aller Spiele, für die es eine gibt, zufällig gleich oft (je ein Zehntel): Wind Isle: Tap & Reveal, Sort Rush, Königinnen, Mühle Meister, Claw Machine Heroes, TOWER 100, Dame Meister, QuizNova und FUNDFIEBER. Timing wie in sonaris-werbe-config.json. Lädt eine Demo nicht (z. B. offline), erscheint die Joculus-Kachel. Ältere Builds lesen weiter sonaris-werbe-config.json. Playables nur über GitHub Pages (absolute Adresse), nie über jsDelivr/raw (text/plain). SONARIS selbst nie eintragen (excludeSelf). Seit 11.11.2026 zusaetzlich CANDLERIFT (candlerift-playable) und Rushstep (feierabend-rush-playable). Seit 12.11.2026 zusaetzlich Wuerfel Dungeon (wuerfel-dungeon-playable); jetzt 13 Demos, zufaellig je 1/13. Seit 23.11.2026 zusaetzlich Plush Parade (plush-parade-playable, com.patrickuhl.luckycatch); jetzt 14 Demos. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 13 Anzeigen. Seit 29.11.2026 zusaetzlich Pocket Planet mit drei Demos (pocket-planet-playable, pocket-planet-ei-playable, pocket-planet-fossil-playable; de.bridgeroyale.app). Seit 29.11.2026 zusaetzlich drei SILK-FLOW-Demos (Plueschparade, Pfeilpfade, Lichtkeim; com.silkflow.game); jetzt 21 Demos. Seit 29.11.2026 zusaetzlich drei TOWER-100-Einzel-Etagen (tower100-polfilter-playable, tower100-beschlagen-playable, tower100-schraeglage-playable; org.relictower.awakening). Seit 29.11.2026 zusaetzlich Muehle Meister als ganze Partie vom leeren Brett (muehle-partie-playable, playables/muehle-partie.html; app.muehle.muehle). Seit 29.11.2026 zusaetzlich zwei NULLWEAVE-Demos (Schlinge, Bosskampf; de.patrickuhl.nullweave); jetzt 27 Anzeigen. Seit 29.11.2026 zusaetzlich Das Fundbuero von Bellmoor (bellmoor-playable, playables/bellmoor.html; de.jokerstudios.neonricochet3d); jetzt 28 Anzeigen. Seit 29.11.2026 zusaetzlich Dame Meister als ganze Partie gegen den Computer (dame-partie-playable, playables/dame-partie.html; de.damemeister.app). Seit 29.11.2026 zusaetzlich drei Arrow-Puzzle-Modus-Demos (Rueckwaerts, Heimweg, Tannenbaum; arrow-puzzle-reverse-playable, arrow-puzzle-homeward-playable, arrow-puzzle-xmas-tree-playable; app.arrowpuzzle). Seit 29.11.2026 zusaetzlich Drop & Match mit Level 6 Schatzsuche (drop-match-playable, playables/drop-match.html; de.patrickuhl.dropandmatch). Seit 29.11.2026 zusaetzlich Pop Order mit einer Quiz-Pop-Runde (pop-order-playable, playables/pop-order.html; com.patrickuhl.poporder). Jetzt 34 Anzeigen. Seit 29.11.2026 zusaetzlich 3 SILK-FLOW-Demos (Spiegellicht, Patchwork, Segel setzen; com.silkflow.game); jetzt 37 Demos. Seit 08.12.2026 (Review): in Reserve, nicht mehr ausgewaehlt: tower100-schraeglage-playable, sonaris-playable, pocket-planet-ei-playable, drop-match-playable, pop-order-playable, silk-flow-set-sails-playable (Eintraege unter creatives bleiben). Doppelt in selectedIds (= doppelt so haeufig bei random): arrow-puzzle-xmas-tree-playable, muehle-meister-playable, muehle-partie-playable, dame-partie-playable, wuerfel-dungeon-playable, nullweave-schlinge-playable, nullweave-boss-playable. Seit 08.12.2026 zusaetzlich drei Turnstone-Reversi-Demos (Partie, Kaskade, Bretter-Reise; turnstone-partie-playable, turnstone-kaskade-playable, turnstone-reise-playable; com.pitbreakers.game). Seit 08.12.2026 (Freigabe): die drei Turnstone-Demos doppelt in selectedIds (= doppelt so haeufig bei random). Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0). Seit 09.12.2026 zusaetzlich drei Wuerfel-Dungeon-Helden-Demos (Waechter, Wanderer, Heldenwahl; wuerfel-dungeon-waechter-playable, wuerfel-dungeon-wanderer-playable, wuerfel-dungeon-heldenwahl-playable; com.patrickuhl.wuerfeldungeon). Seit 09.12.2026 zusaetzlich fuenf QuizNova-Demos im Spiel-Look (Unglaublich-aber-wahr, Blitzrunde, Wo bin ich?, Zoom-Detektiv, Joker; quiznova-wow-playable, quiznova-blitz-playable, quiznova-wo-bin-ich-playable, quiznova-zoom-playable, quiznova-joker-playable; de.uhl.quiznova). Seit 10.12.2026 zusaetzlich fuenf weitere Bellmoor-Demos (Taschenlampe im Leuchtturm, Silhouetten im Wartesaal, Kundschaft in der Baeckerei, Renovierung des Fundbueros, Raetsel im Nachtbus; bellmoor-taschenlampe-playable, bellmoor-silhouetten-playable, bellmoor-kundschaft-playable, bellmoor-renovierung-playable, bellmoor-raetsel-playable; de.jokerstudios.neonricochet3d). Jetzt 51 Anzeigen. Seit 10.12.2026 zusaetzlich fuenf Pocket-Planet-Demos der Runde 2 (Evolution, Waldbrand, Fluss, Meteor-Schleuder, Tiefsee; pocket-planet-evolution-playable, pocket-planet-feuer-playable, pocket-planet-fluss-playable, pocket-planet-meteor-playable, pocket-planet-tiefsee-playable; de.bridgeroyale.app). Seit 16.12.2026 zusaetzlich zwei Pablo-Beat-Runner-Demos (Strand-Beatlauf, Welttournee; pablo-strand-playable, pablo-welttournee-playable; de.patrickuhl.feierabendrush). Seit 24.12.2026 zusaetzlich drei Pizza-Mafia-Quattro-Demos (Der erste Coup, Tagescoup, Die Donna; pizza-mafia-coup-playable, pizza-mafia-tagescoup-playable, pizza-mafia-boss-playable; com.pizzamafia.famiglia). Seit 24.12.2026 zusaetzlich drei Rabauken-Open-Demos (Match auf dem Dorfplatz, Dosen abraeumen, Spezialschlag; rabauken-open-match-playable, rabauken-open-dosen-playable, rabauken-open-spezial-playable; de.lumenfall.app). Jetzt 63 Anzeigen. Seit 24.12.2026 zusaetzlich drei Stromauf-Demos (Volldampf, Werft, Welche Karte fehlt?; stromauf-volldampf-playable, stromauf-werft-playable, stromauf-blatt-playable; de.patrickuhl.tiefseetempel, Tile Reef – Stromauf Poker). Seit 24.12.2026 ist candlerift-playable in Reserve (aus selectedIds entfernt, Eintrag bleibt): Die Demo zeigt das alte Spiel, das Store-Ziel de.lumenfall.app ist jetzt Rabauken Open. Jetzt 65 Anzeigen. Seit 24.12.2026 drei weitere Rabauken-Open-Demos (Ballonblitz, Wasserduell, Rollentreffer, de.lumenfall.app). Seit 27.12.2026 zusaetzlich drei Gezinkt-Demos (Ass im Aermel, Gezinkte Karten, Falschspieler; gezinkt-aermel-playable, gezinkt-marken-playable, gezinkt-falschspieler-playable; com.patrickuhl.luckycatch, Gezinkt – Poker mit Tricks). Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-playable – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt. Review 27.12.2026: plush-parade-playable in Reserve, dame-meister-playable 2x, Turnstone-Demos wieder 1x, vier Halt-still-Demos neu (Riesenpickel 2x; de.patrickuhl.dropandmatch). Jetzt 74 Anzeigen.",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -20,6 +20,7 @@
       "tower100-playable",
       "tower100-polfilter-playable",
       "tower100-beschlagen-playable",
+      "dame-meister-playable",
       "dame-meister-playable",
       "dame-partie-playable",
       "dame-partie-playable",
@@ -42,10 +43,7 @@
       "silk-flow-mirror-light-playable",
       "silk-flow-patchwork-playable",
       "turnstone-partie-playable",
-      "turnstone-partie-playable",
       "turnstone-kaskade-playable",
-      "turnstone-kaskade-playable",
-      "turnstone-reise-playable",
       "turnstone-reise-playable",
       "ludo-pop-klassisch-playable",
       "ludo-pop-turbo-playable",
@@ -84,7 +82,12 @@
       "rabauken-open-saegewerk-playable",
       "gezinkt-aermel-playable",
       "gezinkt-marken-playable",
-      "gezinkt-falschspieler-playable"
+      "gezinkt-falschspieler-playable",
+      "halt-still-gesicht-playable",
+      "halt-still-nase-playable",
+      "halt-still-ruecken-playable",
+      "halt-still-vulkan-playable",
+      "halt-still-vulkan-playable"
     ],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
@@ -150,7 +153,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "arrow-puzzle-reverse-playable",
@@ -182,7 +186,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 4 (Review 27.12.2026)"
     },
     {
       "id": "arrow-puzzle-homeward-playable",
@@ -214,7 +219,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 3 (Review 27.12.2026)"
     },
     {
       "id": "arrow-puzzle-xmas-tree-playable",
@@ -246,7 +252,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 1 (Review 27.12.2026)"
     },
     {
       "id": "sort-rush-playable",
@@ -278,7 +285,8 @@
       "tags": [
         "playable",
         "sort"
-      ]
+      ],
+      "_note": "Note 4 (Review 27.12.2026)"
     },
     {
       "id": "koeniginnen-playable",
@@ -310,7 +318,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "muehle-meister-playable",
@@ -342,7 +351,8 @@
       "tags": [
         "playable",
         "board"
-      ]
+      ],
+      "_note": "Note 1 (Review 27.12.2026)"
     },
     {
       "id": "dame-partie-playable",
@@ -374,7 +384,8 @@
       "tags": [
         "playable",
         "board"
-      ]
+      ],
+      "_note": "Note 1 (Review 27.12.2026)"
     },
     {
       "id": "muehle-partie-playable",
@@ -406,7 +417,8 @@
       "tags": [
         "playable",
         "board"
-      ]
+      ],
+      "_note": "Note 1 (Review 27.12.2026)"
     },
     {
       "id": "claw-machine-heroes-playable",
@@ -438,7 +450,8 @@
       "tags": [
         "playable",
         "idle"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "tower100-playable",
@@ -470,7 +483,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 3 (Review 27.12.2026)"
     },
     {
       "id": "tower100-polfilter-playable",
@@ -502,7 +516,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 3 (Review 27.12.2026)"
     },
     {
       "id": "tower100-beschlagen-playable",
@@ -534,7 +549,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "tower100-schraeglage-playable",
@@ -599,7 +615,8 @@
         "playable",
         "puzzle",
         "board"
-      ]
+      ],
+      "_note": "Note 1 (Review 27.12.2026)"
     },
     {
       "id": "quiznova-playable",
@@ -631,7 +648,8 @@
       "tags": [
         "playable",
         "quiz"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "fundfieber-playable",
@@ -663,7 +681,8 @@
       "tags": [
         "playable",
         "simulation"
-      ]
+      ],
+      "_note": "Note 4 (Review 27.12.2026)"
     },
     {
       "id": "candlerift-playable",
@@ -695,7 +714,8 @@
       "tags": [
         "playable",
         "action"
-      ]
+      ],
+      "_note": "Note 3 (Review 27.12.2026)"
     },
     {
       "id": "wuerfel-dungeon-playable",
@@ -727,7 +747,8 @@
       "tags": [
         "playable",
         "roguelike"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "plush-parade-playable",
@@ -791,7 +812,8 @@
       "tags": [
         "playable",
         "sort"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "sort-rush-farbtuerme-playable",
@@ -823,7 +845,8 @@
       "tags": [
         "playable",
         "sort"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "pocket-planet-playable",
@@ -855,7 +878,8 @@
       "tags": [
         "playable",
         "simulation"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "pocket-planet-ei-playable",
@@ -887,7 +911,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "pocket-planet-fossil-playable",
@@ -919,7 +944,8 @@
       "tags": [
         "playable",
         "casual"
-      ]
+      ],
+      "_note": "Note 3 (Review 27.12.2026)"
     },
     {
       "id": "silk-flow-plush-parade-playable",
@@ -951,7 +977,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "silk-flow-arrow-paths-playable",
@@ -983,7 +1010,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "silk-flow-light-seed-playable",
@@ -1015,7 +1043,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 3 (Review 27.12.2026)"
     },
     {
       "id": "nullweave-schlinge-playable",
@@ -1047,7 +1076,8 @@
       "tags": [
         "playable",
         "action"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "nullweave-boss-playable",
@@ -1079,7 +1109,8 @@
       "tags": [
         "playable",
         "action"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "bellmoor-playable",
@@ -1111,7 +1142,8 @@
       "tags": [
         "playable",
         "hidden-object"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "drop-match-playable",
@@ -1209,7 +1241,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 3 (Review 27.12.2026)"
     },
     {
       "id": "silk-flow-patchwork-playable",
@@ -1241,7 +1274,8 @@
       "tags": [
         "playable",
         "puzzle"
-      ]
+      ],
+      "_note": "Note 2 (Review 27.12.2026)"
     },
     {
       "id": "silk-flow-set-sails-playable",
@@ -1305,7 +1339,8 @@
       "tags": [
         "playable",
         "board"
-      ]
+      ],
+      "_note": "Note 4 (Review 27.12.2026)"
     },
     {
       "id": "turnstone-kaskade-playable",
@@ -1337,7 +1372,8 @@
       "tags": [
         "playable",
         "board"
-      ]
+      ],
+      "_note": "Note 4 (Review 27.12.2026)"
     },
     {
       "id": "turnstone-reise-playable",
@@ -1369,7 +1405,8 @@
       "tags": [
         "playable",
         "board"
-      ]
+      ],
+      "_note": "Note 4 (Review 27.12.2026)"
     },
     {
       "id": "ludo-pop-klassisch-playable",
@@ -1398,7 +1435,7 @@
       },
       "accent": "#E8504A",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 3 (Review 27.12.2026)",
       "tags": [
         "playable",
         "board"
@@ -1431,7 +1468,7 @@
       },
       "accent": "#E8504A",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 3 (Review 27.12.2026)",
       "tags": [
         "playable",
         "board"
@@ -1464,7 +1501,7 @@
       },
       "accent": "#E8504A",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 3 (Review 27.12.2026)",
       "tags": [
         "playable",
         "board"
@@ -1497,7 +1534,7 @@
       },
       "accent": "#f2c35a",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "roguelike"
@@ -1530,7 +1567,7 @@
       },
       "accent": "#f2c35a",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "roguelike"
@@ -1563,7 +1600,7 @@
       },
       "accent": "#f2c35a",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "roguelike"
@@ -1596,7 +1633,7 @@
       },
       "accent": "#8b7bff",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "quiz"
@@ -1629,7 +1666,7 @@
       },
       "accent": "#8b7bff",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "quiz"
@@ -1662,7 +1699,7 @@
       },
       "accent": "#8b7bff",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "quiz"
@@ -1728,7 +1765,7 @@
       },
       "accent": "#8b7bff",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "quiz"
@@ -1761,7 +1798,7 @@
       },
       "accent": "#F2A65A",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "noch ohne Note – Fundstücke nach dem Review vom 27.12.2026 vergrößert",
       "tags": [
         "playable",
         "hidden-object",
@@ -1795,7 +1832,7 @@
       },
       "accent": "#8193B8",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "noch ohne Note – Fundstücke nach dem Review vom 27.12.2026 vergrößert",
       "tags": [
         "playable",
         "hidden-object",
@@ -1829,7 +1866,7 @@
       },
       "accent": "#D98C8C",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "noch ohne Note – Fundstücke nach dem Review vom 27.12.2026 vergrößert",
       "tags": [
         "playable",
         "hidden-object",
@@ -1863,7 +1900,7 @@
       },
       "accent": "#E0A63C",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "noch ohne Note – Fundstücke nach dem Review vom 27.12.2026 vergrößert",
       "tags": [
         "playable",
         "hidden-object",
@@ -1897,7 +1934,7 @@
       },
       "accent": "#E0A63C",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "noch ohne Note – Fundstücke nach dem Review vom 27.12.2026 vergrößert",
       "tags": [
         "playable",
         "hidden-object",
@@ -1931,7 +1968,7 @@
       },
       "accent": "#f5c657",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "simulation"
@@ -1964,7 +2001,7 @@
       },
       "accent": "#f28c3b",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "simulation"
@@ -1997,7 +2034,7 @@
       },
       "accent": "#4AAEE0",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "simulation",
@@ -2031,7 +2068,7 @@
       },
       "accent": "#5fe3f2",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "simulation"
@@ -2064,7 +2101,7 @@
       },
       "accent": "#3FB6D8",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 3 (Review 27.12.2026)",
       "tags": [
         "playable",
         "simulation"
@@ -2097,7 +2134,7 @@
       },
       "accent": "#FF5FA2",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "runner"
@@ -2130,7 +2167,7 @@
       },
       "accent": "#FF5FA2",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "runner"
@@ -2163,7 +2200,7 @@
       },
       "accent": "#DF3927",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "puzzle",
@@ -2197,7 +2234,7 @@
       },
       "accent": "#FFC848",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "puzzle"
@@ -2230,7 +2267,7 @@
       },
       "accent": "#007762",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "strategy",
@@ -2264,7 +2301,7 @@
       },
       "accent": "#2668EE",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "sports",
@@ -2298,7 +2335,7 @@
       },
       "accent": "#38D7AC",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "sports",
@@ -2332,7 +2369,7 @@
       },
       "accent": "#FF6757",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "sports",
@@ -2366,7 +2403,7 @@
       },
       "accent": "#FFCE72",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "card",
@@ -2400,7 +2437,7 @@
       },
       "accent": "#FFCE72",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "card",
@@ -2434,7 +2471,7 @@
       },
       "accent": "#FFCE72",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "card",
@@ -2468,7 +2505,7 @@
       },
       "accent": "#2668EE",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "sports",
@@ -2502,7 +2539,7 @@
       },
       "accent": "#2668EE",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "sports",
@@ -2536,7 +2573,7 @@
       },
       "accent": "#2668EE",
       "status": "live",
-      "_note": "unbekannt – noch nicht bewertet",
+      "_note": "Note 2 (Review 27.12.2026)",
       "tags": [
         "playable",
         "sports",
@@ -2644,6 +2681,126 @@
         "card",
         "memory"
       ]
+    },
+    {
+      "id": "halt-still-gesicht-playable",
+      "kind": "game",
+      "title": {
+        "de": "Halt still!",
+        "en": "Hold Still!"
+      },
+      "tagline": {
+        "de": "Halt still, Schatz! Drück ihre Pickel aus – mit Kamerafahrt bis auf die Pore, Sprudeln und Kern.",
+        "en": "Hold still, honey! Pop her pimples – zoom right into the pore, watch it ooze and pop the core."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/halt-still.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/halt-still-gesicht.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/halt-still-gesicht.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.dropandmatch"
+      },
+      "accent": "#FF7A68",
+      "status": "live",
+      "_note": "Note 2 (Review 27.12.2026)",
+      "tags": [
+        "playable",
+        "asmr"
+      ]
+    },
+    {
+      "id": "halt-still-nase-playable",
+      "kind": "game",
+      "title": {
+        "de": "Halt still!",
+        "en": "Hold Still!"
+      },
+      "tagline": {
+        "de": "Mitesser am Stück herausziehen, den Riesenpickel sprudeln lassen – direkt hier ausprobieren.",
+        "en": "Pull blackheads out in one piece and pop the giant pimple – try it right here."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/halt-still.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/halt-still-nase.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/halt-still-nase.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.dropandmatch"
+      },
+      "status": "live",
+      "_note": "Note 2 (Review 27.12.2026)",
+      "accent": "#FF7A68"
+    },
+    {
+      "id": "halt-still-ruecken-playable",
+      "kind": "game",
+      "title": {
+        "de": "Halt still!",
+        "en": "Hold Still!"
+      },
+      "tagline": {
+        "de": "Rücken nach dem Sport: Tippe, wisch und drück 20 Pickel aus – mit Combo und Plopp-Rausch.",
+        "en": "Back after the gym: tap, swipe and squeeze 20 pimples – with combos and a pop frenzy."
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/halt-still.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/halt-still-ruecken.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/halt-still-ruecken.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.dropandmatch"
+      },
+      "status": "live",
+      "_note": "Note 2 (Review 27.12.2026)",
+      "accent": "#FF7A68"
+    },
+    {
+      "id": "halt-still-vulkan-playable",
+      "kind": "game",
+      "title": {
+        "de": "Halt still!",
+        "en": "Hold Still!"
+      },
+      "tagline": {
+        "de": "Drück den Riesenpickel aus – es sprudelt!",
+        "en": "Pop the giant pimple – watch it gush!"
+      },
+      "icon": "https://patrickuhl1988.github.io/Werbung/images/icons/halt-still.png",
+      "media": {
+        "portrait": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/halt-still-vulkan.html"
+        },
+        "landscape": {
+          "type": "playable",
+          "src": "https://patrickuhl1988.github.io/Werbung/playables/halt-still-vulkan.html"
+        }
+      },
+      "target": {
+        "android": "de.patrickuhl.dropandmatch"
+      },
+      "status": "live",
+      "_note": "Note 2 (Review 27.12.2026)",
+      "accent": "#FF7A68"
     }
   ]
 }

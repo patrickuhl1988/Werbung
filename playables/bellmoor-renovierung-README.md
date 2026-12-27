@@ -57,6 +57,8 @@ App: Das Fundbüro von Bellmoor (`de.jokerstudios.neonricochet3d`).
 
 ## Was vereinfacht ist
 
+- **Fundstücke größer als im Spiel** (Review 27.12.2026): Auf dem Handy waren sie viel zu klein. Größe und Platz stehen in der
+  Tabelle `PLACE` in `template.html` und überschreiben beim Start die Spieldaten; `DATA` selbst bleibt wie im Spiel.
 - Eine feste Suche mit fünf Funden (im Spiel 10–12 pro Szene, vier Haltestellen pro Nacht). Der Dank fließt hier
   direkt in den Balken; im Spiel wird er am Ende der Nacht (`commit`) gutgeschrieben und dann im Büro ausgegeben.
 - Das Startguthaben von 60 Dank ist für die Anzeige gesetzt (siehe oben); die Kosten der Stufen sind die echten.

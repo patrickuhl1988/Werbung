@@ -170,12 +170,32 @@ function loadImages() {
 const PW = DATA.scene.plate.w, PH = DATA.scene.plate.h;
 
 /* Fundstücke: Spielposition, Größe = s × Bildbreite (größte Kante), Drehung, Stauchung, Tönung wie place_items */
+/* Fundstücke größer als im Spiel (Review 27.12.2026: auf dem Handy viel zu klein), passend auf Tisch, Regal oder Boden gestellt.
+   Fundstück: [Größe als Anteil der Bildbreite, x, y der Mitte, Schatten darunter]. Die Spieldaten in DATA bleiben unverändert. */
+const PLACE = {
+  teetasse: [0.14, 0.86, 0.4725, 1],
+  zuckerdose: [0.13, 0.34, 0.4497, 1],
+  schluesselbund: [0.15, 0.17, 0.6793, 0],
+  reisewecker: [0.13, 0.19, 0.4507, 1],
+  notizbuch: [0.14, 0.4, 0.7009, 1]
+};
+for (const it of DATA.scene.items) {
+  const p = PLACE[it.id];
+  if (p) { [it.s, it.x, it.y, it.shadow] = p; it.native = false; }
+}
 const ITEMS = DATA.scene.items.map((it) => ({ ...it, px: it.x * PW, py: it.y * PH, size: it.s * PW }));
 const BY_ID = Object.fromEntries(ITEMS.map((it) => [it.id, it]));
 /* Kundschaft (spec.orders: Fundstück → wer), in der Reihenfolge, in der sie an die Theke kommt */
 const CUST = DATA.scene.customers.map((c, i) => ({ ...c, idx: i, P: T.people[c.id] }));
 const CUST_BY = Object.fromEntries(CUST.map((c) => [c.id, c]));
 const SLOT_ORDER = 0;
+/* Weicher Schatten unter dem Fundstück, in dessen eigenen Bildmaßen */
+function itemShadow(it) {
+  sg.save(); sg.translate(0, it.th * 0.47); sg.scale(1, 0.16);
+  const r = it.tw * 0.56, g = sg.createRadialGradient(0, 0, r * 0.35, 0, 0, r);
+  g.addColorStop(0, 'rgba(24,12,8,.5)'); g.addColorStop(1, 'rgba(24,12,8,0)');
+  sg.fillStyle = g; sg.beginPath(); sg.arc(0, 0, r, 0, 6.2832); sg.fill(); sg.restore();
+}
 function prepItem(it) {
   const im = IMG['obj_' + it.id];
   const w = im.naturalWidth, h = im.naturalHeight;
@@ -499,6 +519,7 @@ function drawScene() {
     if (it.alpha <= 0) continue;
     sg.save(); sg.globalAlpha = it.alpha; sg.translate(it.px, it.py); sg.rotate(it.rot);
     const k = it.k * it.mul; sg.scale(k, k * it.squash);
+    if (it.shadow) itemShadow(it);
     sg.drawImage(it.tinted, -it.tw / 2, -it.th / 2); sg.restore();
   }
   if (S.chainPts.length >= 2 && S.chainAlpha > 0) {

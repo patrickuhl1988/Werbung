@@ -57,6 +57,8 @@ App: Das Fundbüro von Bellmoor (`de.jokerstudios.neonricochet3d`).
 
 ## Was vereinfacht ist
 
+- **Fundstücke größer als im Spiel** (Review 27.12.2026): Auf dem Handy waren sie viel zu klein. Größe und Platz stehen in der
+  Tabelle `PLACE` in `template.html` und überschreiben beim Start die Spieldaten; `DATA` selbst bleibt wie im Spiel.
 - Eine feste Szene mit fünf Funden (im Spiel 10–11), die Kundschaft kommt nacheinander an die Theke (im Spiel
   stehen alle Aufträge gleichzeitig in der Ablage, und es gibt keine Thekenszene; Albers' Bitte erscheint dort vor
   der Suche im Dialog). Drei Aufträge statt der garantierten zwei. Kein Öl, keine Kuriositäten, Silhouetten- oder

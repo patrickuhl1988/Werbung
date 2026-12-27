@@ -40,6 +40,8 @@ App: Das Fundbüro von Bellmoor (`de.jokerstudios.neonricochet3d`).
 
 ## Was vereinfacht ist
 
+- **Fundstücke größer als im Spiel** (Review 27.12.2026): Auf dem Handy waren sie viel zu klein. Größe und Platz stehen in der
+  Tabelle `PLACE` in `template.html` und überschreiben beim Start die Spieldaten; `DATA` selbst bleibt wie im Spiel.
 - Eine feste Szene mit sechs Funden (im Spiel 10–12, Orte und Verstecke gemischt). Keine Kuriositäten, Aufträge,
   Silhouetten- oder Beschreibungsrunden, kein Öl, keine Echo-Funken oder Saisonfunde; Pip hilft unbegrenzt.
 - Die Kulisse startet näher herangezoomt (Bereich mit allen Verstecken füllt den Blick); im Spiel zeigt die

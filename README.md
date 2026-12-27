@@ -40,6 +40,20 @@ Alle 38 Playables durchgespielt und mit Schulnoten bewertet. In allen Configs, d
   `nullweave-schlinge`, `nullweave-boss`. Der ältere Godot-Ersatz `house_ads.gd` (Calm Arrow Puzzle) wertet
   Doppelte nicht doppelt – dort ändert sich nur die Reserve.
 
+## Review der spielbaren Anzeigen (27.12.2026)
+
+Zweite Runde über alle 80 Playables, Noten stehen als `_note` am Creative (vom Werbemodul ignoriert). Umgesetzt in den
+28 Configs, die Playables führen (nicht in `claw-machine-heroes-werbe-config.json`, Werbemodul 1.0.0):
+
+- **Reserve:** `plush-parade-playable`.
+- **2× so häufig:** `dame-meister-playable` (wo sie eingetragen ist).
+- **Wieder 1×:** `turnstone-kaskade`, `turnstone-partie`, `turnstone-reise` (Note 4).
+- **Neu aktiv:** `halt-still-gesicht`, `-nase`, `-ruecken` (1×) und `halt-still-vulkan` (2×), Store-Ziel
+  `de.patrickuhl.dropandmatch`; nicht in `halt-still-playables-config.json` und `drop-match-playables-config.json` (eigene App).
+- **Kettro `rewarded`:** die sechs Reserve-Anzeigen vom 08.12.2026 und Plush Parade entfernt, Halt still! ergänzt (auch bei Zip).
+- **Bellmoor (alle sechs Anzeigen):** Fundstücke gut doppelt so groß und passend hingestellt, weil sie auf dem Handy viel zu
+  klein waren. Größe und Platz stehen in der Tabelle `PLACE` in `playables/src/bellmoor*/template.html`.
+
 ## Turnstone – Reversi (08.12.2026)
 
 Drei spielbare Anzeigen (`playables/turnstone-partie.html`, `turnstone-kaskade.html`, `turnstone-reise.html`), eingetragen
