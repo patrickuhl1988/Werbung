@@ -156,6 +156,14 @@ Drei spielbare Anzeigen für das Poker-Kartenspiel mit dem Flussdampfer (`de.pat
 nicht in `tiefsee-tempel-playables-config.json` (eigene App) und nicht in `claw-machine-heroes-werbe-config.json`.
 Symbol `images/icons/stromauf.png`. Note: unbekannt – noch nicht bewertet.
 
+## NULL SIGNAL (27.12.2026)
+
+Drei spielbare Anzeigen im Format 16:9 für den Ego-Shooter (`com.nullsignal.prototype`):
+`playables/null-signal-welle.html` (Stellung halten, Wolfsrudel, Panzerkoloss),
+`playables/null-signal-lanze.html` (Zielfernrohr, bis zu drei Gegner mit einem Schuss) und
+`playables/null-signal-arsenal.html` (Waffe und Power-ups wählen, dann der Titan), siehe
+`playables/null-signal-README.md`. **Noch in keiner Config eingetragen.** Symbol `images/icons/null-signal.png`.
+
 ## config/ – Werbeeinstellungen pro Spiel
 
 ### Kampagne vom 23.09.2026
