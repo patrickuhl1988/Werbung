@@ -1,10 +1,10 @@
 {
   "version": 1,
   "updatedAt": "2026-12-27",
-  "_hinweis": "Werbeeinstellungen fuer NULL SIGNAL. Ausgangskonfiguration identisch mit Sort Rush. Aenderungen hier gelten in der App innerhalb von ca. 5 Minuten nach dem naechsten App-Start - ohne neuen Build. Felder, die fehlen, behalten ihren Wert aus der App. Ungueltige Werte werden ignoriert. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 14 Anzeigen. Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-bild-2 – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt.",
+  "_hinweis": "Werbeeinstellungen fuer NULL SIGNAL. Ausgangskonfiguration identisch mit Sort Rush. Aenderungen hier gelten in der App innerhalb von ca. 5 Minuten nach dem naechsten App-Start - ohne neuen Build. Felder, die fehlen, behalten ihren Wert aus der App. Ungueltige Werte werden ignoriert. Seit 23.11.2026 ohne Rushstep/Feierabend Rush (Spiel eingestellt); jetzt 14 Anzeigen. Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-bild-2 – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt. Seit 27.12.2026 nur noch echte 16:9-Bilder: Das Spiel laeuft nur im Querformat und zeigt keine skalierte Hochformat-Werbung. Jetzt 7 Anzeigen. In Reserve, weil kein 16:9-Bild vorliegt: zip, nova-knock, wuerfel-dungeon (3:2), tiefsee-tempel, tiefsee-tempel-bild-1 (1,91:1). Neue Anzeigen nur mit media.landscape in 16:9 aufnehmen; spielbare Anzeigen zusaetzlich mit dem Tag 16:9.",
   "config": {
     "enabled": true,
-    "selectedIds": ["zip", "nova-knock", "tiefsee-tempel", "wuerfel-dungeon", "arrow-puzzle-bild-2", "muehle-meister-bild-2", "kiosk-simulator-bild-2", "sonaris-bild-2", "dame-meister-bild-2", "lumenfall-bild-2", "drop-match-bild-2", "tiefsee-tempel-bild-1"],
+    "selectedIds": ["arrow-puzzle-bild-2", "muehle-meister-bild-2", "kiosk-simulator-bild-2", "sonaris-bild-2", "dame-meister-bild-2", "lumenfall-bild-2", "drop-match-bild-2"],
     "defaultUnlockSeconds": 5,
     "advancedTimings": false,
     "perAdUnlockSeconds": {},
