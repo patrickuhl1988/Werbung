@@ -73,12 +73,13 @@ var plainBot = function (dt) {
   /* Zielt auf das nächste Ziel, wirft die Granate, sobald sie bereit ist. */
   var best = null, bs = 1e9; NS.alive().forEach(function (f) { var r = Math.hypot(f.x, f.z), y = f.k.core[1] * f.scale, s = r + Math.abs(NS.yawOf(f) - NS.cam.yaw) * 14; if (s < bs && NS.visible(f, y)) { bs = s; best = f; } });
   if (best) NS.steer([best.x, best.k.core[1] * best.scale, best.z], dt, 6.5); NS.hand.down = true;
-  if (NS.onAction) { NS.bot_action += dt; if (NS.bot_action > .9) { NS.bot_action = 0; NS.hand.x = 1150; NS.hand.y = 520; NS.onAction(); } } else NS.bot_action = 0;
+  if (NS.onAction) { NS.bot_action += dt; if (NS.bot_action > .9) { NS.bot_action = 0; NS.hand.x = NS.S.p ? 603 : 1150; NS.hand.y = NS.S.p ? 905 : 520; NS.onAction(); } } else NS.bot_action = 0;
 };
 NS.bot = plainBot;
 NS.hud = function () {
-  NS.panel(24, 20, 250, 62); NS.text(L('WELLE 05', 'WAVE 05'), 42, 52, 34, NS.PAPER, 'left', 1, 0); NS.text(phase >= 3 ? 'BOSS' : L('NOCH ', 'LEFT ') + left, 256, 53, 24, '#ffb27a', 'right', 1, 0);
-  if (boss && boss.state !== 'die' && phase === 3) { NS.panel(380, 82, 520, 50); NS.text(L('PANZERKOLOSS', 'IRON COLOSSUS'), 640, 98, 22, NS.PAPER, 'center', 1, 0); NS.bar(396, 114, 488, 10, boss.hp / boss.max, NS.RED); }
+  var S = NS.S, y = S.top + 20, b = S.p ? S.top + 170 : 82;
+  NS.panel(24, y, 250, 62); NS.text(L('WELLE 05', 'WAVE 05'), 42, y + 32, 34, NS.PAPER, 'left', 1, 0); NS.text(phase >= 3 ? 'BOSS' : L('NOCH ', 'LEFT ') + left, 256, y + 33, 24, '#ffb27a', 'right', 1, 0);
+  if (boss && boss.state !== 'die' && phase === 3) { NS.panel(S.x - 260, b, 520, 50); NS.text(L('PANZERKOLOSS', 'IRON COLOSSUS'), S.x, b + 16, 22, NS.PAPER, 'center', 1, 0); NS.bar(S.x - 244, b + 32, 488, 10, boss.hp / boss.max, NS.RED); }
 };
 NS.info = function () { return { phase: phase, left: left, boss: boss && Math.round(boss.hp) }; };
 NS.boot();

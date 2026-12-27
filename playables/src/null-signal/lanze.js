@@ -66,20 +66,21 @@ NS.bot = function (dt) {
   if (NS.scope > .95 && lined.length >= Math.min(n, 3) && botWait > 1.7) { botWait = 0; NS.hand.down = false; shoot(); }
 };
 NS.hud = function () {
-  var h = NS.hx, U = NS.U(), a = NS.clamp((NS.scope - .45) * 2.4, 0, 1), i;
+  var h = NS.hx, U = NS.U(), S = NS.S, X = S.x, Y = S.y, a = NS.clamp((NS.scope - .45) * 2.4, 0, 1), i;
   if (a > 0) {
-    var R = 292, c = lined.length > 1 ? NS.GOLD : lined.length ? '#ff8a5a' : NS.MINT; h.globalAlpha = a; h.fillStyle = '#020507'; h.beginPath(); h.rect(0, 0, 1280 * U, 720 * U); h.arc(640 * U, 360 * U, R * U, 0, Math.PI * 2, true); h.fill();
-    var g = h.createRadialGradient(640 * U, 360 * U, R * .86 * U, 640 * U, 360 * U, R * U); g.addColorStop(0, 'rgba(2,5,7,0)'); g.addColorStop(1, 'rgba(2,5,7,.75)'); h.fillStyle = g; h.beginPath(); h.arc(640 * U, 360 * U, R * U, 0, Math.PI * 2); h.fill();
-    h.strokeStyle = '#26343b'; h.lineWidth = 9 * U; h.beginPath(); h.arc(640 * U, 360 * U, (R + 3) * U, 0, Math.PI * 2); h.stroke(); h.strokeStyle = c; h.lineWidth = 2 * U; h.beginPath(); h.arc(640 * U, 360 * U, (R - 5) * U, 0, Math.PI * 2); h.stroke();
-    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { NS.line(640 + d[0] * 26, 360 + d[1] * 26, 640 + d[0] * 268, 360 + d[1] * 268, 1.6, c); NS.line(640 + d[0] * 150, 360 + d[1] * 150, 640 + d[0] * 268, 360 + d[1] * 268, 4, c); });
-    for (i = 1; i < 5; i++) NS.line(640 - 8, 360 + 26 + i * 26, 640 + 8, 360 + 26 + i * 26, 1.6, c);
-    h.fillStyle = c; h.beginPath(); h.arc(640 * U, 360 * U, 3.2 * U, 0, Math.PI * 2); h.fill();
-    if (lined.length) { h.strokeStyle = c; h.lineWidth = 3 * U; h.beginPath(); h.arc(640 * U, 360 * U, (17 + Math.sin(NS.real() * 12) * 2) * U, 0, Math.PI * 2); h.stroke(); var r = Math.hypot(lined[0].f.x, lined[0].f.z); NS.text(r.toFixed(0) + ' m', 676, 330, 26, c, 'left', a); }
-    if (lined.length > 1) NS.text(L('JETZT! ×', 'NOW! ×') + lined.length, 640, 470, 48, NS.GOLD, 'center', a);
+    var R = S.p ? 330 : 292, B = R - 24, c = lined.length > 1 ? NS.GOLD : lined.length ? '#ff8a5a' : NS.MINT; h.globalAlpha = a; h.fillStyle = '#020507'; h.beginPath(); h.rect(0, 0, S.w * U, S.h * U); h.arc(X * U, Y * U, R * U, 0, Math.PI * 2, true); h.fill();
+    var g = h.createRadialGradient(X * U, Y * U, R * .86 * U, X * U, Y * U, R * U); g.addColorStop(0, 'rgba(2,5,7,0)'); g.addColorStop(1, 'rgba(2,5,7,.75)'); h.fillStyle = g; h.beginPath(); h.arc(X * U, Y * U, R * U, 0, Math.PI * 2); h.fill();
+    h.strokeStyle = '#26343b'; h.lineWidth = 9 * U; h.beginPath(); h.arc(X * U, Y * U, (R + 3) * U, 0, Math.PI * 2); h.stroke(); h.strokeStyle = c; h.lineWidth = 2 * U; h.beginPath(); h.arc(X * U, Y * U, (R - 5) * U, 0, Math.PI * 2); h.stroke();
+    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { NS.line(X + d[0] * 26, Y + d[1] * 26, X + d[0] * B, Y + d[1] * B, 1.6, c); NS.line(X + d[0] * 150, Y + d[1] * 150, X + d[0] * B, Y + d[1] * B, 4, c); });
+    for (i = 1; i < 5; i++) NS.line(X - 8, Y + 26 + i * 26, X + 8, Y + 26 + i * 26, 1.6, c);
+    h.fillStyle = c; h.beginPath(); h.arc(X * U, Y * U, 3.2 * U, 0, Math.PI * 2); h.fill();
+    if (lined.length) { h.strokeStyle = c; h.lineWidth = 3 * U; h.beginPath(); h.arc(X * U, Y * U, (17 + Math.sin(NS.real() * 12) * 2) * U, 0, Math.PI * 2); h.stroke(); var r = Math.hypot(lined[0].f.x, lined[0].f.z); NS.text(r.toFixed(0) + ' m', X + 36, Y - 30, 26, c, 'left', a); }
+    if (lined.length > 1) NS.text(L('JETZT! ×', 'NOW! ×') + lined.length, X, Y + 110, 48, NS.GOLD, 'center', a);
     h.globalAlpha = 1;
   }
-  NS.panel(24, 20, 236, 62); NS.text('FROSTLINE', 42, 52, 30, NS.PAPER, 'left', 1, 0); for (i = 0; i < 4; i++) { h.fillStyle = i < level || ending ? NS.MINT : i === level ? NS.GOLD : 'rgba(255,255,255,.25)'; h.fillRect((168 + i * 20) * U, 42 * U, 13 * U, 18 * U); }
-  NS.panel(1010, 634, 246, 62); NS.text(L('LANZE', 'LANCE'), 1028, 666, 28, '#cbb8ff', 'left', 1, 0); for (i = 0; i < 6; i++) { h.fillStyle = i < rounds ? '#cbb8ff' : 'rgba(255,255,255,.18)'; h.fillRect((1112 + i * 22) * U, 648 * U, 12 * U, 34 * U); }
+  var y = S.top + 20, rx = S.w - 270, ry = S.h - 86;
+  NS.panel(24, y, 236, 62); NS.text('FROSTLINE', 42, y + 32, 30, NS.PAPER, 'left', 1, 0); for (i = 0; i < 4; i++) { h.fillStyle = i < level || ending ? NS.MINT : i === level ? NS.GOLD : 'rgba(255,255,255,.25)'; h.fillRect((168 + i * 20) * U, (y + 22) * U, 13 * U, 18 * U); }
+  NS.panel(rx, ry, 246, 62); NS.text(L('LANZE', 'LANCE'), rx + 18, ry + 32, 28, '#cbb8ff', 'left', 1, 0); for (i = 0; i < 6; i++) { h.fillStyle = i < rounds ? '#cbb8ff' : 'rgba(255,255,255,.18)'; h.fillRect((rx + 102 + i * 22) * U, (ry + 14) * U, 12 * U, 34 * U); }
 };
 NS.info = function () { return { level: level, shots: shots, hits: hits, best: best, scope: +NS.scope.toFixed(2), lined: lined.length }; };
 NS.boot();

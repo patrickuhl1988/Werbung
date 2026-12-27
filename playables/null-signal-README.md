@@ -1,4 +1,4 @@
-# NULL SIGNAL – drei spielbare Anzeigen im Format 16:9
+# NULL SIGNAL – drei spielbare Anzeigen in 16:9 und 9:16
 
 Live (nach dem Push):
 - https://patrickuhl1988.github.io/Werbung/playables/null-signal-welle.html
@@ -6,7 +6,7 @@ Live (nach dem Push):
 - https://patrickuhl1988.github.io/Werbung/playables/null-signal-arsenal.html
 
 **Stand 27.12.2026: in keiner Config eingetragen.** Store-Ziel `com.nullsignal.prototype`, App-Projekt `1st Person Shooter`
-(Godot 4.7.2). Symbol: `images/icons/null-signal.png`. Je eine HTML-Datei ohne Netzwerkzugriffe (1555, 1517 und 1586 KB).
+(Godot 4.7.2). Symbol: `images/icons/null-signal.png`. Je eine HTML-Datei ohne Netzwerkzugriffe (1632, 1660 und 1620 KB).
 
 | Datei | Ablauf | Dauer |
 |---|---|---|
@@ -18,8 +18,10 @@ Bedienung: Ziehen = zielen, Tippen = auf das Ziel springen, Feuer läuft automat
 nach rund 4 s eine Demo-Hand weiter, nach eigener Eingabe erst nach 7 s Pause. Man kann nicht verlieren, jede Anzeige erreicht
 die Endkarte.
 
-Format: feste 16:9-Bühne. In anderen Formaten wird sie eingepasst, der Rand zeigt das unscharfe Titelbild (Hochformat geht,
-das Bild ist dort aber klein). Eingebettet (`wm-embed`) entfällt der Store-Knopf oben; die Endkarte mit Store-Knopf bleibt.
+Format: Jede Datei enthält beide Fassungen und wählt nach dem Fenster: quer = 16:9 (1280x720), hoch = 9:16 (720x1280). Das
+Hochformat ist kein verkleinertes Querbild, sondern hat eigenen Bildausschnitt, eigene Anordnung von Anzeigen, Waffe, Karten
+und Endkarte. Fest einstellen: `?format=16x9` oder `?format=9x16`. Weicht das Fenster vom Format ab, zeigt der Rand das
+unscharfe Titelbild. Eingebettet (`wm-embed`) entfällt der Store-Knopf oben; die Endkarte mit Store-Knopf bleibt.
 
 Sprachen: de, en (`?lang=`, sonst Gerätesprache, Fallback Englisch). `?muted=1` startet stumm, `?chrome=0` ohne eigene
 Kopfzeile, `?auto=1` spielt nur die Demo, `?end=1` zeigt sofort die Endkarte.
@@ -51,7 +53,7 @@ Je Anzeige ein Eintrag unter `creatives` und die Id in `selectedIds`. Vorlage (f
   "accent": "#7FE8D4",
   "status": "live",
   "_note": "unbekannt – noch nicht bewertet",
-  "tags": ["playable", "shooter", "action"]
+  "tags": ["playable", "shooter", "action", "16:9"]
 }
 ```
 
@@ -79,12 +81,13 @@ Godot … --out=<roh>/lanze   --map=frostline --act=1 --do=guns,pano,enemies --k
 Godot … --out=<roh>/arsenal --map=ironwake  --act=0 --do=guns,pano,enemies --kinds=crawler,kreuzlauf,flimmer --sharp=1.25
 ```
 
-2. Bauen (Python 3 mit Pillow, numpy, fontTools, brotli; ffmpeg im PATH; bricht über 1600 KB ab):
+2. Bauen (Python 3 mit Pillow, numpy, fontTools, brotli; ffmpeg im PATH; bricht über 1700 KB ab):
 
 ```text
 python playables/src/null-signal/build.py --raw <roh> [welle lanze arsenal]
 ```
 
 Prüf-Haken: `__ns.state()` und `__ns.step(Sekunden, zeichnen)`. Geprüft am 27.12.2026 in Chrome: Demo und eigenes Spiel mit
-Mauseingaben bis zur Endkarte, 1280x720, 740x360, 640x360, 390x844, eingebettet im iframe, de und en, Neustart, Store-Ziel,
-keine Skriptfehler, keine fremden Netzwerkzugriffe. Auf einem echten Handy noch nicht geprüft.
+Mauseingaben bis zur Endkarte, quer 1280x720 und 844x390, hoch 720x1280, 390x844, 412x732 und 360x640, Drehen während des
+Spiels, eingebettet im iframe, de und en, Neustart, Store-Ziel, keine Skriptfehler, keine fremden Netzwerkzugriffe. Auf einem
+echten Handy noch nicht geprüft.

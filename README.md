@@ -172,11 +172,15 @@ Symbol `images/icons/stromauf.png`. Note: unbekannt – noch nicht bewertet.
 
 ## NULL SIGNAL (27.12.2026)
 
-Drei spielbare Anzeigen im Format 16:9 für den Ego-Shooter (`com.nullsignal.prototype`):
+Drei spielbare Anzeigen in 16:9 und 9:16 (je Datei beide Fassungen) für den Ego-Shooter (`com.nullsignal.prototype`):
 `playables/null-signal-welle.html` (Stellung halten, Wolfsrudel, Panzerkoloss),
 `playables/null-signal-lanze.html` (Zielfernrohr, bis zu drei Gegner mit einem Schuss) und
 `playables/null-signal-arsenal.html` (Waffe und Power-ups wählen, dann der Titan), siehe
 `playables/null-signal-README.md`. **Noch in keiner Config eingetragen.** Symbol `images/icons/null-signal.png`.
+
+Im Spiel NULL SIGNAL selbst (`config/null-signal-werbe-config.json`) laufen seit 27.12.2026 nur noch Anzeigen mit echtem
+16:9-Bild unter `media.landscape`, weil das Spiel nur im Querformat läuft. Ab dem nächsten App-Build prüft das Spiel das auch
+selbst: falsche Bildformate werden übersprungen, spielbare Anzeigen brauchen zusätzlich den Tag `16:9`.
 
 ## Gezinkt – Poker mit Tricks (27.12.2026)
 

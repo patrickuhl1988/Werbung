@@ -13,21 +13,21 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 DEFAULT_SRC = os.path.join(os.path.dirname(REPO), "1st Person Shooter")
-BUDGET = 1600 * 1024
+BUDGET = 1700 * 1024
 
 # eye = Augenhöhe über dem Boden, auf dem die Gegner laufen (Ironwake: Deck 0,46 m höher als der Standpunkt)
 # yaw = halbe Breite in Grad, t = Tangens der Blickhöhe (unten, oben), f = Pixel je Radiant, q = WebP-Qualität
 # ppm = Pixel je Meter im Gegner-Atlas; high = Kamerahöhe bei der Aufnahme (capture.gd --high)
 ADS = {
-    "welle": dict(map="station", yaw=88, t=(-.80, .78), f=690, q=74, eye=1.7, high=1.7,
+    "welle": dict(map="station", yaw=88, t=(-1.08, .98), f=690, q=74, eye=1.7, high=1.7,
                   ppm={"crawler": 135, "stahlwolf": 145, "kreuzlauf": 175}, guns=[0],
                   music=("assets/audio/radio/radio_1.ogg", 32.0, 25.6, -25), art="assets/ui/v49/menu-coast.png",
                   sfx=["shot", "reload", "grenade"]),
-    "lanze": dict(map="frostline", yaw=74, t=(-.86, .52), f=980, q=66, eye=6.0, high=3.0,
+    "lanze": dict(map="frostline", yaw=74, t=(-1.08, .60), f=980, q=66, eye=6.0, high=3.0,
                   ppm={"flimmer": 125, "stahlwolf": 115}, clips=("side", "death"), guns=[2],
                   music=("assets/audio/signal_underscore.wav", 0.0, 16.0, -27), art="assets/frostline/ui/key.jpg",
                   sfx=["lance", "reload", "breath"]),
-    "arsenal": dict(map="ironwake", yaw=88, t=(-.80, .78), f=690, q=70, eye=1.24, high=1.7,
+    "arsenal": dict(map="ironwake", yaw=88, t=(-1.08, .98), f=690, q=70, eye=1.24, high=1.7,
                     ppm={"crawler": 112, "kreuzlauf": 112, "flimmer": 134}, guns=[0, 1, 3],
                     music=("assets/audio/radio/radio_3.ogg", 20.0, 24.0, -25), art="assets/ironwake/ui/key.jpg",
                     sfx=["shot", "echo", "reload", "perk"]),
