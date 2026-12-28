@@ -353,7 +353,7 @@ const RULES = (() => {
 })();
 /* ===== Ende Regeln ===== */
 
-/* ===== Ton: Klänge und Musik aus dem Spiel (godot/audio, prozedurale Kampfmusik aus audio.js), erst nach einer Nutzeraktion ===== */
+/* ===== Ton: Klänge und Musik aus dem Spiel (godot/audio, prozedurale Kampfmusik aus audio.js), in der App sofort, im Browser erst nach einer Nutzeraktion ===== */
 let ctx = null, sfxBus = null, musicBus = null, soundOn = params.get('muted') !== '1', paused = false;
 const BUF = {}, MUSIC = {}; let musicWant = 'fight', musicSrc = null, musicName = null;
 function decode(b64, done) {
@@ -436,7 +436,7 @@ function onHostMessage(ev) {
   if (ev.source && ev.source !== parent) return;
   let m = ev.data; try { if (typeof m === 'string') m = JSON.parse(m); } catch (e) { return; }
   if (!m || typeof m !== 'object') return;
-  if (m.type === 'wm:mute') { soundOn = !m.muted; drawSound(); if (!soundOn && ctx) ctx.suspend().catch(() => {}); else unlock(); }
+  if (m.type === 'wm:mute') { wmTold = true; soundOn = !m.muted; drawSound(); if (!soundOn) { if (ctx) ctx.suspend().catch(() => {}); } else { unlock(); setMusic(musicWant); } }
   if (m.type === 'wm:pause') setPaused(true);
   if (m.type === 'wm:resume') setPaused(false);
 }
@@ -1057,7 +1057,11 @@ $('cta').onclick = () => { sfx('click'); openStore(); }; $('endCta').onclick = (
 layout(); window.addEventListener('resize', () => { layout(); if (!$('finger').hasAttribute('hidden')) guide(); });
 drawSound();
 let readySent = false;
-const ready = () => { if (!readySent) { readySent = true; post({ type: 'wm:ready', game: 'wuerfel-dungeon', variant: V.key }); } };
+/* wm-autoplay: Ton startet in der App von selbst – sobald der Wirt wm:mute mit muted=false schickt, spätestens 0,5 s nach
+   wm:ready, wenn er sich nicht meldet. Mit muted=true bleibt es still. Im Browser gilt weiter: erst nach der ersten Berührung. */
+var wmTold = false;
+function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold && !paused) { unlock(); setMusic(musicWant); } }, 500); }
+const ready = () => { if (!readySent) { readySent = true; post({ type: 'wm:ready', game: 'wuerfel-dungeon', variant: V.key }); wmAuto(); } };
 loadFonts().then(() => { requestAnimationFrame(() => requestAnimationFrame(ready)); });
 setTimeout(ready, 400);
 S.dice = Array.from({ length: 5 }, (_, i) => ({ v: [6, 6, 5, 3, 1][i], locked: false, cursed: false }));

@@ -97,7 +97,7 @@ function onHostMessage(ev) {
   let m = ev.data;
   try { if (typeof m === 'string') m = JSON.parse(m); } catch (e) { return; }
   if (!m || typeof m !== 'object') return;
-  if (m.type === 'wm:mute') { Snd.setOn(!m.muted); drawSound(); }
+  if (m.type === 'wm:mute') { wmTold = true; Snd.setOn(!m.muted); if (!m.muted && !G.paused) Snd.unlock(); drawSound(); }
   if (m.type === 'wm:pause') setPaused(true);
   if (m.type === 'wm:resume') setPaused(false);
 }
@@ -113,7 +113,11 @@ function openStore() {
 }
 function setPaused(p) { G.paused = p; Snd.setPaused(p); G.touch = null; }
 let readySent = false;
-function sendReady() { if (!readySent) { readySent = true; post({ type: 'wm:ready', game: 'rabauken-open', variant: VARIANT.key }); } }
+/* wm-autoplay: Ton startet in der App von selbst – sobald der Wirt wm:mute mit muted=false schickt, spätestens 0,5 s nach
+   wm:ready, wenn er sich nicht meldet. Mit muted=true bleibt es still. Im Browser gilt weiter: erst nach der ersten Berührung. */
+var wmTold = false;
+function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold && !G.paused) { Snd.unlock(); } }, 500); }
+function sendReady() { if (!readySent) { readySent = true; post({ type: 'wm:ready', game: 'rabauken-open', variant: VARIANT.key }); wmAuto(); } }
 
 // ---------------------------------------------------------------- Ton-Knopf
 if (QS.get('muted') === '1') Snd.on = false;

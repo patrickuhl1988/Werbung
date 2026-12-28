@@ -737,7 +737,7 @@ function soundIcon(){
   b.setAttribute('aria-label',soundOn?T.soundOn:T.soundOff);
 }
 window.addEventListener('message',function(ev){if(ev.source!==parent)return;var d=ev.data;try{if(typeof d==='string')d=JSON.parse(d);}catch(e){return;}if(!d)return;
-  if(d.type==='wm:mute'){soundOn=!d.muted;if(!soundOn)stopAll();else startMusic();soundIcon();}
+  if(d.type==='wm:mute'){wmTold=true;soundOn=!d.muted;if(!soundOn)stopAll();else if(!paused)unlock();soundIcon();}
   if(d.type==='wm:pause'){paused=true;stopAll();if(ctx)ctx.suspend().catch(function(){});}
   if(d.type==='wm:resume'){paused=false;if(ctx&&unlocked)ctx.resume().catch(function(){});startMusic();}
 });
@@ -1273,7 +1273,11 @@ rules=E.createScenario(MODE_KEY);
 /* Nur zum Prüfen (QA): Zustand lesen */
 window.__lp={state:function(){return {pos:rules.pos,winner:rules.winner,waiting:waiting&&waiting.kind,seat:seatTurn,movable:movable.length,clock:Math.round(clock),tweens:tweens.length,status:statusEl.textContent,plies:plies};}};
 window.addEventListener('unhandledrejection',function(e){console.error('LP',e.reason&&e.reason.stack||e.reason);});
-var readySent=false;function ready(){if(readySent)return;readySent=true;layout();post({type:'wm:ready',game:'ludo-pop',mode:MODE_KEY});}
+/* wm-autoplay: Ton startet in der App von selbst – sobald der Wirt wm:mute mit muted=false schickt, spätestens 0,5 s nach
+   wm:ready, wenn er sich nicht meldet. Mit muted=true bleibt es still. Im Browser gilt weiter: erst nach der ersten Berührung. */
+var wmTold = false;
+function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold && !paused) { unlock(); } }, 500); }
+var readySent=false;function ready(){if(readySent)return;readySent=true;layout();post({type:'wm:ready',game:'ludo-pop',mode:MODE_KEY});wmAuto();}
 window.addEventListener('resize',function(){if(rules)layout();});
 Promise.all(loads).then(function(){
   newGame();layout();ready();

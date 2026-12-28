@@ -59,7 +59,11 @@
     return false;
   }
   var readySent = false, clearedSent = false;
-  function ready() { if (readySent) return; readySent = true; send({ type: "wm:ready", game: GAME }); }
+/* wm-autoplay: Ton startet in der App von selbst – sobald der Wirt wm:mute mit muted=false schickt, spätestens 0,5 s nach
+   wm:ready, wenn er sich nicht meldet. Mit muted=true bleibt es still. Im Browser gilt weiter: erst nach der ersten Berührung. */
+var wmTold = false;
+function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold && !paused) { wake(); } }, 500); }
+  function ready() { if (readySent) return; readySent = true; send({ type: "wm:ready", game: GAME }); wmAuto(); }
   function cleared(extra) {
     if (clearedSent) return;
     clearedSent = true;
@@ -77,7 +81,7 @@
     window.open(STORE, "_blank", "noopener");
   }
 
-  /* ---------- Ton: Klänge des Spiels, Musik und kleine Synthesizer-Akzente. Erst nach der ersten Berührung. ---------- */
+  /* ---------- Ton: Klänge des Spiels, Musik und kleine Synthesizer-Akzente. In der App sofort, im Browser erst nach der ersten Berührung. ---------- */
   var ctx = null, master = null, sfxBus = null, buffers = {}, soundOn = Q.get("muted") !== "1", paused = false, musicTimer = 0, musicAt = 0, loops = {};
   var SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];          /* Dur-Pentatonik für steigende Kombi-Töne */
   function kitDecode(name, b64) {
@@ -379,7 +383,7 @@
       var m = ev.data;
       try { if (typeof m === "string") m = JSON.parse(m); } catch (e) { return; }
       if (!m) return;
-      if (m.type === "wm:mute") setSound(!m.muted);
+      if (m.type === "wm:mute") { wmTold = true; setSound(!m.muted); if (!m.muted && !paused) wake(); }
       if (m.type === "wm:pause") { paused = true; if (ctx) { silenceLoops(); ctx.suspend(); } }
       if (m.type === "wm:resume") { paused = false; last = 0; if (ctx) ctx.resume().catch(function () {}); setSound(soundOn); }
     });

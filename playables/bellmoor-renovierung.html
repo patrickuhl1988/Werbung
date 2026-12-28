@@ -241,7 +241,7 @@ function runTweens() {
 }
 const lerp = (a, b, t) => a + (b - a) * t;
 
-/* ===== Ton (WebAudio; erst nach der ersten Berührung) ===== */
+/* ===== Ton (WebAudio; in der App sofort, im Browser erst nach der ersten Berührung) ===== */
 const SFX_DB = { tap: -10, find: -2, miss: -2, stamp: -4, chain_1: -4, chain_2: -4, chain_3: -4, chain_4: -4, paper_rustle: -8, scene_complete: -2, hint_meow: -2, paw_steps: -6, zoom: -6, button: -2, lantern_out: -2, dank_gain: -4, count_tick: -10, renovate_dust: -2, renovate_done: -2, cat_purr: -4, popup_open: -6 };
 let actx = null, master = null, unlocked = false, soundOn = params.get('muted') !== '1', hostMuted = false, paused = false;
 const buffers = {};
@@ -253,7 +253,7 @@ function decode(name, uri) {
   try { actx.decodeAudioData(b64buf(uri), (b) => { buffers[name] = b; if (name === 'music' || name === 'amb') syncAudio(); }, () => {}); } catch (e) {}
 }
 function unlockAudio() {
-  if (unlocked) return;
+  if (unlocked) { syncAudio(); return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
   try { actx = new AC(); } catch (e) { return; }
   unlocked = true;
@@ -304,7 +304,7 @@ window.addEventListener('message', (ev) => {
   if (ev.source !== parent) return;
   let m = ev.data; try { if (typeof m === 'string') m = JSON.parse(m); } catch (e) { return; }
   if (!m || typeof m !== 'object') return;
-  if (m.type === 'wm:mute') { hostMuted = !!m.muted; drawSound(); syncAudio(); }
+  if (m.type === 'wm:mute') { wmTold = true; hostMuted = !!m.muted; drawSound(); if (!hostMuted && !paused) unlockAudio(); syncAudio(); }
   if (m.type === 'wm:pause') setPaused(true);
   if (m.type === 'wm:resume') setPaused(false);
 });
@@ -1221,7 +1221,11 @@ function initDom() {
   drawSound();
 }
 let readySent = false;
-const ready = () => { if (!readySent) { readySent = true; post({ type: 'wm:ready', game: 'bellmoor-renovierung' }); } };
+/* wm-autoplay: Ton startet in der App von selbst – sobald der Wirt wm:mute mit muted=false schickt, spätestens 0,5 s nach
+   wm:ready, wenn er sich nicht meldet. Mit muted=true bleibt es still. Im Browser gilt weiter: erst nach der ersten Berührung. */
+var wmTold = false;
+function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold && !paused) { unlockAudio(); } }, 500); }
+const ready = () => { if (!readySent) { readySent = true; post({ type: 'wm:ready', game: 'bellmoor-renovierung' }); wmAuto(); } };
 setTimeout(ready, 300);
 window.addEventListener('resize', () => layout());
 initDom();

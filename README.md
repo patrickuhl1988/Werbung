@@ -54,6 +54,20 @@ Zweite Runde über alle 80 Playables, Noten stehen als `_note` am Creative (vom 
 - **Bellmoor (alle sechs Anzeigen):** Fundstücke gut doppelt so groß und passend hingestellt, weil sie auf dem Handy viel zu
   klein waren. Größe und Platz stehen in der Tabelle `PLACE` in `playables/src/bellmoor*/template.html`.
 
+## Ton startet von selbst (28.12.2026)
+
+36 Anzeigen warteten mit dem Ton bis zur ersten Berührung (Bellmoor 6, Gezinkt 3, Halt still! 4, Ludo Pop 3, Pocket Planet 7,
+Rabauken Open 6, Stromauf 3, Würfel-Dungeon-Heldenwahl, Wind-Isle-Modi 3). In der App starten sie ihn jetzt selbst
+(`wm-autoplay`, Funktion `wmAuto`):
+
+- Schickt die App `wm:mute` mit `muted: false`, läuft der Ton sofort. Mit `muted: true` bleibt es still, bis sie `false` schickt.
+- Meldet sich die App nicht, startet er 0,5 s nach `wm:ready`.
+- Direkt im Browser gilt weiter: erst nach der ersten Berührung (Browser-Regel).
+
+Die drei Wind-Isle-Modi hatten keine Musik und spielen jetzt das Stück aus `arrow-puzzle-fox.html` (Block `joculus-music`). Ihre
+Quelle liegt im Spielprojekt; wer dort neu baut, muss den Block wieder einsetzen. Die übrigen Quellen unter `playables/src` sind
+mitgeändert, die fertigen Dateien wurden direkt geändert und nicht neu gebaut.
+
 ## Turnstone – Reversi (08.12.2026)
 
 Drei spielbare Anzeigen (`playables/turnstone-partie.html`, `turnstone-kaskade.html`, `turnstone-reise.html`), eingetragen

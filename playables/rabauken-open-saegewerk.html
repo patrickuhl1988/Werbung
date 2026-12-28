@@ -2241,11 +2241,15 @@ function volumeButton() {
   $('sound').innerHTML = '<svg viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5Z" fill="#142956"/>' +
     (m ? '<path d="m16 9 6 6m0-6-6 6"/>' : '<path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>')+'</svg>';
 }
+/* wm-autoplay: Ton startet in der App von selbst – sobald der Wirt wm:mute mit muted=false schickt, spätestens 0,5 s nach
+   wm:ready, wenn er sich nicht meldet. Mit muted=true bleibt es still. Im Browser gilt weiter: erst nach der ersten Berührung. */
+var wmTold = false;
+function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold && !paused) { snd.unlock(); } }, 500); }
 function receive(ev) {
   if (ev.source && ev.source!==parent) return;
   let m=ev.data;
   if (typeof m==='string') { try { m=JSON.parse(m); } catch { return; } }
-  if (m?.type==='wm:mute') { snd.mute(m.muted); volumeButton(); }
+  if (m?.type==='wm:mute') { wmTold=true; snd.mute(m.muted); if (!m.muted && !paused) snd.unlock(); volumeButton(); }
   if (m?.type==='wm:pause' || m?.type==='wm:resume') {
     paused=m.type==='wm:pause';
     snd.pause(paused);
@@ -2484,7 +2488,7 @@ function frame(now) {
   if (!paused && !document.hidden) {
     tick(dt);
     if (endT>=0 || !ready) draw();
-    if (!ready && images.backdrop.complete) {ready=true;post('wm:ready');}
+    if (!ready && images.backdrop.complete) {ready=true;post('wm:ready');wmAuto();}
   }
   requestAnimationFrame(frame);
 }
