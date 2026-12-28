@@ -63,6 +63,7 @@ Rabauken Open 6, Stromauf 3, Würfel-Dungeon-Heldenwahl, Wind-Isle-Modi 3). In d
 - Schickt die App `wm:mute` mit `muted: false`, läuft der Ton sofort. Mit `muted: true` bleibt es still, bis sie `false` schickt.
 - Meldet sich die App nicht, startet er 0,5 s nach `wm:ready`.
 - Direkt im Browser gilt weiter: erst nach der ersten Berührung (Browser-Regel).
+- In allen 29 Configs mit spielbaren Anzeigen steht dafür `muted: false`. Neue Configs bitte genauso anlegen.
 
 Die drei Wind-Isle-Modi hatten keine Musik und spielen jetzt das Stück aus `arrow-puzzle-fox.html` (Block `joculus-music`). Ihre
 Quelle liegt im Spielprojekt; wer dort neu baut, muss den Block wieder einsetzen. Die übrigen Quellen unter `playables/src` sind

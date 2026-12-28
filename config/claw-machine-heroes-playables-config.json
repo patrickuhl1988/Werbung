@@ -108,7 +108,7 @@
     "excludeSelf": true,
     "frequencyCapMinutes": 6,
     "graceGames": 0,
-    "muted": true
+    "muted": false
   },
   "creatives": [
     {

@@ -24,7 +24,7 @@
     "excludeSelf": true,
     "frequencyCapMinutes": 0,
     "graceGames": 0,
-    "muted": true,
+    "muted": false,
     "selectedIds": [
       "arrow-puzzle-playable",
       "arrow-puzzle-reverse-playable",
