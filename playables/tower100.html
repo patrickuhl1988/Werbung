@@ -1888,7 +1888,8 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
   Promise.all(pending.map(function (im) { return new Promise(function (ok) { im.onload = im.onerror = ok; }); }).concat([fontReady.catch(function () {})])).then(start);
 })();
 </script><!-- joculus-music --><script>(function () {
-  /* Hintergrundmusik der Anzeige: startet nach der ersten Nutzeraktion, folgt wm:mute/wm:pause/wm:resume,
+  /* Hintergrundmusik der Anzeige: startet in der App von selbst (wm:mute mit muted=false,
+     sonst 1 s nach dem Laden), im Browser nach der ersten Nutzeraktion; folgt wm:mute/wm:pause/wm:resume,
      ?muted=1, Seitenwechsel und dem Ton-Knopf #sound (aria-pressed bzw. Symbol).
      Die Musik wird beim ersten Antippen im Browser berechnet (in kleinen Stücken, ohne Ruckeln): eine ruhige
      48-s-Schleife in d-Moll, Dm9 – B♭maj7 – Fadd9 – Cadd9, zweimal, mit zwei Melodien. Weiche Flächen und Bass aus
@@ -1896,7 +1897,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
      weiterklingt – dadurch ist der Übergang nahtlos. Kein Rauschen, keine verstimmten Stimmen. Der Puffer wird auf
      −4,4 dBFS Spitze gebracht; mit VOL 0,11 liegt die Musik bei ≈ −38 LUFS, gut 10 dB unter den Klängen (≈ −26 LUFS). */
   var VOL = 0.11;
-  var ctx = null, gain = null, buf = null, src = null, started = false, hostMuted = /[?&]muted=1/.test(location.search), paused = false, last = null, sleepT = 0;
+  var ctx = null, gain = null, buf = null, src = null, started = false, hostMuted = /[?&]muted=1/.test(location.search), paused = false, last = null, sleepT = 0, told = false;
 
   var SR = 22050, REV_IN = 0.14, STEP = 0.75, BAR = 8 * STEP, LOOP = 8 * BAR, TBL = 4096;
   var CHORDS = [
@@ -2036,12 +2037,13 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
   function onMsg(e) {
     var d = e && e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
     if (!d || typeof d !== 'object') return;
-    if (d.type === 'wm:mute') hostMuted = !!d.muted; else if (d.type === 'wm:pause') paused = true; else if (d.type === 'wm:resume') paused = false; else return;
+    if (d.type === 'wm:mute') { told = true; hostMuted = !!d.muted; if (!hostMuted) gesture(); } else if (d.type === 'wm:pause') paused = true; else if (d.type === 'wm:resume') paused = false; else return;
     sync();
   }
   window.addEventListener('message', onMsg); document.addEventListener('message', onMsg);
   document.addEventListener('visibilitychange', sync);
   setInterval(sync, 250);
+  if (window.WM_EMBED) setTimeout(function () { if (!told && !paused) gesture(); }, 1000);
 })();
 </script><!-- /joculus-music -->
 </body></html>

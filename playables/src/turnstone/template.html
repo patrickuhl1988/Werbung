@@ -975,11 +975,12 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   window.__ts = { get board() { return board; }, get state() { return state; }, get legal() { return legal; }, act: act, step: function (sec) { for (var k = 0; k < sec / 0.05; k++) step(0.05); draw(); }, move: function (sq) { if (state === 'human') doMove(sq, board.turn); }, hint: computeHint };
 })();
 </script><!-- joculus-music --><script>(function () {
-  /* Hintergrundmusik der Anzeige: startet nach der ersten Nutzeraktion, folgt wm:mute/wm:pause/wm:resume,
+  /* Hintergrundmusik der Anzeige: startet in der App von selbst (wm:mute mit muted=false,
+     sonst 1 s nach dem Laden), im Browser nach der ersten Nutzeraktion; folgt wm:mute/wm:pause/wm:resume,
      ?muted=1, Seitenwechsel und dem Ton-Knopf #sound (aria-pressed). */
   var B64 = "@MUSIC@";
   var VOL = 0.126;
-  var ctx = null, gain = null, buf = null, src = null, started = false, hostMuted = /[?&]muted=1/.test(location.search), paused = false, last = null, sleepT = 0;
+  var ctx = null, gain = null, buf = null, src = null, started = false, hostMuted = /[?&]muted=1/.test(location.search), paused = false, last = null, sleepT = 0, told = false;
   function btnMuted() { var b = document.getElementById('sound'); return !!b && b.getAttribute('aria-pressed') === 'false'; }
   function want() { return started && !hostMuted && !paused && !document.hidden && !btnMuted(); }
   function ensure() {
@@ -1019,12 +1020,13 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   function onMsg(e) {
     var d = e && e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
     if (!d || typeof d !== 'object') return;
-    if (d.type === 'wm:mute') hostMuted = !!d.muted; else if (d.type === 'wm:pause') paused = true; else if (d.type === 'wm:resume') paused = false; else return;
+    if (d.type === 'wm:mute') { told = true; hostMuted = !!d.muted; if (!hostMuted) gesture(); } else if (d.type === 'wm:pause') paused = true; else if (d.type === 'wm:resume') paused = false; else return;
     sync();
   }
   window.addEventListener('message', onMsg); document.addEventListener('message', onMsg);
   document.addEventListener('visibilitychange', sync);
   setInterval(sync, 250);
+  if (window.WM_EMBED) setTimeout(function () { if (!told && !paused) gesture(); }, 1000);
 })();
 </script><!-- /joculus-music -->
 </body></html>
