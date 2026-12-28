@@ -211,6 +211,7 @@ let muted=qs.get('muted')==='1', paused=false, engaged=false;
 function host(msg){try{if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(JSON.stringify(msg));return true;}if(window.parent!==window){window.parent.postMessage(msg,'*');return true;}}catch(e){}return false;}
 
 /* ---------- sound: the game's own cues per category, only after a user gesture ---------- */
+let wmTold=false;
 let audio=null,output=null;
 const buffers=new Map(),waiting=new Map(),playing=new Set(),soundButton=$('sound');
 soundButton.setAttribute('aria-label',{de:'Ton',en:'Sound',es:'Sonido',fr:'Son',it:'Audio',th:'เสียง'}[L]);
@@ -433,19 +434,22 @@ function resume(){if(!paused)return;paused=false;last=performance.now();
  if($('end').classList.contains('on')||!started)return;
  if(locked){if(!(MODE==='blitz'&&blitzOver))later(()=>advance(),1200);}else armIdle();}
 addEventListener('message',e=>{let m=e.data;if(typeof m==='string'){try{m=JSON.parse(m);}catch(x){return;}}if(!m||typeof m!=='object')return;
- if(m.type==='wm:mute')setMuted(!!m.muted);if(m.type==='wm:pause')pause();if(m.type==='wm:resume')resume();});
+ if(m.type==='wm:mute'){wmTold=true;setMuted(!!m.muted);if(!m.muted)unlockSound();}if(m.type==='wm:pause')pause();if(m.type==='wm:resume')resume();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else resume();});
 
 drawMode();drawProg();
 // wm:ready exactly once: after the first painted frame, at the latest after 300 ms
 let readySent=false;const ready=()=>{if(readySent)return;readySent=true;host({type:'wm:ready',game:'quiznova',variant:D.slug});};
 requestAnimationFrame(()=>requestAnimationFrame(ready));setTimeout(ready,300);
+// In der App startet der Ton von selbst: bei wm:mute muted=false sofort, ohne Meldung der App nach 1 s. Im Browser erst nach dem ersten Tippen.
+if(window.WM_EMBED)setTimeout(()=>{if(!wmTold)unlockSound();},1000);
 })();
 </script><!-- joculus-music --><script>(function () {
-  /* Hintergrundmusik der Anzeige: startet nach der ersten Nutzeraktion, folgt wm:mute/wm:pause/wm:resume,
+  /* Hintergrundmusik der Anzeige: startet in der App von selbst (wm:mute mit muted=false,
+     sonst 1 s nach dem Laden), im Browser nach der ersten Nutzeraktion; folgt wm:mute/wm:pause/wm:resume,
      ?muted=1, Seitenwechsel und dem Ton-Knopf #sound (aria-pressed bzw. Symbol). */
   var B64 = "__MUSIC__", VOL = 0.104;
-  var ctx = null, gain = null, buf = null, src = null, started = false, hostMuted = /[?&]muted=1/.test(location.search), paused = false, last = null, sleepT = 0;
+  var ctx = null, gain = null, buf = null, src = null, started = false, hostMuted = /[?&]muted=1/.test(location.search), paused = false, last = null, sleepT = 0, told = false;
   function btnMuted() {
     var b = document.getElementById('sound'); if (!b) return false;
     var p = b.getAttribute('aria-pressed'); if (p === 'false') return true;
@@ -489,12 +493,13 @@ requestAnimationFrame(()=>requestAnimationFrame(ready));setTimeout(ready,300);
   function onMsg(e) {
     var d = e && e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
     if (!d || typeof d !== 'object') return;
-    if (d.type === 'wm:mute') hostMuted = !!d.muted; else if (d.type === 'wm:pause') paused = true; else if (d.type === 'wm:resume') paused = false; else return;
+    if (d.type === 'wm:mute') { told = true; hostMuted = !!d.muted; if (!hostMuted) gesture(); } else if (d.type === 'wm:pause') paused = true; else if (d.type === 'wm:resume') paused = false; else return;
     sync();
   }
   window.addEventListener('message', onMsg); document.addEventListener('message', onMsg);
   document.addEventListener('visibilitychange', sync);
   setInterval(sync, 250);
+  if (window.WM_EMBED) setTimeout(function () { if (!told && !paused) gesture(); }, 1000);
 })();
 </script><!-- /joculus-music -->
 </body></html>

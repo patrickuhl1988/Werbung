@@ -164,7 +164,7 @@ var SOUNDS={"select":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLjEuMTAxAAAAAAAAAAAAAA
 var LEVELS={select:.55,move:.8,move2:.7,capture:.85,combo:.7,promote:.75,invalid:.55,button:.25,hint:.55,win:.8,lose:.6};
 var MUSIC_VOL=0.126,MASTER=.8;
 var audio=(function(){
-  var ctx=null,sfxGain=null,musGain=null,bufs={},mbuf=null,msrc=null,on=!/[?&]muted=1/.test(location.search),hostMuted=false,paused=false,started=false,live=[];
+  var ctx=null,sfxGain=null,musGain=null,bufs={},mbuf=null,msrc=null,on=!/[?&]muted=1/.test(location.search),hostMuted=false,paused=false,started=false,told=false,live=[];
   var btn=$('sound');
   function ui(){btn.className='iconbtn'+(on?'':' muted');btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',t.sound);btn.title=t.sound;}
   function dec(b64,cb){try{var s=atob(b64),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);var p=ctx.decodeAudioData(a.buffer,cb,function(){});if(p&&p.catch)p.catch(function(){});}catch(e){}}
@@ -182,9 +182,11 @@ var audio=(function(){
   ['pointerdown','touchend','mousedown','keydown'].forEach(function(n){window.addEventListener(n,gesture,true);});
   function play(name,rate,delay){if(!ctx||!audible())return;var b=bufs[name];if(!b)return;try{var s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;if(rate)s.playbackRate.value=rate;g.gain.value=LEVELS[name]||.6;s.connect(g);g.connect(sfxGain);s.onended=function(){var i=live.indexOf(s);if(i>=0)live.splice(i,1);};live.push(s);s.start(ctx.currentTime+(delay||0));}catch(e){}}
   btn.onclick=function(){on=!on;ui();sync();if(on)setTimeout(function(){play('button');},30);};
+  // In der App startet die Musik von selbst: bei wm:mute muted=false sofort, ohne Meldung der App nach 1 s. Im Browser erst nach dem ersten Tippen.
+  if(window.WM_EMBED)setTimeout(function(){if(!told&&!paused)gesture();},1000);
   document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',function(){paused=true;sync();});
   ui();
-  return{play:play,sync:sync,setHostMuted:function(m){hostMuted=m;sync();},setPaused:function(p){paused=p;sync();},stop:stopFx};
+  return{play:play,sync:sync,setHostMuted:function(m){told=true;hostMuted=m;if(m)sync();else gesture();},setPaused:function(p){paused=p;sync();},stop:stopFx};
 })();
 
 // ---------------------------------------------------------------- Zustand
