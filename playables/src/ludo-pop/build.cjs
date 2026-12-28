@@ -6,8 +6,8 @@
  *     -> playables/ludo-pop-klassisch.html, ludo-pop-turbo.html, ludo-pop-jahrmarkt.html
  *
  * Eingebettet werden aus dem Godot-Projekt (--app):
- *  - Figuren (rot/blau: idle, happy, scared, sleep), Würfelseiten, Jahrmarkt-Symbole, Bretttextur,
- *    Hintergrund, Logo und App-Symbol aus assets/art (GPT-Bilder) – als WebP verkleinert
+ *  - Figuren (rot/blau: idle, happy, scared, sleep), Würfelseiten, Jahrmarkt-Symbole,
+ *    Bedientasten und Logo aus assets/art (GPT-Bilder) – als WebP verkleinert
  *  - Soundeffekte aus assets/sfx: bevorzugt ElevenLabs-Dateien (.ogg/.mp3), sonst die Platzhalter (.wav),
  *    wie autoload/Sfx.gd – Spitze auf −4 dBFS, MP3 96 kbit/s mono
  *  - Musik: Radiosender „Hop FM“ (assets/radio/hop_fm.mp3, Pixabay) als nahtlose 32-s-Schleife, −18 LUFS, 64 kbit/s mono
@@ -31,13 +31,14 @@ const OUT_DIR = path.resolve(outIdx >= 0 ? argv[outIdx + 1] : path.join(HERE, '.
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'ludo-pop-playable-'));
 const ART = path.join(APP, 'assets', 'art');
 
+// Verlauf, Kopfbereich, Licht und Konturen der drei Spielwelten.
 const MODES = [
-  { key: 'classic', file: 'ludo-pop-klassisch.html', titleEn: 'Classic', theme: 'wood',
-    colors: { bg0: '#C98B55', bg1: '#8E5A33', board: '#F4DDB5', field: '#FFF8EC', line: '#7A4A28' }, accent: '#E8504A' },
-  { key: 'turbo', file: 'ludo-pop-turbo.html', titleEn: 'Turbo Hoppers', theme: 'candy',
-    colors: { bg0: '#FFB3D1', bg1: '#9EE6D4', board: '#FFF1F6', field: '#FFFFFF', line: '#D0638F' }, accent: '#FF9F43' },
-  { key: 'fair', file: 'ludo-pop-jahrmarkt.html', titleEn: 'Fairground', theme: 'jungle',
-    colors: { bg0: '#2F8F5B', bg1: '#9BD36A', board: '#EFE5C2', field: '#FFFDF2', line: '#4E7A3A' }, accent: '#3BB3B0' },
+  { key: 'classic', file: 'ludo-pop-klassisch.html', titleEn: 'Classic',
+    colors: { bg0:'#102956', bg1:'#102d61', sky:'#205999', mid:'#358ead', low:'#237da7', glow:'#174984', head:'#16376b', line:'#0e305a', accent:'#84ceff' } },
+  { key: 'turbo', file: 'ludo-pop-turbo.html', titleEn: 'Turbo Hoppers',
+    colors: { bg0:'#2a175b', bg1:'#28174e', sky:'#693ba6', mid:'#b47acb', low:'#8952bb', glow:'#53329c', head:'#442575', line:'#301454', accent:'#f7baff' } },
+  { key: 'fair', file: 'ludo-pop-jahrmarkt.html', titleEn: 'Fairground',
+    colors: { bg0:'#063744', bg1:'#09384a', sky:'#117076', mid:'#3abb9e', low:'#159888', glow:'#07606a', head:'#08505a', line:'#073746', accent:'#9ff7d9' } },
 ];
 
 const SOUNDS = ['dice_shake', 'dice_roll', 'dice_land', 'six', 'hop_1', 'hop_2', 'hop_3', 'step', 'capture', 'fly_home',
@@ -57,15 +58,11 @@ const b64 = (f) => fs.readFileSync(f).toString('base64');
 function encodeImages() {
   const jobs = [];
   const add = (key, rel, w, h, q) => jobs.push({ key, src: path.join(ART, rel), dst: path.join(TMP, key + '.webp'), w, h, q });
-  for (const c of ['red', 'blue']) for (const f of ['idle', 'happy', 'scared', 'sleep']) add(`p_${c}_${f}`, `pieces/${c}_${f}.png`, 168, 168, 86);
-  for (let i = 1; i <= 6; i++) add('d' + i, `dice/face_${i}.png`, 144, 144, 86);
+  for (const c of ['red', 'blue']) for (const f of ['idle', 'happy', 'scared', 'sleep']) add(`p_${c}_${f}`, `pieces/${c}_${f}.png`, 224, 224, 86);
+  for (let i = 1; i <= 6; i++) add('d' + i, `dice/face_${i}.png`, 200, 200, 85);
   for (const k of ['carousel', 'slide', 'tent', 'balloon', 'swirl']) add('f_' + k, `fields/${k}.png`, 112, 112, 86);
-  for (const m of MODES) {
-    add('board_' + m.theme, `boards/board_${m.theme}.png`, 512, 512, 78);
-    add('bg_' + m.theme, `backgrounds/bg_${m.theme}.png`, 540, 960, 74);
-  }
-  add('logo', 'ui/logo.png', 360, 180, 86);
-  add('icon', 'ui/app_icon.png', 168, 168, 86);
+  for (const k of ['sound', 'restart']) add(k, 'icons/' + k + '.png', 88, 88, 88);
+  add('logo', 'ui/logo.png', 448, 224, 90);
   const spec = path.join(TMP, 'jobs.json');
   fs.writeFileSync(spec, JSON.stringify(jobs));
   const py = [
@@ -148,10 +145,7 @@ function main() {
       },
       dice: [1, 2, 3, 4, 5, 6].map((i) => img['d' + i]),
       fields: m.key === 'fair' ? { carousel: img.f_carousel, slide: img.f_slide, tent: img.f_tent, balloon: img.f_balloon, swirl: img.f_swirl } : {},
-      board: img['board_' + m.theme],
-      bg: img['bg_' + m.theme],
-      logo: img.logo,
-      icon: img.icon,
+      sound: img.sound, restart: img.restart, logo: img.logo,
     };
     const snd = {};
     for (const n of SOUNDS) {
@@ -159,20 +153,26 @@ function main() {
       snd[n] = sounds[n];
     }
     let html = template;
+    for (const key of ['board', 'dice']) {
+      const drawing = fs.readFileSync(path.join(HERE, 'art', key + '.js'), 'utf8');
+      html = fill(html, key.toUpperCase() + '_ART', drawing);
+    }
     html = fill(html, 'FONTS', fonts);
     html = fill(html, 'ENGINE', engine);
     html = fill(html, 'MODE', m.key);
     html = fill(html, 'ASSETS', JSON.stringify(assets));
     html = fill(html, 'SOUNDS', JSON.stringify(snd));
     html = fill(html, 'MUSIC', music);
-    html = fill(html, 'THEME', JSON.stringify({ board: m.colors.board, field: m.colors.field, line: m.colors.line }));
+    html = fill(html, 'THEME', JSON.stringify(m.colors));
     html = fill(html, 'THEME_COLOR', m.colors.bg0);
-    html = fill(html, 'ACCENT', m.accent);
+    html = fill(html, 'ACCENT', m.colors.accent);
     html = fill(html, 'LINE', m.colors.line);
     html = fill(html, 'BG0', m.colors.bg0);
     html = fill(html, 'BG1', m.colors.bg1);
     html = fill(html, 'TITLE_EN', m.titleEn);
     const out = path.join(OUT_DIR, m.file);
+    html = html.replace(/\r\n/g, '\n');
+    if (Buffer.byteLength(html) > 900000) throw Error(m.file + ' zu groß: ' + Buffer.byteLength(html) + ' Bytes');
     fs.writeFileSync(out, html);
     console.log(`${m.file}: ${(fs.statSync(out).size / 1024).toFixed(0)} KB`);
   }
