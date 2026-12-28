@@ -6,7 +6,7 @@
  *
  * Ergebnis: playables/turnstone-partie.html, turnstone-kaskade.html, turnstone-reise.html
  * Eingebettet: engine.js, Klänge aus sounds/ (ElevenLabs-Effekte des Spiels), music.mp3 (48-s-Loop aus dem
- * Turnstone-Radio), icon.webp (App-Symbol), fibre.jpg (Walnuss-Maserung des Spiels, Graustufen).
+ * Turnstone-Radio), icon.webp (App-Symbol), Poppins Bold (SIL OFL 1.1).
  */
 'use strict';
 const fs = require('fs');
@@ -26,6 +26,7 @@ for (const s of SOUNDS) {
 
 const MODES = { partie: 'Partie', kaskade: 'Kaskade', reise: 'Bretter-Reise' };
 const template = fs.readFileSync(path.join(HERE, 'template.html'), 'utf8');
+const license = fs.readFileSync(path.join(HERE, 'OFL.txt'), 'utf8').trim();
 const engine = fs.readFileSync(path.join(HERE, 'engine.js'), 'utf8').replace(/^if \(typeof module.*$/m, '');
 
 for (const [mode, title] of Object.entries(MODES)) {
@@ -34,11 +35,15 @@ for (const [mode, title] of Object.entries(MODES)) {
     .replace("'@MODE@'", () => JSON.stringify(mode))
     .replace('@TITLE@', () => title)
     .replace('@ICON@', () => b64('icon.webp'))
-    .replace('@FIBRE@', () => b64('fibre.jpg'))
+    .replace('@FONT@', () => b64('poppins-bold.woff2'))
+    .replace('@LICENSE@', () => license)
     .replace('/*@SOUNDS@*/{}', () => JSON.stringify(sounds))
-    .replace('@MUSIC@', () => b64('music.mp3'));
+    .replace('@MUSIC@', () => b64('music.mp3'))
+    .replace(/\r\n/g, '\n');
   if (/@[A-Z]+@/.test(html)) throw new Error('Platzhalter übrig in ' + mode);
   const file = path.join(OUT, 'turnstone-' + mode + '.html');
+  const bytes = Buffer.byteLength(html);
+  if (bytes > 850000) throw new Error(mode + ' überschreitet 850 KB');
   fs.writeFileSync(file, html);
-  console.log(path.relative(OUT, file), Math.round(html.length / 1024) + ' KB');
+  console.log(path.relative(OUT, file), bytes + ' Bytes');
 }

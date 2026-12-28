@@ -61,3 +61,60 @@ test('Wer dem Tipp folgt, gewinnt die Partie (10/10)', () => {
 test('Wer dem Tipp folgt, schafft Stufe 51 mit mindestens 4 Vorsprung (20/20)', () => {
   for (let i = 0; i < 20; i++) assert.ok(playOut(LEVEL51, -1, { depth: 1, noise: 20 }, 300 + i) >= 4);
 });
+
+test('Draufsicht: Mitte, Seiten und vier Ecken aller 64 Felder treffen auch nach Größenwechsel', () => {
+  const constants = tpl.match(/var SIZE = .*?;/)[0];
+  const geometry = tpl.slice(tpl.indexOf('function xOf('), tpl.indexOf('function disk('));
+  const { SIZE, EDGE, CELL, xOf, yOf, squareAt, targetAt } =
+    Function(constants + geometry + '\nreturn { SIZE, EDGE, CELL, xOf, yOf, squareAt, targetAt }')();
+  const all = Array.from({length:64}, (_,sq) => ({sq}));
+  for (const width of [368,344,298,308]) {
+    const scale = width / SIZE;
+    for (const {sq} of all) {
+      const col = sq % 8, row = Math.floor(sq / 8);
+      const offsets = [0.1, CELL / 2, CELL - 0.1];
+      for (const dx of offsets) for (const dy of offsets) {
+        const x = (EDGE + col * CELL + dx) * scale, y = (EDGE + row * CELL + dy) * scale;
+        assert.strictEqual(squareAt(x / scale, y / scale), sq);
+        assert.strictEqual(targetAt(x / scale, y / scale, width, all), sq);
+      }
+      for (const dx of [-21.9,21.9]) for (const dy of [-21.9,21.9]) {
+        assert.strictEqual(targetAt(xOf(sq) + dx / scale, yOf(sq) + dy / scale, width, [{sq}]), sq);
+      }
+    }
+  }
+  assert.strictEqual(squareAt(EDGE - .01, EDGE), -1);
+  assert.strictEqual(squareAt(SIZE - EDGE, SIZE - EDGE), -1);
+  const journey = TS.create(LEVEL51), moves = TS.moves(journey, -1);
+  for (const {sq} of all) {
+    if (!journey.mask[sq] || journey.rock[sq] || journey.anchor[sq])
+      assert.strictEqual(targetAt(xOf(sq), yOf(sq), 298, moves), -1);
+  }
+});
+
+test('Elf vollständige Sprachfassungen mit übereinstimmenden Platzhaltern', () => {
+  const texts = Function(tpl.slice(tpl.indexOf('var L = '), tpl.indexOf('var qs = ')) + 'return L;')();
+  assert.deepStrictEqual(Object.keys(texts).sort(), 'de en es fr it ja ko nl pt th zh'.split(' '));
+  const placeholders = text => (text.match(/\{\w+\}/g) || []).sort();
+  for (const [lang, labels] of Object.entries(texts)) {
+    assert.deepStrictEqual(Object.keys(labels).sort(), Object.keys(texts.en).sort());
+    for (const [key, text] of Object.entries(labels)) {
+      assert.ok(text.trim().length, lang + '.' + key);
+      assert.deepStrictEqual(placeholders(text), placeholders(texts.en[key]), lang + '.' + key);
+    }
+    assert.match(labels.task, /<em>[^<]*\{n\}[^<]*<\/em>/);
+  }
+});
+
+test('Alle drei Anzeigen enthalten Schrift, Bild, Klänge, Musik und App-Anbindung in höchstens 850 KB', () => {
+  for (const mode of ['partie', 'kaskade', 'reise']) {
+    const html = fs.readFileSync(path.resolve(__dirname, '../../turnstone-' + mode + '.html'), 'utf8');
+    assert.ok(Buffer.byteLength(html) <= 850000, mode);
+    assert.ok(html.includes('var MODE = "' + mode + '"'));
+    for (const token of ['data:font/woff2;base64,', 'data:image/webp;base64,', 'wm:ready', 'wm:cleared', 'wm:cta',
+      'wm:mute','wm:pause','wm:resume','wm-embed','joculus-music','JOCULUS','com.pitbreakers.game']) assert.ok(html.includes(token), token);
+    assert.ok(html.includes(fs.readFileSync(path.join(__dirname,'music.mp3')).toString('base64')));
+    assert.strictEqual(Object.keys(JSON.parse(html.match(/var SND = (\{.*?\});/)[1])).length, 16);
+    assert.doesNotMatch(html, /@[A-Z]+@|<(?:script|img|link)\b[^>]+(?:src|href)=["']https?:|@import\s|url\(https?:/i);
+  }
+});

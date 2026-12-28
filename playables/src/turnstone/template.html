@@ -3,75 +3,161 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Turnstone – Reversi · @TITLE@</title>
+<!-- @LICENSE@ -->
 <style>
+@font-face{font-family:Poppins;src:url(data:font/woff2;base64,@FONT@) format("woff2");font-weight:700;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#151012;color:#f6edde;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-body{background:radial-gradient(120% 80% at 50% 38%,#2a2024 0%,#1a1416 55%,#110d0f 100%)}
-.serif{font-family:Georgia,"Noto Serif","Times New Roman",serif}
-#deco{position:fixed;right:-90px;top:-120px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(229,187,129,.18);pointer-events:none}
-#deco:after{content:"";position:absolute;inset:26px;border-radius:50%;border:1px solid rgba(229,187,129,.11)}
-#app{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto auto;padding:max(10px,env(safe-area-inset-top)) 16px max(10px,env(safe-area-inset-bottom));gap:8px;max-width:640px;margin:0 auto}
-header{display:flex;align-items:flex-start;gap:10px}
-header .txt{flex:1;min-width:0}
-#eyebrow{font-size:12.5px;color:#e5bb81;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#title{font-size:clamp(22px,7.4vw,32px);line-height:1.12;font-weight:400;white-space:nowrap}
-#sound{flex:none;width:40px;height:40px;border-radius:9px;border:1px solid #514449;background:#282329;color:#f6edde;display:grid;place-items:center;cursor:pointer}
-#sound svg{width:20px;height:20px}
-#sound[aria-pressed=false]{color:#a59890}
-.pills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.pill{display:flex;align-items:center;gap:9px;height:44px;padding:0 12px;border-radius:9px;background:#282329;border:1px solid #514449;transition:border-color .2s,background .2s}
-.pill.on{background:#49372e;border-color:#e5bb81}
-.pill i{width:24px;height:24px;border-radius:50%;flex:none;box-shadow:0 2px 3px rgba(0,0,0,.5)}
-.pill.b i{background:radial-gradient(circle at 36% 32%,#5d4c45,#221a18 55%,#0e0a09)}
-.pill.w i{background:radial-gradient(circle at 36% 32%,#fffaf0,#eadcc2 60%,#c4b08e)}
-.pill span{font-size:14px;color:#f6edde;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill b{font:400 24px/1 Georgia,"Noto Serif",serif;font-variant-numeric:tabular-nums}
-#stage{position:relative;min-height:0}
+:root{--pine:#173c27;--cream:#f6eddf;--paper:#fff9ee;--ink:#141a14;--clay:#a6421d;--line:#c7bca4;--muted:#57634f;
+  --display:Poppins,"Segoe UI",system-ui,sans-serif;--edge:clamp(7px,2.82vw,15px);--head:44px;--points:58px;--info:84px;--key:51px;--foot:92px;
+  --height:100vh;--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px)}
+@supports(height:100dvh){:root{--height:100dvh}}
+html,body{height:100%;overflow:hidden;background:var(--cream);color:var(--ink);font:400 16px/1.2 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  letter-spacing:-.25px;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+button{color:var(--pine);font:inherit;border:1px solid var(--line);background:var(--paper);cursor:pointer;min-width:44px;min-height:44px;touch-action:manipulation}
+button:active:enabled{transform:translateY(1px);box-shadow:none}
+button:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+button:disabled{opacity:.52;cursor:default}
+svg{display:block;flex:none}
+#app{--space:calc(var(--height) - var(--top) - var(--bottom) - var(--head) - var(--points) - var(--info) - var(--key) - var(--foot));
+  --size:min(calc(100vw - 2 * var(--edge)),calc(var(--space) - 30px),510px);
+  height:var(--height);max-width:550px;margin:auto;display:grid;position:relative;justify-items:center;align-items:center;
+  padding:var(--top) 0 var(--bottom);grid-template-columns:100%;
+  grid-template-rows:1fr var(--head) 1fr var(--points) 1fr var(--size) 1.4fr var(--info) 1.15fr var(--key) 2fr var(--foot)}
+header,.pills,#status,.btns,.footer,.brand{grid-column:1;min-width:0}
+header,.pills,.btns,.footer,.pill,.btn,#sound,.ticks{display:flex;align-items:center}
+header{grid-row:2;width:calc(100% - 2 * var(--edge) - 12px);padding-left:4px;gap:12px;color:var(--pine)}
+#title{font:700 clamp(19px,6.42vw,26px)/1.25 var(--display);letter-spacing:-.035em;white-space:nowrap;min-width:0}
+#progress{color:var(--muted);font-weight:600;letter-spacing:.25px;white-space:nowrap}
+.ticks{gap:4px}
+.ticks i{display:block;width:clamp(14px,5.4vw,22px);height:5px;border-radius:4px;background:#d7cbb4}
+.ticks i.active{background:var(--clay)}
+#sound{margin-left:auto;width:44px;height:44px;border-radius:50%;justify-content:center}
+#sound svg,.btn svg{width:22px;height:22px}
+#sound[aria-pressed=false]{color:var(--muted)}
+.pills{grid-row:4;width:calc(100% - 2 * var(--edge));max-width:510px;height:var(--points);position:relative;border-radius:15px;
+  border:1px solid #dccfb8;background:var(--paper)}
+.pills:after{content:"";position:absolute;left:50%;width:1px;height:43%;background:#d4c7af}
+.pill{width:50%;gap:9px;padding:0 16px;font-weight:600;white-space:nowrap}
+.pill.w{flex-direction:row-reverse}
+.pill span{min-width:0}
+.pill canvas{width:32px;height:32px;flex:none}
+.pill b{margin-left:auto;font-size:25px;line-height:1;letter-spacing:-.6px}
+.pill.w b{margin:0 auto 0 0}
+.pill.on b,em{color:var(--clay);font-style:normal}
+#stage{grid-row:6;grid-column:1;width:var(--size);height:var(--size);position:relative;border-radius:4.35%;
+  box-shadow:0 2px 3px #312f1821,0 8px 18px -5px #312f183d}
 #board{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
-#hand{position:absolute;left:0;top:0;width:52px;height:52px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:3;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
-#hand.show{opacity:1}
-#hand svg{width:100%;height:100%;animation:tap 1.1s ease-in-out infinite;transform-origin:30% 10%}
-@keyframes tap{0%,100%{transform:translate(0,0) scale(1)}45%{transform:translate(-3px,-7px) scale(1.04)}60%{transform:translate(0,0) scale(.94)}}
-#banner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);padding:10px 18px;border-radius:10px;background:rgba(30,24,27,.92);border:1px solid #e5bb81;color:#f6edde;font:400 clamp(17px,5vw,22px)/1.25 Georgia,"Noto Serif",serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;z-index:4;max-width:88%;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-#banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#status{min-height:54px}
-#line{font:400 clamp(19px,6vw,25px)/1.2 Georgia,"Noto Serif",serif}
-#sub{font-size:13.5px;color:#bfb2a8;margin-top:4px;min-height:17px}
-#sub em{font-style:normal;color:#e5bb81}
-.btns{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
-.btn{min-width:0;padding:0 6px;height:44px;border-radius:8px;border:1px solid #514449;background:#282329;color:#f6edde;font:600 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
-.btn:active{background:#594035;border-color:#e5bb81}
-.btn:disabled{background:#1d191d;border-color:#3d3437;color:#7f746e}
-.btn svg{width:17px;height:17px;flex:none}
-.btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:370px){.btn svg{display:none}.btn{font-size:14px}.cta{padding:0 11px;font-size:13.5px}.footer{gap:8px}#logo{width:34px;height:34px}.pill{padding:0 9px;gap:7px}.pill span{font-size:13px}}
-.footer{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(40,35,41,.85);border:1px solid #3d3437}
-#logo{width:40px;height:40px;border-radius:9px;background:#1b1214 center/cover;flex:none}
-.footer .meta{flex:1;min-width:0}
-.footer .meta b{display:block;font:400 15px/1.2 Georgia,"Noto Serif",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.footer .meta small{font-size:11px;color:#bfb2a8;white-space:nowrap}
-.cta{flex:none;height:40px;padding:0 16px;border-radius:9px;border:0;background:linear-gradient(#f0cf98,#d9a660);color:#2a1a10;font:700 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(229,187,129,.25)}
-#end{position:absolute;inset:0;display:grid;place-items:center;background:rgba(14,10,12,.62);opacity:0;pointer-events:none;transition:opacity .35s;z-index:10;padding:18px}
-#end.show{opacity:1;pointer-events:auto}
-.card{width:min(360px,100%);padding:22px 20px 18px;border-radius:16px;background:linear-gradient(#2d2529,#211b1e);border:1px solid #96764f;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6);transform:translateY(14px);transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+#hand{display:none;position:absolute;pointer-events:none;width:15%;height:15%;z-index:2;filter:drop-shadow(.4px 2px 2px #14271866);transform-origin:0 0}
+#hand.show{display:block}
+#hand svg{width:100%;height:100%;animation:tap 1.12s ease-in-out infinite;transform-origin:0 0;overflow:visible}
+@keyframes tap{0%,90%,100%{transform:none}40%{transform:translate(3px,-6px) scale(1.04)}61%{transform:scale(.94)}}
+#status{grid-row:8;width:calc(100% - 2 * var(--edge));height:var(--info);display:flex;flex-direction:column;justify-content:center;text-align:center;gap:7px}
+#line{font:700 clamp(18px,6.03vw,26px)/1.25 var(--display);letter-spacing:-.036em;white-space:nowrap}
+#sub{font-size:16px;line-height:1.28;color:var(--muted);letter-spacing:-.1px;text-wrap:balance}
+#sub em{font-weight:700;white-space:nowrap}
+#sub:empty,#progress:empty,[hidden]{display:none!important}
+.btns{grid-row:10;gap:12px;width:82%;max-width:385px}
+.btn{flex:1;justify-content:center;gap:9px;height:var(--key);font-size:17px;font-weight:600;
+  border-radius:15px;border-color:#aeb39d;box-shadow:0 2px 0 #755e3520;white-space:nowrap}
+.footer,.brand{grid-row:12;align-self:stretch;width:100%}
+.footer{gap:10px;padding:0 16px;background:var(--paper);border-top:1px solid #dacdb6}
+#logo{flex:none;width:46px;height:46px;border-radius:12px;background:center/cover}
+.meta{min-width:0;flex:1;white-space:nowrap}
+.meta b{font-size:16.5px;line-height:1.2;letter-spacing:-.42px;display:block}
+.meta small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.mark,.brand{font-weight:700;letter-spacing:1.3px;font-size:11px;color:var(--muted)}
+.brand{display:none;text-align:center;align-content:center}
+.cta{border:0;height:48px;color:var(--paper);background:var(--clay);padding:0 16px;border-radius:14px;font-weight:700;
+  letter-spacing:-.18px;box-shadow:0 2px 0 #843316;max-width:41%;line-height:1.12}
+.wm-embed{--foot:32px}
+.wm-embed .brand{display:grid}
+#end{position:absolute;inset:0;display:grid;place-items:center;visibility:hidden;background:#0d281fb5;opacity:0;pointer-events:none;
+  transition:opacity .32s;z-index:10;padding:14px}
+#end.show{opacity:1;visibility:visible;pointer-events:auto}
+.card{width:min(355px,100%);padding:24px;border-radius:24px;background:var(--paper);text-align:center;box-shadow:0 16px 44px #071a1155;
+  transform:translateY(12px);transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
 #end.show .card{transform:none}
-.card img{width:64px;height:64px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
-.card h2{font:400 26px/1.15 Georgia,"Noto Serif",serif;margin:12px 0 4px;color:#f6edde}
-#endScore{font:400 34px/1.2 Georgia,"Noto Serif",serif;color:#e5bb81;font-variant-numeric:tabular-nums}
-#endScore small{display:block;font:500 12px/1.3 system-ui,sans-serif;color:#bfb2a8;margin-top:2px}
-#endLine{font-size:14px;line-height:1.4;color:#d8ccc1;margin:10px 0 16px}
-.card .cta{width:100%;height:48px;font-size:17px}
-.card .again{margin-top:10px;width:100%;height:40px;border-radius:9px;border:1px solid #514449;background:transparent;color:#f6edde;font:600 14px/1 system-ui,sans-serif;cursor:pointer}
-@media (min-aspect-ratio:11/10){
-  #app{max-width:none;grid-template-columns:minmax(0,1.25fr) minmax(250px,1fr);grid-template-rows:auto auto auto 1fr auto auto;column-gap:22px;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-  #stage{grid-column:1;grid-row:1/-1}
-  header,.pills,#status,.btns,.footer{grid-column:2}
-  header{grid-row:1}.pills{grid-row:2}#status{grid-row:3}.btns{grid-row:5}.footer{grid-row:6}
-  #title{font-size:clamp(20px,3.6vw,30px)}
+.card img{width:72px;height:72px;border-radius:18px;box-shadow:0 4px 8px #2c211727}
+.card h2{font:700 24px/1.18 var(--display);letter-spacing:-.035em;margin:12px 0 6px;color:var(--pine);text-wrap:balance}
+#endScore{font:700 38px/1.18 var(--display);color:var(--clay);letter-spacing:-.035em}
+#endScore small{display:block;font:600 14px/1.3 system-ui,sans-serif;color:var(--muted);letter-spacing:normal}
+#endLine{font-size:15px;line-height:1.35;color:var(--muted);margin:14px 0 20px;text-wrap:balance}
+.card button{width:100%;max-width:none;font-size:17px;height:50px}
+.card .again{margin-top:11px;height:44px;font-size:15px;font-weight:600;border-radius:14px}
+@media(max-height:740px),(max-width:374px){
+  :root{--points:46px;--info:68px;--key:44px;--foot:64px;--edge:8px}
+  .wm-embed{--foot:24px}
+  header{gap:8px}
+  .pills{border-radius:13px}
+  .pill{gap:7px;padding:0 11px;font-size:14px}
+  .pill b{font-size:22px}
+  .pill canvas{width:27px;height:27px}
+  #line{font-size:20px}
+  #sub{font-size:14px}
+  #status{gap:3px}
+  .btns{gap:9px}
+  .btn{font-size:15px;border-radius:13px;gap:6px}
+  .footer{gap:8px;padding:0 10px}
+  #logo{width:38px;height:38px;border-radius:10px}
+  .meta b{font-size:15px}
+  .meta small,.mark{font-size:10px}
+  .cta{height:44px;font-size:14px;padding:0 11px;border-radius:12px}
 }
-@media (max-height:520px){#app{gap:6px}#status{min-height:44px}#line{font-size:18px}.btn{height:38px}.footer{padding:5px 8px}#logo{width:34px;height:34px}.pill{height:38px}}
-@media (max-height:430px){#eyebrow{display:none}}
-@media (max-height:340px){#sub{display:none}}
+@media(max-height:565px) and (max-aspect-ratio:1/1){
+  :root{--points:44px;--head:0px;--key:44px;--info:27px;--foot:52px;--edge:6px}
+  .wm-embed{--foot:21px}
+  #app{--size:min(calc(100vw - 2 * var(--edge)),calc(var(--space) - 15px));grid-template-rows:1fr var(--points) 1fr var(--size) 1fr var(--info) 1fr var(--key) 2fr var(--foot)}
+  header,.pills{grid-row:2}
+  header{width:44px;padding:0;justify-self:end;margin-right:var(--edge)}
+  #title,#progress,.ticks,#sub{display:none}
+  .pills{justify-self:start;margin-left:var(--edge);width:calc(100% - 2 * var(--edge) - 49px)}
+  .pill{gap:5px;padding:0 7px;font-size:12px}
+  .pill b{font-size:19px}
+  .pill canvas{width:23px;height:23px}
+  #stage{grid-row:4}
+  #status{grid-row:6}
+  #line{font-size:18px}
+  .btns{grid-row:8;width:89%}
+  .footer,.brand{grid-row:10}
+  .footer{padding:0 7px;gap:6px}
+  .meta b{font-size:13px}
+  #logo{width:34px;height:34px}
+  .cta{font-size:13px;padding:0 9px}
+}
+@media (orientation:landscape){
+  :root{--points:48px;--info:72px;--key:46px;--foot:68px;--edge:10px}
+  .wm-embed{--foot:28px}
+  #app{--size:min(calc(var(--height) - var(--top) - var(--bottom) - 22px),calc(100vw - 312px - env(safe-area-inset-left) - env(safe-area-inset-right)),52vw);
+    max-width:none;grid-template-columns:var(--size) minmax(0,445px);justify-content:center;
+    padding-inline:max(11px,env(safe-area-inset-left)) max(11px,env(safe-area-inset-right));column-gap:clamp(12px,3.8vw,40px);
+    grid-template-rows:1fr var(--head) 1fr var(--points) 1fr var(--info) 1fr var(--key) 1fr var(--foot) 1fr}
+  #stage{grid-column:1;grid-row:1/-1}
+  header,.pills,#status,.btns,.footer,.brand{grid-column:2}
+  #status{grid-row:6}
+  .btns{grid-row:8}
+  .footer,.brand{grid-row:10}
+  .footer{border-radius:15px;border:1px solid #dccfb8}
+  #title{font-size:23px}
+  .ticks i{width:18px}
+  #line{font-size:22px}
+}
+@media(max-height:540px){
+  .card{padding:15px 18px;border-radius:19px}
+  .card img{width:54px;height:54px;border-radius:14px}
+  .card h2{margin:6px 0 3px;font-size:21px}
+  #endScore{font-size:29px}
+  #endLine{font-size:14px;margin:9px 0 12px}
+  .card button{height:45px}
+  .card .again{margin-top:8px}
+}
+@media(max-height:410px) and (orientation:landscape){
+  .card{width:min(495px,100%);display:grid;grid-template-columns:100px 1fr;gap:6px 16px;align-items:center;padding:20px}
+  .card img{grid-column:1;grid-row:1/3;justify-self:center;width:78px;height:78px;border-radius:18px}
+  .card h2,#endScore{grid-column:2;margin:0}
+  #endLine,.card button{grid-column:1/-1}
+  .card .again{margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){#hand svg{animation:none}.card,#end{transition:none}}
 </style>
 <!-- wm-embed --><script>/* In der App zeigt das Werbemodul Icon, Titel und Store-Knopf schon unter der Demo.
 Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-Leiste.
@@ -79,28 +165,36 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
 (function(){try{var c=new URLSearchParams(location.search).get('chrome');var e=c==='1'?false:(c==='0'||window.self!==window.top||!!window.ReactNativeWebView||/; wv\)/.test(navigator.userAgent));window.WM_EMBED=e;if(e)document.documentElement.classList.add('wm-embed')}catch(_){window.WM_EMBED=false}})();</script><style>.wm-embed .footer{display:none!important}</style><!-- /wm-embed -->
 </head>
 <body>
-<div id="deco"></div>
 <div id="app">
   <header>
-    <div class="txt"><div id="eyebrow"></div><h1 id="title" class="serif">Turnstone – Reversi</h1></div>
+    <h1 id="title"></h1><span id="progress"></span>
+    <div class="ticks" id="ticks" aria-hidden="true" hidden><i></i><i></i><i></i></div>
     <button id="sound" aria-pressed="true" aria-label="Ton"></button>
   </header>
   <div class="pills">
-    <div class="pill b" id="pillB"><i></i><span id="nameB"></span><b id="scoreB">2</b></div>
-    <div class="pill w" id="pillW"><i></i><span id="nameW"></span><b id="scoreW">2</b></div>
+    <div class="pill b" id="pillB"><canvas width="96" height="96" aria-hidden="true"></canvas><span id="nameB"></span><b id="scoreB">2</b></div>
+    <div class="pill w" id="pillW"><canvas width="96" height="96" aria-hidden="true"></canvas><span id="nameW"></span><b id="scoreW">2</b></div>
   </div>
-  <div id="stage"><canvas id="board"></canvas>
-    <div id="hand"><svg viewBox="0 0 64 64"><path d="M24 6c3 0 5 2 5 5v17l2-1c2-1 5 0 6 2l1 1c2-1 5 0 6 2l1 1c2-1 5 1 5 4v11c0 8-6 14-14 14h-4c-5 0-9-2-12-6L9 40c-2-2-1-5 1-6 2-2 5-1 7 1l2 2V11c0-3 2-5 5-5z" fill="#fff6e8" stroke="#3a2418" stroke-width="2.6" stroke-linejoin="round"/></svg></div>
-    <div id="banner"></div>
+  <div id="stage">
+    <canvas id="board" aria-label="Turnstone – Reversi"></canvas>
+    <div id="hand" aria-hidden="true">
+      <svg viewBox="0 0 55 55" stroke="#172c20" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(2 3) rotate(-23) scale(.93)">
+          <path d="M-3.85 20V4.7a4 4 0 0 1 8 0v10a3.95 3.95 0 0 1 7.35 1.65 3.86 3.86 0 0 1 7.05 2.2 3.75 3.75 0 0 1 6.7 2.7V31c0 9-5 14-13.25 14H8c-5.7 0-8.5-2.6-12.5-7.9L-14.2 24c-2.9-4.1 1.5-8.3 5.2-5.7l5.15 4.5Z" fill="#fffdf3" stroke-width="2.1"/>
+          <path d="M4.15 14v4.6M11.5 16v4.6M18.5 18.5v4" stroke-width="1.9" fill="none"/>
+        </g>
+      </svg>
+    </div>
   </div>
-  <div id="status"><div id="line"></div><div id="sub"></div></div>
+  <div id="status" role="status"><div id="line"></div><div id="sub"></div></div>
   <div class="btns" id="btns"></div>
+  <div class="brand">JOCULUS</div>
   <div class="footer">
     <div id="logo" role="img"></div>
-    <div class="meta"><b>Turnstone – Reversi</b><small id="adline"></small></div>
+    <div class="meta"><b>Turnstone – Reversi</b><small><span id="adline"></span> · <span class="mark">JOCULUS</span></small></div>
     <button class="cta" id="cta"></button>
   </div>
-  <div id="end"><div class="card">
+  <div id="end" role="dialog" aria-modal="true" aria-labelledby="endTitle"><div class="card">
     <img id="endIcon" alt="">
     <h2 id="endTitle"></h2>
     <div id="endScore"></div>
@@ -117,134 +211,133 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   'use strict';
   var MODE = '@MODE@';
   var ICON = 'data:image/webp;base64,@ICON@';
-  var FIBRE = 'data:image/jpeg;base64,@FIBRE@';
   var SND = /*@SOUNDS@*/{};
   var STORE = 'https://play.google.com/store/apps/details?id=com.pitbreakers.game';
   var GAME = 'turnstone-reversi';
 
   /* ---------- Texte ---------- */
   var L = {
-    de: { ey_partie: 'Partie gegen den Computer', ey_kaskade: 'Kaskaden-Rätsel {n}/3', ey_reise: 'Bretter-Reise · Stufe 51 · Die Sternwarte',
-      you: 'Du', cpu: 'Computer', yourTurn: 'Du bist am Zug', moves: '{n} mögliche Züge', tapGold: 'Tippe auf einen goldenen Kreis.',
+    de: { ey_partie: 'Partie', ey_kaskade: 'Kaskade', ey_reise: 'Bretter-Reise',
+      you: 'Du', cpu: 'Computer', yourTurn: 'Du bist am Zug', moves: 'Mögliche Züge · {n}', tapPoint: 'Tippe auf einen hellen Punkt.',
       thinking: 'Der Computer denkt …', passYou: 'Du musst passen', passCpu: 'Der Computer muss passen',
       hint: 'Tipp', undo: 'Zurück', fresh: 'Neu', win: 'Gewonnen!', lose: 'Knapp verloren', draw: 'Unentschieden',
-      endPartie: 'In der App warten 6 Gegner-Stufen, Umkehr, die Bretter-Reise und der Steine-Lauf.',
-      cta: 'Gratis spielen', again: 'Noch eine Partie', adline: 'Spielbare Anzeige · JOCULUS', sound: 'Ton',
-      task: 'Dreh {n} Steine mit einem Zug', taskSub: 'Es gibt genau einen Zug dafür.', perfect: 'Perfekt! ×{n}', notYet: '×{got} – es gehen ×{n}',
-      kEnd: 'Alle Kaskaden gefunden!', kLine: '{f} Steine umgedreht, {t} Versuche. In der App geht jede Partie so weiter.', kAgain: 'Rätsel neu starten',
-      goal: 'Ziel: gewinne mit {n} Steinen Vorsprung', now: 'jetzt {d}', intro: 'Löcher und Fels unterbrechen jede Reihe. Anker drehen nie um.',
-      rWin: 'Stufe geschafft!', rShort: 'Fast geschafft', rLine: '60 Stufen mit Löchern, Felsen und Ankern warten in der App.', rAgain: 'Stufe neu starten',
+      endPartie: 'In der App warten 6 Spielstärken, Umkehr, die Bretter-Reise und der Steine-Lauf.',
+      cta: 'Gratis spielen', again: 'Noch eine Partie', adline: 'Anzeige', sound: 'Ton',
+      task: 'Dreh <em>{n} Steine</em> mit einem Zug', perfect: 'Perfekt! ×{n}', notYet: '×{got} – du schaffst ×{n}!',
+      kEnd: 'Alle Kaskaden gefunden!', kLine: '{f} Steine in {t} Versuchen gedreht. In der App geht’s weiter.', kAgain: 'Rätsel neu starten',
+      goal: 'Gewinne mit {n} Steinen Vorsprung', now: 'jetzt {d}', intro: 'Fels und Löcher trennen Reihen. Anker bleiben fest.',
+      rWin: 'Stufe geschafft!', rShort: 'Fast geschafft', rLine: 'Entdecke 60 Stufen mit Löchern, Felsen und Ankern in der App.', rAgain: 'Stufe neu starten',
       diff: 'Vorsprung' },
-    en: { ey_partie: 'Game against the computer', ey_kaskade: 'Cascade puzzle {n}/3', ey_reise: 'Board Journey · Level 51',
-      you: 'You', cpu: 'Computer', yourTurn: 'Your move', moves: '{n} possible moves', tapGold: 'Tap a golden circle.',
-      thinking: 'The computer is thinking …', passYou: 'You have to pass', passCpu: 'The computer has to pass',
+    en: { ey_partie: 'Match', ey_kaskade: 'Cascade', ey_reise: 'Board Journey',
+      you: 'You', cpu: 'Computer', yourTurn: 'Your move', moves: 'Available moves · {n}', tapPoint: 'Tap a bright dot.',
+      thinking: 'The computer is thinking…', passYou: 'You have to pass', passCpu: 'The computer passes',
       hint: 'Hint', undo: 'Undo', fresh: 'New', win: 'You win!', lose: 'So close!', draw: 'Draw',
-      endPartie: 'The app has 6 opponent levels, Reverse mode, the Board Journey and the Stone Run.',
-      cta: 'Play free', again: 'Play again', adline: 'Playable ad · JOCULUS', sound: 'Sound',
-      task: 'Flip {n} stones in one move', taskSub: 'Exactly one move does it.', perfect: 'Perfect! ×{n}', notYet: '×{got} – ×{n} is possible',
-      kEnd: 'All cascades found!', kLine: '{f} stones flipped, {t} tries. Every game in the app plays like this.', kAgain: 'Restart puzzles',
-      goal: 'Goal: win by {n} stones', now: 'now {d}', intro: 'Holes and rocks break every line. Anchors never flip.',
-      rWin: 'Level cleared!', rShort: 'Almost there', rLine: '60 levels with holes, rocks and anchors await in the app.', rAgain: 'Restart level',
-      diff: 'lead' },
-    es: { ey_partie: 'Partida contra el ordenador', ey_kaskade: 'Reto de cascada {n}/3', ey_reise: 'Viaje de tableros · Nivel 51',
-      you: 'Tú', cpu: 'Ordenador', yourTurn: 'Te toca', moves: '{n} jugadas posibles', tapGold: 'Toca un círculo dorado.',
+      endPartie: 'Try 6 difficulty levels, Reverse mode, Board Journey and Stone Run in the app.',
+      cta: 'Play free', again: 'Play again', adline: 'Ad', sound: 'Sound',
+      task: 'Flip <em>{n} stones</em> in one move', perfect: 'Perfect! ×{n}', notYet: '×{got} – aim for ×{n}!',
+      kEnd: 'All cascades found!', kLine: 'You flipped {f} stones in {t} tries. Keep playing in the app.', kAgain: 'Restart puzzles',
+      goal: 'Win by {n} stones', now: 'now {d}', intro: 'Rocks and holes break lines. Anchors never flip.',
+      rWin: 'Level cleared!', rShort: 'Almost there!', rLine: 'Explore 60 levels with holes, rocks and anchors in the app.', rAgain: 'Restart level',
+      diff: 'Lead' },
+    es: { ey_partie: 'Partida', ey_kaskade: 'Cascada', ey_reise: 'Viaje de tableros',
+      you: 'Tú', cpu: 'Ordenador', yourTurn: 'Te toca', moves: 'Jugadas posibles · {n}', tapPoint: 'Toca un punto claro.',
       thinking: 'El ordenador piensa…', passYou: 'Tienes que pasar', passCpu: 'El ordenador pasa',
       hint: 'Pista', undo: 'Deshacer', fresh: 'Nueva', win: '¡Has ganado!', lose: '¡Casi!', draw: 'Empate',
-      endPartie: 'En la app: 6 niveles de rival, modo Inverso, el Viaje de tableros y la Carrera de fichas.',
-      cta: 'Jugar gratis', again: 'Otra partida', adline: 'Anuncio jugable · JOCULUS', sound: 'Sonido',
-      task: 'Voltea {n} fichas de una jugada', taskSub: 'Solo una jugada lo consigue.', perfect: '¡Perfecto! ×{n}', notYet: '×{got} – se puede ×{n}',
-      kEnd: '¡Todas las cascadas!', kLine: '{f} fichas volteadas en {t} intentos.', kAgain: 'Reiniciar retos',
-      goal: 'Objetivo: gana por {n} fichas', now: 'ahora {d}', intro: 'Los huecos y la roca cortan cada línea. Las anclas nunca se voltean.',
-      rWin: '¡Nivel superado!', rShort: '¡Casi!', rLine: '60 niveles con huecos, rocas y anclas te esperan en la app.', rAgain: 'Reiniciar nivel',
-      diff: 'ventaja' },
-    fr: { ey_partie: 'Partie contre l’ordinateur', ey_kaskade: 'Défi cascade {n}/3', ey_reise: 'Voyage des plateaux · Niveau 51',
-      you: 'Toi', cpu: 'Ordinateur', yourTurn: 'À toi de jouer', moves: '{n} coups possibles', tapGold: 'Touche un cercle doré.',
+      endPartie: 'Prueba 6 niveles de dificultad, el modo Inverso, el Viaje de tableros y la Carrera de fichas en la app.',
+      cta: 'Jugar gratis', again: 'Otra partida', adline: 'Anuncio', sound: 'Sonido',
+      task: 'Voltea <em>{n} fichas</em> en una jugada', perfect: '¡Perfecto! ×{n}', notYet: '×{got} – ¡busca ×{n}!',
+      kEnd: '¡Todas las cascadas!', kLine: 'Has volteado {f} fichas en {t} intentos. Sigue jugando en la app.', kAgain: 'Reiniciar retos',
+      goal: 'Gana por {n} fichas', now: 'ahora {d}', intro: 'Rocas y huecos cortan filas. Las anclas no se voltean.',
+      rWin: '¡Nivel superado!', rShort: '¡Casi!', rLine: 'Explora 60 niveles con huecos, rocas y anclas en la app.', rAgain: 'Reiniciar nivel',
+      diff: 'Ventaja' },
+    fr: { ey_partie: 'Partie', ey_kaskade: 'Cascade', ey_reise: 'Voyage des plateaux',
+      you: 'Toi', cpu: 'Ordinateur', yourTurn: 'À toi de jouer', moves: 'Coups possibles · {n}', tapPoint: 'Touche un point clair.',
       thinking: 'L’ordinateur réfléchit…', passYou: 'Tu dois passer', passCpu: 'L’ordinateur passe',
       hint: 'Indice', undo: 'Annuler', fresh: 'Nouvelle', win: 'Gagné !', lose: 'Presque !', draw: 'Égalité',
-      endPartie: 'Dans l’app : 6 niveaux d’adversaire, le mode Inversé, le Voyage des plateaux et la Course de pions.',
-      cta: 'Jouer gratuitement', again: 'Rejouer', adline: 'Pub jouable · JOCULUS', sound: 'Son',
-      task: 'Retourne {n} pions en un coup', taskSub: 'Un seul coup y arrive.', perfect: 'Parfait ! ×{n}', notYet: '×{got} – ×{n} est possible',
-      kEnd: 'Toutes les cascades !', kLine: '{f} pions retournés en {t} essais.', kAgain: 'Recommencer',
-      goal: 'Objectif : gagne avec {n} pions d’avance', now: 'actuel {d}', intro: 'Trous et rocher coupent chaque ligne. Les ancres ne se retournent jamais.',
-      rWin: 'Niveau réussi !', rShort: 'Presque !', rLine: '60 niveaux avec trous, rochers et ancres t’attendent dans l’app.', rAgain: 'Recommencer',
-      diff: 'avance' },
-    it: { ey_partie: 'Partita contro il computer', ey_kaskade: 'Sfida cascata {n}/3', ey_reise: 'Viaggio dei tavolieri · Livello 51',
-      you: 'Tu', cpu: 'Computer', yourTurn: 'Tocca a te', moves: '{n} mosse possibili', tapGold: 'Tocca un cerchio dorato.',
+      endPartie: 'Découvre 6 niveaux de difficulté, le mode Inversé, le Voyage des plateaux et la Course de pions dans l’appli.',
+      cta: 'Jouer gratuitement', again: 'Rejouer', adline: 'Pub', sound: 'Son',
+      task: 'Retourne <em>{n} pions</em> en un coup', perfect: 'Parfait ! ×{n}', notYet: '×{got} – vise ×{n} !',
+      kEnd: 'Toutes les cascades trouvées !', kLine: 'Tu as retourné {f} pions en {t} essais. Continue dans l’appli.', kAgain: 'Recommencer',
+      goal: 'Gagne avec {n} pions d’avance', now: 'actuel {d}', intro: 'Trous et rochers coupent les lignes. Les ancres restent fixes.',
+      rWin: 'Niveau réussi !', rShort: 'Presque !', rLine: 'Explore 60 niveaux avec trous, rochers et ancres dans l’appli.', rAgain: 'Rejouer le niveau',
+      diff: 'Avance' },
+    it: { ey_partie: 'Partita', ey_kaskade: 'Cascata', ey_reise: 'Viaggio dei tavolieri',
+      you: 'Tu', cpu: 'Computer', yourTurn: 'Tocca a te', moves: 'Mosse possibili · {n}', tapPoint: 'Tocca un punto chiaro.',
       thinking: 'Il computer pensa…', passYou: 'Devi passare', passCpu: 'Il computer passa',
       hint: 'Aiuto', undo: 'Annulla', fresh: 'Nuova', win: 'Hai vinto!', lose: 'Per poco!', draw: 'Pareggio',
-      endPartie: 'Nell’app: 6 livelli di avversario, modalità Inversa, il Viaggio dei tavolieri e la Corsa delle pedine.',
-      cta: 'Gioca gratis', again: 'Gioca ancora', adline: 'Annuncio giocabile · JOCULUS', sound: 'Audio',
-      task: 'Gira {n} pedine con una mossa', taskSub: 'Una sola mossa ci riesce.', perfect: 'Perfetto! ×{n}', notYet: '×{got} – si può fare ×{n}',
-      kEnd: 'Tutte le cascate trovate!', kLine: '{f} pedine girate in {t} tentativi.', kAgain: 'Ricomincia',
-      goal: 'Obiettivo: vinci con {n} pedine di scarto', now: 'ora {d}', intro: 'Buchi e roccia interrompono ogni linea. Le ancore non si girano mai.',
-      rWin: 'Livello superato!', rShort: 'Quasi!', rLine: '60 livelli con buchi, rocce e ancore ti aspettano nell’app.', rAgain: 'Ricomincia livello',
-      diff: 'scarto' },
-    nl: { ey_partie: 'Partij tegen de computer', ey_kaskade: 'Cascadepuzzel {n}/3', ey_reise: 'Bordenreis · Level 51',
-      you: 'Jij', cpu: 'Computer', yourTurn: 'Jij bent aan zet', moves: '{n} mogelijke zetten', tapGold: 'Tik op een gouden cirkel.',
-      thinking: 'De computer denkt na…', passYou: 'Je moet passen', passCpu: 'De computer moet passen',
+      endPartie: 'Prova 6 livelli di difficoltà, la modalità Inversa, il Viaggio dei tavolieri e la Corsa delle pedine nell’app.',
+      cta: 'Gioca gratis', again: 'Gioca ancora', adline: 'Annuncio', sound: 'Audio',
+      task: 'Gira <em>{n} pedine</em> in una mossa', perfect: 'Perfetto! ×{n}', notYet: '×{got} – punta a ×{n}!',
+      kEnd: 'Tutte le cascate trovate!', kLine: 'Hai girato {f} pedine in {t} tentativi. Continua nell’app.', kAgain: 'Ricomincia',
+      goal: 'Vinci con {n} pedine di scarto', now: 'ora {d}', intro: 'Buchi e rocce spezzano le file. Le ancore restano fisse.',
+      rWin: 'Livello superato!', rShort: 'Quasi!', rLine: 'Esplora 60 livelli con buchi, rocce e ancore nell’app.', rAgain: 'Riprova il livello',
+      diff: 'Scarto' },
+    nl: { ey_partie: 'Partij', ey_kaskade: 'Cascade', ey_reise: 'Bordenreis',
+      you: 'Jij', cpu: 'Computer', yourTurn: 'Jij bent aan zet', moves: 'Mogelijke zetten · {n}', tapPoint: 'Tik op een lichte stip.',
+      thinking: 'De computer denkt na…', passYou: 'Je moet passen', passCpu: 'De computer past',
       hint: 'Hint', undo: 'Terug', fresh: 'Nieuw', win: 'Gewonnen!', lose: 'Bijna!', draw: 'Gelijkspel',
-      endPartie: 'In de app: 6 tegenstanders, Omkeer, de Bordenreis en de Stenenrun.',
-      cta: 'Gratis spelen', again: 'Nog een partij', adline: 'Speelbare advertentie · JOCULUS', sound: 'Geluid',
-      task: 'Draai {n} stenen in één zet', taskSub: 'Precies één zet lukt dat.', perfect: 'Perfect! ×{n}', notYet: '×{got} – ×{n} kan ook',
-      kEnd: 'Alle cascades gevonden!', kLine: '{f} stenen gedraaid in {t} pogingen.', kAgain: 'Opnieuw',
-      goal: 'Doel: win met {n} stenen verschil', now: 'nu {d}', intro: 'Gaten en rots onderbreken elke lijn. Ankers draaien nooit om.',
-      rWin: 'Level gehaald!', rShort: 'Bijna!', rLine: '60 levels met gaten, rotsen en ankers wachten in de app.', rAgain: 'Level opnieuw',
-      diff: 'verschil' },
-    pt: { ey_partie: 'Partida contra o computador', ey_kaskade: 'Desafio cascata {n}/3', ey_reise: 'Viagem dos tabuleiros · Nível 51',
-      you: 'Você', cpu: 'Computador', yourTurn: 'Sua vez', moves: '{n} jogadas possíveis', tapGold: 'Toque num círculo dourado.',
+      endPartie: 'Ontdek 6 speelniveaus, Omkeer, de Bordenreis en de Stenenrun in de app.',
+      cta: 'Gratis spelen', again: 'Nog een partij', adline: 'Advertentie', sound: 'Geluid',
+      task: 'Keer <em>{n} stenen</em> om in één zet', perfect: 'Perfect! ×{n}', notYet: '×{got} – ga voor ×{n}!',
+      kEnd: 'Alle cascades gevonden!', kLine: 'Je keerde {f} stenen om in {t} pogingen. Speel verder in de app.', kAgain: 'Opnieuw beginnen',
+      goal: 'Win met {n} stenen verschil', now: 'nu {d}', intro: 'Rotsen en gaten breken de rij. Ankers blijven vast.',
+      rWin: 'Level gehaald!', rShort: 'Bijna!', rLine: 'Ontdek 60 levels met gaten, rotsen en ankers in de app.', rAgain: 'Level opnieuw',
+      diff: 'Verschil' },
+    pt: { ey_partie: 'Partida', ey_kaskade: 'Cascata', ey_reise: 'Viagem dos tabuleiros',
+      you: 'Você', cpu: 'Computador', yourTurn: 'Sua vez', moves: 'Jogadas possíveis · {n}', tapPoint: 'Toque em um ponto claro.',
       thinking: 'O computador está pensando…', passYou: 'Você precisa passar', passCpu: 'O computador passa',
       hint: 'Dica', undo: 'Desfazer', fresh: 'Nova', win: 'Você venceu!', lose: 'Quase!', draw: 'Empate',
-      endPartie: 'No app: 6 níveis de adversário, modo Inverso, a Viagem dos tabuleiros e a Corrida de pedras.',
-      cta: 'Jogar grátis', again: 'Jogar de novo', adline: 'Anúncio jogável · JOCULUS', sound: 'Som',
-      task: 'Vire {n} pedras numa jogada', taskSub: 'Só uma jogada consegue.', perfect: 'Perfeito! ×{n}', notYet: '×{got} – dá para ×{n}',
-      kEnd: 'Todas as cascatas!', kLine: '{f} pedras viradas em {t} tentativas.', kAgain: 'Recomeçar',
-      goal: 'Meta: vença por {n} pedras', now: 'agora {d}', intro: 'Buracos e rocha cortam cada linha. Âncoras nunca viram.',
-      rWin: 'Nível concluído!', rShort: 'Quase lá', rLine: '60 níveis com buracos, rochas e âncoras esperam no app.', rAgain: 'Recomeçar nível',
-      diff: 'vantagem' },
-    ja: { ey_partie: 'コンピューターと対局', ey_kaskade: 'カスケードパズル {n}/3', ey_reise: 'ボードの旅 · ステージ51',
-      you: 'あなた', cpu: 'CPU', yourTurn: 'あなたの番です', moves: '置ける場所：{n}', tapGold: '金色の円をタップしてください。',
-      thinking: 'コンピューターが考えています…', passYou: 'あなたはパスです', passCpu: 'コンピューターはパスです',
+      endPartie: 'Experimente 6 níveis de dificuldade, o modo Inverso, a Viagem dos tabuleiros e a Corrida de pedras no app.',
+      cta: 'Jogar grátis', again: 'Jogar de novo', adline: 'Anúncio', sound: 'Som',
+      task: 'Vire <em>{n} pedras</em> em uma jogada', perfect: 'Perfeito! ×{n}', notYet: '×{got} – tente ×{n}!',
+      kEnd: 'Todas as cascatas!', kLine: 'Você virou {f} pedras em {t} tentativas. Continue no app.', kAgain: 'Recomeçar',
+      goal: 'Vença por {n} pedras', now: 'agora {d}', intro: 'Buracos e rochas cortam as linhas. Âncoras não viram.',
+      rWin: 'Nível concluído!', rShort: 'Quase lá!', rLine: 'Explore 60 níveis com buracos, rochas e âncoras no app.', rAgain: 'Reiniciar nível',
+      diff: 'Vantagem' },
+    ja: { ey_partie: '対局', ey_kaskade: 'カスケード', ey_reise: 'ボードの旅',
+      you: 'あなた', cpu: 'CPU', yourTurn: 'あなたの番です', moves: '置ける場所は{n}か所', tapPoint: '明るい点をタップしよう。',
+      thinking: 'CPUが考えています…', passYou: 'あなたはパスです', passCpu: 'CPUはパスです',
       hint: 'ヒント', undo: '戻す', fresh: '新規', win: '勝ち！', lose: '惜しい！', draw: '引き分け',
-      endPartie: 'アプリでは6段階の相手、逆転モード、ボードの旅、石のランが待っています。',
-      cta: '無料でプレイ', again: 'もう一局', adline: 'プレイアブル広告 · JOCULUS', sound: 'サウンド',
-      task: '1手で{n}個の石を返そう', taskSub: '正解の手はひとつだけ。', perfect: '完璧！ ×{n}', notYet: '×{got} ― ×{n}も返せます',
-      kEnd: 'すべてのカスケードを発見！', kLine: '{t}回の挑戦で{f}個の石を返しました。', kAgain: 'パズルをやり直す',
-      goal: '目標：{n}個差で勝つ', now: '現在 {d}', intro: '穴と岩はラインを断ち切ります。錨の石は決して返りません。',
-      rWin: 'ステージクリア！', rShort: 'あと少し', rLine: '穴・岩・錨のある60ステージがアプリで待っています。', rAgain: 'ステージをやり直す',
+      endPartie: 'アプリでは6段階の強さを選べます。逆転モード、ボードの旅、石のランも楽しめます。',
+      cta: '無料でプレイ', again: 'もう一局', adline: '広告', sound: 'サウンド',
+      task: '1手で<em>石を{n}個</em>返そう', perfect: '完璧！ ×{n}', notYet: '×{got} – ×{n}を目指そう！',
+      kEnd: '全カスケード発見！', kLine: '{t}回の挑戦で石を{f}個返しました。続きはアプリで！', kAgain: 'パズルをやり直す',
+      goal: '{n}個以上の差で勝とう', now: '現在 {d}', intro: '穴と岩で列が切れます。錨の石は返りません。',
+      rWin: 'ステージクリア！', rShort: 'あと少し！', rLine: 'アプリには穴や岩、錨が登場する全60ステージがあります。', rAgain: 'ステージをやり直す',
       diff: '差' },
-    ko: { ey_partie: '컴퓨터와 대국', ey_kaskade: '연쇄 퍼즐 {n}/3', ey_reise: '보드 여행 · 51단계',
-      you: '나', cpu: '컴퓨터', yourTurn: '내 차례', moves: '둘 수 있는 곳 {n}개', tapGold: '금색 원을 탭하세요.',
+    ko: { ey_partie: '대국', ey_kaskade: '연쇄', ey_reise: '보드 여행',
+      you: '나', cpu: '컴퓨터', yourTurn: '내 차례', moves: '둘 수 있는 곳 {n}개', tapPoint: '밝은 점을 누르세요.',
       thinking: '컴퓨터가 생각 중…', passYou: '둘 곳이 없어 패스합니다', passCpu: '컴퓨터가 패스합니다',
-      hint: '힌트', undo: '되돌리기', fresh: '새 게임', win: '승리!', lose: '아깝다!', draw: '무승부',
-      endPartie: '앱에서는 6단계 상대, 역전 모드, 보드 여행, 돌 런이 기다립니다.',
-      cta: '무료로 플레이', again: '한 판 더', adline: '플레이어블 광고 · JOCULUS', sound: '소리',
-      task: '한 수로 돌 {n}개 뒤집기', taskSub: '정답은 단 한 수뿐입니다.', perfect: '완벽해요! ×{n}', notYet: '×{got} – ×{n}도 가능해요',
-      kEnd: '모든 연쇄를 찾았어요!', kLine: '{t}번 시도로 돌 {f}개를 뒤집었어요.', kAgain: '퍼즐 다시 시작',
-      goal: '목표: {n}개 차이로 승리', now: '현재 {d}', intro: '구멍과 바위는 모든 줄을 끊습니다. 닻 돌은 절대 뒤집히지 않아요.',
-      rWin: '단계 클리어!', rShort: '거의 다 왔어요', rLine: '구멍, 바위, 닻이 있는 60단계가 앱에서 기다립니다.', rAgain: '단계 다시 시작',
+      hint: '힌트', undo: '되돌리기', fresh: '새 게임', win: '승리!', lose: '아까워요!', draw: '무승부',
+      endPartie: '앱에서 6단계 난이도와 역전 모드, 보드 여행, 돌 런을 즐겨 보세요.',
+      cta: '무료로 플레이', again: '한 판 더', adline: '광고', sound: '소리',
+      task: '한 수로 <em>돌 {n}개</em> 뒤집기', perfect: '완벽해요! ×{n}', notYet: '×{got} – ×{n}에 도전해 보세요!',
+      kEnd: '모든 연쇄를 찾았어요!', kLine: '{t}번의 시도 끝에 돌 {f}개를 뒤집었어요. 앱에서 계속 즐겨 보세요.', kAgain: '퍼즐 다시 시작',
+      goal: '돌 {n}개 이상 차이로 이기세요', now: '현재 {d}', intro: '구멍과 바위는 줄을 끊어요. 닻이 있는 돌은 뒤집히지 않아요.',
+      rWin: '단계 클리어!', rShort: '거의 다 왔어요!', rLine: '앱에서 구멍과 바위, 닻이 있는 60개 단계를 만나 보세요.', rAgain: '단계 다시 시작',
       diff: '차이' },
-    zh: { ey_partie: '与电脑对弈', ey_kaskade: '连翻谜题 {n}/3', ey_reise: '棋盘之旅 · 第51关',
-      you: '你', cpu: '电脑', yourTurn: '轮到你了', moves: '{n} 个可下位置', tapGold: '点击一个金色圆圈。',
-      thinking: '电脑思考中…', passYou: '你无处可下，跳过', passCpu: '电脑跳过',
+    zh: { ey_partie: '对局', ey_kaskade: '连翻', ey_reise: '棋盘之旅',
+      you: '你', cpu: '电脑', yourTurn: '轮到你了', moves: '有 {n} 处可以落子', tapPoint: '点击一个亮点。',
+      thinking: '电脑思考中…', passYou: '你无处落子，跳过本轮', passCpu: '电脑跳过本轮',
       hint: '提示', undo: '悔棋', fresh: '新局', win: '你赢了！', lose: '差一点！', draw: '平局',
-      endPartie: '应用里还有6级对手、反转模式、棋盘之旅和棋子闯关。',
-      cta: '免费畅玩', again: '再来一局', adline: '试玩广告 · JOCULUS', sound: '声音',
-      task: '一步翻转 {n} 枚棋子', taskSub: '只有一步能做到。', perfect: '完美！×{n}', notYet: '×{got} – 其实能翻 ×{n}',
-      kEnd: '找到所有连翻！', kLine: '{t} 次尝试，共翻转 {f} 枚棋子。', kAgain: '重新开始谜题',
-      goal: '目标：领先 {n} 子获胜', now: '当前 {d}', intro: '空洞和岩石会截断每条线。锚子永远不会被翻转。',
-      rWin: '过关！', rShort: '差一点', rLine: '应用里有60个带空洞、岩石和锚子的关卡。', rAgain: '重新开始本关',
+      endPartie: '应用中有 6 档难度可选，还能体验反转模式、棋盘之旅和棋子闯关。',
+      cta: '免费畅玩', again: '再来一局', adline: '广告', sound: '声音',
+      task: '一步翻转 <em>{n} 枚棋子</em>', perfect: '完美！×{n}', notYet: '×{got} – 试试 ×{n}！',
+      kEnd: '找到了所有连翻！', kLine: '尝试 {t} 次，共翻转 {f} 枚棋子。到应用中继续挑战吧！', kAgain: '重玩谜题',
+      goal: '至少领先 {n} 子获胜', now: '当前 {d}', intro: '空洞和岩石会截断连线。带锚的棋子不会翻转。',
+      rWin: '过关！', rShort: '差一点！', rLine: '应用中有 60 个关卡，等你挑战空洞、岩石和锚。', rAgain: '重玩本关',
       diff: '领先' },
-    th: { ey_partie: 'เล่นกับคอมพิวเตอร์', ey_kaskade: 'ปริศนาพลิกต่อเนื่อง {n}/3', ey_reise: 'การเดินทางกระดาน · ด่าน 51',
-      you: 'คุณ', cpu: 'คอมพิวเตอร์', yourTurn: 'ตาคุณแล้ว', moves: 'เดินได้ {n} ตำแหน่ง', tapGold: 'แตะวงกลมสีทอง',
+    th: { ey_partie: 'เกม', ey_kaskade: 'พลิกต่อเนื่อง', ey_reise: 'ท่องกระดาน',
+      you: 'คุณ', cpu: 'คอมพิวเตอร์', yourTurn: 'ตาคุณแล้ว', moves: 'เดินได้ {n} ตำแหน่ง', tapPoint: 'แตะจุดสีอ่อน',
       thinking: 'คอมพิวเตอร์กำลังคิด…', passYou: 'คุณต้องผ่าน', passCpu: 'คอมพิวเตอร์ผ่าน',
       hint: 'คำใบ้', undo: 'ย้อน', fresh: 'ใหม่', win: 'คุณชนะ!', lose: 'เกือบแล้ว!', draw: 'เสมอ',
-      endPartie: 'ในแอปมีคู่แข่ง 6 ระดับ โหมดกลับด้าน การเดินทางกระดาน และการวิ่งของหมาก',
-      cta: 'เล่นฟรี', again: 'เล่นอีกตา', adline: 'โฆษณาที่เล่นได้ · JOCULUS', sound: 'เสียง',
-      task: 'พลิกหมาก {n} ตัวในตาเดียว', taskSub: 'มีเพียงตาเดียวที่ทำได้', perfect: 'สมบูรณ์แบบ! ×{n}', notYet: '×{got} – ทำได้ถึง ×{n}',
-      kEnd: 'พบการพลิกต่อเนื่องครบแล้ว!', kLine: 'พลิกหมาก {f} ตัว ใน {t} ครั้ง', kAgain: 'เริ่มปริศนาใหม่',
-      goal: 'เป้าหมาย: ชนะห่าง {n} หมาก', now: 'ตอนนี้ {d}', intro: 'หลุมและหินตัดทุกแถว หมากสมอไม่มีวันถูกพลิก',
-      rWin: 'ผ่านด่าน!', rShort: 'เกือบแล้ว', rLine: '60 ด่านที่มีหลุม หิน และสมอรออยู่ในแอป', rAgain: 'เริ่มด่านใหม่',
-      diff: 'ห่าง' }
+      endPartie: 'ในแอปมีคู่แข่ง 6 ระดับ โหมดกลับด้าน ท่องกระดาน และวิ่งหมาก',
+      cta: 'เล่นฟรี', again: 'เล่นอีกเกม', adline: 'โฆษณา', sound: 'เสียง',
+      task: 'พลิก<em>หมาก {n} ตัว</em>ในตาเดียว', perfect: 'ยอดเยี่ยม! ×{n}', notYet: '×{got} – ลองทำให้ได้ ×{n}!',
+      kEnd: 'พบการพลิกต่อเนื่องครบแล้ว!', kLine: 'พลิกหมากได้ {f} ตัวใน {t} ครั้ง เล่นต่อในแอปได้เลย', kAgain: 'เริ่มปริศนาใหม่',
+      goal: 'ชนะด้วยหมากมากกว่าอย่างน้อย {n} ตัว', now: 'ตอนนี้ {d}', intro: 'หลุมและหินตัดแนวหมาก หมากที่มีสมอจะไม่พลิก',
+      rWin: 'ผ่านด่าน!', rShort: 'เกือบแล้ว!', rLine: 'พบกับ 60 ด่านที่มีหลุม หิน และสมอในแอป', rAgain: 'เริ่มด่านใหม่',
+      diff: 'ส่วนต่าง' }
   };
   var qs = new URLSearchParams(location.search);
   var lang = (qs.get('lang') || navigator.language || 'en').toLowerCase().slice(0, 2);
@@ -301,9 +394,9 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   var ICONS = {
     on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
     off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
-    hint: '<path d="M9 18h6M10 22h4M9 15c0-3-4-3-4-7a7 7 0 0 1 14 0c0 4-4 4-4 7"/>',
+    hint: '<path d="M9 16.8c0-2.1-3.85-3.6-3.85-8.05a6.85 6.85 0 1 1 13.7 0C18.85 13.2 15 14.7 15 16.8ZM9.75 19.7h4.5M11 22.4h2"/>',
     undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
-    fresh: '<path d="M4 10a8 8 0 1 1 0 5M4 3v7h7"/>'
+    fresh: '<path d="M3.3 4v5.5h5.5M3.5 9.5a8.6 8.6 0 1 1 .8 7"/>'
   };
   function drawSound() { $('sound').innerHTML = soundOn ? ICONS.on : ICONS.off; $('sound').setAttribute('aria-pressed', soundOn ? 'true' : 'false'); $('sound').setAttribute('aria-label', t('sound')); }
 
@@ -333,344 +426,230 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   }
   window.addEventListener('message', onMsg); document.addEventListener('message', onMsg);
 
-  /* ---------- Darstellung: Kamera ---------- */
-  var TILT = 25 * Math.PI / 180, DIST = 21, SIN = Math.sin(TILT), COS = Math.cos(TILT);
-  function setTilt(deg) { TILT = deg * Math.PI / 180; SIN = Math.sin(TILT); COS = Math.cos(TILT); CAM = [0, DIST * SIN, DIST * COS]; }
-  var FR = { l: 4.55, r: 4.55, t: 4.55, b: 5.0, h: 0.42 };
-  var R = 0.405, H = 0.13;
-  var CAM = [0, DIST * SIN, DIST * COS];
-  var LIGHT = (function () { var v = [-0.38, -0.5, 0.78], n = Math.hypot(v[0], v[1], v[2]); return [v[0] / n, v[1] / n, v[2] / n]; })();
-  var cv = $('board'), ctx = cv.getContext('2d'), W = 0, Hh = 0, dpr = 1, F = 1, CX = 0, CY = 0;
-  function proj(X, Y, Z) {
-    var yc = Y * COS - Z * SIN, zc = DIST - Y * SIN - Z * COS;
-    return [CX + F * X / zc, CY + F * yc / zc, F / zc];
+  /* ---------- Draufsicht: Zeichnen und Treffen verwenden dieselben Brettkoordinaten. ---------- */
+  var SIZE = 368, EDGE = 8, CELL = (SIZE - EDGE * 2) / 8;
+  var cv = $('board'), ctx = cv.getContext('2d'), board, layer = document.createElement('canvas');
+  var sprites = {}, shadow, scale = 1;
+  function xOf(i) { return EDGE + (i % 8 + .5) * CELL; }
+  function yOf(i) { return EDGE + (Math.floor(i / 8) + .5) * CELL; }
+  function squareAt(x, y) {
+    var col = Math.floor((x - EDGE) / CELL), row = Math.floor((y - EDGE) / CELL);
+    return col < 0 || col > 7 || row < 0 || row > 7 ? -1 : row * 8 + col;
   }
-  function unproj(sx, sy) {
-    var a = (sy - CY) / F, Y = a * DIST / (COS + a * SIN), zc = DIST - Y * SIN;
-    return [(sx - CX) * zc / F, Y];
+  function targetAt(x, y, width, candidates) {
+    var sq = squareAt(x, y), best = -1, distance = Infinity;
+    // In kleinen Ansichten können die 44-px-Tippflächen einander berühren.
+    // Das eigene Feld hat Vorrang, bei Überlappung zählt der nächste gültige Punkt.
+    var radius = Math.max(CELL / 2, 22 * SIZE / width);
+    for (var i = 0; i < candidates.length; i++) {
+      var index = candidates[i].sq;
+      if (sq === index) return sq;
+      var dx = x - xOf(index), dy = y - yOf(index), d = dx * dx + dy * dy;
+      if (Math.abs(dx) <= radius && Math.abs(dy) <= radius && d < distance) {
+        best = index; distance = d;
+      }
+    }
+    return best;
   }
-  function cellXY(i) { return [i % 8 - 3.5, Math.floor(i / 8) - 3.5]; }
-
-  var fibre = new Image(), fibreReady = false;
-  fibre.onload = function () { fibreReady = true; layout(); };
-  fibre.src = FIBRE;
-
-  var board, layer = document.createElement('canvas'), lctx = layer.getContext('2d');
-  function rand(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
-
-  function layout() {
-    var r = cv.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    W = Math.round(r.width * dpr); Hh = Math.round(r.height * dpr);
-    cv.width = W; cv.height = Hh;
-    var asp = r.height / r.width; setTilt(Math.max(19, Math.min(29, 29 - (asp - 0.95) * 28)));
-    F = 1; CX = 0; CY = 0;
-    var pts = [[-FR.l, -FR.t, 0], [FR.r, -FR.t, 0], [-FR.l, FR.b, 0], [FR.r, FR.b, 0], [-FR.l, FR.b, -FR.h], [FR.r, FR.b, -FR.h], [-4, -4, 1.0], [4, -4, 1.0]];
-    var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    pts.forEach(function (p) { var q = proj(p[0], p[1], p[2]); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
-    var pad = 6 * dpr;
-    F = Math.min((W - 2 * pad) / (x1 - x0), (Hh - 2 * pad) / (y1 - y0));
-    CX = W / 2 - F * (x0 + x1) / 2; CY = Hh / 2 - F * (y0 + y1) / 2;
-    renderLayer();
-    dirty = true;
+  function disk(g, x, y, r, color) {
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = color; g.fill();
   }
-
-  /* Brett von oben in eine Textur zeichnen, dann zeilenweise perspektivisch übertragen
-     (bei dieser Kamera ohne Gieren ist jede Texturzeile eine waagrechte Strecke). */
-  function renderLayer() {
-    if (!board) return;
-    var ppu = Math.max(40, Math.min(120, Math.ceil(F / DIST * 1.15)));
-    var tw = Math.ceil((FR.l + FR.r) * ppu), th = Math.ceil((FR.t + FR.b) * ppu);
-    var tex = document.createElement('canvas'); tex.width = tw; tex.height = th;
-    var g = tex.getContext('2d');
-    var U = function (x) { return (x + FR.l) * ppu; }, V = function (y) { return (y + FR.t) * ppu; };
-    var rnd = rand(51);
-    function grain(x, y, w, h, alpha, ox, oy, sc) {
-      if (!fibreReady) return;
-      g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
-      g.globalCompositeOperation = 'overlay'; g.globalAlpha = alpha;
-      var sw = Math.min(fibre.width, w / sc), sh = Math.min(fibre.height, h / sc);
-      var sx = (ox % Math.max(1, fibre.width - sw)), sy = (oy % Math.max(1, fibre.height - sh));
-      g.drawImage(fibre, sx, sy, sw, sh, x, y, w, h);
-      g.restore();
-    }
-    // Rahmen
-    var fg = g.createLinearGradient(0, 0, 0, th); fg.addColorStop(0, '#553321'); fg.addColorStop(1, '#43271a');
-    g.fillStyle = fg; g.fillRect(0, 0, tw, th);
-    grain(0, 0, tw, th, 0.85, 0, 0, tw / fibre.width);
-    g.strokeStyle = 'rgba(255,214,160,.16)'; g.lineWidth = ppu * 0.03; g.strokeRect(ppu * 0.02, ppu * 0.02, tw - ppu * 0.04, th - ppu * 0.04);
-    // Spielfläche
-    var px = U(-4), py = V(-4), ps = 8 * ppu;
-    g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(px - ppu * 0.09, py - ppu * 0.09, ps + ppu * 0.18, ps + ppu * 0.18);
-    for (var i = 0; i < 64; i++) {
-      var c = i % 8, r = Math.floor(i / 8), x = px + c * ppu, y = py + r * ppu;
-      if (!board.mask[i]) continue;
-      var tone = 0.9 + rnd() * 0.2;
-      g.fillStyle = 'rgb(' + Math.round(104 * tone) + ',' + Math.round(64 * tone) + ',' + Math.round(42 * tone) + ')';
-      g.fillRect(x, y, ppu, ppu);
-      grain(x, y, ppu, ppu, 0.9, rnd() * 600, rnd() * 400, ppu / 130);
-      var sh = g.createLinearGradient(x, y, x + ppu, y + ppu);
-      sh.addColorStop(0, 'rgba(255,220,170,.07)'); sh.addColorStop(1, 'rgba(0,0,0,.10)');
-      g.fillStyle = sh; g.fillRect(x, y, ppu, ppu);
-    }
-    // Fugen
-    g.lineCap = 'butt';
-    for (i = 0; i < 64; i++) {
-      if (!board.mask[i]) continue;
-      c = i % 8; r = Math.floor(i / 8); x = px + c * ppu; y = py + r * ppu;
-      g.strokeStyle = 'rgba(26,14,8,.85)'; g.lineWidth = Math.max(1, ppu * 0.045);
-      g.strokeRect(x, y, ppu, ppu);
-      g.strokeStyle = 'rgba(214,170,120,.22)'; g.lineWidth = Math.max(1, ppu * 0.012);
-      g.beginPath(); g.moveTo(x + ppu * 0.03, y + ppu * 0.04); g.lineTo(x + ppu * 0.97, y + ppu * 0.04); g.stroke();
-    }
-    // Löcher (alles außerhalb der Maske innerhalb 8×8)
-    for (i = 0; i < 64; i++) {
-      if (board.mask[i]) continue;
-      c = i % 8; r = Math.floor(i / 8); x = px + c * ppu; y = py + r * ppu;
-      g.fillStyle = '#120a0c'; g.fillRect(x, y, ppu, ppu);
-      var up = i >= 8 && board.mask[i - 8], wall = g.createLinearGradient(0, y, 0, y + ppu * 0.42);
-      wall.addColorStop(0, up ? '#4a2b1c' : '#2c1a13'); wall.addColorStop(1, 'rgba(18,10,12,0)');
-      g.fillStyle = wall; g.fillRect(x, y, ppu, ppu * 0.42);
-      var sideL = c > 0 && board.mask[i - 1], sideR = c < 7 && board.mask[i + 1];
-      if (sideL) { var wl = g.createLinearGradient(x, 0, x + ppu * 0.12, 0); wl.addColorStop(0, 'rgba(60,36,24,.8)'); wl.addColorStop(1, 'rgba(18,10,12,0)'); g.fillStyle = wl; g.fillRect(x, y, ppu * 0.12, ppu); }
-      if (sideR) { var wr = g.createLinearGradient(x + ppu, 0, x + ppu * 0.88, 0); wr.addColorStop(0, 'rgba(60,36,24,.8)'); wr.addColorStop(1, 'rgba(18,10,12,0)'); g.fillStyle = wr; g.fillRect(x + ppu * 0.88, y, ppu * 0.12, ppu); }
-    }
-    // Messing-Einlage
-    g.strokeStyle = '#c9a066'; g.lineWidth = Math.max(1, ppu * 0.03);
-    g.strokeRect(px - ppu * 0.16, py - ppu * 0.16, ps + ppu * 0.32, ps + ppu * 0.32);
-    // Beschriftung
-    g.fillStyle = '#dcb67e'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = 'bold ' + Math.round(ppu * 0.22) + 'px Georgia, "Noto Serif", serif';
-    for (c = 0; c < 8; c++) {
-      g.fillText('ABCDEFGH'[c], px + (c + 0.5) * ppu, V(-4.36));
-      g.fillText('ABCDEFGH'[c], px + (c + 0.5) * ppu, V(4.36));
-    }
-    for (r = 0; r < 8; r++) {
-      g.fillText(String(r + 1), U(-4.36), py + (r + 0.5) * ppu);
-      g.fillText(String(r + 1), U(4.36), py + (r + 0.5) * ppu);
-    }
-    // JOCULUS eingebrannt
-    g.font = 'bold ' + Math.round(ppu * 0.2) + 'px Georgia, "Noto Serif", serif';
-    if ('letterSpacing' in g) g.letterSpacing = Math.round(ppu * 0.07) + 'px';
-    g.fillStyle = 'rgba(255,226,180,.22)'; g.fillText('JOCULUS', U(0), V(4.77) + ppu * 0.014);
-    g.fillStyle = 'rgba(26,12,5,.85)'; g.fillText('JOCULUS', U(0), V(4.77));
-
-    // Übertragen
-    lctx.canvas.width = W; lctx.canvas.height = Hh;
-    lctx.clearRect(0, 0, W, Hh);
-    var a = proj(-FR.l, -FR.t, 0), b = proj(FR.r, -FR.t, 0), cc = proj(FR.r, FR.b, 0), d = proj(-FR.l, FR.b, 0);
-    var fl = proj(-FR.l, FR.b, -FR.h), fr = proj(FR.r, FR.b, -FR.h);
-    // Schatten auf dem Tisch
-    lctx.save();
-    lctx.shadowColor = 'rgba(0,0,0,.65)'; lctx.shadowBlur = 34 * dpr; lctx.shadowOffsetY = 16 * dpr;
-    lctx.fillStyle = '#1a1012';
-    lctx.beginPath(); lctx.moveTo(a[0], a[1]); lctx.lineTo(b[0], b[1]); lctx.lineTo(fr[0], fr[1]); lctx.lineTo(fl[0], fl[1]); lctx.closePath(); lctx.fill();
-    lctx.restore();
-    // Vorderkante des Rahmens
-    var fgr = lctx.createLinearGradient(0, d[1], 0, fl[1]); fgr.addColorStop(0, '#3a2216'); fgr.addColorStop(1, '#1c100a');
-    lctx.fillStyle = fgr;
-    lctx.beginPath(); lctx.moveTo(d[0], d[1]); lctx.lineTo(cc[0], cc[1]); lctx.lineTo(fr[0], fr[1]); lctx.lineTo(fl[0], fl[1]); lctx.closePath(); lctx.fill();
-    var step = Math.max(1, Math.floor(th / 700));
-    for (var row = 0; row < th; row += step) {
-      var Y0 = row / ppu - FR.t, Y1 = (row + step) / ppu - FR.t;
-      var p0 = proj(-FR.l, Y0, 0), p1 = proj(FR.r, Y0, 0), p2 = proj(-FR.l, Y1, 0);
-      lctx.drawImage(tex, 0, row, tw, step, p0[0], p0[1], p1[0] - p0[0], p2[1] - p0[1] + 0.6);
-    }
-    lctx.strokeStyle = 'rgba(255,215,160,.28)'; lctx.lineWidth = 1.2 * dpr;
-    lctx.beginPath(); lctx.moveTo(d[0], d[1] + 0.5 * dpr); lctx.lineTo(cc[0], cc[1] + 0.5 * dpr); lctx.stroke();
+  function circle(g, x, y, r, color, width) {
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.strokeStyle = color; g.lineWidth = width; g.stroke();
   }
-
-  /* ---------- Steine ---------- */
-  var MAT = {
-    1: { face: ['#6a5750', '#2a211f', '#110c0b'], side: '#241b19', rim: 'rgba(255,236,210,.32)' },
-    '-1': { face: ['#fffbf2', '#ece0c8', '#c7b48f'], side: '#d4c4a4', rim: 'rgba(255,255,255,.55)' }
-  };
-  var N_RIM = 26, COSS = [], SINS = [];
-  for (var k = 0; k < N_RIM; k++) { COSS.push(Math.cos(k / N_RIM * Math.PI * 2)); SINS.push(Math.sin(k / N_RIM * Math.PI * 2)); }
-  function hull(p) {
-    p.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
-    var cr = function (o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); };
-    var lo = [], up = [], i;
-    for (i = 0; i < p.length; i++) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p[i]) <= 0) lo.pop(); lo.push(p[i]); }
-    for (i = p.length - 1; i >= 0; i--) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p[i]) <= 0) up.pop(); up.push(p[i]); }
-    up.pop(); lo.pop(); return lo.concat(up);
+  function box(g, x, y, w, h, r, fill, line) {
+    g.beginPath(); g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (line) { g.strokeStyle = line; g.lineWidth = 1; g.stroke(); }
   }
-  function poly(pts) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); }
-  function rim(C, u, v, n, off) {
-    var out = [];
-    for (var k = 0; k < N_RIM; k++) {
-      var x = C[0] + R * (COSS[k] * u[0] + SINS[k] * v[0]) + n[0] * off,
-        y = C[1] + R * (COSS[k] * u[1] + SINS[k] * v[1]) + n[1] * off,
-        z = C[2] + R * (COSS[k] * u[2] + SINS[k] * v[2]) + n[2] * off;
-      out.push(proj(x, y, z));
+  function gradient(g, stops) {
+    stops.forEach(function (stop) { g.addColorStop(stop[0], stop[1]); }); return g;
+  }
+  function sprite() {
+    var c = document.createElement('canvas');
+    c.width = c.height = 144;
+    var g = c.getContext('2d'); g.scale(3, 3); g.translate(24, 24);
+    return g;
+  }
+  function makeStone(clay, anchor) {
+    var g = sprite();
+    disk(g, 0, 1.1, 18.9, clay ? '#692711' : '#b0a48a');
+    disk(g, 0, 0, 19, gradient(g.createLinearGradient(-9, -17, 9, 17), clay ?
+      [[0,'#eca37c'],[.3,'#cb6742'],[1,'#782c11']] : [[0,'#fffef9'],[.53,'#f8efdc'],[1,'#c5b598']]));
+    disk(g, 0, -.3, 18.3, gradient(g.createRadialGradient(-8.6, -10.6, 0, -3.7, -5.7, 26.4), clay ?
+      [[0,'#df865b'],[.28,'#ca6237'],[.66,'#b34b25'],[.84,'#a6421d'],[1,'#913115']] :
+      [[0,'#fffefa'],[.5,'#fff8eb'],[.82,'#f7eedc'],[1,'#e8dcc5']]));
+    disk(g, 0, -.3, 18.3, gradient(g.createRadialGradient(0, -.3, 13.8, 0, -.3, 18.3), clay ?
+      [[0,'#77230d00'],[.76,'#77230d1f'],[1,'#66160057']] : [[0,'#ae937300'],[.76,'#ae937314'],[1,'#bda37d45']]));
+    if (anchor) {
+      var ink = clay ? '#fff9ee' : '#173c27';
+      g.lineCap = g.lineJoin = 'round';
+      circle(g, 0, -8, 2.8, ink, 2.2);
+      g.beginPath(); g.moveTo(0,-5); g.lineTo(0,10); g.moveTo(-5,-1.7); g.lineTo(5,-1.7);
+      g.moveTo(-10,2); g.quadraticCurveTo(-8,9,0,10); g.quadraticCurveTo(8,9,10,2);
+      g.moveTo(-11,6); g.lineTo(-10,2); g.lineTo(-6,4); g.moveTo(6,4); g.lineTo(10,2); g.lineTo(11,6);
+      g.strokeStyle = ink; g.lineWidth = 2.35; g.stroke();
     }
-    return out;
+    return g.canvas;
   }
-  function shadeFace(pts, C, n, mat, s, anchor) {
-    var cp = proj(C[0] + n[0] * H / 2 - 0.13, C[1] + n[1] * H / 2 - 0.13, C[2] + n[2] * H / 2);
-    var rr = R * s[2] * 1.35;
-    var gr = ctx.createRadialGradient(cp[0], cp[1], rr * 0.05, cp[0], cp[1], rr);
-    gr.addColorStop(0, mat.face[0]); gr.addColorStop(0.55, mat.face[1]); gr.addColorStop(1, mat.face[2]);
-    poly(pts); ctx.fillStyle = gr; ctx.fill();
-    var lit = n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2];
-    if (n[2] < 0.995) { var dark = Math.max(0, Math.min(0.6, (0.8 - Math.abs(lit)) * 0.7)); if (dark > 0.01) { ctx.fillStyle = 'rgba(0,0,0,' + dark.toFixed(3) + ')'; ctx.fill(); } }
-    ctx.lineWidth = Math.max(1, s[2] * 0.035); ctx.strokeStyle = mat.rim;
-    ctx.beginPath();
-    for (var k = 0; k < N_RIM; k++) {
-      var a = k / N_RIM;
-      if (a > 0.3 && a < 0.8) { if (k === 12) ctx.moveTo(pts[k][0], pts[k][1]); else ctx.lineTo(pts[k][0], pts[k][1]); }
-    }
-    ctx.stroke();
-    if (anchor) drawAnchor(cp, s[2]);
-  }
-  function drawAnchor(cp, sc) {
-    var q = proj(0, 0, 0); // nur für Skalierung
-    var size = R * sc * 0.62, sy = COS;
-    ctx.save(); ctx.translate(cp[0] + R * sc * 0.13, cp[1] + R * sc * 0.13 * sy); ctx.scale(1, sy);
-    ctx.strokeStyle = '#d9b36c'; ctx.lineWidth = Math.max(1.2, size * 0.16); ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.arc(0, -size * 0.62, size * 0.16, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0, -size * 0.45); ctx.lineTo(0, size * 0.62); ctx.moveTo(-size * 0.36, -size * 0.18); ctx.lineTo(size * 0.36, -size * 0.18); ctx.stroke();
-    ctx.beginPath(); ctx.arc(0, size * 0.1, size * 0.55, Math.PI * 0.18, Math.PI * 0.82); ctx.stroke();
-    ctx.restore();
-    ctx.lineWidth = Math.max(1, sc * 0.03);
-  }
-  /** Stein zeichnen. C = Mittelpunkt (Welt), n = Normale der „oben“-Seite, up = Farbe der n-Seite. */
-  function stone(C, n, axis, up, anchor) {
-    var u = axis, v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
-    var top = rim(C, u, v, n, H / 2), mid = rim(C, u, v, n, 0), bot = rim(C, u, v, n, -H / 2);
-    var s = proj(C[0], C[1], C[2]);
-    var toCam = [CAM[0] - C[0], CAM[1] - C[1], CAM[2] - C[2]];
-    var vis = n[0] * toCam[0] + n[1] * toCam[1] + n[2] * toCam[2] > 0;
-    var mU = MAT[up], mD = MAT[-up];
-    var bandU = hull(top.concat(mid)), bandD = hull(bot.concat(mid));
-    if (vis) {
-      poly(bandD); ctx.fillStyle = mD.side; ctx.fill();
-      poly(bandU); ctx.fillStyle = mU.side; ctx.fill();
-      ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fill();
-      shadeFace(top, C, n, mU, s, anchor);
-    } else {
-      poly(bandU); ctx.fillStyle = mU.side; ctx.fill();
-      poly(bandD); ctx.fillStyle = mD.side; ctx.fill();
-      ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fill();
-      shadeFace(bot, C, [-n[0], -n[1], -n[2]], mD, s, false);
-    }
-  }
-  function shadow(X, Y, lift) {
-    var p = proj(X + 0.07 + lift * 0.25, Y + 0.09 + lift * 0.3, 0), rx = R * p[2] * (1.08 + lift * 0.5);
-    ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(1, COS * 0.98);
-    var g = ctx.createRadialGradient(0, 0, rx * 0.3, 0, 0, rx);
-    var a = Math.max(0.12, 0.5 - lift * 0.5);
-    g.addColorStop(0, 'rgba(0,0,0,' + a + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-  }
-
-  /* Felsen: kleiner, unregelmäßiger Basaltblock (konvex, Rückseiten werden weggelassen). */
-  var rockShapes = {};
-  function rockShape(i) {
-    if (rockShapes[i]) return rockShapes[i];
-    var rr = rand(i * 97 + 5), base = [], upr = [], faces = [], n = 7;
-    for (var k = 0; k < n; k++) { var a = (k + rr() * 0.3) / n * Math.PI * 2, rad = 0.4 + rr() * 0.05; base.push([Math.cos(a) * rad, Math.sin(a) * rad, 0]); }
-    for (k = 0; k < n; k++) { a = (k + 0.5 + rr() * 0.2) / n * Math.PI * 2; rad = 0.25 + rr() * 0.06; upr.push([Math.cos(a) * rad, Math.sin(a) * rad, 0.34 + rr() * 0.08]); }
-    var apex = [rr() * 0.06 - 0.03, rr() * 0.06 - 0.03, 0.5];
-    for (k = 0; k < n; k++) {
-      var k2 = (k + 1) % n;
-      faces.push([base[k], base[k2], upr[k]]);
-      faces.push([base[k2], upr[k2], upr[k]]);
-      faces.push([upr[k], upr[k2], apex]);
-    }
-    return (rockShapes[i] = faces);
-  }
-  function rock(i) {
-    var xy = cellXY(i), faces = rockShape(i), list = [];
-    shadow(xy[0], xy[1], 0.15);
-    faces.forEach(function (f) {
-      var P = f.map(function (p) { return [p[0] + xy[0], p[1] + xy[1], p[2]]; });
-      var e1 = [P[1][0] - P[0][0], P[1][1] - P[0][1], P[1][2] - P[0][2]], e2 = [P[2][0] - P[0][0], P[2][1] - P[0][1], P[2][2] - P[0][2]];
-      var nn = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
-      var len = Math.hypot(nn[0], nn[1], nn[2]) || 1; nn = [nn[0] / len, nn[1] / len, nn[2] / len];
-      var cx = (P[0][0] + P[1][0] + P[2][0]) / 3, cy = (P[0][1] + P[1][1] + P[2][1]) / 3, cz = (P[0][2] + P[1][2] + P[2][2]) / 3;
-      if (nn[0] * cx + nn[1] * cy + nn[2] * cz - (nn[0] * xy[0] + nn[1] * xy[1] + nn[2] * 0.2) < 0) nn = [-nn[0], -nn[1], -nn[2]];
-      var tc = [CAM[0] - cx, CAM[1] - cy, CAM[2] - cz];
-      if (nn[0] * tc[0] + nn[1] * tc[1] + nn[2] * tc[2] <= 0) return;
-      var lit = Math.max(0, nn[0] * LIGHT[0] + nn[1] * LIGHT[1] + nn[2] * LIGHT[2]);
-      var v = Math.round(52 + lit * 92);
-      list.push({ d: DIST - cy * SIN - cz * COS, pts: P.map(function (p) { return proj(p[0], p[1], p[2]); }), col: 'rgb(' + v + ',' + (v - 3) + ',' + (v - 1) + ')' });
+  function makeSprites() {
+    var g = sprite();
+    disk(g, 0, 0, 24, gradient(g.createRadialGradient(0,0,15,0,0,24), [[0,'#081607b0'],[.42,'#0d1b0970'],[.76,'#0d1b0916'],[1,'#0d1b0900']]));
+    shadow = g.canvas;
+    [1, -1].forEach(function (side) {
+      sprites[side] = makeStone(side === 1, false);
+      sprites[side * 2] = makeStone(side === 1, true);
+      var score = $(side === 1 ? 'pillB' : 'pillW').querySelector('canvas').getContext('2d');
+      score.drawImage(shadow, -5, -2, 108, 108); score.drawImage(sprites[side], -6, -7, 108, 108);
     });
-    list.sort(function (a, b) { return b.d - a.d; });
-    list.forEach(function (f) { poly(f.pts); ctx.fillStyle = f.col; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 0.6 * dpr; ctx.stroke(); });
+  }
+  function rock(g, i) {
+    g.save(); g.translate(xOf(i), yOf(i)); g.drawImage(shadow, -22, -21, 46, 46);
+    var a = [-18,4], b = [-12,-11], c = [3,-16], d = [15,-9], e = [18,5], f = [9,15], h = [-9,14];
+    var j = [-5,-4], k = [7,-3], l = [3,8];
+    function face(color, points) {
+      g.beginPath(); points.forEach(function (p) { g.lineTo(p[0], p[1]); }); g.closePath();
+      g.fillStyle = g.strokeStyle = color; g.lineWidth = .65; g.stroke(); g.fill();
+    }
+    face('#87877d',[a,b,c,d,e,f,h]); face('#dad9c9',[b,c,j]); face('#bebfb2',[c,d,k,j]);
+    face('#a6aa9e',[a,b,j,l]); face('#96988b',[j,k,l]); face('#777e75',[k,d,e,l]);
+    face('#626960',[l,e,f,h]); face('#84887f',[a,l,h]); g.restore();
+  }
+  function cutouts(g) {
+    // Zusammenhängende Rechtecke der Reisemaske erhalten je eine gemeinsame Innenkante.
+    var seen = [];
+    for (var i = 0; i < 64; i++) {
+      if (board.mask[i] || seen[i]) continue;
+      var w = 1, h = 1;
+      while (i % 8 + w < 8 && !board.mask[i + w] && !seen[i + w]) w++;
+      rows: while (i + h * 8 < 64) {
+        for (var a = 0; a < w; a++) if (board.mask[i + h * 8 + a] || seen[i + h * 8 + a]) break rows;
+        h++;
+      }
+      for (var r = 0; r < h; r++) for (var c = 0; c < w; c++) seen[i + r * 8 + c] = true;
+      var x = xOf(i) - CELL / 2, y = yOf(i) - CELL / 2;
+      box(g,x,y,w*CELL,h*CELL,11,'#f6eddf','#112e1b');
+      g.save(); g.clip(); g.lineWidth = 2.4; g.strokeStyle = '#b3a68a'; g.stroke();
+      g.shadowColor = '#41371b65'; g.shadowBlur = 4 * scale; g.shadowOffsetY = 2 * scale;
+      box(g,x-1,y-1,w*CELL+2,h*CELL+2,12,null,'#826f55'); g.restore();
+    }
+  }
+  function renderLayer() {
+    layer.width = layer.height = cv.width;
+    var g = layer.getContext('2d'); g.scale(scale, scale);
+    box(g,0,0,SIZE,SIZE,16,'#0f2c1a');
+    box(g,.6,.6,366.8,365.5,15.4,'#173c27','#416246');
+    var pine = gradient(g.createLinearGradient(8,8,232,360),[[0,'#214931'],[.6,'#193f29'],[1,'#163b26']]);
+    box(g,EDGE,EDGE,CELL*8,CELL*8,8,pine,'#d3ceb08a');
+    g.beginPath();
+    for (var i = 1; i < 8; i++) {
+      var p = EDGE + i * CELL;
+      g.moveTo(EDGE,p); g.lineTo(SIZE-EDGE,p); g.moveTo(p,EDGE); g.lineTo(p,SIZE-EDGE);
+    }
+    g.strokeStyle = '#dfdbc178'; g.lineWidth = .92; g.stroke();
+    if (MODE === 'reise') {
+      cutouts(g);
+      for (i = 0; i < 64; i++) if (board.rock[i]) rock(g, i);
+    }
+  }
+  function layout() {
+    var width = cv.getBoundingClientRect().width;
+    if (!width || !board) return;
+    var pixels = Math.round(width * Math.min(3,Math.max(2,window.devicePixelRatio || 1)));
+    if (cv.width !== pixels || cv.height !== pixels) {
+      cv.width = cv.height = pixels; scale = pixels / SIZE;
+      ctx.imageSmoothingQuality = 'high'; renderLayer();
+    }
+    fitText(); dirty = true; draw();
+  }
+  function fitText() {
+    // Nur bei Änderung der Texte oder der Größe messen, nie während einer Drehung.
+    var labels = document.querySelectorAll('#title,.pill span,#line,.meta b,.meta small,#cta,.btn span');
+    labels.forEach(function (el) { el.style.fontSize = ''; });
+    labels.forEach(function (el) {
+      if (!el.offsetWidth) return;
+      var parent = el.parentElement;
+      var size = parseFloat(getComputedStyle(el).fontSize);
+      var fit = el.matches('.btn span') ? parent : el;
+      while (size > 10 && (fit.scrollWidth > fit.clientWidth+1 ||
+        (el.id === 'cta' && el.scrollHeight > el.clientHeight+1) ||
+        (el.matches('.pill span') && parent.scrollWidth > parent.clientWidth))) {
+        el.style.fontSize = (--size) + 'px';
+      }
+    });
   }
 
-  /* ---------- Spielzustand ---------- */
-  var FEEL = { drop: 0.14, dropH: 0.35, flipGap: 0.055, flip: 0.26, flipH: 0.25, over: 8 * Math.PI / 180, overAt: 0.82, land: 0.79, ring: 0.29, cornerRing: 0.75, big: 6, number: 0.9 };
+  /* ---------- Spielzustand und zeitlicher Ablauf ---------- */
+  var FEEL = { preview: .17, drop: .14, gap: .075, flip: .30, big: 6 };
   var view = [], fx = [], clock = 0, last = performance.now(), dirty = true, timers = [];
-  var state = 'idle', legal = [], hintSq = -1, hintShown = false, idleAt = 0, moveCount = 0, history = [];
-  var puzzle = 0, tries = 0, flippedTotal = 0, puzzleMax = 0, ended = false, readySent = false, firstMove = true;
+  var state = 'idle', legal = [], hintSq = -1, hintShown = false, hintAt = 0, idleAt = 0;
+  var touched = false, demo = false, moveCount = 0, history = [], preview = null;
+  var puzzle = 0, tries = 0, flippedTotal = 0, puzzleMax = 0, readySent = false, firstMove = true;
+  var invalid = -1, invalidEnd = 0;
 
   function later(sec, fn) { timers.push({ at: clock + sec, fn: fn }); }
   function resetView() {
-    view = [];
-    for (var i = 0; i < 64; i++) view.push(board.cells[i] ? { color: board.cells[i], anim: null } : null);
+    view = board.cells.map(function (color) { return color ? { color: color } : null; });
+    fx = []; preview = null; invalid = -1; dirty = true; hideHand();
   }
   function newBoard() {
     if (MODE === 'kaskade') board = TS.create(PUZZLES[puzzle]);
     else if (MODE === 'reise') board = TS.create(LEVEL51);
     else board = TS.create({ turn: 1 });
-    rockShapes = {};
-    resetView();
-    fx = []; timers = []; history = []; moveCount = 0; ended = false; hintSq = -1; firstMove = true;
+    resetView(); timers = []; history = []; moveCount = 0; firstMove = true;
     $('end').classList.remove('show');
-    renderLayer();
     if (MODE === 'kaskade') {
-      var ms = TS.moves(board, 1); puzzleMax = Math.max.apply(null, ms.map(function (m) { return m.flips.length; }));
+      puzzleMax = Math.max.apply(null, TS.moves(board, 1).map(function (m) { return m.flips.length; }));
+      $('progress').textContent = (puzzle + 1) + ' / ' + PUZZLES.length;
+      Array.from($('ticks').children).forEach(function (tick,i) { tick.classList.toggle('active', i <= puzzle); });
     }
-    updateTop();
-    if (MODE === 'reise') banner(t('intro'), 2.6);
-    nextTurn(false);
-    dirty = true;
+    nextTurn();
   }
-
-  function names() {
-    if (MODE === 'kaskade') return { b: t('you'), w: t('cpu') };
-    return HUMAN === 1 ? { b: t('you'), w: t('cpu') } : { b: t('cpu'), w: t('you') };
+  function score(b,w) {
+    if ($('scoreB').textContent !== String(b)) $('scoreB').textContent = b;
+    if ($('scoreW').textContent !== String(w)) $('scoreW').textContent = w;
   }
   function updateTop() {
-    var c = TS.count(board), nm = names();
-    $('scoreB').textContent = c.black; $('scoreW').textContent = c.white;
-    $('nameB').textContent = nm.b; $('nameW').textContent = nm.w;
-    $('pillB').classList.toggle('on', board.turn === 1); $('pillW').classList.toggle('on', board.turn === -1);
-    var ey = MODE === 'kaskade' ? t('ey_kaskade', { n: puzzle + 1 }) : t('ey_' + MODE);
-    $('eyebrow').textContent = ey;
+    var c = TS.count(board); score(c.black,c.white);
+    $('pillB').classList.toggle('on', board.turn === 1);
+    $('pillW').classList.toggle('on', board.turn === -1);
   }
-  function setStatus(line, sub) { $('line').textContent = line; $('sub').innerHTML = sub || ''; }
+  function setStatus(line, sub) {
+    $('line').innerHTML = line; $('sub').innerHTML = sub || '';
+    fitText();
+  }
   function margin() { var c = TS.count(board); return (c.black - c.white) * HUMAN; }
   function signed(d) { return (d > 0 ? '+' : d < 0 ? '−' : '±') + Math.abs(d); }
+  function lead() { return '<em>' + t('now',{ d:signed(margin()) }) + '</em>'; }
 
-  function nextTurn(afterPass) {
+  function nextTurn() {
     var st = TS.advance(board);
     updateTop();
     if (st.turn === 0) return finish();
     if (st.passed) {
-      sound('pass');
-      banner(st.turn === HUMAN ? t('passCpu') : t('passYou'), 1.3);
-      state = 'wait';
-      later(1.35, function () { begin(); });
-      return;
+      sound('pass'); state = 'wait';
+      setStatus(st.turn === HUMAN ? t('passCpu') : t('passYou'), '');
+      later(1.35, begin); return;
     }
     begin();
+  }
+  function planHint() {
+    hintAt = clock + (demo ? .38 : touched ? 9 : 1.15);
+    idleAt = clock + (demo ? 1.25 : touched ? 14 : 5.8);
   }
   function begin() {
     updateTop();
     if (board.turn === HUMAN || MODE === 'kaskade') {
-      state = 'human'; legal = TS.moves(board, board.turn); hintSq = -1; hintShown = false;
-      idleAt = clock + (firstMove ? 2.4 : (MODE === 'kaskade' ? 10 : 9));
-      if (MODE === 'kaskade') setStatus(t('task', { n: puzzleMax }), t('taskSub'));
-      else if (MODE === 'reise') setStatus(t('yourTurn'), t('goal', { n: GOAL }) + ' · <em>' + t('now', { d: signed(margin()) }) + '</em>');
-      else setStatus(t('yourTurn'), firstMove ? t('tapGold') : t('moves', { n: legal.length }));
+      state = 'human'; legal = TS.moves(board, board.turn); hideHand(); planHint();
+      if (MODE === 'kaskade') setStatus(t('task', { n: puzzleMax }), t('tapPoint'));
+      else if (MODE === 'reise') setStatus(t('goal',{ n:GOAL }), firstMove ? t('intro') : t('yourTurn') + ' · ' + lead());
+      else setStatus(t('yourTurn'), firstMove ? t('tapPoint') : t('moves', { n: legal.length }));
     } else {
       state = 'ai'; legal = [];
-      setStatus(t('thinking'), MODE === 'reise' ? t('goal', { n: GOAL }) + ' · <em>' + t('now', { d: signed(margin()) }) + '</em>' : '');
-      later(0.55 + Math.random() * 0.25, function () {
+      setStatus(t('thinking'), MODE === 'reise' ? t('goal',{ n:GOAL }) + ' · ' + lead() : '');
+      later(.55 + Math.random() * .25, function () {
         var m = TS.choose(board, board.turn, AI);
         if (m) doMove(m.sq, board.turn);
       });
@@ -678,76 +657,76 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
     buttons(); dirty = true;
   }
 
+  function selectMove(sq) {
+    if (state !== 'human' || paused) return;
+    var move = legal.find(function (m) { return m.sq === sq; });
+    if (!move) return;
+    hideHand(); state = 'preview'; preview = move; dirty = true; buttons();
+    later(FEEL.preview, function () { preview = null; doMove(sq, board.turn); });
+  }
   function doMove(sq, side) {
-    var before = { cells: board.cells.slice(), turn: board.turn };
+    var before = { cells: board.cells.slice(), turn: board.turn, count: moveCount };
     var flips = TS.play(board, sq, side);
     if (!flips) return;
     if (side === HUMAN && MODE !== 'kaskade') history.push(before);
     state = 'anim'; legal = []; hideHand(); moveCount++;
-    var xy = cellXY(sq);
-    view[sq] = { color: side, anim: { type: 'drop', t0: clock, dur: FEEL.drop } };
-    var corner = board.weights.corner[sq];
-    sound('place_wood', { file: 'place_wood_' + (1 + (moveCount % 2)) });
-    buzz(12);
+    view[sq] = { color: side, anim: { drop:true, t0:clock, dur:FEEL.drop } };
+    var corner = board.weights.corner[sq], big = flips.length >= FEEL.big;
+    sound('place_wood', { file:'place_wood_' + (1 + moveCount % 2) }); buzz(12);
     later(FEEL.drop, function () {
-      fx.push({ type: 'ring', x: xy[0], y: xy[1], t0: clock, dur: corner ? FEEL.cornerRing : FEEL.ring, big: corner });
-      for (var k = 0; k < 9; k++) { var a = Math.random() * Math.PI * 2; fx.push({ type: 'dust', x: xy[0], y: xy[1], vx: Math.cos(a), vy: Math.sin(a), t0: clock, dur: 0.35 + Math.random() * 0.15 }); }
+      fx.push({ type:'ring', sq:sq, t0:clock, dur:big || corner ? .78 : .4, size:Math.min(49, 12 + flips.length*3 + (corner ? 10 : 0)) });
       if (corner) { sound('corner'); buzz(23); }
     });
-    var maxStep = 0, steps = {};
-    flips.forEach(function (f) {
-      var fxy = cellXY(f), dx = fxy[0] - xy[0], dy = fxy[1] - xy[1], step = Math.max(Math.abs(dx), Math.abs(dy));
-      var len = Math.hypot(dx, dy), axis = [-dy / len, dx / len, 0];
-      var delay = FEEL.drop + (step - 1) * FEEL.flipGap * 1.25;
-      view[f] = { color: side, anim: { type: 'flip', t0: clock + delay, dur: FEEL.flip, axis: axis, from: -side } };
-      maxStep = Math.max(maxStep, step); steps[step] = true;
-    });
-    var notes = Object.keys(steps).map(Number).sort(function (a, b) { return a - b; });
-    var idx = 0;
-    flips.slice().sort(function (a, b) { return a - b; });
-    var count = 0;
-    notes.forEach(function (st) {
-      var lines = flips.filter(function (f) { var fxy = cellXY(f); return Math.max(Math.abs(fxy[0] - xy[0]), Math.abs(fxy[1] - xy[1])) === st; }).length;
-      for (var l = 0; l < Math.min(lines, 2); l++) {
-        var n = count++, semi = PENTA[n % 5] + 12 * Math.floor(n / 5);
-        sound('flip', { file: 'flip_' + (1 + (n % 3)), rate: Math.pow(2, Math.min(semi, 19) / 12), delay: FEEL.drop + (st - 1) * FEEL.flipGap * 1.25 + l * 0.02 + 0.04 });
-      }
-      idx++;
-    });
-    if (flips.length >= 3) {
-      later(FEEL.drop + 0.05, function () { fx.push({ type: 'num', x: xy[0], y: xy[1], n: flips.length, t0: clock, dur: FEEL.number, big: flips.length >= FEEL.big }); });
-    }
-    if (flips.length >= FEEL.big) later(FEEL.drop + 0.1, function () { sound('cascade'); buzz(18); });
-    var total = FEEL.drop + (maxStep - 1) * FEEL.flipGap * 1.25 + FEEL.flip + 0.08;
-    later(total, function () {
-      for (var i = 0; i < 64; i++) if (view[i]) view[i].anim = null;
-      updateTop();
-      afterMove(sq, side, flips);
-    });
-    if (side === HUMAN) { firstMove = false; if (MODE !== 'kaskade') setStatus(t('thinking'), $('sub').innerHTML); }
-    updateTop(); buttons(); dirty = true;
-  }
 
-  function afterMove(sq, side, flips) {
-    if (MODE === 'kaskade') {
-      tries++;
-      if (flips.length >= puzzleMax) {
-        flippedTotal += flips.length;
-        sound('reward'); banner(t('perfect', { n: flips.length }), 1.4);
-        state = 'wait';
-        later(1.6, function () {
-          puzzle++;
-          if (puzzle >= PUZZLES.length) { finish(); return; }
-          newBoard();
-        });
-      } else {
-        sound('invalid'); banner(t('notYet', { got: flips.length, n: puzzleMax }), 1.5);
-        state = 'wait';
-        later(1.6, function () { sound('undo'); board = TS.create(PUZZLES[puzzle]); resetView(); updateTop(); begin(); idleAt = clock + 1.2; });
-      }
-      return;
+    // Alle Strahlen starten am gesetzten Stein. Eine Welle pro Abstand, auch bei diagonalen Zügen.
+    var waves = [], maxStep = 0;
+    flips.forEach(function (i) {
+      var dx = xOf(i) - xOf(sq), dy = yOf(i) - yOf(sq);
+      var step = Math.max(Math.abs(dx), Math.abs(dy)) / CELL;
+      var delay = FEEL.drop + (step - 1) * FEEL.gap;
+      view[i] = { color:side, anim:{ t0:clock + delay, dur:FEEL.flip, angle:Math.atan2(dy,dx) } };
+      maxStep = Math.max(step, maxStep); waves[step] = (waves[step] || 0) + 1;
+    });
+    var result = TS.count(board), count = 0, note = 0;
+    var badge = { type:'num', sq:sq, n:0, t0:clock + FEEL.drop + .13, dur:.56 + maxStep * FEEL.gap, big:big };
+    if (flips.length >= 3) fx.push(badge);
+    function countScore() {
+      var left = (flips.length - count) * side;
+      score(result.black - left, result.white + left);
     }
-    nextTurn(false);
+    later(FEEL.drop,countScore);
+    waves.forEach(function (n,step) {
+      var delay = FEEL.drop + (step - 1) * FEEL.gap + FEEL.flip * .44;
+      later(delay, function () { count += n; badge.n = count; countScore(); });
+      for (var i = 0; i < Math.min(n,2); i++) {
+        var semi = PENTA[note % 5] + 12 * Math.floor(note / 5);
+        sound('flip',{ file:'flip_' + (1 + note % 3), rate:Math.pow(2,Math.min(semi,19)/12), delay:delay + i * .02 });
+        note++;
+      }
+    });
+    if (big) later(FEEL.drop + maxStep * FEEL.gap, function () { sound('cascade'); buzz(18); });
+    later(FEEL.drop + (maxStep - 1) * FEEL.gap + FEEL.flip + .1, function () {
+      view.forEach(function (v) { if (v) v.anim = null; });
+      updateTop(); dirty = true; afterMove(flips);
+    });
+    if (side === HUMAN) firstMove = false;
+    buttons(); dirty = true;
+  }
+  function afterMove(flips) {
+    if (MODE !== 'kaskade') return nextTurn();
+    tries++; state = 'wait';
+    var correct = flips.length >= puzzleMax;
+    if (correct) { flippedTotal += flips.length; sound('reward'); }
+    else sound('invalid');
+    setStatus(correct ? t('perfect',{ n:flips.length }) : t('notYet',{ got:flips.length,n:puzzleMax }), '');
+    later(1.48, function () {
+      if (correct) {
+        if (++puzzle === PUZZLES.length) finish();
+        else newBoard();
+      } else {
+        sound('undo'); board = TS.create(PUZZLES[puzzle]); resetView(); begin();
+      }
+    });
   }
 
   function finish() {
@@ -779,182 +758,174 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   }
 
   function confetti() {
-    for (var k = 0; k < 70; k++) {
-      fx.push({ type: 'conf', x: (Math.random() - 0.5) * 6, y: -3.5 + Math.random() * 2, z: 2 + Math.random() * 2.5, vx: (Math.random() - 0.5) * 2, vz: 1 + Math.random() * 2,
-        col: ['#e5bb81', '#fff3dc', '#c9a066', '#2a211f'][k % 4], rot: Math.random() * 6, t0: clock + Math.random() * 0.3, dur: 2.2 + Math.random() });
-    }
+    var colors = ['#d97245','#fff3dc','#b0d894','#ecd98f'];
+    for (var k = 0; k < 44; k++) fx.push({ type:'conf', x:24+Math.random()*320, y:Math.random()*75,
+      vx:(Math.random()-.5)*140, col:colors[k%4], rot:Math.random()*6, t0:clock+Math.random()*.2, dur:1.35 });
   }
 
-  var bannerT = 0;
-  function banner(text, sec) {
-    var b = $('banner'); b.textContent = text; b.classList.add('show');
-    clearTimeout(bannerT); bannerT = setTimeout(function () { b.classList.remove('show'); }, sec * 1000);
-  }
-
-  /* ---------- Knöpfe ---------- */
+  /* ---------- Knöpfe und Eingabe ---------- */
   function svg(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; }
-  var btnList = MODE === 'kaskade' ? ['hint', 'fresh'] : ['hint', 'undo', 'fresh'];
+  var btnList = MODE === 'kaskade' ? ['hint','fresh'] : ['hint','undo'];
   btnList.forEach(function (k) {
     var b = document.createElement('button'); b.className = 'btn'; b.id = 'b-' + k;
     b.innerHTML = svg(ICONS[k]) + '<span>' + t(k) + '</span>';
-    b.onclick = function () { wake(); sound('ui_tap'); act(k); };
+    b.onclick = function () { if (!paused) { wake(); sound('ui_tap'); act(k); } };
     $('btns').appendChild(b);
   });
   function buttons() {
-    var human = state === 'human';
-    if ($('b-hint')) $('b-hint').disabled = !human;
-    if ($('b-undo')) $('b-undo').disabled = !(human && history.length);
+    $('b-hint').disabled = state !== 'human';
+    if ($('b-undo')) $('b-undo').disabled = state !== 'human' || !history.length;
+    if ($('b-fresh')) $('b-fresh').disabled = state !== 'human';
   }
   function act(k) {
-    if (k === 'hint' && state === 'human') { showHint(true); sound('hint'); }
+    if (k === 'hint' && state === 'human') { showHint(); sound('hint'); }
     if (k === 'undo' && state === 'human' && history.length) {
-      var h = history.pop(); board.cells = h.cells; board.turn = h.turn; resetView(); sound('undo'); begin();
+      var h = history.pop(); board.cells = h.cells; board.turn = h.turn;
+      moveCount = h.count; firstMove = !moveCount; resetView(); sound('undo'); begin();
     }
-    if (k === 'fresh') { if (MODE === 'kaskade') { puzzle = 0; tries = 0; flippedTotal = 0; } newBoard(); }
+    if (k === 'fresh') { puzzle = 0; tries = 0; flippedTotal = 0; newBoard(); }
   }
   function computeHint() {
     if (MODE === 'kaskade') {
       var best = null; legal.forEach(function (m) { if (!best || m.flips.length > best.flips.length) best = m; });
       return best ? best.sq : -1;
     }
-    var m = TS.choose(board, HUMAN, { depth: 4, exactAt: 12, limit: 120000 });
+    var m = TS.choose(board, HUMAN, { depth:4, exactAt:12, limit:120000 });
     return m ? m.sq : -1;
   }
-  function showHint(ring) {
+  function showHint() {
     if (hintSq < 0) hintSq = computeHint();
     if (hintSq < 0) return;
-    hintShown = ring || hintShown;
-    var xy = cellXY(hintSq), p = proj(xy[0], xy[1], 0);
-    var hand = $('hand'), r = cv.getBoundingClientRect();
-    hand.style.transform = 'translate(' + (p[0] / dpr - 12) + 'px,' + (p[1] / dpr - 4) + 'px)';
+    hintShown = true; dirty = true;
+    if (touched || !firstMove || puzzle !== 0 || demo) return;
+    var hand = $('hand');
+    hand.style.left = xOf(hintSq) / SIZE * 100 + '%';
+    hand.style.top = yOf(hintSq) / SIZE * 100 + '%';
+    hand.style.transform = 'scale(' + (hintSq%8 === 7 ? -1 : 1) + ',' + (hintSq >= 56 ? -1 : 1) + ')';
     hand.classList.add('show');
-    dirty = true;
   }
-  function hideHand() { $('hand').classList.remove('show'); hintShown = false; }
-
-  /* ---------- Eingabe ---------- */
+  function hideHand() {
+    $('hand').classList.remove('show'); hintShown = false; hintSq = -1; dirty = true;
+  }
+  function takeControl() {
+    touched = true; demo = false; hideHand(); planHint();
+  }
+  window.addEventListener('pointerdown', takeControl, true);
+  window.addEventListener('keydown', takeControl, true);
   cv.addEventListener('pointerdown', function (e) {
-    wake();
-    if (state !== 'human' || paused) return;
-    var r = cv.getBoundingClientRect(), q = unproj((e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr);
-    var c = Math.floor(q[0] + 4), row = Math.floor(q[1] + 4);
-    if (c < 0 || c > 7 || row < 0 || row > 7) return;
-    var sq = row * 8 + c, m = null;
-    for (var k = 0; k < legal.length; k++) if (legal[k].sq === sq) m = legal[k];
-    if (m) { doMove(sq, board.turn); return; }
-    sound('invalid'); shake = clock; idleAt = Math.min(idleAt, clock + 1.2); dirty = true;
+    if (state !== 'human' || paused || !e.isPrimary || e.button !== 0) return;
+    var r = cv.getBoundingClientRect();
+    var x = (e.clientX - r.left) * SIZE / r.width, y = (e.clientY - r.top) * SIZE / r.height;
+    var sq = targetAt(x, y, r.width, legal);
+    if (sq >= 0) { selectMove(sq); return; }
+    sound('invalid'); invalid = squareAt(x,y); invalidEnd = clock + .28; dirty = true;
   });
-  var shake = -9;
 
-  /* ---------- Bildaufbau ---------- */
-  function ease(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
   function frame(now) {
-    var dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (!paused && !document.hidden) { step(dt); draw(); }
+    var dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
+    if (!paused && !document.hidden) {
+      step(dt);
+      if (dirty || state === 'anim' || fx.length || hintShown || invalid >= 0) draw();
+    }
     requestAnimationFrame(frame);
   }
   function step(dt) {
     clock += dt;
-    for (var k = 0; k < timers.length; k++) { if (timers[k].at <= clock) { var fn = timers[k].fn; timers.splice(k, 1); k--; fn(); } }
-    if (state === 'human' && !hintShown && clock > idleAt && !$('hand').classList.contains('show')) showHint(false);
+    for (var k = 0; k < timers.length; k++) {
+      if (timers[k].at <= clock) { var fn = timers[k].fn; timers.splice(k,1); k--; fn(); }
+    }
+    if (state !== 'human') return;
+    if (clock >= hintAt && !hintShown) showHint();
+    if (clock >= idleAt && hintSq >= 0) { demo = true; selectMove(hintSq); }
+  }
+
+  /* ---------- Bewegung und Lichteffekte ---------- */
+  function stone(i, v) {
+    var x = xOf(i), y = yOf(i), face = v.color, a = v.anim, lift = 0, narrow = 1, angle = 0, zoom = 1;
+    if (a) {
+      var p = Math.max(0, Math.min(1, (clock - a.t0) / a.dur));
+      if (a.drop) {
+        lift = 1 - p*p; zoom = 1 + .15*lift;
+      } else {
+        // Die schmale Kante bleibt beim Farbwechsel sichtbar. Die Lichtquelle bleibt links oben.
+        var t = Math.min(1,p/.88);
+        var cosine = Math.cos(Math.PI * (t*t*(3-2*t)));
+        face = cosine > 0 ? -face : face;
+        narrow = Math.sqrt(.016 + .984*cosine*cosine);
+        lift = Math.sin(Math.PI * t); angle = a.angle;
+        zoom = 1 + .09*lift - (p > .88 ? .035*Math.sin((p-.88)/.12*Math.PI) : 0);
+      }
+    }
+    ctx.save(); ctx.translate(x,y);
+    ctx.globalAlpha = 1 - lift*.46;
+    var sd = 48 + 6*lift;
+    ctx.drawImage(shadow, .85 + 2*lift - sd/2, 2.1 + 3*lift - sd/2, sd,sd);
+    ctx.globalAlpha = 1;
+    if (a) {
+      ctx.translate(-.9*lift,-4.5*lift); ctx.rotate(angle); ctx.scale(narrow*zoom,zoom); ctx.rotate(-angle);
+    }
+    ctx.drawImage(sprites[face * (board.anchor[i] ? 2 : 1)],-24,-24,48,48);
+    ctx.restore();
+  }
+  function effect(f) {
+    var p = (clock - f.t0) / f.dur;
+    if (p < 0 || p >= 1) return;
+    ctx.save();
+    if (f.type === 'conf') {
+      ctx.translate(f.x+f.vx*p, f.y + 410*p*p); ctx.rotate(f.rot + 7*p);
+      ctx.fillStyle = f.col; ctx.globalAlpha = 1-p*p; ctx.fillRect(-3,-2,6,4*Math.cos(9*p+f.rot));
+    } else {
+      var x = xOf(f.sq), y = yOf(f.sq);
+      if (f.type === 'ring') {
+        ctx.globalAlpha = .83*(1-p);
+        circle(ctx,x,y,19 + f.size*(1-(1-p)*(1-p)),'#edffd0',2.4 - p);
+        circle(ctx,x,y,19 + f.size*p,'#edffd042',6);
+      } else if (f.n) {
+        var size = f.big ? 20 : 16;
+        ctx.translate(x,y-5*p); ctx.globalAlpha = Math.min(1,(1-p)/.23);
+        var z = 1 + .13 * Math.sin(Math.PI * Math.min(1, p*2.7));
+        ctx.scale(z,z); ctx.font = '700 '+size+'px Poppins, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#133922'; ctx.lineWidth = 3.8; ctx.strokeText('×'+f.n,0,1);
+        ctx.fillStyle = '#fff9ee'; ctx.fillText('×'+f.n,0,1);
+      }
+    }
+    ctx.restore();
   }
   function draw() {
-    if (!W) return;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, W, Hh);
-    var sx = 0;
-    if (clock - shake < 0.18) sx = Math.sin((clock - shake) / 0.18 * Math.PI * 4) * 3 * dpr;
-    ctx.setTransform(1, 0, 0, 1, sx, 0);
-    ctx.drawImage(layer, 0, 0);
-    // Zugfelder
+    dirty = false;
+    ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(layer,0,0);
+    ctx.setTransform(scale,0,0,scale,0,0);
     if (state === 'human') {
-      var pulse = 0.75 + 0.25 * Math.sin(clock * 3);
-      legal.forEach(function (m) {
-        var xy = cellXY(m.sq), p = proj(xy[0], xy[1], 0);
-        ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(1, COS);
-        ctx.strokeStyle = 'rgba(229,187,129,' + (0.85 * pulse) + ')'; ctx.lineWidth = Math.max(1.4, p[2] * 0.035);
-        ctx.beginPath(); ctx.arc(0, 0, p[2] * 0.11, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-      });
-      if ($('hand').classList.contains('show') && hintSq >= 0) {
-        var hxy = cellXY(hintSq), hp = proj(hxy[0], hxy[1], 0), ph = (clock * 2.1) % 1;
-        ctx.save(); ctx.translate(hp[0], hp[1]); ctx.scale(1, COS);
-        ctx.strokeStyle = 'rgba(240,207,152,' + (0.9 * (1 - ph)) + ')'; ctx.lineWidth = Math.max(2, hp[2] * 0.06);
-        ctx.beginPath(); ctx.arc(0, 0, hp[2] * (0.2 + ph * 0.3), 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = 'rgba(240,207,152,.25)'; ctx.beginPath(); ctx.arc(0, 0, hp[2] * 0.3, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
+      legal.forEach(function (m) { disk(ctx,xOf(m.sq),yOf(m.sq),5.1,'#cae4bd'); });
+      if (hintShown) {
+        var x = xOf(hintSq), y = yOf(hintSq), pulse = Math.sin(clock*5.6);
+        disk(ctx,x,y,15,'#dcff9a42'); disk(ctx,x,y,5.4,'#f3ffdd');
+        circle(ctx,x,y,13.8,'#f0ffd7',1.7); circle(ctx,x,y,18.2+1.6*pulse,'#d8f4b4aa',1.3);
       }
     }
-    // Ringe am Boden
-    fx.forEach(function (f) {
-      if (f.type !== 'ring') return;
-      var p = (clock - f.t0) / f.dur; if (p < 0 || p > 1) return;
-      var q = proj(f.x, f.y, 0);
-      ctx.save(); ctx.translate(q[0], q[1]); ctx.scale(1, COS);
-      ctx.strokeStyle = 'rgba(240,207,152,' + (0.75 * (1 - p)) + ')'; ctx.lineWidth = q[2] * (f.big ? 0.07 : 0.045);
-      ctx.beginPath(); ctx.arc(0, 0, q[2] * (0.42 + p * (f.big ? 0.9 : 0.4)), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-    });
-    // Objekte von hinten nach vorn
-    var objs = [];
-    for (var i = 0; i < 64; i++) {
-      if (board.rock[i]) { objs.push({ i: i, rock: true, y: Math.floor(i / 8) }); continue; }
-      if (view[i]) objs.push({ i: i, y: Math.floor(i / 8) });
+    for (var i = 0; i < 64; i++) if (view[i]) stone(i,view[i]);
+    if (preview) {
+      disk(ctx,xOf(preview.sq),yOf(preview.sq),16,board.turn === 1 ? '#ca6237' : '#fff9ee');
+      circle(ctx,xOf(preview.sq),yOf(preview.sq),18.5,'#e7ffc2',2);
+      preview.flips.forEach(function (f) { circle(ctx,xOf(f),yOf(f),20.5,'#d3ff91',2.6); });
     }
-    var specs = objs.map(function (o) {
-      if (o.rock) return o;
-      var v = view[o.i], xy = cellXY(o.i), Z = H / 2, n = [0, 0, 1], axis = [1, 0, 0], up = v.color, lift = 0;
-      var a = v.anim;
-      if (a && a.type === 'drop') {
-        var p = Math.min(1, Math.max(0, (clock - a.t0) / a.dur));
-        lift = FEEL.dropH * (1 - p * p); Z += lift;
-      } else if (a && a.type === 'flip') {
-        p = (clock - a.t0) / a.dur;
-        if (p <= 0) { up = a.from; }
-        else if (p < 1) {
-          var phi = p < FEEL.overAt ? (Math.PI + FEEL.over) * ease(p / FEEL.overAt) : Math.PI + FEEL.over * (1 - ease((p - FEEL.overAt) / (1 - FEEL.overAt)));
-          var s = Math.sin(phi), c = Math.cos(phi);
-          axis = a.axis; n = [axis[1] * s, -axis[0] * s, c];
-          lift = FEEL.flipH * Math.sin(Math.PI * Math.min(1, p / FEEL.land));
-          Z += lift + R * Math.abs(s) * 0.98;
-          up = a.from;
-        }
-      }
-      o.C = [xy[0], xy[1], Z]; o.n = n; o.axis = axis; o.up = up; o.lift = lift + (Z - H / 2 - lift) * 0.6;
-      return o;
-    });
-    specs.forEach(function (o) { if (!o.rock) shadow(o.C[0], o.C[1], o.lift); });
-    specs.sort(function (a, b) { return a.y - b.y || (a.lift || 0) - (b.lift || 0); });
-    specs.forEach(function (o) {
-      if (o.rock) { rock(o.i); return; }
-      stone(o.C, o.n, o.axis, o.up, board.anchor[o.i]);
-    });
-    // Staub, Zahlen, Konfetti
-    fx = fx.filter(function (f) { return clock - f.t0 < f.dur + 0.05; });
-    fx.forEach(function (f) {
-      var p = (clock - f.t0) / f.dur; if (p < 0 || p > 1) return;
-      if (f.type === 'dust') {
-        var q = proj(f.x + f.vx * (0.42 + p * 0.35), f.y + f.vy * (0.42 + p * 0.35), 0.05 + p * 0.15);
-        ctx.fillStyle = 'rgba(232,200,150,' + (0.55 * (1 - p)) + ')';
-        ctx.beginPath(); ctx.arc(q[0], q[1], q[2] * 0.03, 0, Math.PI * 2); ctx.fill();
-      } else if (f.type === 'num') {
-        var q2 = proj(f.x, f.y, 0.55 + p * 0.55), size = q2[2] * (f.big ? 0.62 : 0.46) * (p < 0.15 ? 0.6 + p / 0.15 * 0.4 : 1);
-        ctx.globalAlpha = p > 0.7 ? (1 - p) / 0.3 : 1;
-        ctx.font = 'bold ' + Math.round(size) + 'px Georgia, "Noto Serif", serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.lineWidth = Math.max(2, size * 0.12); ctx.strokeStyle = 'rgba(30,16,10,.85)'; ctx.strokeText('×' + f.n, q2[0], q2[1]);
-        ctx.fillStyle = f.big ? '#ffe2a8' : '#f6edde'; ctx.fillText('×' + f.n, q2[0], q2[1]);
-        ctx.globalAlpha = 1;
-      } else if (f.type === 'conf') {
-        var tt = clock - f.t0, z = f.z + f.vz * tt - 2.2 * tt * tt;
-        if (z < 0) return;
-        var q3 = proj(f.x + f.vx * tt * 0.4, f.y, z);
-        ctx.save(); ctx.translate(q3[0], q3[1]); ctx.rotate(f.rot + tt * 5); ctx.scale(1, Math.abs(Math.sin(f.rot + tt * 7)) * 0.8 + 0.2);
-        ctx.globalAlpha = p > 0.8 ? (1 - p) / 0.2 : 1;
-        ctx.fillStyle = f.col; ctx.fillRect(-q3[2] * 0.07, -q3[2] * 0.045, q3[2] * 0.14, q3[2] * 0.09); ctx.restore(); ctx.globalAlpha = 1;
-      }
-    });
+    if (invalid >= 0) {
+      if (clock >= invalidEnd) invalid = -1;
+      else if (board.mask[invalid]) circle(ctx,xOf(invalid),yOf(invalid),19,'#ffb294',2);
+    }
+    if (fx.length) {
+      fx = fx.filter(function (f) { return clock < f.t0 + f.dur; });
+      fx.forEach(effect);
+    }
   }
 
   /* ---------- Start ---------- */
-  $('title').textContent = 'Turnstone – Reversi';
+  $('title').textContent = t('ey_' + MODE);
+  $('ticks').hidden = MODE !== 'kaskade';
+  if (MODE === 'reise') $('progress').textContent = '51';
+  $('nameB').textContent = t(HUMAN === 1 ? 'you' : 'cpu');
+  $('nameW').textContent = t(HUMAN === 1 ? 'cpu' : 'you');
   $('cta').textContent = t('cta'); $('endCta').textContent = t('cta'); $('adline').textContent = t('adline');
   $('logo').style.backgroundImage = 'url(' + ICON + ')'; $('logo').setAttribute('aria-label', 'Turnstone – Reversi');
   $('endIcon').src = ICON;
@@ -964,10 +935,12 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   ['pointerdown', 'touchend', 'keydown'].forEach(function (n) { window.addEventListener(n, wake, true); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) stopAll(); else { last = performance.now(); wake(); } });
   drawSound();
+  makeSprites();
   newBoard();
   window.addEventListener('resize', layout);
   if (window.ResizeObserver) new ResizeObserver(layout).observe($('stage'));
   layout();
+  if (document.fonts) document.fonts.ready.then(layout);
   requestAnimationFrame(frame);
   function ready() { if (readySent) return; readySent = true; send({ type: 'wm:ready', game: GAME }); }
   requestAnimationFrame(function () { requestAnimationFrame(ready); });

@@ -1,64 +1,52 @@
-# Turnstone – Reversi – drei spielbare Anzeigen
+# Turnstone – Reversi
 
-Live:
-- https://patrickuhl1988.github.io/Werbung/playables/turnstone-partie.html
-- https://patrickuhl1988.github.io/Werbung/playables/turnstone-kaskade.html
-- https://patrickuhl1988.github.io/Werbung/playables/turnstone-reise.html
+[Partie](https://patrickuhl1988.github.io/Werbung/playables/turnstone-partie.html) · [Kaskade](https://patrickuhl1988.github.io/Werbung/playables/turnstone-kaskade.html) · [Bretter-Reise](https://patrickuhl1988.github.io/Werbung/playables/turnstone-reise.html)
 
-Store-Ziel: `com.pitbreakers.game` (Turnstone erscheint als Update der bisherigen Pitbreakers-App; bis dieses Update
-live ist, zeigt der Store-Link noch den alten Eintrag).
+Jede Anzeige besteht aus einer eigenständigen HTML-Datei. Sie lädt beim Spielen nichts nach. Der Store-Knopf verwendet weiterhin das Paket `com.pitbreakers.game`.
 
-| Datei | Katalog-ID | Inhalt |
+| Datei | Katalog-ID | Aufgabe |
 |---|---|---|
-| `turnstone-partie.html` | `turnstone-partie-playable` | Ganze Partie aus der Grundstellung. Der Spieler ist Schwarz und sofort am Zug, der Computer spielt bewusst leicht (Tiefe 1, wählt zufällig unter Zügen, die höchstens 40 Punkte schlechter sind). |
-| `turnstone-kaskade.html` | `turnstone-kaskade-playable` | Drei Kaskaden-Rätsel: „Dreh 8 / 10 / 14 Steine mit einem Zug“. Jede Stellung hat genau einen besten Zug. Falscher Zug: Anzeige „×n – es gehen ×m“, dann wird die Stellung zurückgesetzt. |
-| `turnstone-reise.html` | `turnstone-reise-playable` | Bretter-Reise Stufe 51 „Die Sternwarte“ aus `godot/data/journey.json` des Spiels (Löcher, Fels c3, Anker h6/b8). Der Spieler ist Weiß und muss mit mindestens 4 Steinen Vorsprung gewinnen. |
+| `turnstone-partie.html` | `turnstone-partie-playable` | Aus der Grundstellung gegen den Computer spielen. Tonrot beginnt. Der Computer wählt auf Tiefe 1 mit 40 Punkten Spielraum. |
+| `turnstone-kaskade.html` | `turnstone-kaskade-playable` | In je einem Zug 8, 10 und 14 Steine drehen. Nach einem Fehlversuch erscheint die erreichte Zahl und die Stellung kehrt zurück. |
+| `turnstone-reise.html` | `turnstone-reise-playable` | Als Weiß mit mindestens vier Steinen Vorsprung gewinnen. Stufe 51 „Die Sternwarte“ aus `godot/data/journey.json` hat einen Fels auf c3 und Anker auf h6 und b8. |
 
-Optik wie im Spiel: Walnussbrett mit der Holzmaserung aus `godot/world/walnut_fibre.png`, Ebenholz- und Perlmuttsteine,
-Messing-Einlage, Koordinaten A–H / 1–8, schräge Kamera. Brett und Steine werden per Canvas 2D in Perspektive gezeichnet
-(echte Kippbewegung der Steine um die Achse quer zur Fangrichtung, Takt aus `godot/data/feel.json`).
-Kaskadenzahl „×n“ ab 3 Steinen, Ecken mit großem Ring. JOCULUS ist unten in den Rahmen eingebrannt.
-Tipp zeigt den besten Zug (Suche Tiefe 4, die letzten 12 Felder exakt). Zögert der Spieler, erscheint die Hand nach
-2,4 s (erster Zug) bzw. 9–10 s. Endkarte mit Store-Knopf und Neustart. Sprachen: de, en, es, fr, it, nl, pt, ja, ko, zh (vereinfacht), th
-(`?lang=`, sonst Gerätesprache, Englisch als Fallback) – alle Sprachen, die eine der anderen HTML5-Anzeigen hat.
+## Wald & Ton
 
-Die Regeln sind die des Spiels (`core/rules.gd`), die Engine ist eine eigene kleine JS-Fassung (`src/turnstone/engine.js`),
-weil die App-Engine eine native GDExtension ist.
+Die gemeinsame Vorlage `src/turnstone/template.html` zeichnet das Brett in gerader Draufsicht. Die Farben stammen aus `godot/ui/match_style.gd`. Brett, Steine, Fels, Anker und Zeigehand sind direkt in der Vorlage gezeichnet. Der Hintergrund ist cremefarben, die runden Aussparungen der Reise lassen ihn sichtbar. Das aktuelle App-Symbol stammt aus `store/icon/turnstone-icon-512.png` des Spiels und liegt als `icon.webp` vor. Die Schrift Poppins Bold ist als WOFF2 mit der Lizenz aus `OFL.txt` eingebettet.
 
-## Ton
+Die Brettmitten, Markierungen und Eingaben verwenden dieselben Koordinaten. Bei 390 × 844 ist das Brett 368 Pixel breit, mit acht Feldern zu je 44 Pixeln und zwei Rändern von je acht Pixeln. Auf schmaleren Flächen erhält jeder mögliche Zug einen 44 Pixel breiten und hohen Trefferbereich. Wo sich Bereiche überschneiden, gilt zuerst das angetippte gültige Feld, sonst der nächste gültige Punkt. Im Querformat stehen die Bedienelemente neben dem Brett.
 
-16 Effekte aus dem Spiel (`godot/audio/sfx`, ElevenLabs): Setzen, drei Umdreh-Klänge (pentatonisch aufsteigend wie
-in `data/audio.json`), Kaskade, Ecke, Ungültig, Tipp, Rücknahme, Passen, Sieg, Niederlage, Remis, UI, Belohnung. MP3 96 kbit/s mono,
-−18 LUFS, Pegel aus `audio.json`. Musik: 48-s-Loop (ab 0:08, 2 s überblendet) aus „Smooth Jazz Piano with Upright Bass
-Layers and Relaxed Vinyl Ambience“ von Juraganvisi (Turnstone-Radio, Pixabay Content License), −18 LUFS, mit 0,126 abgespielt.
-Musik startet nach der ersten Berührung; Ton-Knopf, `?muted=1`, `wm:mute`, `wm:pause`, Seitenwechsel stoppen alles.
+Ein Tipp auf einen hellen Punkt markiert 170 ms lang die betroffenen Steine. Nach dem Setzen klappen sie im Abstand von 75 ms vom gesetzten Stein nach außen. Der Punktestand zählt mit. Ab drei gedrehten Steinen erscheint die laufende Zahl direkt auf dem Stein. Der Lichtring wächst mit der Länge der Reihe.
+
+Die Hand zeigt nach 1,15 Sekunden den ersten Zug. Die erste Berührung blendet sie für die gesamte Anzeige aus. Ohne Eingabe übernimmt die Vorführung nach 5,8 Sekunden. Wer eingreift, hat wieder selbst den Zug, nach 14 Sekunden ohne weitere Eingabe läuft die Vorführung weiter. „Tipp“ markiert den empfohlenen Zug. Der zweite Knopf nimmt in Partie und Reise den letzten eigenen Zug samt Antwort zurück oder startet die Rätsel neu. Von der Endkarte aus lässt sich jede Anzeige neu starten.
+
+Die Spielregeln und der Computergegner liegen unverändert in `src/turnstone/engine.js`. Die Empfehlung sucht vier Züge tief und ab zwölf freien Feldern bis zum Ende mit einem Limit von 120.000 Knoten. Bei den Rätseln zählt der größte Fang.
+
+## Ton und Einbettung
+
+Die Anzeige enthält die 16 bisherigen Effekte aus `godot/audio/sfx` und die 48 Sekunden lange Musikschleife aus „Smooth Jazz Piano with Upright Bass Layers and Relaxed Vinyl Ambience“ von Juraganvisi (Turnstone-Radio, Pixabay Content License). Der Musikbaustein startet in der App nach der Tonfreigabe oder nach einer Sekunde ohne Meldung, im Browser nach der ersten Interaktion.
+
+- `?lang=` unterstützt de, en, es, fr, it, nl, pt, ja, ko, zh und th. Ohne Parameter gilt die Gerätesprache, ersatzweise Englisch.
+- `?muted=1` startet stumm. Die Anzeige verarbeitet `wm:mute`, `wm:pause` und `wm:resume`.
+- `?chrome=0` blendet die eigene Installationsleiste aus, wie standardmäßig im eingebetteten Fenster. JOCULUS bleibt sichtbar. `?chrome=1` erzwingt die volle Fassung.
+- Die Anzeige meldet `wm:ready` mit `game: "turnstone-reversi"`, bei Erfolg `wm:cleared` mit Stufe 1 oder 51 und beim Store-Knopf `wm:cta`. Ohne umgebende App verwendet sie wie bisher `mraid.open`, `FbPlayableAd`, `dapi` oder einen direkten Link.
 
 ## Bauen und prüfen
+
+Im Hauptordner ausführen. Die Erstellung bricht bei mehr als 850.000 Bytes je Datei oder bei offenen Platzhaltern ab.
 
 ```powershell
 node playables/src/turnstone/build.cjs
 node --test playables/src/turnstone/test.cjs
-python -m http.server 8131   # dann /playables/src/turnstone/qa-host.html?ad=partie|kaskade|reise&lang=de
+python -m http.server 8131 --bind 127.0.0.1
 ```
 
-`test.cjs` prüft Grundstellung, die drei Rätsel (eindeutiger bester Zug 8/10/14), dass Fels und Anker in 30 Zufallspartien
-nie umgedreht werden, und dass der Tipp gegen den Anzeigen-Gegner 10/10 Partien und 20/20-mal Stufe 51 mit ≥ 4 gewinnt.
-Simulation beim Einstellen: ein Gelegenheitsspieler (nimmt Ecken, meidet X-Felder, sonst einer der drei größten Fänge)
-gewinnt die Partie in etwa 70 % und schafft Stufe 51 in gut der Hälfte.
+[Lokale Probeseite](http://127.0.0.1:8131/playables/src/turnstone/qa-host.html?ad=partie&lang=de) mit `ad=partie`, `ad=kaskade` oder `ad=reise` öffnen. Die Seite protokolliert die Meldungen der Anzeige.
 
-Im Browser geprüft (08.12.2026): alle drei Anzeigen bis zur Endkarte, Fehlversuch im Rätsel, Passen, `wm:ready`/`wm:cleared`
-im iframe, eingebettete Fassung ohne eigene Store-Leiste, keine JS-Fehler. Alle 11 Sprachen × 3 Anzeigen bei 320×480,
-390×844 und 844×390 ohne Überlauf oder abgeschnittene Zeilen.
-Nicht geprüft: native Android-WebView auf einem Gerät, Höreindruck.
+Die acht Tests prüfen die Grundstellung, die drei eindeutigen Rätsellösungen, Fels und Anker, die Zugempfehlung in Partie und Reise, die Feldgrenzen, die elf Sprachfassungen sowie Größe und eingebettete Inhalte.
 
-Ausgehend: `wm:ready` (`game: "turnstone-reversi"`), `wm:cleared` (Partie: Sieg, Rätsel: alle drei gelöst, Reise: Ziel
-erreicht; `level` 1 bzw. 51), `wm:cta` (Store-Ziel `com.pitbreakers.game`). Eingehend: `wm:mute`, `wm:pause`, `wm:resume`.
-Ohne Wirt fällt der Store-Knopf auf `mraid.open` / `FbPlayableAd` / `dapi` / Link zurück.
+In Chrome wurden 390 × 844, 360 × 640, 320 × 480 und 844 × 390 geprüft. Für jede Sprache und Variante wurden Start und Endkarte mit und ohne Installationsleiste kontrolliert. Alle drei Anzeigen wurden in allen vier Größen mit simulierten Fingertipps durchgespielt. Zusätzlich geprüft wurden die 64 Felder je Größe, Fehlversuch, Rücknahme, Neustart, Vorführung, Pause, Tonsteuerung und die Meldungen an die App. Ein Test auf einem echten Android-Handy und ein Hörtest stehen aus.
 
-## Einbinden
+## Bisherige Einbindung
 
-Seit 08.12.2026 in allen 24 Configs mit spielbaren Demos, jede ID **doppelt** in `selectedIds` (Gewicht 2 = doppelt so
-häufig wie eine einfache Anzeige; bei Kettro zusätzlich einfach in `rewarded`), Icon
-`images/icons/turnstone.png`. Nicht in `reversi-playables-config.json` (die App selbst) und nicht in
-`claw-machine-heroes-werbe-config.json` (feste Auswahl alter Builds). Wind Isle: Tap & Reveal und Claw Machine Heroes sperren ihre
-Auswahl im Code (`lockedConfig`): dort erst mit dem nächsten App-Build.
+Stand 08.12.2026 waren die drei IDs in den 24 Konfigurationen mit spielbaren Demos doppelt in `selectedIds` gewichtet, bei Kettro zusätzlich einfach in `rewarded`. Das zugehörige Listenbild ist `images/icons/turnstone.png`. Die App selbst und die feste Auswahl älterer Builds sind ausgenommen. Wind Isle und Claw Machine Heroes verwenden eine im App-Code festgelegte Auswahl. Die Neugestaltung ändert keine Konfiguration.
