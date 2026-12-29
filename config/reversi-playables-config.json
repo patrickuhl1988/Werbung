@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28",
-  "_hinweis": "Turnstone – Reversi (com.pitbreakers.game, ab versionCode 17). Freiwillige spielbare Anzeige für einen Hinweis, eine Rücknahme oder eine zweite Chance. Die Belohnung wird nach fünf Sekunden freigegeben. Keine automatischen Einblendungen. Die Auswahl und ihre Gewichtung entsprechen der NULLWEAVE-Playables-Config vom 08.12.2026. Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0). Seit 09.12.2026 zusaetzlich drei Wuerfel-Dungeon-Helden-Demos (Waechter, Wanderer, Heldenwahl; wuerfel-dungeon-waechter-playable, wuerfel-dungeon-wanderer-playable, wuerfel-dungeon-heldenwahl-playable; com.patrickuhl.wuerfeldungeon). Seit 09.12.2026 zusaetzlich fuenf QuizNova-Demos im Spiel-Look (Unglaublich-aber-wahr, Blitzrunde, Wo bin ich?, Zoom-Detektiv, Joker; quiznova-wow-playable, quiznova-blitz-playable, quiznova-wo-bin-ich-playable, quiznova-zoom-playable, quiznova-joker-playable; de.uhl.quiznova). Seit 10.12.2026 zusaetzlich fuenf weitere Bellmoor-Demos (Taschenlampe im Leuchtturm, Silhouetten im Wartesaal, Kundschaft in der Baeckerei, Renovierung des Fundbueros, Raetsel im Nachtbus; bellmoor-taschenlampe-playable, bellmoor-silhouetten-playable, bellmoor-kundschaft-playable, bellmoor-renovierung-playable, bellmoor-raetsel-playable; de.jokerstudios.neonricochet3d). Jetzt 46 Anzeigen. Seit 10.12.2026 zusaetzlich fuenf Pocket-Planet-Demos der Runde 2 (Evolution, Waldbrand, Fluss, Meteor-Schleuder, Tiefsee; pocket-planet-evolution-playable, pocket-planet-feuer-playable, pocket-planet-fluss-playable, pocket-planet-meteor-playable, pocket-planet-tiefsee-playable; de.bridgeroyale.app). Seit 16.12.2026 zusaetzlich zwei Pablo-Beat-Runner-Demos (Strand-Beatlauf, Welttournee; pablo-strand-playable, pablo-welttournee-playable; de.patrickuhl.feierabendrush). Seit 24.12.2026 zusaetzlich drei Pizza-Mafia-Quattro-Demos (Der erste Coup, Tagescoup, Die Donna; pizza-mafia-coup-playable, pizza-mafia-tagescoup-playable, pizza-mafia-boss-playable; com.pizzamafia.famiglia). Seit 24.12.2026 zusaetzlich drei Rabauken-Open-Demos (Match auf dem Dorfplatz, Dosen abraeumen, Spezialschlag; rabauken-open-match-playable, rabauken-open-dosen-playable, rabauken-open-spezial-playable; de.lumenfall.app). Jetzt 58 Anzeigen. Seit 24.12.2026 zusaetzlich drei Stromauf-Demos (Volldampf, Werft, Welche Karte fehlt?; stromauf-volldampf-playable, stromauf-werft-playable, stromauf-blatt-playable; de.patrickuhl.tiefseetempel, Tile Reef – Stromauf Poker). Seit 24.12.2026 ist candlerift-playable in Reserve (aus selectedIds entfernt, Eintrag bleibt): Die Demo zeigt das alte Spiel, das Store-Ziel de.lumenfall.app ist jetzt Rabauken Open. Jetzt 60 Anzeigen. Seit 24.12.2026 drei weitere Rabauken-Open-Demos (Ballonblitz, Wasserduell, Rollentreffer, de.lumenfall.app). Seit 27.12.2026 zusaetzlich drei Gezinkt-Demos (Ass im Aermel, Gezinkte Karten, Falschspieler; gezinkt-aermel-playable, gezinkt-marken-playable, gezinkt-falschspieler-playable; com.patrickuhl.luckycatch, Gezinkt – Poker mit Tricks). Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-playable – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt. Review 27.12.2026: plush-parade-playable in Reserve, dame-meister-playable 2x, Turnstone-Demos wieder 1x, vier Halt-still-Demos neu (Riesenpickel 2x; de.patrickuhl.dropandmatch). Jetzt 69 Anzeigen. Review 28.12.2026: Reserve: Lichtkeim, Spiegellicht, TOWER 100 (Drei Raeume), Wind Isle Rueckwaerts, Wuerfelfresser, Fundfieber; Koeniginnen 4x; Planet erwecken, Heldenwahl, Greifautomat und Pablo (beide) 2x; neu Gauli/Kettro (2 Demos). Jetzt 65 Anzeigen.",
+  "updatedAt": "2026-12-29",
+  "_hinweis": "Turnstone – Reversi (com.pitbreakers.game, ab versionCode 17). Freiwillige spielbare Anzeige für einen Hinweis, eine Rücknahme oder eine zweite Chance. Die Belohnung wird nach fünf Sekunden freigegeben. Keine automatischen Einblendungen. Die Auswahl und ihre Gewichtung entsprechen der NULLWEAVE-Playables-Config vom 08.12.2026. Seit 08.12.2026 zusaetzlich drei Ludo-Pop-Demos (Klassisch, Turbo-Huepfer, Jahrmarkt; ludo-pop-klassisch-playable, ludo-pop-turbo-playable, ludo-pop-jahrmarkt-playable; com.patrickuhl.poporder, ersetzt Pop Order ab 3.0.0). Seit 09.12.2026 zusaetzlich drei Wuerfel-Dungeon-Helden-Demos (Waechter, Wanderer, Heldenwahl; wuerfel-dungeon-waechter-playable, wuerfel-dungeon-wanderer-playable, wuerfel-dungeon-heldenwahl-playable; com.patrickuhl.wuerfeldungeon). Seit 09.12.2026 zusaetzlich fuenf QuizNova-Demos im Spiel-Look (Unglaublich-aber-wahr, Blitzrunde, Wo bin ich?, Zoom-Detektiv, Joker; quiznova-wow-playable, quiznova-blitz-playable, quiznova-wo-bin-ich-playable, quiznova-zoom-playable, quiznova-joker-playable; de.uhl.quiznova). Seit 10.12.2026 zusaetzlich fuenf weitere Bellmoor-Demos (Taschenlampe im Leuchtturm, Silhouetten im Wartesaal, Kundschaft in der Baeckerei, Renovierung des Fundbueros, Raetsel im Nachtbus; bellmoor-taschenlampe-playable, bellmoor-silhouetten-playable, bellmoor-kundschaft-playable, bellmoor-renovierung-playable, bellmoor-raetsel-playable; de.jokerstudios.neonricochet3d). Jetzt 46 Anzeigen. Seit 10.12.2026 zusaetzlich fuenf Pocket-Planet-Demos der Runde 2 (Evolution, Waldbrand, Fluss, Meteor-Schleuder, Tiefsee; pocket-planet-evolution-playable, pocket-planet-feuer-playable, pocket-planet-fluss-playable, pocket-planet-meteor-playable, pocket-planet-tiefsee-playable; de.bridgeroyale.app). Seit 16.12.2026 zusaetzlich zwei Pablo-Beat-Runner-Demos (Strand-Beatlauf, Welttournee; pablo-strand-playable, pablo-welttournee-playable; de.patrickuhl.feierabendrush). Seit 24.12.2026 zusaetzlich drei Pizza-Mafia-Quattro-Demos (Der erste Coup, Tagescoup, Die Donna; pizza-mafia-coup-playable, pizza-mafia-tagescoup-playable, pizza-mafia-boss-playable; com.pizzamafia.famiglia). Seit 24.12.2026 zusaetzlich drei Rabauken-Open-Demos (Match auf dem Dorfplatz, Dosen abraeumen, Spezialschlag; rabauken-open-match-playable, rabauken-open-dosen-playable, rabauken-open-spezial-playable; de.lumenfall.app). Jetzt 58 Anzeigen. Seit 24.12.2026 zusaetzlich drei Stromauf-Demos (Volldampf, Werft, Welche Karte fehlt?; stromauf-volldampf-playable, stromauf-werft-playable, stromauf-blatt-playable; de.patrickuhl.tiefseetempel, Tile Reef – Stromauf Poker). Seit 24.12.2026 ist candlerift-playable in Reserve (aus selectedIds entfernt, Eintrag bleibt): Die Demo zeigt das alte Spiel, das Store-Ziel de.lumenfall.app ist jetzt Rabauken Open. Jetzt 60 Anzeigen. Seit 24.12.2026 drei weitere Rabauken-Open-Demos (Ballonblitz, Wasserduell, Rollentreffer, de.lumenfall.app). Seit 27.12.2026 zusaetzlich drei Gezinkt-Demos (Ass im Aermel, Gezinkte Karten, Falschspieler; gezinkt-aermel-playable, gezinkt-marken-playable, gezinkt-falschspieler-playable; com.patrickuhl.luckycatch, Gezinkt – Poker mit Tricks). Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-playable – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt. Review 27.12.2026: plush-parade-playable in Reserve, dame-meister-playable 2x, Turnstone-Demos wieder 1x, vier Halt-still-Demos neu (Riesenpickel 2x; de.patrickuhl.dropandmatch). Jetzt 69 Anzeigen. Review 28.12.2026: Reserve: Lichtkeim, Spiegellicht, TOWER 100 (Drei Raeume), Wind Isle Rueckwaerts, Wuerfelfresser, Fundfieber; Koeniginnen 4x; Planet erwecken, Heldenwahl, Greifautomat und Pablo (beide) 2x; neu Gauli/Kettro (2 Demos). Jetzt 65 Anzeigen. 29.12.2026: Gezinkt (3 Demos, USK 16) in Reserve. Jetzt 62 Anzeigen.",
   "config": {
     "enabled": true,
     "defaultUnlockSeconds": 5,
@@ -95,9 +95,6 @@
       "rabauken-open-kirmes-playable",
       "rabauken-open-feuerwehr-playable",
       "rabauken-open-saegewerk-playable",
-      "gezinkt-aermel-playable",
-      "gezinkt-marken-playable",
-      "gezinkt-falschspieler-playable",
       "halt-still-gesicht-playable",
       "halt-still-nase-playable",
       "halt-still-ruecken-playable",
@@ -2459,7 +2456,7 @@
       },
       "accent": "#FFBF4D",
       "status": "live",
-      "_note": "Note 2 (Review 28.12.2026)",
+      "_note": "Note 2 (Review 28.12.2026) – in Reserve seit 29.12.2026: USK 16, App darunter",
       "tags": [
         "playable",
         "card",
@@ -2493,7 +2490,7 @@
       },
       "accent": "#FFBF4D",
       "status": "live",
-      "_note": "Note 2 (Review 28.12.2026)",
+      "_note": "Note 2 (Review 28.12.2026) – in Reserve seit 29.12.2026: USK 16, App darunter",
       "tags": [
         "playable",
         "card",
@@ -2527,7 +2524,7 @@
       },
       "accent": "#FFBF4D",
       "status": "live",
-      "_note": "Note 2 (Review 28.12.2026)",
+      "_note": "Note 2 (Review 28.12.2026) – in Reserve seit 29.12.2026: USK 16, App darunter",
       "tags": [
         "playable",
         "card",

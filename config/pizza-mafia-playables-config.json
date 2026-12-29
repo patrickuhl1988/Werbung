@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28",
-  "_hinweis": "Pizza Mafia ab 0.24.0: nur spielbare HTML-Anzeigen (Werbemodul 1.2.0), Auswahl wie Sort Rush. Aeltere Builds lesen weiter pizza-mafia-werbe-config.json. Playables nur ueber GitHub Pages (absolute Adresse). Seit 24.12.2026 zusaetzlich drei Rabauken-Open-Demos (Match auf dem Dorfplatz, Dosen abraeumen, Spezialschlag; rabauken-open-match-playable, rabauken-open-dosen-playable, rabauken-open-spezial-playable; de.lumenfall.app). Jetzt 58 Anzeigen. Seit 24.12.2026 zusaetzlich drei Stromauf-Demos (Volldampf, Werft, Welche Karte fehlt?; stromauf-volldampf-playable, stromauf-werft-playable, stromauf-blatt-playable; de.patrickuhl.tiefseetempel, Tile Reef – Stromauf Poker). Seit 24.12.2026 ist candlerift-playable in Reserve (aus selectedIds entfernt, Eintrag bleibt): Die Demo zeigt das alte Spiel, das Store-Ziel de.lumenfall.app ist jetzt Rabauken Open. Jetzt 60 Anzeigen. Seit 24.12.2026 drei weitere Rabauken-Open-Demos (Ballonblitz, Wasserduell, Rollentreffer, de.lumenfall.app). Seit 27.12.2026 zusaetzlich drei Gezinkt-Demos (Ass im Aermel, Gezinkte Karten, Falschspieler; gezinkt-aermel-playable, gezinkt-marken-playable, gezinkt-falschspieler-playable; com.patrickuhl.luckycatch, Gezinkt – Poker mit Tricks). Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-playable – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt. Review 27.12.2026: plush-parade-playable in Reserve, dame-meister-playable 2x, Turnstone-Demos wieder 1x, vier Halt-still-Demos neu (Riesenpickel 2x; de.patrickuhl.dropandmatch). Jetzt 69 Anzeigen. Review 28.12.2026: Reserve: Lichtkeim, Spiegellicht, TOWER 100 (Drei Raeume), Wind Isle Rueckwaerts, Wuerfelfresser, Fundfieber; Koeniginnen 4x; Planet erwecken, Heldenwahl, Greifautomat und Pablo (beide) 2x; neu Gauli/Kettro (2 Demos). Jetzt 65 Anzeigen.",
+  "updatedAt": "2026-12-29",
+  "_hinweis": "Pizza Mafia ab 0.24.0: nur spielbare HTML-Anzeigen (Werbemodul 1.2.0), Auswahl wie Sort Rush. Aeltere Builds lesen weiter pizza-mafia-werbe-config.json. Playables nur ueber GitHub Pages (absolute Adresse). Seit 24.12.2026 zusaetzlich drei Rabauken-Open-Demos (Match auf dem Dorfplatz, Dosen abraeumen, Spezialschlag; rabauken-open-match-playable, rabauken-open-dosen-playable, rabauken-open-spezial-playable; de.lumenfall.app). Jetzt 58 Anzeigen. Seit 24.12.2026 zusaetzlich drei Stromauf-Demos (Volldampf, Werft, Welche Karte fehlt?; stromauf-volldampf-playable, stromauf-werft-playable, stromauf-blatt-playable; de.patrickuhl.tiefseetempel, Tile Reef – Stromauf Poker). Seit 24.12.2026 ist candlerift-playable in Reserve (aus selectedIds entfernt, Eintrag bleibt): Die Demo zeigt das alte Spiel, das Store-Ziel de.lumenfall.app ist jetzt Rabauken Open. Jetzt 60 Anzeigen. Seit 24.12.2026 drei weitere Rabauken-Open-Demos (Ballonblitz, Wasserduell, Rollentreffer, de.lumenfall.app). Seit 27.12.2026 zusaetzlich drei Gezinkt-Demos (Ass im Aermel, Gezinkte Karten, Falschspieler; gezinkt-aermel-playable, gezinkt-marken-playable, gezinkt-falschspieler-playable; com.patrickuhl.luckycatch, Gezinkt – Poker mit Tricks). Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-playable – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt. Review 27.12.2026: plush-parade-playable in Reserve, dame-meister-playable 2x, Turnstone-Demos wieder 1x, vier Halt-still-Demos neu (Riesenpickel 2x; de.patrickuhl.dropandmatch). Jetzt 69 Anzeigen. Review 28.12.2026: Reserve: Lichtkeim, Spiegellicht, TOWER 100 (Drei Raeume), Wind Isle Rueckwaerts, Wuerfelfresser, Fundfieber; Koeniginnen 4x; Planet erwecken, Heldenwahl, Greifautomat und Pablo (beide) 2x; neu Gauli/Kettro (2 Demos). Jetzt 65 Anzeigen. 29.12.2026: Gezinkt (3 Demos, USK 16) in Reserve. Jetzt 62 Anzeigen.",
   "config": {
     "enabled": true,
     "defaultUnlockSeconds": 5,
@@ -106,9 +106,6 @@
       "rabauken-open-kirmes-playable",
       "rabauken-open-feuerwehr-playable",
       "rabauken-open-saegewerk-playable",
-      "gezinkt-aermel-playable",
-      "gezinkt-marken-playable",
-      "gezinkt-falschspieler-playable",
       "halt-still-gesicht-playable",
       "halt-still-nase-playable",
       "halt-still-ruecken-playable",
@@ -2467,7 +2464,7 @@
       },
       "accent": "#FFBF4D",
       "status": "live",
-      "_note": "Note 2 (Review 28.12.2026)",
+      "_note": "Note 2 (Review 28.12.2026) – in Reserve seit 29.12.2026: USK 16, App darunter",
       "tags": [
         "playable",
         "card",
@@ -2501,7 +2498,7 @@
       },
       "accent": "#FFBF4D",
       "status": "live",
-      "_note": "Note 2 (Review 28.12.2026)",
+      "_note": "Note 2 (Review 28.12.2026) – in Reserve seit 29.12.2026: USK 16, App darunter",
       "tags": [
         "playable",
         "card",
@@ -2535,7 +2532,7 @@
       },
       "accent": "#FFBF4D",
       "status": "live",
-      "_note": "Note 2 (Review 28.12.2026)",
+      "_note": "Note 2 (Review 28.12.2026) – in Reserve seit 29.12.2026: USK 16, App darunter",
       "tags": [
         "playable",
         "card",

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28",
-  "_hinweis": "Halt still! (Godot, Paket de.patrickuhl.dropandmatch) ab versionCode 23, Werbemodul 1.2.0: nur spielbare HTML-Anzeigen, zufaellig. Eigene Datei seit 24.12.2026, damit der Takt nicht mehr an der alten Capacitor-App 2.x haengt (die liest weiter drop-match-playables-config.json; versionCode 21 und 22 ebenfalls). Takt: Modus games, nach JEDEM fertigen Abend (level_complete, z. B. Gesicht) ein Block, sobald der Spieler das Ergebnis verlaesst oder das Spiel etwa 4 s nach dem Ergebnis result_action meldet; kein Mindestabstand, keine Schonfrist (der allererste Abend eines neuen Spielers meldet im Spiel ohnehin kein Ende). Nur Modus games verwenden: die WebView ist ausserhalb eines Blocks unsichtbar, im Modus minutes laeuft die Spielzeit nie. Auswahl und creatives am 24.12.2026 aus drop-match-playables-config.json uebernommen (62 Anzeigen); neue Anzeigen kuenftig auch hier eintragen. Halt-still-Anzeigen (halt-still-*) gehoeren hier NICHT hinein (eigene App). Seit 24.12.2026 drei weitere Rabauken-Open-Demos (Ballonblitz, Wasserduell, Rollentreffer, de.lumenfall.app). Seit 27.12.2026 zusaetzlich drei Gezinkt-Demos (Ass im Aermel, Gezinkte Karten, Falschspieler; gezinkt-aermel-playable, gezinkt-marken-playable, gezinkt-falschspieler-playable; com.patrickuhl.luckycatch, Gezinkt – Poker mit Tricks). Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-playable – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt. Review 27.12.2026: plush-parade-playable in Reserve, dame-meister-playable 2x, Turnstone-Demos wieder 1x. Jetzt 67 Anzeigen. Review 28.12.2026: Reserve: Lichtkeim, Spiegellicht, TOWER 100 (Drei Raeume), Wind Isle Rueckwaerts, Wuerfelfresser, Fundfieber; Koeniginnen 4x; Planet erwecken, Heldenwahl, Greifautomat und Pablo (beide) 2x; neu Gauli/Kettro (2 Demos). Jetzt 63 Anzeigen.",
+  "updatedAt": "2026-12-29",
+  "_hinweis": "Halt still! (Godot, Paket de.patrickuhl.dropandmatch) ab versionCode 23, Werbemodul 1.2.0: nur spielbare HTML-Anzeigen, zufaellig. Eigene Datei seit 24.12.2026, damit der Takt nicht mehr an der alten Capacitor-App 2.x haengt (die liest weiter drop-match-playables-config.json; versionCode 21 und 22 ebenfalls). Takt: Modus games, nach JEDEM fertigen Abend (level_complete, z. B. Gesicht) ein Block, sobald der Spieler das Ergebnis verlaesst oder das Spiel etwa 4 s nach dem Ergebnis result_action meldet; kein Mindestabstand, keine Schonfrist (der allererste Abend eines neuen Spielers meldet im Spiel ohnehin kein Ende). Nur Modus games verwenden: die WebView ist ausserhalb eines Blocks unsichtbar, im Modus minutes laeuft die Spielzeit nie. Auswahl und creatives am 24.12.2026 aus drop-match-playables-config.json uebernommen (62 Anzeigen); neue Anzeigen kuenftig auch hier eintragen. Halt-still-Anzeigen (halt-still-*) gehoeren hier NICHT hinein (eigene App). Seit 24.12.2026 drei weitere Rabauken-Open-Demos (Ballonblitz, Wasserduell, Rollentreffer, de.lumenfall.app). Seit 27.12.2026 zusaetzlich drei Gezinkt-Demos (Ass im Aermel, Gezinkte Karten, Falschspieler; gezinkt-aermel-playable, gezinkt-marken-playable, gezinkt-falschspieler-playable; com.patrickuhl.luckycatch, Gezinkt – Poker mit Tricks). Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-playable – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt. Review 27.12.2026: plush-parade-playable in Reserve, dame-meister-playable 2x, Turnstone-Demos wieder 1x. Jetzt 67 Anzeigen. Review 28.12.2026: Reserve: Lichtkeim, Spiegellicht, TOWER 100 (Drei Raeume), Wind Isle Rueckwaerts, Wuerfelfresser, Fundfieber; Koeniginnen 4x; Planet erwecken, Heldenwahl, Greifautomat und Pablo (beide) 2x; neu Gauli/Kettro (2 Demos). Jetzt 63 Anzeigen. 29.12.2026: Gezinkt (3 Demos, USK 16) in Reserve. Jetzt 60 Anzeigen.",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -76,9 +76,6 @@
       "rabauken-open-kirmes-playable",
       "rabauken-open-feuerwehr-playable",
       "rabauken-open-saegewerk-playable",
-      "gezinkt-aermel-playable",
-      "gezinkt-marken-playable",
-      "gezinkt-falschspieler-playable",
       "kettro-gauli-level1-playable",
       "kettro-waschbaer-level2-playable"
     ],
@@ -2497,7 +2494,7 @@
       },
       "accent": "#FFBF4D",
       "status": "live",
-      "_note": "Note 2 (Review 28.12.2026)",
+      "_note": "Note 2 (Review 28.12.2026) – in Reserve seit 29.12.2026: USK 16, App darunter",
       "tags": [
         "playable",
         "card",
@@ -2531,7 +2528,7 @@
       },
       "accent": "#FFBF4D",
       "status": "live",
-      "_note": "Note 2 (Review 28.12.2026)",
+      "_note": "Note 2 (Review 28.12.2026) – in Reserve seit 29.12.2026: USK 16, App darunter",
       "tags": [
         "playable",
         "card",
@@ -2565,7 +2562,7 @@
       },
       "accent": "#FFBF4D",
       "status": "live",
-      "_note": "Note 2 (Review 28.12.2026)",
+      "_note": "Note 2 (Review 28.12.2026) – in Reserve seit 29.12.2026: USK 16, App darunter",
       "tags": [
         "playable",
         "card",

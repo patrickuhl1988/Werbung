@@ -1,5 +1,7 @@
 # Gezinkt – Poker mit Tricks: drei spielbare Anzeigen (27.12.2026)
 
+**Seit 29.12.2026 in allen Configs in Reserve** (USK 16, die Apps sind darunter). `add_to_configs.cjs` würde sie wieder überall eintragen.
+
 Spiel: **Gezinkt** (`com.patrickuhl.luckycatch`, früher Lucky Catch bzw. Plush Parade) – Pokerduell im Märchenwirtshaus.
 Der Einsatz ist Kerzenlicht, Karten sind markiert, Tricks sind erlaubt. Symbol: `images/icons/gezinkt.png`.
 

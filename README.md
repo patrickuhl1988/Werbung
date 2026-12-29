@@ -218,6 +218,9 @@ selbst: falsche Bildformate werden übersprungen, spielbare Anzeigen brauchen zu
 
 ## Gezinkt – Poker mit Tricks (27.12.2026)
 
+**Seit 29.12.2026 überall in Reserve:** Gezinkt ist ab 16 (USK), alle 27 Apps mit diesen Anzeigen sind darunter. Nur in Apps ab 16
+wieder auswählen und `add_to_configs.cjs` dafür nicht einfach erneut ausführen, es trägt die Anzeigen wieder überall ein.
+
 Drei spielbare Anzeigen für das Märchenwirtshaus-Poker (`com.patrickuhl.luckycatch`, früher Lucky Catch und Plush Parade):
 `playables/gezinkt-aermel.html` (die richtige Karte gegen das Ass im Ärmel tauschen), `playables/gezinkt-marken.html`
 (Rückseiten der Hexe lesen, mitgehen oder aussteigen) und `playables/gezinkt-falschspieler.html` (Wer hat im Dunkeln eine

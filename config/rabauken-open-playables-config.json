@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28",
-  "_hinweis": "Rabauken Open (de.lumenfall.app) ab der ersten Version mit dem Godot-Plugin \"Werbung\". Nach jedem Spiel eine zufaellige HTML5-Anzeige, sobald die Ergebnistafel verlassen wird: everyGames 1, kein Mindestabstand, keine Schonfrist, \"Weiter\" nach 5 Sekunden. Nur Modus \"games\" verwenden. dismissMinSeconds bei 0 lassen, das Spiel meldet result_action erst beim Verlassen der Tafel. Alte Candlerift-Versionen lesen weiter lumenfall-werbe-config.json. Aenderungen gelten ohne neuen Build. Seit 27.12.2026 zusaetzlich drei Gezinkt-Demos (Ass im Aermel, Gezinkte Karten, Falschspieler; gezinkt-aermel-playable, gezinkt-marken-playable, gezinkt-falschspieler-playable; com.patrickuhl.luckycatch, Gezinkt – Poker mit Tricks). Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-playable – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt. Review 27.12.2026: plush-parade-playable in Reserve, dame-meister-playable 2x, Turnstone-Demos wieder 1x, vier Halt-still-Demos neu (Riesenpickel 2x; de.patrickuhl.dropandmatch). Jetzt 68 Anzeigen. Review 28.12.2026: Reserve: Lichtkeim, Spiegellicht, TOWER 100 (Drei Raeume), Wind Isle Rueckwaerts, Wuerfelfresser, Fundfieber; Koeniginnen 4x; Planet erwecken, Heldenwahl, Greifautomat und Pablo (beide) 2x; neu Gauli/Kettro (2 Demos). Jetzt 64 Anzeigen.",
+  "updatedAt": "2026-12-29",
+  "_hinweis": "Rabauken Open (de.lumenfall.app) ab der ersten Version mit dem Godot-Plugin \"Werbung\". Nach jedem Spiel eine zufaellige HTML5-Anzeige, sobald die Ergebnistafel verlassen wird: everyGames 1, kein Mindestabstand, keine Schonfrist, \"Weiter\" nach 5 Sekunden. Nur Modus \"games\" verwenden. dismissMinSeconds bei 0 lassen, das Spiel meldet result_action erst beim Verlassen der Tafel. Alte Candlerift-Versionen lesen weiter lumenfall-werbe-config.json. Aenderungen gelten ohne neuen Build. Seit 27.12.2026 zusaetzlich drei Gezinkt-Demos (Ass im Aermel, Gezinkte Karten, Falschspieler; gezinkt-aermel-playable, gezinkt-marken-playable, gezinkt-falschspieler-playable; com.patrickuhl.luckycatch, Gezinkt – Poker mit Tricks). Seit 27.12.2026 in Reserve (aus selectedIds entfernt, Eintrag bleibt): plush-parade-playable – zeigt das alte Spiel, das Store-Ziel com.patrickuhl.luckycatch ist jetzt Gezinkt. Review 27.12.2026: plush-parade-playable in Reserve, dame-meister-playable 2x, Turnstone-Demos wieder 1x, vier Halt-still-Demos neu (Riesenpickel 2x; de.patrickuhl.dropandmatch). Jetzt 68 Anzeigen. Review 28.12.2026: Reserve: Lichtkeim, Spiegellicht, TOWER 100 (Drei Raeume), Wind Isle Rueckwaerts, Wuerfelfresser, Fundfieber; Koeniginnen 4x; Planet erwecken, Heldenwahl, Greifautomat und Pablo (beide) 2x; neu Gauli/Kettro (2 Demos). Jetzt 64 Anzeigen. 29.12.2026: Gezinkt (3 Demos, USK 16) in Reserve. Jetzt 61 Anzeigen.",
   "config": {
     "enabled": true,
     "selectedIds": [
@@ -75,9 +75,6 @@
       "stromauf-volldampf-playable",
       "stromauf-werft-playable",
       "stromauf-blatt-playable",
-      "gezinkt-aermel-playable",
-      "gezinkt-marken-playable",
-      "gezinkt-falschspieler-playable",
       "halt-still-gesicht-playable",
       "halt-still-nase-playable",
       "halt-still-ruecken-playable",
@@ -2198,7 +2195,7 @@
       },
       "accent": "#FFBF4D",
       "status": "live",
-      "_note": "Note 2 (Review 28.12.2026)",
+      "_note": "Note 2 (Review 28.12.2026) – in Reserve seit 29.12.2026: USK 16, App darunter",
       "tags": [
         "playable",
         "card",
@@ -2232,7 +2229,7 @@
       },
       "accent": "#FFBF4D",
       "status": "live",
-      "_note": "Note 2 (Review 28.12.2026)",
+      "_note": "Note 2 (Review 28.12.2026) – in Reserve seit 29.12.2026: USK 16, App darunter",
       "tags": [
         "playable",
         "card",
@@ -2266,7 +2263,7 @@
       },
       "accent": "#FFBF4D",
       "status": "live",
-      "_note": "Note 2 (Review 28.12.2026)",
+      "_note": "Note 2 (Review 28.12.2026) – in Reserve seit 29.12.2026: USK 16, App darunter",
       "tags": [
         "playable",
         "card",
