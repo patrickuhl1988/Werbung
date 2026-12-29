@@ -38,7 +38,7 @@ function onMsg(e) {
   if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
   if (!d || typeof d !== 'object') return;
   if (d.type === 'wm:mute') { hostMuted = d.muted !== false; syncAudio(); }
-  else if (d.type === 'wm:pause') { hostPaused = true; syncAudio(); }
+  else if (d.type === 'wm:pause') { hostPaused = true; cancelAim(); syncAudio(); }
   else if (d.type === 'wm:resume') { hostPaused = false; last = 0; syncAudio(); }
 }
 window.addEventListener('message', onMsg); document.addEventListener('message', onMsg);
@@ -80,13 +80,14 @@ function sfx(name, vol, rate, yaw) {
   if (yaw !== undefined && ac.createStereoPanner) { var p = ac.createStereoPanner(); p.pan.value = clamp(Math.sin(yaw - cam.yaw) * .8, -1, 1); g.connect(p); p.connect(bus); } else g.connect(bus);
   s.start();
 }
-document.addEventListener('visibilitychange', function () { last = 0; syncAudio(); });
+document.addEventListener('visibilitychange', function () { if (document.hidden) cancelAim(); last = 0; syncAudio(); });
 
 /* ---------- Bühne: 16:9 (1280 x 720) oder 9:16 (720 x 1280), je nach Fenster; ?format=16x9|9x16 legt sie fest ----------
    S: Maße der Bühne in Entwurfspixeln (w, h), Mitte (x, y), p = Hochformat, top = Abstand unter der eigenen Kopfzeile */
 var stage = $('stage'), glc = $('gl'), hudc = $('hud'), hx = hudc.getContext('2d'), W = 1280, H = 720, U = 1;
 var S = { w: 1280, h: 720, x: 640, y: 360, p: false, top: 0 }, ASP = 16 / 9, TANV = .5317, FORMAT = QS.get('format');
 function resize() {
+  if (ptr) cancelAim();
   var iw = window.innerWidth, ih = window.innerHeight, d = Math.min(window.devicePixelRatio || 1, 2), p = FORMAT === '9x16' || (FORMAT !== '16x9' && ih > iw);
   S.p = p; S.w = p ? 720 : 1280; S.h = p ? 1280 : 720; S.x = S.w / 2; S.y = S.h / 2; S.top = p && !window.WM_EMBED ? 76 : 0; ASP = S.w / S.h; TANV = p ? .76 : .5317;
   document.documentElement.classList.toggle('portrait', p);
@@ -284,12 +285,12 @@ function stagePos(e) { var r = stage.getBoundingClientRect(); return [(e.clientX
 function pointAngles(p) { var x = (p[0] * 2 - 1) * ASP * TANV / cam.zoom, y = (1 - p[1] * 2) * TANV / cam.zoom; return [cam.yaw + Math.atan(x), cam.pitch + Math.atan(y)]; }
 function touch() { idle = 0; everTouched = true; if (bot && QS.get('auto') !== '1') { bot = false; if (api.onTake) api.onTake(); } unlock(); }
 glc.addEventListener('pointerdown', function (e) {
-  e.preventDefault(); touch(); if (ptr) return; try { glc.setPointerCapture(e.pointerId); } catch (x) {}
+  e.preventDefault(); if (hostPaused || document.hidden || state !== 'play' || ptr || e.button > 0) return; touch(); try { glc.setPointerCapture(e.pointerId); } catch (x) {}
   var p = stagePos(e); ptr = { id: e.pointerId, x: p[0], y: p[1], sx: p[0], sy: p[1], t: realT, moved: 0 }; snap = null; if (api.onDown) api.onDown(p);
 });
 window.addEventListener('pointermove', function (e) {
   if (!ptr || e.pointerId !== ptr.id) return; idle = 0;
-  var p = stagePos(e), dx = p[0] - ptr.x, dy = p[1] - ptr.y; ptr.x = p[0]; ptr.y = p[1]; ptr.moved += Math.hypot(dx * ASP, dy);
+  var p = stagePos(e), dx = p[0] - ptr.x, dy = p[1] - ptr.y; ptr.x = p[0]; ptr.y = p[1]; ptr.moved = Math.max(ptr.moved, Math.hypot((p[0] - ptr.sx) * ASP, p[1] - ptr.sy));
   if (state !== 'play') return;
   var g = 2 * TANV / cam.zoom * (api.sens || 1.25), n = nearest(.09 / cam.zoom), slow = n ? .72 : 1; look(dx * ASP * g * slow, -dy * g * slow);
 });
@@ -299,7 +300,12 @@ function up(e) {
   if (api.onUp && api.onUp(tap, q)) return;
   if (tap) tapAim([q.x, q.y]);
 }
-window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+function cancelAim() {
+  ptr = null; snap = null; idle = 0;
+  if (api && api.onTake) api.onTake();
+}
+window.addEventListener('pointerup', up);
+window.addEventListener('pointercancel', function (e) { if (ptr && e.pointerId === ptr.id) cancelAim(); });
 function tapAim(p) { var a = pointAngles(p), f = nearest(.2, a); snap = f ? { f: f, t: 0 } : { a: a, t: 0 }; }
 glc.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 window.addEventListener('keydown', function (e) { if (e.key === ' ' && api.onAction && !$('action').hidden) { touch(); api.onAction(); } });
@@ -366,7 +372,11 @@ function weather(dt) {
 /* ---------- Hauptschleife ---------- */
 var state = 'load', gameT = 0, realT = 0, last = 0, timeScale = 1, wantScale = 1, slowLeft = 0, hp = 100, tasks = [], hintText = '', hintA = 0, cleared = false;
 var api = { sens: 1.25, scope: 0, haze: [1, 1, 1], update: null };
-function after(t, fn) { tasks.push([gameT + t, fn]); }
+function after(t, fn) {
+  var at = gameT + t, i = tasks.length;
+  while (i && tasks[i - 1][0] > at) i--;
+  tasks.splice(i, 0, [at, fn]);
+}
 function slow(scale, dur) { timeScale = scale; wantScale = scale; slowLeft = dur; }
 function damagePlayer(n, f) { hp = Math.max(12, hp - n); fxState.hurt = 1; cam.shake = Math.max(cam.shake, .6); sfx('hurt', .5, rnd(.9, 1.05)); }
 
@@ -491,8 +501,8 @@ function step(rdt) {
   realT += rdt; if (slowLeft > 0) { slowLeft -= rdt; if (slowLeft <= 0) wantScale = 1; } timeScale = lerp(timeScale, wantScale, 1 - Math.exp(-rdt * (wantScale > timeScale ? 6 : 30)));
   var dt = rdt * timeScale;
   if (state === 'play') {
-    if (!ptr) idle += rdt; if (!bot && idle > (everTouched ? 7 : 4.2)) { bot = true; if (api.onBot) api.onBot(); }
-    gameT += dt; tasks.sort(function (a, b) { return a[0] - b[0]; }); while (tasks.length && tasks[0][0] <= gameT) tasks.shift()[1]();
+    if (!ptr) idle += rdt; if (!bot && idle > (everTouched ? 13 : 4.2)) { bot = true; if (api.onBot) api.onBot(); }
+    gameT += dt; while (tasks.length && tasks[0][0] <= gameT) tasks.shift()[1]();
     if (snap) { snap.t += rdt; var tgt = snap.f ? corePos(snap.f) : null; if (tgt) steer(tgt, rdt, 20); else { var k = 1 - Math.exp(-rdt * 20); look((snap.a[0] - cam.yaw) * k, (snap.a[1] - cam.pitch) * k); } if (snap.t > (snap.f ? .9 : .25) || (snap.f && snap.f.state === 'die')) snap = null; }
     else if (!bot && ptr && !api.noMagnet) { var n = nearest(.075 / cam.zoom); if (n) steer([n.x, n.k.core[1] * n.scale * .9, n.z], rdt, 3.2); }
     if (bot) botTick(rdt); else hand.a = Math.max(0, hand.a - rdt * 6);
@@ -505,6 +515,7 @@ function step(rdt) {
 }
 function frame(t) {
   requestAnimationFrame(frame); if (hostPaused || document.hidden || state === 'load') { last = 0; return; }
+  if (last && t - last < (state === 'cards' ? 65 : 15)) return;
   var dt = last ? Math.min(.05, (t - last) / 1000) : .016; last = t; dt *= +(QS.get('speed') || 1);
   if (state === 'end') return; step(dt); render(dt); drawHud(dt);
 }
@@ -514,15 +525,24 @@ function choose(title, cards, done) {
   state = 'cards'; ptr = null; snap = null; hintText = ''; var box = $('cards'), t0 = Date.now(), picked = false, timer; box.innerHTML = '<h2></h2><div class="row"></div>'; box.firstChild.textContent = title;
   cards.forEach(function (c, i) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'card ' + (c.cls || ''); b.innerHTML = '<b></b><img alt=""><i></i><u></u>'; b.children[0].textContent = c.name; b.children[1].src = A.img[c.img]; b.children[2].textContent = c.text; b.children[3].textContent = L('WÄHLEN', 'SELECT');
-    b.onclick = function (e) { if (picked || Date.now() - t0 < 250) return; if (e && e.isTrusted) touch(); picked = true; clearTimeout(timer); sfx('perk', .6); sfx('click', .5); b.classList.add('picked'); [].forEach.call(box.lastChild.children, function (n) { if (n !== b) n.classList.add('dim'); }); setTimeout(function () { box.hidden = true; state = 'play'; last = 0; idle = bot ? 9 : 0; done(c.id); }, 420); };
+    b.onclick = function (e) { if (picked || hostPaused || document.hidden || Date.now() - t0 < 170) return; if (e && e.isTrusted) touch(); picked = true; clearTimeout(timer); sfx('perk', .6); sfx('click', .5); b.classList.add('picked'); [].forEach.call(box.lastChild.children, function (n) { if (n !== b) n.classList.add('dim'); }); setTimeout(function () { box.hidden = true; state = 'play'; last = 0; idle = bot ? 9 : 0; done(c.id); }, 420); };
     box.lastChild.appendChild(b);
   });
   box.hidden = false; hudc.getContext('2d').clearRect(0, 0, W, H);
   /* Ohne Auswahl entscheidet die Vorführung. */
-  (function wait() { timer = setTimeout(function () { if (hostPaused || document.hidden) return wait(); box.lastChild.children[Math.min(cards.length - 1, api.autoPick || 0)].click(); }, bot ? 2100 : 7000); })();
+  var remain = bot ? 2100 : 7000, checkAt = performance.now();
+  function wait() {
+    if (picked || state !== 'cards' || (everTouched && !bot)) return;
+    var now = performance.now();
+    if (!hostPaused && !document.hidden) remain -= Math.min(300, now - checkAt);
+    checkAt = now;
+    if (remain > 0) timer = setTimeout(wait, 200);
+    else box.lastChild.children[Math.min(cards.length - 1, api.autoPick || 0)].click();
+  }
+  wait();
 }
 function action(label, svg, fn) { var b = $('action'); if (!label) { b.hidden = true; api.onAction = null; return; } b.innerHTML = svg + '<span></span>'; b.lastChild.textContent = label; b.hidden = false; api.onAction = fn; }
-$('action').addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); touch(); if (api.onAction) api.onAction(); });
+$('action').addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); if (hostPaused || document.hidden || state !== 'play') return; touch(); if (api.onAction) api.onAction(); });
 function finish(o) {
   if (state === 'end') return; state = 'end'; action(null); $('rank').src = A.img['rank' + (o.rank || 'S')]; $('endTitle').textContent = o.title; $('endText').textContent = o.text; $('end').hidden = false; hx.clearRect(0, 0, W, H); sfx('clear', .7); win();
 }

@@ -282,7 +282,11 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     shakeX = shakeA ? (Math.random() - .5) * shakeA : 0; shakeY = shakeA ? (Math.random() - .5) * shakeA : 0;
     cv.style.transform = shakeA ? "translate(" + shakeX.toFixed(1) + "px," + shakeY.toFixed(1) + "px)" : "";
   }
+  var fxVisible = false;
   function kitDrawFx() {
+    var active = parts.length || flyers.length;
+    if (!active && !fxVisible) return;
+    fxVisible = !!active;
     fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.clearRect(0, 0, W, H);
     parts.forEach(function (p) {
       var a = 1 - p.life / p.max;
@@ -338,14 +342,16 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   var game = null, clock = 0, lastInput = -1, touched = false, last = 0;
   function idle() { return clock - lastInput; }
   function kitResize() {
-    W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(1400000 / (W * H)));
     cv.width = fxc.width = Math.round(W * dpr); cv.height = fxc.height = Math.round(H * dpr);
     handState.size = clamp(Math.min(W, H) * .2, 56, 120);
     if (game && game.resize) game.resize();
+    if (ended) { g.setTransform(dpr,0,0,dpr,0,0); game.draw(); }
   }
   function kitFrame(ms) {
     requestAnimationFrame(kitFrame);
-    if (paused || document.hidden) { last = 0; return; }
+    if (paused || document.hidden || ended) { last = 0; return; }
+    if (last && ms - last < 15) return;
     var dt = last ? Math.min(.05, (ms - last) / 1000) : .016; last = ms;
     kitAdvance(dt * SPEED);
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
@@ -357,26 +363,29 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     function pos(ev) { return [ev.clientX, ev.clientY]; }
     var active = null;
     window.addEventListener("pointerdown", function (ev) {
-      if (ev.target.closest && ev.target.closest("button")) return;
+      if (paused || active != null || (ev.target.closest && ev.target.closest("button"))) return;
       wake();
       if (ended) return;
       ev.preventDefault();
       touched = true; lastInput = clock; active = ev.pointerId;
+      if (ev.isTrusted && ev.target.setPointerCapture) ev.target.setPointerCapture(active);
       var p = pos(ev); if (game.down) game.down(p[0], p[1], ev);
     }, { passive: false });
     window.addEventListener("pointermove", function (ev) {
-      if (active !== ev.pointerId || ended) return;
+      if (active !== ev.pointerId || paused || ended) return;
       ev.preventDefault(); lastInput = clock;
       var p = pos(ev); if (game.move) game.move(p[0], p[1], ev);
     }, { passive: false });
     function up(ev) { if (active !== ev.pointerId) return; active = null; lastInput = clock; var p = pos(ev); if (game.up && !ended) game.up(p[0], p[1], ev); }
+    function cancel() { if (active != null) up({pointerId:active, type:"pointercancel"}); }
+    window.addEventListener("blur", cancel);
     window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
     window.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     $("snd").addEventListener("click", function () { wake(); setSound(!soundOn); });
     $("cta-top").addEventListener("click", openStore); $("r-cta").addEventListener("click", openStore);
-    $("r-again").addEventListener("click", function () { wake(); cue("ui_tap", 1, 2); hideEnd(); game.reset(); lastInput = clock; touched = false; });
+    $("r-again").addEventListener("click", function () { wake(); cue("ui_tap", 1, 2); active = null; parts.length = flyers.length = 0; hideEnd(); game.reset(); lastInput = clock; touched = false; });
     window.addEventListener("resize", kitResize);
-    document.addEventListener("visibilitychange", function () { if (document.hidden) { if (ctx) ctx.suspend(); } else if (!paused && ctx) ctx.resume().catch(function () {}); last = 0; });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) { cancel(); if (ctx) ctx.suspend(); } else if (!paused && ctx) ctx.resume().catch(function () {}); last = 0; });
     window.addEventListener("pagehide", function () { if (ctx) ctx.suspend(); });
     window.addEventListener("message", function (ev) {
       if (ev.source !== parent) return;
@@ -384,7 +393,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
       try { if (typeof m === "string") m = JSON.parse(m); } catch (e) { return; }
       if (!m) return;
       if (m.type === "wm:mute") { wmTold = true; setSound(!m.muted); if (!m.muted && !paused) wake(); }
-      if (m.type === "wm:pause") { paused = true; if (ctx) { silenceLoops(); ctx.suspend(); } }
+      if (m.type === "wm:pause") { cancel(); paused = true; if (ctx) { silenceLoops(); ctx.suspend(); } }
       if (m.type === "wm:resume") { paused = false; last = 0; if (ctx) ctx.resume().catch(function () {}); setSound(soundOn); }
     });
   }

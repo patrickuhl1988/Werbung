@@ -3,13 +3,13 @@
 Vier eigenständige HTML-Dateien ohne externe Bibliotheken, Nachladen oder Tracking, alle aus einem Baukasten
 (`playables/src/tower100-etagen/`). Nur überarbeitete Etagen unter 50. Das Spiel startet sofort, ohne Startknopf:
 Die Etagen-Titelkarte blendet sich über dem schon spielbaren Raum aus, und eine Spielhand zeigt die erste Geste.
-Wer 7 s nichts tut, sieht sie erneut.
+Bei Polfilter und Beschlagen kehrt die Spielhand nach fünf Sekunden ohne Eingabe zurück.
 
 | Datei | Etage(n) | Was man macht |
 |---|---|---|
 | [tower100.html](https://patrickuhl1988.github.io/Werbung/playables/tower100.html) | 1 „Gesperrt“, 2 „Kurzschluss“, 3 „Hausmeisterzimmer“ | Fremdes Handy entsperren, Treppenhaus im Dunkeln mit der Handy-Taschenlampe, Hausmeisterzimmer mit UV-Lampe und Tresor |
-| [tower100-polfilter.html](https://patrickuhl1988.github.io/Werbung/playables/tower100-polfilter.html) | 38 „Polfilter“ | Brillenglas auf den weißen Monitor legen und drehen, je nach Richtung erscheint eine Ziffer (4572) |
-| [tower100-beschlagen.html](https://patrickuhl1988.github.io/Werbung/playables/tower100-beschlagen.html) | 9 „Beschlagen“ | Heißes Wasser aufdrehen, der Spiegel beschlägt und zeigt die Schrift (3742) |
+| [tower100-polfilter.html](https://patrickuhl1988.github.io/Werbung/playables/tower100-polfilter.html) | 38 „Polfilter“ | Brillenglas auf den Monitor legen, durch Ziehen oder in Schritten von 22,5° per Tipp drehen. Die gefundenen Ziffern erscheinen als goldene Merkhilfe am Schloss (4572) |
+| [tower100-beschlagen.html](https://patrickuhl1988.github.io/Werbung/playables/tower100-beschlagen.html) | 9 „Beschlagen“ | Heißes Wasser aufdrehen, die Schrift im Dampf lesen (3742). Zahlenräder antippen oder vertikal ziehen |
 | [tower100-schraeglage.html](https://patrickuhl1988.github.io/Werbung/playables/tower100-schraeglage.html) | 8 „Schräglage“ | Holzlabyrinth kippen (Finger am Brett oder Handy), danach stillhalten |
 
 ## Aussehen wie das Spiel

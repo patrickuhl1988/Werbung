@@ -3,7 +3,7 @@
 <style>
 /* Aufbau wie der Kampfbildschirm des Spiels (Kampf-Redesign 12/2026, godot/art/kampf-redesign/layout.json):
    logischer Bildschirm 360 × 800 pt, Szene 0–437, Konsole 437–800. Querformat: Szene links, Konsole rechts. */
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overscroll-behavior:none;background:#0b1422}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#0b1422}
 body{color:#f3f5f4;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;-webkit-user-select:none;user-select:none;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0;text-align:inherit}button:focus-visible{outline:3px solid #5fe1ff;outline-offset:2px}
 .bd{position:fixed;left:0;right:0;top:0;height:var(--cy,100%);background:#10203a center bottom/cover no-repeat;filter:blur(10px) brightness(.42) saturate(.9);transform:scale(1.1)}
@@ -143,12 +143,16 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;borde
 .choose h2{margin:0;font:800 clamp(22px,7.5vw,34px)/1.1 Cinzel,Georgia,serif;color:#f3cf84;text-align:center;text-shadow:0 3px 0 #000;animation:pop .5s}
 .choose p{margin:0;font-size:13px;color:#aebdcc;text-align:center;max-width:34ch}
 .cards2{display:flex;gap:10px;width:min(100%,520px);min-height:0}
-.hcard{flex:1;min-width:0;position:relative;overflow:hidden;border-style:solid;border-width:0;border-image:var(--t-pop) 32 fill/11px stretch;padding:5px;display:flex;flex-direction:column;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 10px 18px #000a);text-align:center}.hcard:nth-child(2){animation-delay:-1.3s}
+.hcard{flex:1;min-width:0;position:relative;overflow:hidden;border-style:solid;border-width:0;border-image:var(--t-pop) 32 fill/11px stretch;padding:5px;display:flex;flex-direction:column;filter:drop-shadow(0 10px 18px #000a);text-align:center}
 .hcard img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;max-height:50dvh;border-radius:4px}
 .hcard .info{padding:7px 6px 8px}.hcard b{display:block;font:800 18px/1.1 Cinzel,Georgia,serif;color:#f3cf84}.hcard small{display:block;font-size:10.5px;line-height:1.25;color:#aebdcc;margin-top:3px}
 .hcard:after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-60%;background:linear-gradient(100deg,#fff0,#fff3,#fff0);animation:shine2 3s ease-in-out infinite}.hcard:nth-child(2):after{animation-delay:1.5s}
 .hcard.picked{animation:picked .6s forwards}.hcard.gone{animation:gone .4s forwards}
 .paused *{animation-play-state:paused!important}
+#chips button{touch-action:none}
+.slot.drop-target{outline:3px solid #ffe5a0;outline-offset:-3px;transform:translateY(-3px)}
+.roll .prog.run{transition:none;transform-origin:left;animation:commitTurn 1.3s linear}
+@keyframes commitTurn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes breathe{50%{transform:scaleY(.975) translateY(1px)}}@keyframes hover{50%{transform:translateY(-6%)}}
 @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.07)}}
 @keyframes mote{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translate(var(--x),-110%);opacity:0}}
@@ -173,7 +177,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;borde
 @keyframes abGlow{50%{filter:drop-shadow(0 0 7px #f4c84a)}}@keyframes shine{0%,40%{background-position:-60px 0}80%,100%{background-position:60px 0}}@keyframes shine2{0%,40%{left:-60%}80%,100%{left:130%}}
 @keyframes plateIn{from{transform:translateX(-35%);opacity:0}}@keyframes plateOut{to{transform:translateX(-25%);opacity:0}}@keyframes kenburns{from{transform:scale(1.12)}to{transform:scale(1)}}
 @keyframes upIn{from{transform:translate(-50%,-50%) scale(.3) rotate(-10deg);opacity:0}}@keyframes upOut{to{transform:translate(-120%,-150%) scale(.35);opacity:0}}
-@keyframes bob{50%{transform:translateY(-6px)}}@keyframes picked{40%{transform:scale(1.08)}100%{transform:scale(1.04);filter:drop-shadow(0 0 22px #f4c84a)}}@keyframes gone{to{opacity:.15;transform:scale(.9)}}@keyframes fadeOut{to{opacity:0}}
+@keyframes picked{40%{transform:scale(1.08)}100%{transform:scale(1.04);filter:drop-shadow(0 0 22px #f4c84a)}}@keyframes gone{to{opacity:.15;transform:scale(.9)}}@keyframes fadeOut{to{opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes tap{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(4px,8px) scale(.9)}}@keyframes fall{to{transform:translateY(110dvh) rotate(720deg)}}
 @media (orientation:landscape) and (max-height:460px){.end{padding:8px}.card2{width:min(100%,470px);padding:10px 16px}.card2 img.hero{height:24dvh}.card2 img.icon{display:none}.card2 h2{font-size:20px}.card2 p{margin:2px 0 8px;font-size:12px}.cta{min-height:42px}.card2 .again{margin-top:4px}}
@@ -243,7 +247,9 @@ const $ = (id) => document.getElementById(id);
  *  Kürzere Hochformate stauchen nur die Szene; Querformat stellt die Konsole neben die Szene (720 × 437). */
 let K = 1;
 function layout() {
-  const vw = innerWidth, vh = innerHeight, land = vw > vh * 1.15 && vw >= 480;
+  // Auf Mobilgeräten kann die noch unskalierte Szene innerHeight vergrößern.
+  const vw = document.documentElement.clientWidth || innerWidth;
+  const vh = document.documentElement.clientHeight || innerHeight, land = vw > vh * 1.15 && vw >= 480;
   let W, H, S0, t0;
   if (land) { W = 720; H = 437; S0 = 437; t0 = 8; }
   else { W = 360; H = Math.round(Math.min(800, Math.max(700, (360 * vh) / vw))); S0 = H - 363; t0 = Math.max(4, Math.min(30, 30 - (437 - S0))); }
@@ -420,7 +426,7 @@ function drawSound() {
   $('sound').setAttribute('aria-pressed', String(soundOn)); $('sound').setAttribute('aria-label', soundOn ? T.soundOff : T.soundOn);
   $('sound').innerHTML = ICON('<path d="M11 4 5 9H2v6h3l6 5Z"/>' + (soundOn ? '<path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>' : '<path d="m16 9 6 6m0-6-6 6"/>'));
 }
-function setPaused(p) { paused = p; document.body.classList.toggle('paused', p); if (ctx) { if (p) ctx.suspend().catch(() => {}); else if (soundOn) ctx.resume().catch(() => {}); } }
+function setPaused(p) { paused = p; if (p) stopDrag(); document.body.classList.toggle('paused', p); if (ctx) { if (p) ctx.suspend().catch(() => {}); else if (soundOn) ctx.resume().catch(() => {}); } }
 $('sound').onclick = () => { soundOn = !soundOn; drawSound(); if (soundOn) { unlock(); sfx('click'); } else if (ctx) ctx.suspend().catch(() => {}); };
 document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend().catch(() => {}); else if (soundOn && !paused) ctx.resume().catch(() => {}); });
 
@@ -467,7 +473,7 @@ const rnd = (n) => Math.floor(Math.random() * n);
 const heroImg = (pose) => DATA.img[S.hero + '-' + pose] || DATA.img[S.hero + '-idle'];
 
 /** Pausierbares Warten: läuft nur, solange die Anzeige sichtbar und nicht pausiert ist. */
-const wait = (ms) => new Promise((done) => { let left = ms, last = performance.now(); const tick = () => { const t = performance.now(); if (!paused && !document.hidden) left -= t - last; last = t; if (left <= 0) done(); else setTimeout(tick, Math.min(40, left)); }; setTimeout(tick, Math.min(40, ms)); });
+const wait = (ms) => new Promise((done) => { let left = ms, last = performance.now(); const tick = () => { const t = performance.now(); if (!paused && !document.hidden) left -= t - last; last = t; if (left <= 0) done(); else setTimeout(tick, paused || document.hidden ? 160 : Math.min(40, left)); }; setTimeout(tick, Math.min(40, ms)); });
 /** Intro-Warten: ein Tippen überspringt. */
 let skipIntro = null;
 const introWait = (ms) => new Promise((done) => { let fin = false; const end = () => { if (fin) return; fin = true; skipIntro = null; done(); }; skipIntro = end; wait(ms).then(end); });
@@ -484,11 +490,15 @@ for (let i = 0; i < 5; i++) {
   b.innerHTML = '<i></i>'.repeat(9) + '<span class="mark"><i class="ic"></i></span>';
   b.onclick = () => tapDie(i); tray.appendChild(b);
 }
+const pipNodes = Array.from(tray.children, die => Array.from(die.children).slice(0, 9));
 function drawDice(rollingIdx = [], luckyIdx = -1) {
   const selDice = S.sel && !S.sel.assigned ? S.sel.dice : [];
   S.dice.forEach((d, i) => {
     const el = tray.children[i], on = PIPS[d.v] || [];
-    [...el.querySelectorAll(':scope > i')].forEach((p, k) => p.classList.toggle('on', on.includes(k)));
+    if (el.dataset.face !== String(d.v)) {
+      pipNodes[i].forEach((p, k) => p.classList.toggle('on', on.includes(k)));
+      el.dataset.face = d.v;
+    }
     const owner = S.combos.find((c) => c.assigned && c.dice.includes(i));
     el.className = 'die' + (d.locked ? ' held' : '') + (d.cursed ? ' cursed' : '') + (selDice.includes(i) ? ' sel' : '') + (owner ? ' as-' + owner.assigned : '') + (rollingIdx.includes(i) ? ' rolling' : '') + (i === luckyIdx ? ' lucky' : '');
     el.querySelector('.mark .ic').className = 'ic ' + (d.cursed ? 'i-schloss' : 'i-halten'); // Schloss hat Vorrang (layout.json wuerfel.prioritaet)
@@ -498,7 +508,7 @@ function drawDice(rollingIdx = [], luckyIdx = -1) {
 function tapDie(i) { if (S.picking) { rerollOne(i); return; } toggleHold(i); }
 function toggleHold(i) {
   const d = S.dice[i];
-  if (!d || S.busy || S.over || S.rollsUsed === 0 || d.cursed || S.rerollsLeft <= 0) return;
+  if (!d || S.busy || S.over || turnReady() || S.rollsUsed === 0 || d.cursed || S.rerollsLeft <= 0) return;
   d.locked = !d.locked; cancelAutoEnd(); sfx(d.locked ? 'lock' : 'unlock'); S.moves++;
   drawDice(); drawControls(); guide();
 }
@@ -548,7 +558,7 @@ function announce() {
 
 /* ===== Heldenfähigkeit (adventure.gd hero_ability, einmal pro Kampf) ===== */
 function abilityReady() {
-  if (!S.hero || S.busy || S.over || S.rollsUsed === 0 || S.abilityUsed) return false;
+  if (!S.hero || S.busy || S.over || turnReady() || S.rollsUsed === 0 || S.abilityUsed) return false;
   return S.hero === 'warden' ? S.shield > 0 : S.dice.some((d) => !d.cursed);
 }
 function drawAbility() {
@@ -600,6 +610,10 @@ function val(c, slot, extra) {
 }
 /** Wanderer „Alles auf Angriff“: alle Kombos im Angriff, eine davon mit mind. 3 Würfeln → +20 % (rules.gd slot_value). */
 const allInWith = (extra) => S.hero === 'wanderer' && S.combos.length > 0 && S.combos.every((c) => c.assigned === 'attack' || c === extra) && S.combos.some((c) => c.dice.length >= 3);
+function bossRoars(dealt) {
+  const e = S.enemy;
+  return !!e && f_isBoss() && e.phase === 1 && dealt > 0 && e.hp - dealt <= e.maxHp / 2;
+}
 function incoming() { if (!S.enemy || S.enemy.roarPending) return 0; return intentSteps().filter((a) => a.t === 'atk' || a.t === 'bigatk').reduce((s, a) => s + rawDamage(a), 0); }
 function pending(slot, extra) {
   const list = S.combos.filter((c) => c.assigned === slot).concat(extra ? [extra] : []);
@@ -647,40 +661,87 @@ function drawControls() {
     if (fresh) b.style.animationDelay = i * 0.07 + 's'; else b.style.animation = 'none';
     b.innerHTML = `<b${sub ? '' : ' style="top:13px"'}>${T[c.type]}</b>${sub ? `<small>${sub}</small>` : ''}<i class="ic i-raute"></i>`;
     b.setAttribute('aria-label', T[c.type] + (sub ? ' · ' + sub : ''));
-    b.onclick = () => { if (S.busy || S.over) return; if (c.assigned) { c.assigned = null; sfx('unlock'); } else sfx('click'); S.sel = c; cancelAutoEnd(); drawDice(); drawControls(); guide(); };
+    if (!c.assigned) allowDrag(b, c);
+    b.onclick = () => { if (S.busy || S.over || !b.isConnected) return; if (c.assigned) { c.assigned = null; sfx('unlock'); } else sfx('click'); S.sel = c; cancelAutoEnd(); drawDice(); drawControls(); guide(); };
     box.appendChild(b);
   });
   const c = S.sel && !S.sel.assigned ? S.sel : null, can = !!c && !S.busy && !S.over, plan = can ? plannedSlot(c) : null;
   for (const slot of ['attack', 'shield', 'heal']) {
     const el = $('slot-' + slot); el.disabled = !can; el.classList.toggle('plan', plan === slot);
-    const v = c ? shownValue(c, slot) : pending(slot);
+    let v = c ? shownValue(c, slot) : pending(slot);
+    if (!c && slot === 'attack' && S.weakNext) v = Math.floor(v * 0.7);
+    if (slot === 'heal') v = Math.min(v, Math.max(0, MAX_HP - S.hp - (c ? pending('heal') : 0)));
     let mod = '';
     if (slot === 'attack' && S.weakNext) mod = '<span class="mod n9">−30%</span>';
     else if (slot === 'attack' && c && allInWith(c)) mod = '<span class="mod up n9">+20%</span>';
     el.innerHTML = `<i class="ic i-${SLOT_IC[slot]}"></i><span class="t">${T[slot]}</span><span class="v">${v}</span>${mod}`;
     el.setAttribute('aria-label', T[slot] + ' ' + v);
   }
-  const btn = $('roll'), stuck = isStuck();
+  const btn = $('roll'), stuck = isStuck() || turnReady();
   btn.innerHTML = (stuck ? '' : '<i class="ic i-wuerfel"></i>') + `<span>${stuck ? T.endTurn : rerollLabel(S.rerollsLeft)}</span><i class="prog"></i>`;
   btn.disabled = S.busy || S.over || (!stuck && (S.rollsUsed === 0 || S.rerollsLeft <= 0 || S.dice.every((d) => d.locked || d.cursed)));
   drawAbility(); drawBars();
 }
 const isStuck = () => S.rollsUsed > 0 && !S.busy && !S.over && S.combos.length === 0 && (S.rerollsLeft <= 0 || S.dice.every((d) => d.locked || d.cursed)) && !(S.hero === 'wanderer' && abilityReady());
+// Eine Kombo lässt sich antippen oder direkt auf ein Zielfeld ziehen.
+let drag = null;
+const turnReady = () => S.combos.length > 0 && S.combos.every(c => c.assigned);
+function stopDrag() {
+  if (drag && drag.over) drag.over.el.classList.remove('drop-target');
+  drag = null;
+}
+function dragOver(ev) {
+  if (!drag || drag.id !== ev.pointerId) return;
+  const target = drag.slots.find(({ rect: r }) => ev.clientX >= r.left && ev.clientX <= r.right &&
+    ev.clientY >= r.top && ev.clientY <= r.bottom);
+  if (target === drag.over) return;
+  if (drag.over) drag.over.el.classList.remove('drop-target');
+  drag.over = target;
+  if (target) target.el.classList.add('drop-target');
+}
+function allowDrag(button, combo) {
+  button.onpointerdown = ev => {
+    if (paused || S.busy || S.over || drag || S.picking || !ev.isPrimary || ev.button !== 0) return;
+    const slots = ['attack', 'shield', 'heal'].map(slot => {
+      const el = $('slot-' + slot);
+      return { slot, el, rect: el.getBoundingClientRect() };
+    });
+    try { button.setPointerCapture(ev.pointerId); } catch (_) { return; }
+    drag = { id: ev.pointerId, slots };
+  };
+  button.onpointermove = dragOver;
+  button.onpointerup = ev => {
+    if (!drag || ev.pointerId !== drag.id) return;
+    dragOver(ev);
+    const target = drag.over;
+    stopDrag();
+    if (!target || !button.isConnected || S.busy || paused || !S.combos.includes(combo)) return;
+    S.sel = combo;
+    assign(target.slot);
+  };
+  button.onlostpointercapture = button.onpointercancel = stopDrag;
+}
+window.addEventListener('blur', stopDrag);
+window.addEventListener('resize', stopDrag);
+document.addEventListener('visibilitychange', stopDrag);
+document.addEventListener('click', ev => {
+  if (paused) { ev.stopImmediatePropagation(); ev.preventDefault(); }
+}, true);
 function assign(slot) {
   const c = S.sel; if (!c || c.assigned || S.busy || S.over) return;
   c.assigned = slot; S.moves++; sfx('assign', slot); hideFinger(); stopPicking();
   S.sel = S.combos.find((x) => !x.assigned) || null;
   drawDice(); drawControls();
-  if (S.combos.every((x) => x.assigned)) scheduleAutoEnd(); else guide();
+  if (turnReady()) scheduleAutoEnd(); else guide();
 }
 for (const slot of ['attack', 'shield', 'heal']) $('slot-' + slot).onclick = () => assign(slot);
-$('roll').onclick = () => { if (isStuck()) { endTurn(); return; } roll(); };
+$('roll').onclick = () => { if (isStuck() || turnReady()) { endTurn(); return; } roll(); };
 
 /** Zug endet von selbst, sobald alle Kombos zugewiesen sind (wie im Spiel, kurze Bedenkzeit). */
 let autoTimer = 0;
 function scheduleAutoEnd() {
   cancelAutoEnd(); say(T.autoEnd);
-  const prog = $('roll').querySelector('.prog'); if (prog) { prog.style.setProperty('--t', '1.3s'); prog.classList.add('run'); }
+  const prog = $('roll').querySelector('.prog'); if (prog) prog.classList.add('run');
   const token = autoTimer = Math.random();
   wait(1300).then(() => { if (autoTimer === token) { autoTimer = 0; endTurn(); } });
 }
@@ -689,7 +750,7 @@ function cancelAutoEnd() { if (!autoTimer) return; autoTimer = 0; const prog = $
 /* ===== Vorschlag (wie suggest_assignments: alle 3^n Zuweisungen bewerten) ===== */
 function suggestion() {
   const open = S.combos.filter((c) => !c.assigned); if (!open.length) return null;
-  const slots = ['attack', 'shield', 'heal']; let best = null;
+  const slots = ['attack', 'shield', 'heal'], threat = incoming(); let best = null;
   for (let code = 0; code < Math.pow(3, open.length); code++) {
     const plan = new Map(); let k = code; open.forEach((c) => { plan.set(c, slots[k % 3]); k = Math.floor(k / 3); });
     const of = (c) => c.assigned || plan.get(c);
@@ -698,10 +759,12 @@ function suggestion() {
     const sum = (slot) => S.combos.reduce((s, c) => { if (of(c) !== slot) return s; let v = RULES.comboValues(c)[slot]; if (slot === 'attack') { v = Math.floor(v + S.power / nAtk); if (allIn) v = Math.floor(v * RULES.ALL_IN); } return s + v; }, 0);
     let atk = sum('attack'); if (S.weakNext) atk = Math.floor(atk * 0.7);
     const dealt = Math.min(S.enemy.hp, Math.max(0, atk - S.enemy.block)), lethal = dealt >= S.enemy.hp;
-    const inc = lethal ? 0 : incoming(), prevented = Math.min(inc, S.shield + sum('shield'));
+    const inc = lethal || bossRoars(dealt) ? 0 : threat, prevented = Math.min(inc, S.shield + sum('shield'));
     const carry = S.upgrade ? Math.min(RULES.CARRY, Math.max(0, S.shield + sum('shield') - inc)) * 0.35 : 0;
-    const healed = Math.min(sum('heal'), MAX_HP - S.hp + Math.max(0, inc - prevented));
-    const score = dealt + prevented * 0.9 + carry + healed * (S.hp < 20 ? 0.9 : 0.5) + (lethal ? 1000 : 0);
+    // Heilung kommt vor dem Gegenschlag. Ein sicherer Sieg geht vor, sonst überleben.
+    const healed = Math.min(sum('heal'), MAX_HP - S.hp);
+    const fatal = inc - prevented >= S.hp + healed;
+    const score = dealt + prevented * 0.9 + carry + healed * (S.hp < 20 ? 0.9 : 0.5) + (lethal ? 1000 : fatal ? -1000 : 0);
     if (!best || score > best.score) best = { score, plan };
   }
   return best.plan;
@@ -734,8 +797,9 @@ function projection() {
   const e = S.enemy; if (!e || S.over || S.busy || S.rollsUsed === 0) return { dealt: 0, loss: 0 };
   let atk = pending('attack'); if (S.weakNext) atk = Math.floor(atk * 0.7);
   const dealt = Math.min(e.hp, Math.max(0, atk - e.block));
-  const inc = dealt >= e.hp ? 0 : incoming();
-  return { dealt, loss: Math.min(S.hp, Math.max(0, inc - S.shield - pending('shield'))) };
+  const inc = dealt >= e.hp || bossRoars(dealt) ? 0 : incoming();
+  const heal = Math.min(MAX_HP - S.hp, pending('heal'));
+  return { dealt, loss: Math.min(S.hp, Math.max(0, inc - S.shield - pending('shield') - heal)) };
 }
 function drawBars() {
   const e = S.enemy, pr = projection();
@@ -814,19 +878,21 @@ function say(text, good) { const s = $('status'); s.textContent = text; s.classN
 let idleTimer = 0;
 function showFinger(el) {
   const f = $('finger'); if (!el) { hideFinger(); return; }
-  const r = el.getBoundingClientRect(); f.style.left = r.left + r.width * 0.55 + 'px'; f.style.top = r.top + r.height * 0.45 + 'px'; f.removeAttribute('hidden'); // SVG kennt .hidden nicht
+  const r = el.getBoundingClientRect(); const slot = el.classList.contains('slot');
+  f.style.left = Math.min(innerWidth - 30, r.left + r.width * (slot ? 0.74 : 0.55)) + 'px';
+  f.style.top = r.top + r.height * (slot ? 0.65 : 0.45) + 'px'; f.removeAttribute('hidden'); // SVG kennt .hidden nicht
 }
 function hideFinger() { $('finger').setAttribute('hidden', ''); }
 /** Status-Text und (in den geführten Zügen sofort, sonst nach Leerlauf) die Hand auf den nächsten sinnvollen Schritt. */
 function guide() {
   clearTimeout(idleTimer); hideFinger();
-  if (S.busy || S.over || S.rollsUsed === 0) return;
+  if (S.busy || S.over || S.rollsUsed === 0 || turnReady()) return;
   let target = null, text = T.where, eager = false, good = false;
   const sc = script();
   if (S.picking) { text = T.pickDie; const k = sc && sc.pick != null ? sc.pick : -1; target = k >= 0 ? tray.children[k] : null; eager = k >= 0; }
   else if (isStuck()) { text = T.stuck; target = $('roll'); eager = true; }
   else if (!S.combos.length) {
-    text = T.noCombo; target = S.dice.some((d) => d.locked) ? $('roll') : null;
+    text = T.noCombo; target = $('roll');
     if (S.hero === 'wanderer' && abilityReady() && (S.rerollsLeft <= 0 || S.dice.every((d) => d.locked || d.cursed))) { text = T.luckHint; target = $('ability'); }
   } else if (S.sel && !S.sel.assigned) {
     const plan = suggestion(); target = $('slot-' + (plan ? plan.get(S.sel) : 'attack'));
@@ -839,11 +905,18 @@ function guide() {
     else if (S.sel && !S.sel.assigned && sc.slot) target = $('slot-' + sc.slot);
   }
   if (S.picking && sc && sc.pickHint) text = tx(sc.pickHint);
+  if (S.picking && !target) {
+    // Doppel behalten, lieber einen niedrigen Einzelwürfel neu werfen.
+    const available = S.dice.map((d,i) => i).filter(i => !S.dice[i].cursed);
+    const weight = i => S.dice[i].v + (S.combos.some(c => c.dice.includes(i)) ? 10 : 0);
+    available.sort((a,b) => weight(a) - weight(b));
+    target = tray.children[available[0]];
+  }
   say(text, good);
   if (!target) return;
-  idleTimer = setTimeout(() => { if (!S.busy && !S.over && !paused) showFinger(target); }, eager ? 450 : 5000);
+  idleTimer = setTimeout(() => { if (!S.busy && !S.over && !paused && !drag && !turnReady()) showFinger(target); }, eager ? 380 : 3700);
 }
-document.addEventListener('pointerdown', (ev) => { unlock(); if (skipIntro && !ev.target.closest('#sound')) skipIntro(); if (!ev.target.closest('.die,.slot,.roll,.card,.ability,.hcard')) return; hideFinger(); });
+document.addEventListener('pointerdown', (ev) => { if (paused) return; unlock(); if (skipIntro && !ev.target.closest('#sound')) skipIntro(); if (!ev.target.closest('.die,.slot,.roll,.card,.ability,.hcard')) return; hideFinger(); });
 
 /* ===== Ablauf ===== */
 function setupStage(index) {
@@ -918,7 +991,7 @@ async function endTurn() {
       if (e.hp <= 0) break;
     }
   }
-  if (heals.length && S.hp > 0) { const total = heals.reduce((s, c) => s + val(c, 'heal'), 0); S.hp = Math.min(MAX_HP, S.hp + total); float('hero', '+' + total, 'heal'); sparks('hero', 8, '#8ff0a8'); sfx('heal'); drawBars(); await wait(380); }
+  if (heals.length && S.hp > 0) { const total = Math.min(MAX_HP - S.hp, heals.reduce((s, c) => s + val(c, 'heal'), 0)); S.hp += total; float('hero', '+' + total, 'heal'); sparks('hero', 8, '#8ff0a8'); sfx('heal'); drawBars(); await wait(380); }
   if (shields.length) {
     const total = shields.reduce((s, c) => s + val(c, 'shield'), 0); S.shield += total; float('hero', '+' + total, 'sh'); sfx('shield'); restart($('bubble'), 'hit');
     if (S.hero === 'warden') { $('heroImg').src = heroImg('block'); setTimeout(() => { if (!S.over) $('heroImg').src = heroImg('idle'); }, 1500); }

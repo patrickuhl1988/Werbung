@@ -67,7 +67,8 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
 .wm-brand.wm-plate::before,.wm-brand.wm-plate::after{content:"";position:absolute;top:50%;width:2.5px;height:2.5px;margin-top:-1.25px;border-radius:50%;background:radial-gradient(#fff3c8,#7a5717)}.wm-brand.wm-plate::before{left:4px}.wm-brand.wm-plate::after{right:4px}</style><script>window.wmBrand=function(sel,make){var run=function(){document.querySelectorAll(sel).forEach(function(el){if(el.querySelector(':scope > .wm-brand'))return;var n=make(el);if(!n)return;n.classList.add('wm-brand');if(el!==document.body&&getComputedStyle(el).position==='static')el.style.position='relative';el.appendChild(n)})};var go=function(){run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()};
 window.wmEl=function(html){var t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild};
 window.wmDe=/^de/.test(new URLSearchParams(location.search).get('lang')||navigator.language||'');
-wmBrand('#frame',function(){return wmEl('<div class="wm-plate" aria-hidden="true">JOCULUS</div>')});</script><!-- /wm-brand --></head><body><main>
+wmBrand('#frame',function(){return wmEl('<div class="wm-plate" aria-hidden="true">JOCULUS</div>')});</script><!-- /wm-brand --><style>.drag-over{background:rgba(255,209,73,.52)!important;box-shadow:inset 0 0 0 3px #f7af35;fill:#ffd54c88;stroke:#e49b27;stroke-width:3px}</style>
+</head><body><main>
 <header><div class="brand serif" id="brand">Dame Meister</div><span class="ad-label" id="adLabel"></span><button id="sound" class="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="on" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="off" d="m16 9 5 6m0-6-5 6"/></svg></button></header>
 <section class="intro"><h1 class="serif" id="headline"></h1>
 <div class="goal"><span class="bulb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0l-1 3H9zM12 1v1M2 7l2 1m16 0 2-1"/></svg></span><div class="goal-text"><strong class="serif" id="goal"></strong><span id="goalSub"></span></div><div class="progress"><span class="lbl" id="stage"></span><div class="dots" id="dots" aria-hidden="true"></div></div></div></section>
@@ -180,6 +181,66 @@ function legal(){return E.generateMoves(state);}
 function gained(){return E.lead(state.board,P.player)-E.lead(start.board,P.player);}
 function onLine(){return line.every((m,i)=>P.solution[i]&&P.solution[i].from===m.from&&P.solution[i].to===m.to);}
 function bestFor(from,to){let best=null;for(const m of legal())if(m.from===from&&m.to===to&&(!best||m.captures.length>best.captures.length))best=m;return best;}
+(function(el){
+  // Keep the existing click and keyboard controls. Only take over after a deliberate drag.
+  el.style.touchAction='none';
+  var gesture=null,blockClick=false;
+  function cancel(){
+    if(gesture && gesture.hover)gesture.hover.classList.remove('drag-over');
+    gesture=null;
+  }
+  el.addEventListener('pointerdown',function(e){
+    if(e.isPrimary===false||e.button!==0)return;
+    cancel();blockClick=false;
+    var start=e.target.closest('.sq.d');
+    if(!start)return;
+    var points=Array.from(el.querySelectorAll('.sq.d'));
+    var from=+start.dataset.sq;
+    if(from<0 || !(!paused && !busy && phase==='play' && state.board[from]?.player===P.player))return;
+    gesture={id:e.pointerId,x:e.clientX,y:e.clientY,from:from,points:points};
+  });
+  function move(e){
+    var d=gesture;
+    if(!d || d.id!==e.pointerId)return;
+    if(!d.rects){
+      if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;
+      blockClick=true;
+      if(selected!==d.from)tap(d.from);
+      if(selected!==d.from){cancel();return;}
+      try{el.setPointerCapture(e.pointerId);}catch(ignore){}
+      d.allowed=legal().filter(m=>m.from===d.from).map(m=>m.to);
+      d.rects=d.points.map(function(b){var r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,Math.max(18,r.width*.65)];});
+    }
+    var near=null,best=Infinity;
+    for(var i=0;i<d.rects.length;i++){
+      if(!d.allowed.includes(+d.points[i].dataset.sq))continue;
+      var r=d.rects[i],dist=Math.hypot(e.clientX-r[0],e.clientY-r[1]);
+      if(dist<best && dist<r[2]){best=dist;near=d.points[i];}
+    }
+    if(near!==d.hover){
+      if(d.hover)d.hover.classList.remove('drag-over');
+      if(near)near.classList.add('drag-over');
+      d.hover=near;
+    }
+  }
+  el.addEventListener('pointermove',move);
+  el.addEventListener('pointerup',function(e){
+    if(!gesture || gesture.id!==e.pointerId)return;
+    move(e);
+    var d=gesture,start=d&&d.hover;
+    cancel();
+    if(start && selected===d.from){
+      var points=d.points,to=+start.dataset.sq;
+      if(to!==d.from)tap(to);
+    }
+  });
+  el.addEventListener('pointercancel',cancel);
+  window.addEventListener('blur',cancel);
+  window.addEventListener('resize',cancel);
+  el.addEventListener('click',function(e){
+    if(blockClick && e.detail){e.preventDefault();e.stopPropagation();blockClick=false;}
+  },true);
+})($('board'));
 function buildBoard(){const b=$('board');b.replaceChildren();for(let sq=0;sq<64;sq++){const r=Math.floor(sq/8),c=sq%8,dark=(r+c)%2===1;const el=document.createElement(dark?'button':'div');el.className='sq'+(dark?' d':'');if(dark){el.dataset.sq=sq;el.onclick=()=>tap(sq);}b.append(el);}
 layer=document.createElement('div');layer.className='layer';marks=document.createElement('div');marks.className='layer';b.append(marks,layer);
 const f=$('frame');for(let i=0;i<8;i++){const rk=document.createElement('span');rk.className='coord rank';rk.textContent=8-i;rk.style.top=`calc(4.2% + ${(i+.5)/8} * 91.6%)`;const fl=document.createElement('span');fl.className='coord file';fl.textContent=FILES[i];fl.style.left=`calc(4.2% + ${(i+.5)/8} * 91.6%)`;f.append(rk,fl);}}
@@ -190,7 +251,7 @@ function renderMarks(){marks.replaceChildren();const add=(sq,cls)=>{const el=doc
 if(last){add(last.from,'m-last');add(last.to,'m-last');}
 if(hintMove){add(hintMove.from,'m-hint');add(hintMove.to,'m-hint');}
 if(selected>=0){add(selected,'m-sel');const ms=legal().filter(m=>m.from===selected);for(const m of ms){add(m.to,m.captures.length?'m-cap':'m-dot');for(const c of m.captures)add(c,'m-threat');}}
-else if(phase==='play'&&!busy&&!touched)for(const sq of selectable())add(sq,'m-can');
+else if(phase==='play'&&!busy)for(const sq of selectable())add(sq,'m-can');
 pieceEls.forEach((el,sq)=>el.classList.toggle('sel',sq===selected));
 document.querySelectorAll('.sq.d').forEach(b=>{const sq=+b.dataset.sq,p=state.board[sq];b.setAttribute('aria-label',`${t.sq} ${name(sq)}${p?', '+t[(p.player==='white'?'w':'b')+(p.kind==='king'?'k':'m')]:''}`);b.setAttribute('aria-pressed',String(sq===selected));});}
 function renderUi(){const g=gained();$('headline').textContent=t.heads[level]||t.heads[0];$('goal').textContent=t.goal(P.gain,P.moves);$('goalSub').textContent=t.sub;$('stage').textContent=`${t.stage} ${level+1}/${PUZZLES.length}`;
@@ -228,7 +289,7 @@ say(all?t.doneT:t.won);if(all)$('cta').classList.add('pulse');}
 else{sfx.play('invalid');$('badge').textContent='↺';$('resTitle').textContent=t.lost;$('resText').textContent=t.lostText;$('resMain').textContent=t.retry;$('resAlt').textContent=t.tip;
 $('resMain').onclick=()=>{sfx.play('button');load();};$('resAlt').onclick=()=>{sfx.play('button');load();showHint();};say(t.lost);}
 renderUi();}
-function showHint(){if(busy||phase!=='play')return;let m=null;if(onLine()){const s=P.solution[line.length];if(s)m=bestFor(s.from,s.to);}if(!m)m=E.defend(state);if(!m){say(t.offLine);return;}
+function showHint(){if(paused||busy||phase!=='play')return;let m=null;if(onLine()){const s=P.solution[line.length];if(s)m=bestFor(s.from,s.to);}if(!m)m=E.defend(state);if(!m){say(t.offLine);return;}
 hintMove={from:m.from,to:m.to};selected=m.from;touched=true;say(t.hint);renderMarks();}
 function load(){const p=E.decode(PUZZLES[level]);P=p;state=p.state;start=p.state;used=0;undoStack=[];line=[];selected=-1;hintMove=null;last=null;busy=false;phase='play';touched=false;
 $('result').hidden=true;$('cta').classList.toggle('pulse',false);render();say(t.ready);}

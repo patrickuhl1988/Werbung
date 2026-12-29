@@ -32,7 +32,7 @@ img{-webkit-user-drag:none;user-select:none}
 /* Fundkarten-Ablage wie build_tray (paper_style 36, Creme, Rand c9a87a) */
 .tray{grid-area:tray;position:relative;z-index:3;background:#f4e9d8;border:3px solid #c9a87a;border-bottom:0;border-radius:calc(36px*var(--u)) calc(36px*var(--u)) 0 0;box-shadow:0 -6px 14px rgba(0,0,0,.35);padding:calc(24px*var(--u))}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(14px*var(--u))}
-.tk{position:relative;min-height:calc(210px*var(--u));background:#fbf3e6;border:3px solid #d8c3a0;border-radius:calc(20px*var(--u));box-shadow:0 3px 4px rgba(0,0,0,.35);padding:calc(10px*var(--u));display:flex;align-items:center;gap:calc(10px*var(--u));min-width:0;transform-origin:50% 50%}
+.tk{cursor:pointer;touch-action:manipulation;position:relative;min-height:calc(210px*var(--u));background:#fbf3e6;border:3px solid #d8c3a0;border-radius:calc(20px*var(--u));box-shadow:0 3px 4px rgba(0,0,0,.35);padding:calc(10px*var(--u));display:flex;align-items:center;gap:calc(10px*var(--u));min-width:0;transform-origin:50% 50%}
 .tk.story{border:max(calc(5px*var(--u)),2.5px) solid #e0a63c}.tk.ghostslot{visibility:hidden}
 .tk .ic{position:relative;width:calc(150px*var(--u));height:calc(150px*var(--u));min-width:40px;min-height:40px;flex:none}.tk .ic img{width:100%;height:100%;object-fit:contain}
 .tk .stampm{position:absolute;inset:0;opacity:0;pointer-events:none}.tk .stampm svg{width:100%;height:100%;overflow:visible}
@@ -304,6 +304,7 @@ function openStore() {
 /* ===== Zustand ===== */
 const S = {};
 function resetState() {
+  S.lastHit = null;
   Object.assign(S, {
     queue: ITEMS.map((it) => it.id), tickets: [], chain: 0, chainColor: '', bestChain: 0, dank: 0, misses: 0, finds: 0, moves: 0,
     done: false, lost: false, reviewing: false, locked: true, hinting: false, idle: 0, hintAt: QA_AUTO ? 0.6 : 5.0, autoTarget: null, autoTapAt: 2.6,
@@ -330,7 +331,9 @@ const V = { w: 1, h: 1, zoom: 1, minZoom: 1, maxZoom: 3, defZoom: 1, panX: 0, pa
 const scene = $('scene'), sg = scene.getContext('2d');
 const fxc = $('fx'), fg = fxc.getContext('2d');
 let U = 0.33;
+let viewChanged = true;
 function layout() {
+  viewChanged = true;
   const W = innerWidth, H = innerHeight;
   const land = W > H && W >= 440;
   U = land ? Math.min(H / 1000, W / 1700) : Math.min(Math.min(W, 760) / 1080, H / 1700);
@@ -340,7 +343,7 @@ function layout() {
   const oldCenter = V.w > 1 ? toWorld(V.w / 2, V.h / 2) : null;
   const oldRel = V.w > 1 ? V.zoom / V.defZoom : 1;
   V.w = Math.max(1, r.width); V.h = Math.max(1, r.height); V.left = r.left; V.top = r.top;
-  V.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  V.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1400000 / (W * H)));
   scene.width = Math.round(V.w * V.dpr); scene.height = Math.round(V.h * V.dpr);
   fxc.width = Math.round(W * V.dpr); fxc.height = Math.round(H * V.dpr);
   const band = DATA.scene.band;
@@ -425,6 +428,16 @@ function ticketEl(id) {
   el.querySelector('.tag i').style.background = it.hex;
   el.querySelector('.tag span').textContent = T.colors[it.color];
   el.dataset.id = id;
+  // A second hint on a revealed clue directs Pip to that precise item.
+  el.setAttribute('role','button'); el.tabIndex = 0;
+  const guide = () => {
+    if (paused || S.done || it.found) return;
+    if (useHint(it)) { S.idle = 0; S.autoTarget = null; pop(el, 1.05, .24); }
+  };
+  el.addEventListener('click', (e) => { if (!e.button) guide(); });
+  el.addEventListener('keydown', (e) => {
+    if (!e.repeat && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); userActive(); guide(); }
+  });
   return el;
 }
 function buildTray() {
@@ -484,7 +497,11 @@ function tickFx(dt) {
   for (let i = paws.length - 1; i >= 0; i--) { paws[i].age += dt; if (paws[i].age >= paws[i].end) paws.splice(i, 1); }
   for (let i = glints.length - 1; i >= 0; i--) if (clock - glints[i].born > 0.9) glints.splice(i, 1);
 }
+let fxVisible = false;
 function drawFx() {
+  const active = parts.length || rings.length || paws.length;
+  if (!active && !fxVisible) return;
+  fxVisible = !!active;
   const d = V.dpr; fg.setTransform(d, 0, 0, d, 0, 0); fg.clearRect(0, 0, fxc.width, fxc.height);
   for (const p of paws) {
     const t = p.age - p.delay; if (t < 0) continue;
@@ -717,7 +734,7 @@ function showCurioInfo() {
 const pointers = new Map();
 let press = null, dragging = false, pinch = null, suppressUntil = 0, dragAt = null;
 function userActive() {
-  userTouched = true; S.idle = 0; hideFinger(); unlockAudio();
+  userTouched = true; S.idle = 0; if (!QA_AUTO) S.hintAt = 6; hideFinger(); unlockAudio();
   if (S.autoTarget) S.autoTarget = null;
   if (B.mode !== 'still') { B.mode = 'still'; B.tok++; B.tx = B.x; B.ty = B.y; }
 }
@@ -753,7 +770,7 @@ scene.addEventListener('pointermove', (e) => {
     keepBeamInView(); return;
   }
   if (!press) return;
-  if (dragging || Math.hypot(e.clientX - press.x, e.clientY - press.y) > Math.max(22 * U, 7)) {
+  if (dragging || Math.hypot(e.clientX - press.x, e.clientY - press.y) > Math.max(24 * U, 9)) {
     dragging = true;
     if (S.reviewing && canPan()) { const prev = dragAt || press; V.panX += e.clientX - prev.x; V.panY += e.clientY - prev.y; clampView(); dragAt = { x: e.clientX, y: e.clientY }; return; }
     if (!canAim()) return;
@@ -772,7 +789,7 @@ function pointerEnd(e) {
   }
   if (!pointers.size) { press = null; dragging = false; endDrag(); }
 }
-scene.addEventListener('pointerup', pointerEnd); scene.addEventListener('pointercancel', pointerEnd);
+scene.addEventListener('pointerup', pointerEnd); scene.addEventListener('pointercancel', pointerEnd); scene.addEventListener('lostpointercapture', pointerEnd);
 scene.addEventListener('wheel', (e) => { e.preventDefault(); if (canPan()) { zoomAt(e.clientX - V.left, e.clientY - V.top, e.deltaY < 0 ? 1.12 : 1 / 1.12); keepBeamInView(); } }, { passive: false });
 /* Kegel am Rand: die Szene rollt mit, solange der Finger dort bleibt */
 function edgeScroll(dt) {
@@ -800,6 +817,8 @@ function tap(lx, ly) {
   sfx('tap', -10, 0.9 + Math.random() * 0.2);
   const w = toWorld(lx, ly);
   const hit = pick(w.x, w.y);
+  // A second touch on a departing item should not spend another attempt.
+  if (!hit && S.lastHit && clock - S.lastHit.t < .48 && Math.hypot(sx-S.lastHit.x, sy-S.lastHit.y) < 30) return;
   if (!hit) {
     const tol = Math.max(30 * U, 11) / V.zoom;
     if (ITEMS.some((it) => it.native && it.found && Math.abs(w.x - it.px) <= it.bw / 2 + tol && Math.abs(w.y - it.py) <= it.bh / 2 + tol)) { floatText(sx, sy, T.already, C.CREAM, 36); return; }
@@ -810,7 +829,7 @@ function tap(lx, ly) {
 /* Treffertest wie pick(): Alpha-Maske mit Toleranzring, hohle Dinge zählen in der Mitte, gemalte Ziele im Rechteck */
 function pick(wx, wy) {
   let best = null, bestD = Infinity;
-  const tol = Math.max(30 * U, 11);
+  const tol = Math.max(33 * U, 13);
   for (const it of ITEMS) {
     if (it.found) continue;
     const dx = wx - it.px, dy = wy - it.py;
@@ -840,6 +859,7 @@ function pick(wx, wy) {
 function find(it, sx, sy, byUser) {
   if (S.done || it.found) return;
   it.found = true;
+  S.lastHit = { x: sx, y: sy, t: clock };
   S.queue = S.queue.filter((id) => id !== it.id);
   S.finds++;
   const same = it.color === S.chainColor;
@@ -938,15 +958,15 @@ function hintTarget() {
   for (const id of S.tickets) { const it = BY_ID[id]; if (!it.found) return it; }
   return ITEMS.find((it) => !it.found) || null;
 }
-function useHint() {
+function useHint(preferred) {
   if (S.done || S.locked || S.hinting || paused) return null;
-  const target = hintTarget(); if (!target) return null;
+  const target = preferred || hintTarget(); if (!target || target.found) return null;
   S.hinting = true; wait(2.0).then(() => { S.hinting = false; });
   sfx('hint_meow', -2);
   pop($('pipImg'), 1.2, 0.3);
   if (S.coachStep < 3) hideCoach();
   const tok = ++B.tok; B.mode = 'auto'; B.tx = B.x; B.ty = B.y;
-  panTo(target.px, target.py, 0.42).then(() => { if (tok === B.tok) pawTrail(target, tok); });
+  panTo(target.px, target.py, 0.42).then(() => { if (tok === B.tok && !target.found) pawTrail(target, tok); });
   return target;
 }
 function pawTrail(target, tok) {
@@ -1171,6 +1191,7 @@ async function start() {
   if (!S.done && !S.finds) { S.coachStep = 1; coach(T.coach1, 6.5); }
 }
 function autoplay(dt) {
+  if (pointers.size) return;
   if (S.done || S.locked || paused) return;
   S.idle += dt;
   if (!S.autoTarget && S.idle >= S.hintAt) {
@@ -1188,12 +1209,17 @@ function autoplay(dt) {
 /* ===== Hauptschleife ===== */
 let last = performance.now();
 function frame(now) {
+  // Avoid repainting the full scene behind the result card or while the host is paused.
+  if (paused || document.hidden || (!$('end').hidden && !tweens.size && !fxVisible && !viewChanged)) {
+    last = now; requestAnimationFrame(frame); return;
+  }
+  if (now > last && now - last < 15) { requestAnimationFrame(frame); return; }
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (!paused) {
     clock += dt;
     runTweens(); edgeScroll(dt); tickBeam(dt); tickFx(dt); tickMotes(dt); autoplay(dt);
   }
-  drawScene(); drawFx(); placeFinger();
+  drawScene(); drawFx(); placeFinger(); viewChanged = false;
   requestAnimationFrame(frame);
 }
 

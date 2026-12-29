@@ -302,7 +302,7 @@ html,body,#bg{background-color:#d4ab72}
       if (dist(x, y, c[0], c[1]) < c[2]) { blocked(r, ROCK[k]); return "rock"; }
     }
     var uv = UV(x, y); r.pts.push({ u: uv[0], v: uv[1], x: x, y: y });
-    var hit = r.i === 0 ? inLake(x, y, .82) : dist(x, y, vilAt()[0], vilAt()[1]) < S.m * .1;
+    var hit = r.i === 0 ? inLake(x, y, .98) : dist(x, y, vilAt()[0], vilAt()[1]) < Math.max(24, S.m * .11);
     if (hit) { r.connected = true; connectedNow(r); return "goal"; }
     return "";
   }
@@ -322,7 +322,7 @@ html,body,#bg{background-color:#d4ab72}
     shake(5); cue("arrow_blocked", .9); synth.note(4, { dur: .25, gain: .08 });
     burst(t.x, t.y, 10, { cols: ["#A87A4A", "#C9A16E", "#7A5532"], speed: 160, grav: 420, size: 4, life: .6 });
     tag(L("almost"), c[0], c[1] - c[2] * 1.9);
-    setTimeout(function () { if (!ended && cur() === r && !r.connected) bubble(L("around"), tip(r).x, tip(r).y - S.m * .07); st.bubT = 2; }, 450);
+    setTimeout(function () { if (!ended && cur() === r && !r.connected && (!drawing || drawing.stop)) bubble(L("around"), tip(r).x, tip(r).y - S.m * .07); st.bubT = 2; }, 450);
   }
   function connectedNow(r) {
     if (drawing) drawing.stop = true;
@@ -350,12 +350,23 @@ html,body,#bg{background-color:#d4ab72}
     synth.whoosh(.05);
   }
   function move(x, y) {
-    if (!drawing || drawing.stop) return;
+    if (!drawing) return;
+    // Slide around a rock without having to lift and restart the entire gesture.
+    if (drawing.stop) {
+      if (!playable()) return;
+      var p = tip(drawing.r);
+      if (dist(x,y,p.x,p.y) > Math.max(44,S.m*.15)) return;
+      for (var i = 0; i < ROCK.length; i++) {
+        var rock = rockAt(ROCK[i]);
+        if (dist(x,y,rock[0],rock[1]) < rock[2] + 2) return;
+      }
+      drawing.fx = p.x; drawing.fy = p.y; drawing.stop = false;
+    }
     drawing.fx = lerp(drawing.fx, x, .6); drawing.fy = lerp(drawing.fy, y, .6);
     dig(drawing.r, drawing.fx, drawing.fy);
   }
-  function up(x, y) {
-    if (drawing && !drawing.stop) dig(drawing.r, x, y);
+  function up(x, y, ev) {
+    if (ev.type !== "pointercancel" && drawing && !drawing.stop) dig(drawing.r, x, y);
     drawing = null;
   }
   function dig(r, x, y) {

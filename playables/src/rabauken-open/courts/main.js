@@ -18,13 +18,13 @@ let pending,gesture,toast,effect,burst,flashLane,hitstop,shake,won,endT,guide,re
 function resize() {
   W = Math.max(100,$('stage').clientWidth);
   H = Math.max(100,$('stage').clientHeight);
-  dpr = Math.min(2,window.devicePixelRatio || 1);
+  dpr = Math.min(2,window.devicePixelRatio || 1,Math.sqrt(1400000/(W*H)));
   cv.width = Math.round(dpr*W);
   cv.height = Math.round(dpr*H);
   k = clamp(Math.min(W/390,H/565),0.72,1.42);
   Proj.fit(W,H,{ top:Math.max(H*0.242,82*k), bottom:Math.max(H*0.174,105*k) });
   gesture=null;
-  if (view) { view.aim_line=null; draw(); }
+  if (view) { view.aim_line=pending; draw(); }
 }
 window.addEventListener('resize',resize);
 function restart() {
@@ -35,6 +35,7 @@ function restart() {
   if (fair) view.scenery=ferrisWheel;
   view.targets=drawTargets;
   waitT=elapsed=acc=idle=burst=hitstop=shake=endT=aimTime=0;
+  paintedX=null;
   pending=gesture=toast=effect=won=null;
   marks=[];
   waiting=false;
@@ -80,12 +81,12 @@ function receive(ev) {
     paused=m.type==='wm:pause';
     snd.pause(paused);
     gesture=null;
-    view.aim_line=null;
+    view.aim_line=pending;
   }
 }
 window.addEventListener('message',receive);
 document.addEventListener('message',receive);
-document.addEventListener('visibilitychange',() => { gesture=null; view.aim_line=null; });
+document.addEventListener('visibilitychange',() => { gesture=null; view.aim_line=pending; });
 $('sound').onclick=()=>{
   if (paused) return;
   snd.mute(!snd.status().muted);
@@ -160,7 +161,10 @@ function handle(e) {
       } else if (e.surface==='rollers') snd.play('wood',1.58,e.x,1,true);
       else snd.play('bounce',e.first ? 0.7:0.31,e.x,fair ? 1.12:1);
       break;
-    case 'armed': snd.play('special_ready',0.86); break;
+    case 'armed':
+      snd.play('special_ready',0.86);
+      if (duel && e.side===0) message(tr('Wasser! Spezial bereit','Splash! Special ready'),true,0.75);
+      break;
     case 'net': snd.play('net'); break;
     case 'whiff': snd.play('whoosh'); break;
     case 'fault': snd.play('out');message(tr('Zweiter Aufschlag','Second serve'),false);break;
@@ -190,7 +194,7 @@ function handle(e) {
       } else {
         snd.play('point_lose',0.9);
         message(e.reason!=='target' ? tr('Zu spät!','Too late!') :
-          fair ? tr('Nur Gold zählt!','Gold only!') : tr('Knapp vorbei!','Just missed!'),false);
+          fair ? tr('Nur Gold zählt!','Gold only!') : sim.lane*e.x<0 ? tr('Andere Seite!','Other side!') : tr('Weiter nach außen!','Aim farther out!'),false);
       }
       break;
     }
@@ -218,7 +222,12 @@ function shotAt(t) {
   const dx=t.x-t.sx,dy=t.y-t.sy;
   const swipe=Math.hypot(dx,dy)>20*k;
   const dir=swipe ? clamp(dx/Math.max(30*k,Math.abs(dy)*0.46),-1,1) : Proj.courtX(t.x,-7.5)/2.78;
-  if (fair) return drillShot(lanes[clamp(Math.round(dir)+1,0,2)]);
+  if (fair) {
+    if (swipe) return drillShot(lanes[clamp(Math.round(dir)+1,0,2)]);
+    // Jeweils die Mitte des sichtbaren Ballons treffen, auch in flachen Querformaten.
+    const delta=lane=>Math.abs(balloonPos(lane)[0]-t.x);
+    return drillShot(lanes.reduce((a,b)=>delta(a)<=delta(b)?a:b));
+  }
   if (!swipe) return waterShot(Math.abs(dir)<0.3 ? openSide(sim) : Math.sign(dir));
   if (dy>35*k) return {kind:'lob',x:dir*2.7,y:-9.75};
   const len=Math.hypot(dx,dy)/k;
@@ -229,7 +238,11 @@ cv.addEventListener('pointerdown',e=>{
   if (paused || won!==null || gesture || !e.isPrimary || e.button!==0) return;
   e.preventDefault();input();
   if (mill) {
-    if (canAim() && !pending) choose(drillShot(cursorX()));
+    if (canAim() && !pending) {
+      // Exakt den zuletzt gezeigten Zeiger werten, auch bei verspätetem Touch-Event.
+      const x=paintedX ?? cursorX();
+      choose(drillShot(sim.lane*x>=2.75 ? sim.lane*Math.max(Math.abs(x),2.86) : x));
+    }
     return;
   }
   cv.setPointerCapture(e.pointerId);
@@ -241,7 +254,7 @@ function move(e) {
   if (!gesture || gesture.id!==e.pointerId) return false;
   const rect=cv.getBoundingClientRect();
   gesture.x=e.clientX-rect.left;gesture.y=e.clientY-rect.top;
-  if (inFlight()) view.aim_line=shotAt(gesture);
+  if (canAim()) view.aim_line=shotAt(gesture);
   return true;
 }
 cv.addEventListener('pointermove',move);
@@ -251,7 +264,9 @@ cv.addEventListener('pointerup',e=>{
   gesture=null;view.aim_line=null;
   if (!paused && won===null) choose(shot);
 });
-cv.addEventListener('pointercancel',()=>{gesture=null;view.aim_line=null;});
+cv.addEventListener('pointercancel',e=>{
+  if (gesture && gesture.id===e.pointerId) { gesture=null;view.aim_line=pending; }
+});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 
 function tick(dt) {
@@ -307,13 +322,17 @@ function draw() {
   g.restore();
   drawHud();
 }
-let last;
+let last, paintedX=null, lastPaint=-Infinity;
 function frame(now) {
   const dt=last ? clamp((now-last)/1000,0,0.067) : 0;
   last=now;
   if (!paused && !document.hidden) {
     tick(dt);
-    if (endT>=0 || !ready) draw();
+    const interval=waiting && !gesture && !mill ? 1000/30 : 1000/60;
+    if (!ready || (endT>=0 && now-lastPaint>=interval-1)) {
+      lastPaint=now;
+      draw();
+    }
     if (!ready && images.backdrop.complete) {ready=true;post('wm:ready');wmAuto();}
   }
   requestAnimationFrame(frame);

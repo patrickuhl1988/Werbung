@@ -56,7 +56,7 @@ SE.start({
     function dock() {
       phase = 'dock'; hand = null; cards = [];
       offers = makeOffers();
-      rows = offers.map(function (id, i) { var r = { id: id, x: 600, a: 1, glow: 0 }; E.tw(r, { x: 0 }, .45, { delay: .12 + i * .09, ease: 'out' }); E.after(.12 + i * .09, function () { E.play('card', .8, .8 + i * .08); }); return r; });
+      rows = offers.map(function (id, i) { var r = { id: id, thrust: sumOf(round, mods.concat(id)), x: 600, a: 1, glow: 0 }; E.tw(r, { x: 0 }, .45, { delay: .12 + i * .09, ease: 'out' }); E.after(.12 + i * .09, function () { E.play('card', .8, .8 + i * .08); }); return r; });
       mini = codesOf(round).map(function (code, i) { var k = E.Card(code, 250 + i * 55, 506, .5); if (i < 2) k.badge = 'pin'; k.a = 0; E.tw(k, { a: 1 }, .3, { delay: .45 + i * .05 }); return k; });
       var S = E.scene();
       E.tw(S, { dock: 1 }, .45); S.presence = 0;
@@ -165,7 +165,7 @@ SE.start({
           var s = src(id), bob = phase === 'dock' ? Math.sin(E.now() * 3 + i * 1.4) * 2.5 : 0;
           c.drawImage(E.IMG.parts, s[0], s[1], s[2], s[3], x + 12, y + 14 + bob, 86, 86);
           E.txt(c, L('n_' + id), x + 112, y + 42, 24, { al: 'left', w: 700, c: C.IVORY, max: 236 });
-          E.txt(c, GAIN[id] ? '+' + GAIN[id] + ' ' + L('thrust') : '+1 ' + L('hull'), x + 468, y + 42, 18, { al: 'right', w: 800, c: GAIN[id] ? C.GOLD : C.GREEN, max: 116 });
+          E.txt(c, GAIN[id] ? r.thrust + ' / ' + ROUNDS[round].need + ' ' + L('thrust') : '+1 ' + L('hull'), x + 468, y + 42, 18, { al: 'right', w: 800, c: GAIN[id] && r.thrust < ROUNDS[round].need ? C.GOLD : C.GREEN, max: 116 });
           wrap(c, L('d_' + id), x + 112, y + 68, 352, 16, 21, { al: 'left', w: 500, c: C.MINT });
           c.restore();
           if (phase === 'dock' && r.x < 20) E.zone(x, y - 5, 484, 124, function () { pick(i); });
@@ -210,7 +210,7 @@ SE.start({
         if (phase === 'hand') return { x: TW / 2 + 150, y: 520, fn: go };
         if (phase !== 'dock' || !rows.length || rows[rows.length - 1].x > 20) return null;
         var bestI = 0;
-        offers.forEach(function (id, i) { if (sumOf(round, mods.concat(id)) > sumOf(round, mods.concat(offers[bestI]))) bestI = i; });
+        offers.forEach(function (id, i) { if (rows[i].thrust > rows[bestI].thrust) bestI = i; });
         return { x: 440, y: 112 + bestI * 126 + 84, fn: function () { pick(bestI); } };
       },
       qa: function () { return { phase: phase, round: round, hp: hp, mods: mods.slice(), best: E.best().thrust }; }

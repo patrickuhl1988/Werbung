@@ -208,7 +208,11 @@
     if (l > P.maxPull) { vx *= P.maxPull / l; vy *= P.maxPull / l; }
     setPull(vx, vy);
   }
-  function up() { if (!st.aiming) return; st.aiming = false; fire(); }
+  function up(x, y, ev) {
+    if (!st.aiming) return;
+    if (ev.type === "pointercancel") { st.aiming = false; st.pull = {x:0, y:0}; return; }
+    move(x,y); st.aiming = false; fire();
+  }
   function setPull(vx, vy) {
     st.pull = { x: vx, y: vy };
     var k = Math.min(9, Math.floor(Math.hypot(vx, vy) / P.need * 6));
@@ -598,7 +602,11 @@
       var u = i / 13, p = path(f, u);
       g.fillStyle = "rgba(255,255,255," + (.85 - u * .4) + ")"; g.beginPath(); g.arc(p.x, p.y, (3.6 - u * 1.4) * k, 0, TAU); g.fill();
     }
-    var ring = ringAt(st.time), inside = Math.hypot(f.to.x - ring.x, f.to.y - ring.y) <= ringR();
+    // Show the actual landing window, accounting for the moving target.
+    var ring = ringAt(st.time + FLIGHT), inside = l >= P.minPull && Math.hypot(f.to.x - ring.x, f.to.y - ring.y) <= ringR()*1.1;
+    if (inside) {
+      g.fillStyle = "#9BF0A6"; g.beginPath(); g.arc(f.to.x,f.to.y,5*k,0,TAU); g.fill();
+    }
     g.lineWidth = 2.5 * k; g.strokeStyle = inside ? "#9BF0A6" : "#FFBF66";
     g.beginPath(); g.arc(f.to.x, f.to.y, 13 * k, 0, TAU); g.stroke();
   }

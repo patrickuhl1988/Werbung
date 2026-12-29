@@ -65,7 +65,7 @@ NS.hud = function () {
   var S = NS.S, y = S.top + 20, b = S.p ? S.top + 178 : 82;
   NS.panel(24, y, 250, 62); NS.text(phase >= 3 ? 'BOSS' : L('WELLE ', 'WAVE ') + (phase >= 2 ? '15' : '14'), 42, y + 32, 34, NS.PAPER, 'left', 1, 0); NS.text(L('NOCH ', 'LEFT ') + left, 256, y + 33, 24, '#ffb27a', 'right', 1, 0);
   chips.slice(1).forEach(function (c, i) { NS.panel(24, y + 70 + i * 38, 250, 32, .5); NS.text(c, 42, y + 87 + i * 38, 21, NS.GOLD, 'left', 1, 0); });
-  if (boss && boss.state !== 'die' && phase === 3) { NS.panel(S.x - 260, b, 520, 50); NS.text('TITAN', S.x, b + 16, 22, NS.PAPER, 'center', 1, 0); NS.bar(S.x - 244, b + 32, 488, 10, boss.hp / boss.max, NS.RED); }
+  if (boss && boss.state !== 'die' && phase === 3) { NS.panel(S.x - 260, b, 520, 50); NS.text(boss.st.stun > 0 ? L('TAUMELT', 'STAGGERED') : boss.st.slam >= 0 ? L('TITAN GREIFT AN', 'TITAN ATTACKS') : L('KERN TREFFEN', 'HIT THE CORE'), S.x, b + 16, 22, boss.st.stun > 0 ? NS.MINT : NS.PAPER, 'center', 1, 0); NS.bar(S.x - 244, b + 32, 488, 10, boss.hp / boss.max, NS.RED); }
 };
 NS.info = function () { return { phase: phase, left: left, boss: boss && Math.round(boss.hp), chips: chips }; };
 NS.boot();

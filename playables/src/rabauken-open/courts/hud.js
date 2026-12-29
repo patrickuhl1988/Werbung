@@ -99,13 +99,16 @@ function hint() {
   const h=(mill ? 63:44)*k, y=H-h-Math.max(27,25*k);
   box(x,y,w,h,18*k,C.navy,'#ffffff',3*k);
   if (pending) text=tr('Ziel gewählt!','Target locked!');
+  else if (mill && canAim() && cursorX()*sim.lane>=2.75) text=tr('Jetzt tippen!','Tap now!');
+  else if (fair && !canAim()) text=tr('Nächster Ball …','Next ball …');
   label(text,W/2,y+21*k,17.5*k,pending ? C.aqua:'#ffffff',w-26*k);
   if (mill) {
     const half=(w-39*k)/2, cy=y+46*k, middle=W/2, sign=sim.lane;
     dLine(middle-half,cy,middle+half,cy,'#7084b5',10*k,'round');
     dLine(middle+half*sign*2.75/4.1,cy,middle+half*sign,cy,'#40ec97',11*k,'round');
     if (canAim()) {
-      const cx=middle+cursorX()*half/4.1;
+      paintedX=cursorX();
+      const cx=middle+paintedX*half/4.1;
       dCircle(cx,cy,10*k,C.navy);
       dCircle(cx,cy,8*k,'#ffec47');
       dArc(cx-11*k,cy,8*k,-0.83,0.83,'white',2*k);

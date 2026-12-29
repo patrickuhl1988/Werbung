@@ -131,7 +131,7 @@ var FINALE_ACCEL = 0.7, TURBO_MIN_MS = 260, TURBO_MAX_MS = 460, TURBO_FACTOR = 0
 var FINALE_TONE_EVERY_MS = 70, FINALE_TAIL_MS = 40;
 // Anzeige: das Finale straffer als im Spiel (dort Warten bis 1100 ms, Halten 900 ms, Fenster voll, Nachhalten 900 ms).
 var FINALE_HOLD_MS = 600, FINALE_END_HOLD_MS = 500, FINALE_WINDOW_SCALE = 0.6;
-// Anzeige: Hinweis nach 3 s, Selbstspiel nach 6 s ohne Eingabe; nach spätestens 22 s je Brett fliegt der Rest.
+// Anzeige: Hinweis nach 3 s, Selbstspiel nach 6 s ohne Eingabe; der Rest fliegt nur nach einer Spielpause.
 var HINT_MS = 3000, IDLE_MS = SF.QA ? 250 : 6000, AUTO_EVERY_MS = 750, AUTO_PRESS_MS = 400, REST_AFTER_MS = 22000, REST_STEP_MS = 90;
 var CARD_MS = 1600, TOAST_MS = 3600;
 
@@ -197,9 +197,12 @@ function firstHit(a, maps) {
   }
   return null;
 }
+var freeCache = null;
 function freeList() {
+  if (freeCache) return freeCache;
   var maps = boardMaps(), out = [];
   arrows.forEach(function (a) { if (!removed[a.id] && !firstHit(a, maps)) out.push(a.id); });
+  freeCache = out;
   return out;
 }
 
@@ -393,7 +396,7 @@ function startLevel(i) {
   lvl = i; def = LEVELS[i]; rows = def.rows; cols = def.cols; arrows = parse(def); total = arrows.length;
   owners = new Int32Array(rows * cols).fill(-1);
   arrows.forEach(function (a) { a.cells.forEach(function (c) { owners[c.r * cols + c.c] = a.id; }); });
-  removed = {}; cleared = 0; order = []; recentClear = {};
+  freeCache = null; removed = {}; cleared = 0; order = []; recentClear = {};
   phase = 'play'; hearts = def.hearts; mistakes = 0; graceUsed = false; combo = 0; coach = 1; levelStart = now;
   wrong = null; collision = null; lastMistake = null; flying = []; fin = null; autoPending = null; demoDone = false; mistakeSeen = false;
   gLaunch.innerHTML = ''; gFin.innerHTML = ''; gFly.innerHTML = '';
@@ -411,6 +414,7 @@ function layout() {
   var land = innerWidth > innerHeight * 1.15;
   document.documentElement.classList.toggle('landscape', land);
   if (!def) return;
+  hand._id = -1;
   var fw = frame.clientWidth, fh = frame.clientHeight, reserve = land ? 0 : 16;
   cs = Math.max(4, Math.min(46, (fw - 2 * OV) / cols, (fh - reserve - 2 * OV) / rows));
   boardW = cols * cs; boardH = rows * cs;
@@ -443,7 +447,7 @@ function placeBrand() {
 // --- Züge -----------------------------------------------------------------------------------
 function release(id, kind) {
   var a = arrows[id];
-  removed[id] = true; cleared++; order.push(id); recentClear[id] = now;
+  freeCache = null; removed[id] = true; cleared++; order.push(id); recentClear[id] = now;
   var track = buildTrack(a), exit = track.exitDistance;
   var duration = Math.round(flightDurationMs(exit)), pull = cs * PULL_CELLS;
   var at = function (dist) { return flightProgressAt(dist, exit, pull) * duration; };
@@ -474,7 +478,7 @@ function release(id, kind) {
   }
   hud();
   if (cleared === total) win();
-  else if (kind === 'tap' && phase === 'play' && cleared >= def.rest) later(startRest, 380);
+  else if (kind === 'tap' && phase === 'play' && cleared >= def.rest && autoMode) later(function () { if (autoMode) startRest(); }, 380);
   coachHint();
 }
 function blocked(id) {
@@ -541,14 +545,15 @@ function pick(cx, cy) {
 }
 function tapArrow(id) {
   taps++;
-  if (freeList().indexOf(id) >= 0) release(id, 'tap'); else blocked(id);
+  if (freeList().indexOf(id) >= 0) release(id, 'tap');
+  else { blocked(id); if (!autoMode) lastInput = now - 1200; }
 }
 function userInput() {
   lastInput = now;
   if (autoMode || autoPending) { autoMode = false; autoPending = null; SF.handOff(); handShown = false; }
 }
 view.addEventListener('pointerdown', function (e) {
-  if (e.button) return;
+  if (e.button || !e.isPrimary || SF.paused()) return;
   e.preventDefault();
   userInput();
   if (phase === 'finale') {
@@ -556,6 +561,7 @@ view.addEventListener('pointerdown', function (e) {
     return;
   }
   if (phase !== 'play') return;
+  hideHand();
   var id = pick(e.clientX, e.clientY);
   if (id >= 0) tapArrow(id);
 });
@@ -567,6 +573,8 @@ function handPoint(id) {
   return { x: r.left + OV + m.x + cs * 0.12, y: r.top + OV + m.y + cs * 0.12 };
 }
 function showHand(id, tap) {
+  if (handShown && hand._id === id && hand._tap === tap) return;
+  hand._id = id; hand._tap = tap;
   var p = handPoint(id);
   if (!handShown) { hand.style.transition = 'opacity .25s'; SF.handAt(p.x, p.y, tap); void hand.offsetWidth; }
   else SF.handAt(p.x, p.y, tap);
@@ -576,6 +584,7 @@ function showHand(id, tap) {
 function hideHand() { if (handShown) { SF.handOff(); handShown = false; } }
 function guidedId() {
   var f = freeList();
+  if (collision && f.indexOf(collision.blockerId) >= 0) return collision.blockerId;
   return f.length ? f[Math.floor(f.length / 2)] : -1;
 }
 function autoTarget() {
@@ -737,7 +746,8 @@ function draw() {
     var color = wrong && wrong.id === a.id ? WRONG : guided === a.id ? INK_FREE : trailInk(a.id);
     if (color !== a.color) { a.el.firstChild.setAttribute('stroke', color); a.el.lastChild.setAttribute('fill', color); a.color = color; }
   });
-  gUnder.innerHTML = fin ? '' : (collisionOn ? glowFor(collision.blockerId, WRONG) : '') + (guided >= 0 ? previewLine(guided) : '');
+  var under = fin ? '' : (collisionOn ? glowFor(collision.blockerId, WRONG) : '') + (guided >= 0 ? previewLine(guided) : '');
+  if (gUnder._markup !== under) { gUnder._markup = under; gUnder.innerHTML = under; }
   var over = '';
   if (!fin && collisionOn) {
     over += collisionLine(collision, WRONG);
@@ -746,7 +756,7 @@ function draw() {
       over += arrowSvg(bumpId, WRONG, v.x * cs * 0.3 * b, v.y * cs * 0.3 * b);
     }
   }
-  gOver.innerHTML = over;
+  if (gOver._markup !== over) { gOver._markup = over; gOver.innerHTML = over; }
   // Fliegende Pfeile: an der eigenen Spur entlang hinaus, mit Funken und Lichtblitz am Rand
   var fly = '', stroke = Math.max(1, cs * SHAFT_WIDTH);
   flying = flying.filter(function (f) { return now - f.start < f.end; });
@@ -770,7 +780,7 @@ function draw() {
         '<path d="' + sparkPath(f.ex, f.ey, Math.max(9, cs * 0.5) * swell, 0.4 + ea * 1.4) + '" fill="' + LIGHT + '"/>';
     }
   });
-  gFly.innerHTML = fly;
+  if (fly || gFly.firstChild) gFly.innerHTML = fly;
   // Finale: das ganze Bild noch einmal, dann im Zeitraffer auseinander
   if (fin) {
     var m = fin.model, el = now - fin.start, t = el - FINALE_HOLD_MS, out = '';
@@ -810,7 +820,7 @@ function step(real) {
       if (due.length) { timers = timers.filter(function (t) { return t.at > now; }); due.forEach(function (t) { t.fn(); }); }
     }
     if (toastUntil && now > toastUntil) toastOff();
-    if (phase === 'play' && now - levelStart > REST_AFTER_MS && cleared > 0) startRest();
+    if (phase === 'play' && now - levelStart > REST_AFTER_MS && now - lastInput > 4000 && cleared > 0) startRest();
     updateAssist();
     updateFinale();
     draw();

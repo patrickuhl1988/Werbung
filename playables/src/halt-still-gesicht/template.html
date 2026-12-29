@@ -525,7 +525,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   function toScreen(cam, x, y) { return [ST.cx + (x - cam.cx) * cam.s, ST.cy + (y - cam.cy) * cam.s]; }
   function nextPimple() { for (var i = 0; i < 3; i++) if (!S.done[i]) return i; return -1; }
   var autoWas = false;
-  function auto() { return !ended && (QA || idle() > 5); }
+  function auto() { return !ended && !S.down && (QA || idle() > 5); }
 
   /* ---------- Ablauf ---------- */
   function tapPimple(i) {
@@ -540,8 +540,8 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     setPip("p_clean"); pip.show = 0;
   }
   function stepZoom(dt) {
-    if (S.mode === "zoomIn") { S.z += dt / .64; if (S.z >= 1) { S.z = 1; S.mode = "macro"; M.t = 0; } }
-    else if (S.mode === "zoomOut") { S.z -= dt / .6; if (S.z <= 0) { S.z = 0; afterZoomOut(); } }
+    if (S.mode === "zoomIn") { S.z += dt / .43; if (S.z >= 1) { S.z = 1; S.mode = "macro"; M.t = 0; } }
+    else if (S.mode === "zoomOut") { S.z -= dt / .48; if (S.z <= 0) { S.z = 0; afterZoomOut(); } }
   }
   function zoomOut() {
     S.mode = "zoomOut"; cue(["whoosh1", "whoosh2"], .82, .9);
@@ -551,7 +551,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   function afterZoomOut() {
     var i = M.i; S.done[i] = 1; S.doneT[i] = 0; M = null;
     loop("ooze", 0); loop("creak", 0);
-    S.mode = "face"; S.t = 0; S.autoT = 0;
+    S.mode = "face"; S.t = 0; S.autoT = 0; if (S.down) lastInput = clock;
     if (S.count >= 3) later(.35, startGlow);
   }
 
@@ -1192,11 +1192,16 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     } else if (M && (S.mode === "macro" || S.mode === "zoomIn")) {
       var C = macroC(), dx = x - C[0], dy = y - C[1];
       if (Math.hypot(dx, dy) > 20) M.axT = Math.atan2(dy, dx);
-    } else if (S.mode === "cream") { S.rubLast = [x, y]; rubAt(x, y, 6); }
+    } else if (S.mode === "cream") { S.rubLast = [x, y]; rubAt(x, y, 9); }
     else if (S.mode === "compare" && S.endT < 0) { setDiv(x); }
   }
   function move(x, y) {
-    if (S.mode === "cream" && S.rubLast) { var d = Math.hypot(x - S.rubLast[0], y - S.rubLast[1]); rubAt(x, y, d); S.rubLast = [x, y]; }
+    if (S.mode === "cream" && S.rubLast) {
+      // Sample the whole stroke, including fast swipes between touch events.
+      var from = S.rubLast, d = Math.hypot(x-from[0], y-from[1]), n = clamp(Math.ceil(d/20),1,48);
+      for (var i = 1; i <= n; i++) rubAt(lerp(from[0],x,i/n), lerp(from[1],y,i/n), d/n);
+      S.rubLast = [x,y];
+    }
     else if (S.mode === "compare" && S.endT < 0) setDiv(x);
   }
   function up() { S.down = false; S.rubLast = null; }
@@ -1223,7 +1228,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   var clock = 0, lastInput = 0, touched = false, last = 0;
   function idle() { return clock - lastInput; }
   function resize() {
-    W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(1200000 / (W * H)));
     [cv, fxc, glc].forEach(function (c) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
     var r = $("stage").getBoundingClientRect();
     ST = { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom, w: Math.max(40, r.width), h: Math.max(40, r.height), cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
@@ -1233,7 +1238,8 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   }
   function frame(ms) {
     requestAnimationFrame(frame);
-    if (paused || document.hidden) { last = 0; return; }
+    if (paused || document.hidden || ended) { last = 0; return; }
+    if (last && ms - last < 15) return;
     var dt = last ? Math.min(.05, (ms - last) / 1000) : .016; last = ms;
     advance(dt * SPEED);
     draw(); drawFx();
@@ -1242,11 +1248,18 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   function advance(dt) { clock += dt; step(dt); }
   function bind() {
     var active = null;
+    // Do not continue a press after switching apps or pausing the host.
+    function cancelInput() {
+      if (active == null) return;
+      upH({pointerId:active, type:"pointercancel"});
+    }
+    window.addEventListener("blur", cancelInput);
     window.addEventListener("pointerdown", function (ev) {
-      if (ev.target.closest && ev.target.closest("button")) return;
+      if (paused || active !== null || (ev.target.closest && ev.target.closest("button"))) return;
       wake();
       if (ended) return;
       ev.preventDefault();
+      if (ev.isTrusted && ev.target.setPointerCapture) ev.target.setPointerCapture(ev.pointerId);
       touched = true; lastInput = clock; active = ev.pointerId;
       hand("");
       down(ev.clientX, ev.clientY);
@@ -1256,14 +1269,14 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
       ev.preventDefault(); lastInput = clock;
       move(ev.clientX, ev.clientY);
     }, { passive: false });
-    function upH(ev) { if (active !== ev.pointerId) return; active = null; lastInput = clock; up(); }
+    function upH(ev) { if (active !== ev.pointerId) return; if (ev.type === "pointerup" && !ended) move(ev.clientX,ev.clientY); active = null; lastInput = clock; up(); }
     window.addEventListener("pointerup", upH); window.addEventListener("pointercancel", upH);
     window.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     $("snd").addEventListener("click", function () { wake(); setSound(!soundOn); });
     $("cta-top").addEventListener("click", openStore); $("r-cta").addEventListener("click", openStore);
-    $("r-again").addEventListener("click", function () { wake(); cue("ui_tap", 1, 1.4); hideEnd(); reset(); lastInput = clock; });
-    window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", function () { if (document.hidden) { if (ctx) ctx.suspend(); } else if (!paused && ctx) ctx.resume().catch(function () {}); last = 0; });
+    $("r-again").addEventListener("click", function () { wake(); cue("ui_tap", 1, 1.4); active = null; hideEnd(); reset(); lastInput = clock; });
+    window.addEventListener("resize", function () { resize(); if (ended) draw(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) { cancelInput(); if (ctx) ctx.suspend(); } else if (!paused && ctx) ctx.resume().catch(function () {}); last = 0; });
     window.addEventListener("pagehide", function () { if (ctx) ctx.suspend(); });
     window.addEventListener("message", function (ev) {
       if (ev.source !== parent) return;
@@ -1271,7 +1284,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
       try { if (typeof m === "string") m = JSON.parse(m); } catch (e) { return; }
       if (!m) return;
       if (m.type === "wm:mute") { wmTold = true; setSound(!m.muted); if (!m.muted && !paused) wake(); }
-      if (m.type === "wm:pause") { paused = true; if (ctx) { silenceLoops(); ctx.suspend(); } }
+      if (m.type === "wm:pause") { cancelInput(); paused = true; if (ctx) { silenceLoops(); ctx.suspend(); } }
       if (m.type === "wm:resume") { paused = false; last = 0; if (ctx) ctx.resume().catch(function () {}); setSound(soundOn); }
     });
   }

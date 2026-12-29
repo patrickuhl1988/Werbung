@@ -391,21 +391,39 @@ function render() {
 }
 function snapOf(d) {
   var rot = placements[d.id].rot, e = extent(rotated(lv.pieces[d.id].shape, rot));
-  var ax = Math.round((d.x - d.gx - lay.fx) / C), ay = Math.round((d.y - d.gy - lay.fy) / C);
-  if (ax < 0 || ay < 0 || ax + e.w > lv.w || ay + e.h > lv.h) return -1;
-  return ay * lv.w + ax;
+  var x = (d.x - d.gx - lay.fx) / C, y = (d.y - d.gy - lay.fy) / C;
+  var ax = Math.round(x), ay = Math.round(y), best = -1, distance = 0.76;
+  // Innerhalb weniger Pixel zum nächsten erreichbaren Feld ziehen, nie über belegte Stücke hinweg.
+  var fallback = (ax < 0 || ay < 0 || ax + e.w > lv.w || ay + e.h > lv.h) ? -1 : ay * lv.w + ax;
+  if (fallback >= 0 && fits(placements, d.id, rot, fallback)) return fallback;
+  for (var i = Math.floor(x); i <= Math.ceil(x); i++) for (var j = Math.floor(y); j <= Math.ceil(y); j++) {
+    var diff = Math.hypot(i - x, j - y), at = j * lv.w + i;
+    if (i < 0 || j < 0 || i + e.w > lv.w || j + e.h > lv.h || diff >= distance) continue;
+    if (fits(placements, d.id, rot, at)) { best = at; distance = diff; }
+  }
+  return best >= 0 ? best : fallback;
 }
 function drawDrag() {
   var ov = $('ov');
   if (!ov) return;
-  if (!drag || !drag.moved) { ov.innerHTML = ''; return; }
-  var rot = placements[drag.id].rot, at = snapOf(drag), h = '';
-  if (at >= 0) {
-    var ok = fits(placements, drag.id, rot, at), cells = (cover(lv.pieces[drag.id], rot, at) || []).map(function (c) { return [c % lv.w, Math.floor(c / lv.w)]; });
-    h += '<path transform="translate(' + lay.fx + ' ' + lay.fy + ')" class="ghost' + (ok ? '' : ' ghostBad') + '" d="' + fillPath(cells) + '"/>';
+  if (!drag || !drag.moved) { if (ov.firstChild) ov.innerHTML = ''; return; }
+  var rot = placements[drag.id].rot, at = snapOf(drag);
+  // Das Stoffstück nur einmal zeichnen. Beim Ziehen ändern sich Position und Vorschau.
+  if (!ov.firstChild) {
+    ov.innerHTML = '<path transform="translate(' + lay.fx + ' ' + lay.fy + ')"/><g class="inHand">' + drawPiece(drag.id, rot, { lifted: true }) + '</g>';
   }
-  h += '<g transform="translate(' + (drag.x - drag.gx) + ' ' + (drag.y - drag.gy) + ')" class="inHand">' + drawPiece(drag.id, rot, { lifted: true }) + '</g>';
-  ov.innerHTML = h;
+  if (ov._at !== at) {
+    ov._at = at;
+    var ghost = ov.firstChild;
+    if (at < 0) ghost.removeAttribute('d');
+    else {
+      var ok = fits(placements, drag.id, rot, at);
+      var cells = (cover(lv.pieces[drag.id], rot, at) || []).map(function (c) { return [c % lv.w, Math.floor(c / lv.w)]; });
+      ghost.setAttribute('class', ok ? 'ghost' : 'ghost ghostBad');
+      ghost.setAttribute('d', fillPath(cells));
+    }
+  }
+  ov.lastChild.setAttribute('transform', 'translate(' + (drag.x - drag.gx) + ' ' + (drag.y - drag.gy) + ')');
 }
 
 // --- Züge (wie layDown / toTray / turn im Spiel) ---------------------------------------------
@@ -414,12 +432,11 @@ function settle(before, next, counts) {
   commit(next);
   if (counts) { moves++; totalMoves++; }
   if (isSolved(next)) { win(); return; }
-  render();
   showHint();
 }
 function layDown(id, rot, at) {
   var before = placements, old = before[id];
-  if (old.at === at && old.rot === rot) return;
+  if (old.at === at && old.rot === rot) { showHint(); return; }
   laid = laid.filter(function (x) { return x !== id; }); laid.push(id);
   glintId = id;
   SF.sfx('ui', 0.8, 0.95 + Math.random() * 0.1);
@@ -472,6 +489,7 @@ function toClient(x, y) {
   return { x: p.x, y: p.y };
 }
 svg.addEventListener('pointerdown', function (e) {
+  if (!e.isPrimary || SF.paused()) return;
   user();
   if (busy || solved || drag || SF.endShown()) return;
   if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -518,9 +536,13 @@ svg.addEventListener('pointermove', function (e) {
 function endDrag(e) {
   if (!drag || drag.pointerId !== e.pointerId || drag.auto) return;
   var d = drag;
+  if (e.type === 'pointerup') {
+    var p = toBoard(e.clientX, e.clientY);
+    if (p) { d.x = p.x; d.y = p.y; d.moved = d.moved || Math.hypot(d.x - d.sx, d.y - d.sy) > DRAG_MIN; }
+  }
   drag = null; pressedId = -1;
   if (solved) return;
-  if (e.type !== 'pointerup') { render(); return; }
+  if (e.type !== 'pointerup' || SF.paused()) { render(); return; }
   if (!d.moved) { turn(d.id); return; }
   var rot = placements[d.id].rot, at = snapOf(d);
   if (at >= 0 && fits(placements, d.id, rot, at)) { layDown(d.id, rot, at); return; }
@@ -596,9 +618,14 @@ function showHint(now) {
 // --- Selbstspiel: dreht per Antippen und zieht das Stück sichtbar an seinen Platz ---------
 /** Nächstes Bild; läuft auch weiter, wenn der Browser requestAnimationFrame drosselt (verdeckte Vorschau). */
 function nextFrame(cb) {
-  var fired = false, go = function () { if (!fired) { fired = true; cb(performance.now()); } };
-  requestAnimationFrame(go);
-  setTimeout(go, 60);
+  var to, raf, fired = false;
+  function go() {
+    if (fired) return;
+    fired = true; clearTimeout(to); cancelAnimationFrame(raf);
+    cb(performance.now());
+  }
+  raf = requestAnimationFrame(go);
+  to = setTimeout(go, 70);
 }
 function autoDrag(m) {
   var id = m.piece, start = piecePoint(id), end = m.kind === 'place' ? targetPoint(m) : trayPoint(), g = grabPoint(id, placements[id].rot);
@@ -606,10 +633,13 @@ function autoDrag(m) {
   drag = { auto: true, id: id, from: placements[id].at < 0 ? 'tray' : 'board', x: start.x, y: start.y, gx: g.x, gy: g.y, moved: true };
   SF.sfx('ui', 0.3, 1.4);
   render();
-  var dur = 720 / SF.SPEED, t0 = performance.now();
+  var dur = 620 / SF.SPEED, t0 = performance.now(), elapsed = 0;
   function frame(now) {
     if (!drag || !drag.auto) return;
-    var t = Math.min(1, (now - t0) / dur), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    if (!SF.paused()) elapsed += Math.min(90, now - t0);
+    t0 = now;
+    if (SF.paused()) { nextFrame(frame); return; }
+    var t = Math.min(1, elapsed / dur), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     drag.x = start.x + (end.x - start.x) * e; drag.y = start.y + (end.y - start.y) * e;
     drawDrag();
     var c = toClient(drag.x, drag.y);
@@ -630,7 +660,7 @@ function autoStep() {
     var a = piecePoint(m.piece), c = toClient(a.x, a.y);
     SF.handAt(c.x, c.y, true);
     pressedId = m.piece; render();
-    setTimeout(function () { pressedId = -1; if (!solved && !busy) turn(m.piece); }, 320 / SF.SPEED);
+    setTimeout(function () { if (drag) return; pressedId = -1; if (!solved && !busy && !SF.paused()) turn(m.piece); }, 320 / SF.SPEED);
     return 'turn';
   }
   autoDrag(m);

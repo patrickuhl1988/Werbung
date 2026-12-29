@@ -20,7 +20,7 @@ Sieben Sprachen (`de en es fr it nl pt`): `?lang=…`, sonst Gerätesprache, Fal
 Musik: je eine 24-s-Schleife aus dem SILK-FLOW-Radio (Pixabay-Lizenz wie im Spiel) auf ~ -36 LUFS wie die übrigen
 Anzeigen. Ton erst nach einer Nutzeraktion; Stummschalten, Seitenwechsel und `wm:pause` stoppen Klänge und Musik.
 
-## Lichtkeim
+## Lichtkeim (Reserve)
 
 Regeln wie im Spiel (`game/world/adventures.ts`, `windMove`/`windPlan`): Der Lichtkeim gleitet auf dem 5×5-Filzgarten
 in Windrichtung (Norden/Osten/Süden/Westen oder Wischen), bis ihn ein Stein oder der Rand stoppt. Gespielt werden die
@@ -32,12 +32,12 @@ darauf. Ablauf mit Selbstspiel ~40 s (15 Züge), selbst gespielt meist 20–30 s
 
 ## Spiegellicht, Patchwork, Segel setzen
 
-- **Spiegellicht** (`light/`): Regeln aus `game/world/puzzles.ts` (`lightPath`/`lightPlan`), die ersten drei Level wie für
+- **Spiegellicht (Reserve)** (`light/`): Regeln aus `game/world/puzzles.ts` (`lightPath`/`lightPlan`), die ersten drei Level wie für
   neue Spieler (`nthLevelOfKind(LIGHT, 0–2)`), Spiegelbrett und Finale aus `mirror-board`/`light-finale`. Antippen kippt
   einen Spiegel. Musik „Lost in Space“. Drehklang `light/turn.ogg` (aus `silk-release.ogg` geschnitten; `./…` in
   `ad.json` = Datei im Anzeigen-Ordner).
 - **Patchwork** (`patchwork/`): die ersten drei Level auf „Normal“ aus dem Generator in `game/minigames/patchwork.ts`
-  (`patchwork/levels.mts` erzeugt sie neu). Ziehen, Antippen dreht, Rückgängig, Hinweis. Musik „Chill Vibe“.
+  (`patchwork/levels.mts` erzeugt sie neu). Ziehen mit Einrasten am nächsten freien Feld, Antippen dreht, Rückgängig, Hinweis. Musik „Chill Vibe“.
 - **Segel setzen** (`sails/`): Regeln aus `game/world/sea.ts` (`windCourse`/`windPlan`), die ersten drei Level
   (`nthLevelOfKind(WIND, 0–2)`, `sails/levels.mts`), Seekarte aus `sail-chart-art.tsx`, Finale aus `sails-finale`.
   Musik „Out to Sea“.

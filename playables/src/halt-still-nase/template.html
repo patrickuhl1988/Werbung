@@ -826,7 +826,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     Object.keys(loops).forEach(function (k) { if (k !== "amb") loop(k, 0); });
   }
   function resize() {
-    W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(1200000 / (W * H)));
     cv.width = fxc.width = Math.round(W * dpr); cv.height = fxc.height = Math.round(H * dpr);
     skinCv.width = Math.round(W * dpr); skinCv.height = Math.round(H * dpr);
     handState.size = clamp(Math.min(W, H) * .2, 56, 120);
@@ -873,7 +873,12 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
       if (d < bd) { bd = d; hit = p; }
     });
     if (!hit && locked) hit = locked;
-    if (!hit) { cue("touch", .9, .5); return; }
+    if (!hit) {
+      cue("touch", .9, .5);
+      var next = nextTarget(w.x,w.y);
+      if (next) { next.ring = 1.2; var spot = screenOf(next); say(L("hold"),spot.x,spot.y-42,1); }
+      return;
+    }
     if (hit.t === "big" && !bigOpen) { cue("touch", .9, .6); var s = toScreen(hit.x, hit.y); say(L("later"), s.x, s.y - hit.rad * 2.2 * cam.z, 1.4); return; }
     act = hit; hit.held = true; hit.ring = 0;
     if (hit.state === "idle") { hit.state = "press"; hit.press = Math.max(hit.press, 0); }
@@ -996,7 +1001,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     faceBase = "closed"; face("closed");
   }
   function wipeStart(x, y) { if (!pad) return; var w = toWorld(x, y); pad.down = true; pad.tx = w.x; pad.ty = w.y; cue("touch", .8, .5); }
-  function padRadius() { return U * .15; }
+  function padRadius() { return Math.max(34, U * .166); }
   function eraseAt(x0, y0, x1, y1) {
     var R = padRadius(), steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / (R * .25)));
     dg.save(); dg.setTransform(dpr, 0, 0, dpr, 0, 0); dg.globalCompositeOperation = "destination-out";
@@ -1200,7 +1205,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
           creak = Math.max(creak, .25 + .75 * p.press); creakRate = .94 + .14 * p.press;
           if (p.t === "big" && p.press > .45 && !p.harder && ptr) { p.harder = true; var s = screenOf(p); say(L("harder"), s.x, s.y - p.rad * 2.2 * cam.z, 1); }
           if (p.press >= 1) openPimple(p);
-        } else { p.press = Math.max(0, p.press - dt * 2.2); if (p.press <= 0) p.state = "idle"; }
+        } else { p.press = Math.max(0, p.press - dt * 1.1); if (p.press <= 0) p.state = "idle"; }
       } else if (p.state === "flow") {
         var st = p.st, v = ptr ? ptr.v : 0;
         if (v > 260) tension += dt * (v / 260 - 1) * 2.4; else tension = Math.max(0, tension - dt * .9);
@@ -1209,7 +1214,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
         setTape(st.len * CM);
         if (p.t === "white") loop("ooze", .45 + .55 * rate / st.rate, .97 + .06 * rate / st.rate);
         else { p.slideT += dt; if (p.slideT > 1.1) { p.slideT = 0; cue("slide", rnd(.95, 1.05), .7); } }
-        if (tension > .3 && ptr && ptr.src === "user") { var s1 = screenOf(p); say(L("slow"), s1.x, s1.y - p.rad * 2.4 * cam.z, .5); }
+        if (tension > .3 && ptr && ptr.src === "user" && bubbleT <= .08) { var s1 = screenOf(p); say(L("slow"), s1.x, s1.y - p.rad * 2.4 * cam.z, .5); }
         if (tension >= 1 && st.len > .06) snap(p, false);
         else if (st.len >= p.sup - 1e-6) snap(p, true);
         else tension = Math.min(tension, 1);
@@ -1329,7 +1334,8 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   /* ---------- Rahmen, Eingabe, Fremdsteuerung ---------- */
   function frame(ms) {
     requestAnimationFrame(frame);
-    if (paused || document.hidden) { last = 0; return; }
+    if (paused || document.hidden || ended) { last = 0; return; }
+    if (last && ms - last < 15) return;
     var dt = last ? Math.min(.05, (ms - last) / 1000) : .016; last = ms;
     advance(dt * SPEED);
     draw();
@@ -1338,12 +1344,18 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   function advance(dt) { clock += dt; step(dt); stepFx(dt); }
   function bind() {
     var active = null;
+    // Do not continue a press after switching apps or pausing the host.
+    function cancelInput() {
+      if (active == null) return;
+      up({pointerId:active, type:"pointercancel"});
+    }
+    window.addEventListener("blur", cancelInput);
     window.addEventListener("pointerdown", function (ev) {
-      if (ev.target.closest && ev.target.closest("button")) return;
+      if (paused || active !== null || (ev.target.closest && ev.target.closest("button"))) return;
       wake();
       if (ended) return;
       ev.preventDefault();
-      if (active !== null) return;
+      if (ev.isTrusted && ev.target.setPointerCapture) ev.target.setPointerCapture(ev.pointerId);
       touched = true; lastInput = clock; active = ev.pointerId;
       handleDown(ev.clientX, ev.clientY, "user");
     }, { passive: false });
@@ -1352,14 +1364,20 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
       ev.preventDefault(); lastInput = clock;
       handleMove(ev.clientX, ev.clientY);
     }, { passive: false });
-    function up(ev) { if (active !== ev.pointerId) return; active = null; lastInput = clock; if (ptr && ptr.src === "user") handleUp(); }
+    function up(ev) { if (active !== ev.pointerId) return; active = null; lastInput = clock; if (ptr && ptr.src === "user") {
+        if (phase === "wipe" && pad && pad.down && ev.type === "pointerup") {
+          var p = toWorld(ev.clientX,ev.clientY); eraseAt(pad.x,pad.y,p.x,p.y);
+          pad.x = pad.tx = p.x; pad.y = pad.ty = p.y;
+        }
+        handleUp();
+      } }
     window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
     window.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     $("snd").addEventListener("click", function () { wake(); setSound(!soundOn); });
     $("cta-top").addEventListener("click", openStore); $("r-cta").addEventListener("click", openStore);
-    $("r-again").addEventListener("click", function () { wake(); cue("tap", 1, 1.4); hideEnd(); reset(); lastInput = clock; touched = false; });
-    window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", function () { if (document.hidden) { if (actx) actx.suspend(); } else if (!paused && actx) actx.resume().catch(function () {}); last = 0; });
+    $("r-again").addEventListener("click", function () { wake(); cue("tap", 1, 1.4); active = null; hideEnd(); reset(); lastInput = clock; touched = false; });
+    window.addEventListener("resize", function () { resize(); if (ended) draw(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) { cancelInput(); if (actx) actx.suspend(); } else if (!paused && actx) actx.resume().catch(function () {}); last = 0; });
     window.addEventListener("pagehide", function () { if (actx) actx.suspend(); });
     window.addEventListener("message", function (ev) {
       if (ev.source !== parent) return;
@@ -1367,7 +1385,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
       try { if (typeof m === "string") m = JSON.parse(m); } catch (e) { return; }
       if (!m) return;
       if (m.type === "wm:mute") { wmTold = true; setSound(!m.muted); if (!m.muted && !paused) wake(); }
-      if (m.type === "wm:pause") { paused = true; if (actx) { silenceLoops(); actx.suspend(); } }
+      if (m.type === "wm:pause") { cancelInput(); paused = true; if (actx) { silenceLoops(); actx.suspend(); } }
       if (m.type === "wm:resume") { paused = false; last = 0; if (actx) actx.resume().catch(function () {}); setSound(soundOn); }
     });
   }

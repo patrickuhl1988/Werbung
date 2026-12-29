@@ -40,7 +40,7 @@ var FONT = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 var canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
 var scale = 1, offX = 0, offY = 0, dpr = 1;
 function resize() {
-  dpr = Math.min(2, window.devicePixelRatio || 1);
+  dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(1400000 / Math.max(1, innerWidth * innerHeight)));
   var vw = window.innerWidth, vh = window.innerHeight;
   canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
   canvas.style.width = vw + "px"; canvas.style.height = vh + "px";
@@ -78,7 +78,7 @@ function ready(img) { return img && img.complete && img.naturalWidth > 0; }
 var icon = loadImg(ICON);
 
 /* ── Ton: synthetisch, erst nach einer Berührung; wm:mute / ?muted=1 ──── */
-var AC = null, muted = false, paused = false;
+var AC = null, muted = /[?&]muted=1/.test(location.search), paused = false;
 try { muted = new URLSearchParams(location.search).get("muted") === "1"; } catch (e) {}
 function audio() {
   if (muted || paused) return null;
@@ -137,10 +137,10 @@ document.addEventListener("message", onHostMessage);
 /* ── Eingabe in Bühnenkoordinaten ─────────────────────────────────────── */
 var INPUT = { down: null, move: null, up: null };
 function toVirtual(e) { var r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left - offX) / scale, y: (e.clientY - r.top - offY) / scale }; }
-canvas.addEventListener("pointerdown", function (e) { e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} audio(); if (INPUT.down) INPUT.down(toVirtual(e)); }, { passive: false });
-canvas.addEventListener("pointermove", function (e) { if (INPUT.move) { e.preventDefault(); INPUT.move(toVirtual(e)); } }, { passive: false });
-canvas.addEventListener("pointerup", function (e) { if (INPUT.up) INPUT.up(toVirtual(e)); });
-canvas.addEventListener("pointercancel", function (e) { if (INPUT.up) INPUT.up(toVirtual(e)); });
+canvas.addEventListener("pointerdown", function (e) { if (!e.isPrimary || e.button !== 0 || paused) return; e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} audio(); if (INPUT.down) INPUT.down(toVirtual(e)); }, { passive: false });
+canvas.addEventListener("pointermove", function (e) { if (e.isPrimary && !paused && INPUT.move) { e.preventDefault(); INPUT.move(toVirtual(e)); } }, { passive: false });
+canvas.addEventListener("pointerup", function (e) { if (e.isPrimary && INPUT.up) INPUT.up(toVirtual(e)); });
+canvas.addEventListener("pointercancel", function (e) { if (e.isPrimary) { draft = null; lastInput = now; } });
 
 /* ── Bausteine der Oberfläche ─────────────────────────────────────────── */
 var now = 0;
@@ -268,11 +268,15 @@ function drawFingerDot(x, y, press) {
 }
 /* Bildschleife: Bühne einpassen, dann zeichnet das Spiel. */
 function loop(frame) {
+  var previousFrame = 0;
   function tick(t) {
-    now = t;
+    // Zeit und Hilfen bleiben beim Verlassen der App stehen.
+    if (paused || document.hidden) { previousFrame = 0; requestAnimationFrame(tick); return; }
+    now += previousFrame ? Math.min(80, t - previousFrame) : 0;
+    previousFrame = t;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * offX, dpr * offY);
-    frame(t);
+    frame(now);
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
@@ -367,10 +371,10 @@ function drawSprite(name, footX, footY, h, flip, rot, alpha) {
 }
 
 /* ── Zustand ───────────────────────────────────────────────────────────── */
-var li = 0, lv = null, lines = [], draft = null, run = null, runT0 = 0, status = "draw", statusAt = 0, fails = 0, hint = false;
+var guides = [], li = 0, lv = null, lines = [], draft = null, run = null, runT0 = 0, status = "draw", statusAt = 0, fails = 0, hint = false;
 var lastInput = 0, everDrew = false, homePops = [], gotFeather = [], stars = 0, totalStars = 0, crashMark = null, tapsTotal = 0;
 function startLevel(n) {
-  li = n; lv = LEVELS[n]; lines = lv.walkers.map(function () { return null; }); draft = null; run = null;
+  li = n; lv = LEVELS[n]; guides = lv.solution.map(pathInfo); lines = lv.walkers.map(function () { return null; }); draft = null; run = null;
   status = "draw"; statusAt = now; fails = 0; hint = false; crashMark = null; homePops = lv.walkers.map(function () { return -1e9; });
   gotFeather = lv.feathers.map(function () { return -1; }); lastInput = now;
 }
@@ -401,9 +405,17 @@ function down(p) {
   tone(660, 0.08, "sine", 0.1);
 }
 function move(p) {
-  if (!draft || draft.done || draft.stopped) return;
+  if (!draft || draft.done) return;
   lastInput = now;
   var b = toBoard(p), last = draft.pts[draft.pts.length - 1];
+  // An der Hecke kann man zurückfahren und die Linie korrigieren.
+  if (draft.stopped) {
+    var good = draft.pts[draft.pts.length - 2];
+    if (dist(b, good) > START_R || blockedOnSeg(lv, draft.i, good, b)) return;
+    draft.pts.pop(); last = good; draft.stopped = null; toastMsg = null;
+  }
+  var home = lv.walkers[draft.i].home;
+  if (segDist(home, last, b) < HOME_R && !blockedOnSeg(lv, draft.i, last, home)) b = home;
   if (dist(b, last) < 1.5) return;
   var bad = blockedOnSeg(lv, draft.i, last, b);
   if (bad) {
@@ -415,9 +427,8 @@ function move(p) {
   }
   draft.pts.push(b);
   if (draft.pts.length % 6 === 0) tone(700 + draft.pts.length * 4, 0.04, "sine", 0.04);
-  var home = lv.walkers[draft.i].home;
-  if (dist(b, home) < HOME_R) {
-    draft.pts.push({ x: home.x, y: home.y }); draft.done = true;
+  if (b === home) {
+    draft.done = true;
     sfxChime(3 + draft.i * 2); ripple(sx(home.x), sy(home.y), hero(draft.i).color, 80);
     finishDraft();
   }
@@ -433,7 +444,8 @@ function finishDraft() {
   if (allLines()) { status = "ready"; statusAt = now; toast(tr("go"), 1200); }
 }
 function thin(pts) { if (pts.length <= 2) return pts; var out = [pts[0]]; for (var i = 1; i < pts.length - 1; i++) if (dist(out[out.length - 1], pts[i]) >= 1.5) out.push(pts[i]); out.push(pts[pts.length - 1]); return out; }
-INPUT.down = down; INPUT.move = move; INPUT.up = up;
+INPUT.down = down; INPUT.move = move;
+INPUT.up = function (p) { if (!paused) move(p); up(); };
 
 function autoSolve() { draft = null; hint = true; toast(tr("watch"), 2200); lines = lv.solution.map(function (s) { return s.slice(); }); status = "ready"; statusAt = now; }
 function update() {
@@ -521,7 +533,7 @@ function drawField() {
     if (!l) return;
     var c = hero(i).color;
     drawPolyline(l, "#ffffffd8", 18); drawPolyline(l, c, 10);
-    timeBeads(pathInfo(l)).forEach(function (b) {
+    (l.beads || (l.beads = timeBeads(pathInfo(l)))).forEach(function (b) {
       ctx.fillStyle = "#fff"; ctx.strokeStyle = c; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(sx(b.x), sy(b.y), 8, 0, 7); ctx.fill(); ctx.stroke();
     });
   });
@@ -612,8 +624,8 @@ function drawGuide() {
   if (status !== "draw" || draft) return;
   var idle = now - lastInput; if (idle < (everDrew ? 4000 : 600)) return;
   var i = -1; for (var k = 0; k < lines.length; k++) if (!lines[k]) { i = k; break; } if (i === -1) return;
-  var info = pathInfo(lv.solution[i]), cyc = 2300, u = ((idle - (everDrew ? 4000 : 600)) % cyc) / cyc, s = clamp01(u / 0.75) * info.len;
-  var trail = [info.pts[0]]; for (var d = 2; d < s; d += 2) trail.push(pointAt(info, d)); var tip = pointAt(info, s); trail.push(tip);
+  var info = guides[i], cyc = 2300, u = ((idle - (everDrew ? 4000 : 600)) % cyc) / cyc, s = clamp01(u / 0.75) * info.len;
+  var trail = [info.pts[0]]; for (var d = 1; d < info.pts.length && info.cum[d] < s; d++) trail.push(info.pts[d]); var tip = pointAt(info, s); trail.push(tip);
   ctx.globalAlpha = u > 0.85 ? (1 - u) / 0.15 : 1;
   drawPolyline(trail, "#ffffffcc", 12, [2, 16]);
   drawFingerDot(sx(tip.x) + 10, sy(tip.y) + 14, u < 0.06 ? 0.82 : 1);

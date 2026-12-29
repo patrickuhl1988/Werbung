@@ -220,7 +220,9 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     return true;
   }
   function hasProp(name) { return !!(PROPS[level] && PROPS[level][name]); }
-  function now() { return performance.now() / 1000; }
+  // Zeit, Rätsellogik und verzögerte Aktionen teilen dieselbe pausierbare Uhr.
+  var playTime = 0, lastFrame = 0, tasks = [];
+  function now() { return playTime; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   /* ---------- Neigung (Tilt): Streiflicht auf dem PIN-Feld, wenn das Gerät sie liefert ---------- */
@@ -260,7 +262,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
 
   /* ---------- Raum: Hot-Spots (scripts/ui/hot.gd) und FloorRoom-Grundlagen ---------- */
   var room = null, gen = 0;
-  function later(sec, fn) { var my = gen; setTimeout(function () { if (my === gen) fn(); }, sec * 1000); }
+  function later(sec, fn) { tasks.push({ at: now() + sec, fn: fn, gen: gen }); }
   function Room(n) {
     this.n = n; this.layers = []; this.state = {}; this.done = false; this.inv = []; this.notes = []; this.fx = []; this.detail = null; this.uv = null; this.idle = 0; this.taps = 0;
   }
@@ -298,7 +300,10 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
       var o = room.layers[i];
       if (o.kind !== "hot" || !shown(o)) continue;
       var or = origin(o), x = or[0] + o.x + (o.dx || 0), y = or[1] + o.y + (o.dy || 0);
-      if (px >= x && px <= x + o.w && py >= y && py <= y + o.h) return { o: o, lx: px - x, ly: py - y };
+      // Kleine Zwischenräume der Tasten bleiben auf dem Handy antippbar.
+      var edge = o.padHit || 0;
+      if (px >= x - edge && px <= x + o.w + edge && py >= y - edge && py <= y + o.h + edge)
+        return { o: o, lx: clamp(px - x, 0, o.w), ly: clamp(py - y, 0, o.h) };
     }
     return null;
   }
@@ -370,7 +375,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     var CODE = "3742";
     var MIRROR = [131, 21, 278, 344], CABINET = [131, 21, 278, 344], LOCK = [150, 392, 240, 74];
     var COLD = [188, 470, 48, 52], HOT = [304, 470, 48, 52], CUP = [400, 452, 80, 90];
-    var SPOUT = [270, 512], BASIN = [270, 548], FOG_SECONDS = 4.0;
+    var SPOUT = [270, 512], BASIN = [270, 548], FOG_SECONDS = 3.2;
     var KEY = [CABINET[0] + 120, CABINET[1] + 200, 90, 60];
     /* Fingerschrift im Spiegel: Mitte jeder Ziffer (Spiegelpixel) und ihre Größe */
     var GLYPH_Y = 172, GLYPH_H = 74, GLYPH_W = 44, GLYPH_X = [48, 108, 168, 228], DRIP_AT = [0.72, 0.4, 0.72, 0.2];
@@ -381,7 +386,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
       openP: 0, opened: 0, wrong: 0, squeak: 0, drip: 0 };
     var turnAmt = { cold: 0, hot: 0 };
     var wipe = new Float32Array(FW * FH);
-    var wheelHots = [];
+    var wheelHots = [], fogDirty = true;
 
     function entered() { return s.wheels.join(""); }
     function propImg(name) { var im = PROPS[level] && PROPS[level][name]; return im && im.complete && im.naturalWidth ? im : null; }
@@ -411,6 +416,12 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     [0, 1, 2, 3].forEach(function (i) {
       var wh = r.hot("wheel_" + i, LOCK[0] + 10 + i * 46, LOCK[1] + 6, 42, 62, function (w, h) { drawWheel(w, h, i); }, "");
       wh.onTap = function (lx, ly) { turn(i, ly < wh.h / 2 ? 1 : -1); };
+      wh.padHit = 2;
+      wh.onDragStart = function () { wh.steps = 0; };
+      wh.onDrag = function (rel, total) {
+        var steps = clamp(Math.trunc(-total[1] / 26), -9, 9);
+        if (steps !== wh.steps) { turn(i, steps - wh.steps); wh.steps = steps; }
+      };
       wheelHots.push(wh);
     });
     var knob = r.hot("knob", LOCK[0] + LOCK[2] - 50, LOCK[1] + 12, 44, 50, drawKnob, "metal");
@@ -456,6 +467,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
           wipe[i] = Math.min(1, wipe[i] + 0.3 * (1 - d / 36)); removed += wipe[i] - before;
         }
       }
+      if (removed > 0) fogDirty = true;
       removed *= 400 / (FW * FH); // gleiche Schwelle wie mit dem 20×20-Raster im Spiel
       if (removed > 0.05 && s.squeak <= 0) { play("glass", -16, 1.6); buzz(6); s.squeak = 0.12; }
     }
@@ -500,14 +512,15 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     r.process = function (dt) {
       s.opened = s.openP >= 1 ? 1 : s.openP > 0 ? backInOut(s.openP) : 0;
       s.squeak = Math.max(0, s.squeak - dt);
-      var before = s.steam;
+      var before = s.steam, dripBefore = s.drip;
       s.steam = clamp(s.steam + (s.hot ? dt / FOG_SECONDS : -dt / 12), 0, 1);
       if (before < 0.8 && s.steam >= 0.8 && !r.done) fogged();
       if (s.steam > 0.5) s.drip = Math.min(1, s.drip + dt * 0.08);
       else if (s.steam <= 0) s.drip = 0;
       // Weggewischte Stellen beschlagen neu, solange heißes Wasser läuft
       var back = dt * (s.hot ? 0.22 : 0) + (s.steam <= 0.02 ? dt * 2 : 0);
-      if (back > 0) for (var i = 0; i < wipe.length; i++) if (wipe[i] > 0) wipe[i] = Math.max(0, wipe[i] - back);
+      if (s.steam !== before || s.drip !== dripBefore) fogDirty = true;
+      if (back > 0) for (var i = 0; i < wipe.length; i++) if (wipe[i] > 0) { wipe[i] = Math.max(0, wipe[i] - back); fogDirty = true; }
     };
 
     /* --- Fingerschrift --- */
@@ -595,7 +608,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
       }
       return c;
     }
-    function drawFog() {
+    function rebuildFog() {
       if (!fogTex) {
         fogTex = makeFogTex(); mask = canvas(FW, FH); mctx = mask.getContext("2d"); mimg = mctx.createImageData(FW, FH);
         work = canvas(MW * FS, MH * FS); wctx = work.getContext("2d");
@@ -636,6 +649,10 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
         }
       });
       w.globalCompositeOperation = "source-over";
+      fogDirty = false;
+    }
+    function drawFog() {
+      if (fogDirty) rebuildFog();
       g.save(); g.globalAlpha = 0.95; g.drawImage(work, 0, 0, MW, MH); g.restore();
       // Feiner dunkler Rand und Glanzkante an den Strichen, damit die Schrift gut lesbar ist
       glyphs(function (ch, bx, by, bw, bh, a, i) {
@@ -830,11 +847,11 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
   })());
 
   /* ---------- Ablauf: Etagen der Reihe nach, sofort spielbar (kein Startknopf) ---------- */
-  var FLOORS = DATA.floors, level = 0, F = FLOORS[0], cleared = {}, hintsOpen = 0, selected = null, last = now(), cardOpen = false, celebration = null;
+  var FLOORS = DATA.floors, level = 0, F = FLOORS[0], cleared = {}, hintsOpen = 0, selected = null, cardOpen = false, celebration = null;
   function caption() { return L("Etage ", "Floor ") + pad2(F.n) + "  /  " + L(F.title); }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function load(i) {
-    gen++;
+    gen++; tasks.length = 0; down = null;
     level = i; F = FLOORS[i]; hintsOpen = 0; selected = null; tweens = []; guideOff = false; guideT = 0; celebration = null;
     room = new Room(F.n);
     FLOOR_FNS[i](room);
@@ -943,11 +960,11 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     message(L("Sieh dich ruhig noch um.", "Feel free to look around."), false);
   };
   $("next").onclick = function () { wake(); play("plastic", -6); load(level + 1); play("gong", -8); };
-  /* ---------- Spielhand: zeigt die erste Geste, bis gespielt wird; nach 7 s Pause wieder ---------- */
+  /* ---------- Spielhand: zeigt die erste Geste, bis gespielt wird; nach 5 s Pause wieder ---------- */
   var guideOff = false, guideT = 0;
   function drawGuide(dt) {
     var off = guideOff || cardOpen || celebration || !room.guide || room.done || room.detail || now() - room.titleAt < 1.0;
-    if (off || room.idle < (room.played ? 7 : 0)) { markSlot(null); guideT = 0; return; }
+    if (off || down || room.idle < (room.played ? 5 : 0)) { markSlot(null); guideT = 0; return; }
     var gd = room.guide(); markSlot(gd && gd.item); if (!gd || gd.item) return;
     guideT += dt;
     var per = gd.kind === "tap" ? 1.3 : gd.kind === "shake" ? 1.2 : 1.6, t = (guideT % per) / per, p = gd.from ? gd.from.slice() : [0, 0], a = 1, press = 0;
@@ -1095,6 +1112,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
   var down = null;
   function capture(e) { try { cv.setPointerCapture(e.pointerId); } catch (x) {} }
   cv.addEventListener("pointerdown", function (e) {
+    if (!e.isPrimary || e.button !== 0 || paused) return;
     wake(); e.preventDefault();
     var p = roomPoint(e);
     if (celebration) { if (now() - celebration.at > 0.35) showResult(); return; }
@@ -1116,21 +1134,22 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     if (!h) { room.fx.push({ k: "ripple", x: p[0], y: p[1], t: 0 }); play("empty", -10); return; }
     down = { h: h, t0: now(), start: p, last: p, drag: false, long: false };
     capture(e);
-    // Langes Drücken (Hot.LONG_PRESS = 0,5 s) per Timer, unabhängig vom Bildaufbau
+    // Gedrückthalten darf einen normalen Tastendruck nicht verschlucken.
     var mine = down;
-    setTimeout(function () { if (down === mine && !mine.drag && !mine.long) { mine.long = true; buzz(25); if (mine.h.o.onLong) mine.h.o.onLong(); } }, 500);
+    if (h.o.onLong) later(0.5, function () { if (down === mine && !mine.drag) { mine.long = true; buzz(25); mine.h.o.onLong(); } });
   });
   cv.addEventListener("pointermove", function (e) {
-    if (!down) return;
+    if (!down || paused || !e.isPrimary) return;
     var b = cv.getBoundingClientRect(), p = [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H];
     if (down.uv) { room.shine(p); return; }
     var total = [p[0] - down.start[0], p[1] - down.start[1]], rel = [p[0] - down.last[0], p[1] - down.last[1]];
     down.last = p; room.idle = 0;
-    if (!down.drag && !down.long && Math.hypot(total[0], total[1]) > 14) { down.drag = true; if (down.h.o.onDragStart) down.h.o.onDragStart(); }
+    if (!down.drag && !down.long && Math.hypot(total[0], total[1]) > Math.max(14, 8 * W / Math.max(1, b.width))) { down.drag = true; if (down.h.o.onDragStart) down.h.o.onDragStart(); }
     if (down.drag && down.h.o.onDrag) down.h.o.onDrag(rel, total, down.h.lx + total[0], down.h.ly + total[1]);
   });
-  function up() {
-    if (!down) return;
+  function up(e) {
+    if (!down || !e.isPrimary) return;
+    if (paused) { down = null; return; }
     var d = down; down = null;
     if (d.uv) return;
     var o = d.h.o, total = [d.last[0] - d.start[0], d.last[1] - d.start[1]];
@@ -1142,11 +1161,19 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     if (o.onTap) o.onTap(d.h.lx, d.h.ly);
   }
   cv.addEventListener("pointerup", up);
-  cv.addEventListener("pointercancel", function () { var d = down; down = null; if (d && d.drag && d.h && d.h.o.onDragEnd) d.h.o.onDragEnd([d.last[0] - d.start[0], d.last[1] - d.start[1]]); });
+  cv.addEventListener("pointercancel", function (e) { if (!e.isPrimary) return; var d = down; down = null; if (d && d.drag && d.h && d.h.o.onDragEnd) d.h.o.onDragEnd([d.last[0] - d.start[0], d.last[1] - d.start[1]]); });
 
   /* ---------- Bildlauf ---------- */
-  function frame() {
-    var t = now(), dt = Math.min(1, t - last); last = t;
+  function frame(stamp) {
+    if (paused || document.hidden || cardOpen) { lastFrame = 0; requestAnimationFrame(frame); return; }
+    var dt = lastFrame ? Math.min(0.1, (stamp - lastFrame) / 1000) : 0;
+    lastFrame = stamp; playTime += dt;
+    for (var i = 0; i < tasks.length;) {
+      var task = tasks[i];
+      if (task.at > playTime) { i++; continue; }
+      tasks.splice(i, 1);
+      if (task.gen === gen) task.fn();
+    }
     stepTweens(dt);
     if (room) {
       if (room.process) room.process(dt);
@@ -1164,7 +1191,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     });
   }
   function render(dt) {
-    var dpr = Math.min(3, window.devicePixelRatio || 1), cw = Math.round(cv.clientWidth * dpr), ch = Math.round(cv.clientHeight * dpr);
+    var dpr = Math.min(2.5, window.devicePixelRatio || 1, Math.sqrt(1400000 / Math.max(1, cv.clientWidth * cv.clientHeight))), cw = Math.round(cv.clientWidth * dpr), ch = Math.round(cv.clientHeight * dpr);
     if (cw && (cv.width !== cw || cv.height !== ch)) { cv.width = cw; cv.height = ch; }
     g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
     g.clearRect(0, 0, W, H);
@@ -1194,7 +1221,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     drawGuide(dt);
     // Einblendung beim Betreten: Etagennummer und Titel (FloorView._title_card)
     var tt = now() - room.titleAt;
-    if (tt < 1.65) {
+    if (tt < 1.65 && !room.played) {
       var al = tt < 0.25 ? tt / 0.25 : tt < 1.15 ? 1 : 1 - (tt - 1.15) / 0.5;
       g.save(); g.globalAlpha = al;
       font(30, 750); var tw = Math.max(g.measureText(L(F.title)).width, 120) + 48;
@@ -1229,7 +1256,7 @@ wmBrand('.room',function(){return wmEl('<div class="wm-carve" aria-hidden="true"
     try { if (typeof m === "string") m = JSON.parse(m); } catch (e) { return; }
     if (!m) return;
     if (m.type === "wm:mute") { soundOn = !m.muted; stopAll(); drawSound(); }
-    if (m.type === "wm:pause") { paused = true; stopAll(); if (ctx) ctx.suspend(); }
+    if (m.type === "wm:pause") { paused = true; down = null; lastFrame = 0; stopAll(); if (ctx) ctx.suspend(); }
     if (m.type === "wm:resume") { paused = false; wake(); }
   });
   function openStore() {

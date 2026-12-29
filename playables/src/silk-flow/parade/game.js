@@ -126,7 +126,7 @@ function reset() {
   flights = []; floats = []; parts = []; timers = [];
   selected = -1; drag = null; idleT = 0; autoMoves = 0; busyT = 0;
   won = false; wonT = 0; endShown = false; hintMode = 'start'; shakeT = 0; shakeC = -1;
-  hintMove = null; hintDouble = false; handT = 0;
+  hintMove = null; stuck = false; hintDouble = false; handT = 0;
   SF.hideEnd(); handOff();
   hud();
 }
@@ -170,8 +170,8 @@ function simMove(st, a, b) {
 function solve(start) {
   var seen = {}, queue = [{ st: start, first: null }];
   seen[stateKey(start)] = 1;
-  while (queue.length) {
-    var cur = queue.shift(), total = 0;
+  for (var index = 0; index < queue.length; index++) {
+    var cur = queue[index], total = 0;
     cur.st.forEach(function (c) { total += c.length; });
     if (!total) return cur.first;
     for (var a = 0; a < NCH; a++) for (var b = 0; b < NCH; b++) {
@@ -197,7 +197,7 @@ function nextMove() {
 var W = 0, H = 0, DPR = 1, land = false, lay = {};
 function resize() {
   W = stage.clientWidth || 360; H = stage.clientHeight || 520;
-  DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+  DPR = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1400000 / Math.max(1, W * H)));
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   cv.style.width = W + 'px'; cv.style.height = H + 'px';
   land = innerWidth > innerHeight * 1.15;
@@ -255,7 +255,7 @@ function doMove(a, b, viaDrag) {
     p.fly = { t: -i * 0.05, dur: viaDrag ? 0.16 : 0.3, fx: p.x, fy: p.y, tx: dst.x, ty: dst.y, arc: viaDrag ? 0 : lay.d * 0.55 };
   });
   for (var i = 0; i < moved.length; i++) to.push(moved[i]);
-  selected = -1; moves++; idleT = 0; hintMove = null;
+  selected = -1; moves++; idleT = 0; hintMove = null; stuckT = 0; stuck = false;
   later(viaDrag ? 0.12 : 0.26, function () { SF.sfx('land', 0.7, 1 + Math.min(0.2, to.length * 0.03)); });
   var wait = (viaDrag ? 0.2 : 0.34) + k * 0.05;
   busyT = Math.max(busyT, wait + 0.02);
@@ -307,7 +307,7 @@ var pointer = { x: 0, y: 0 };
 function local(e) { var r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
 cv.addEventListener('pointerdown', function (e) {
   SF.ensureAudio();
-  if (won) return;
+  if (won || e.button || !e.isPrimary || SF.paused()) return;
   var p = local(e); pointer = p;
   idleT = 0;
   try { cv.setPointerCapture(e.pointerId); } catch (x) { /* egal */ }
@@ -323,11 +323,13 @@ cv.addEventListener('pointerdown', function (e) {
   if (groupSize(chains[c])) { select(c); drag = { src: c, x0: p.x, y0: p.y, on: false, fresh: true }; }
 });
 cv.addEventListener('pointermove', function (e) {
+  if (!drag || !e.isPrimary || SF.paused()) return;
   var p = local(e); pointer = p;
   if (drag && !drag.on && Math.hypot(p.x - drag.x0, p.y - drag.y0) > 12) drag.on = true;
   if (drag) idleT = 0;
 });
 function release(e) {
+  if (!e.isPrimary || SF.paused()) return;
   var p = local(e); pointer = p;
   if (!drag) return;
   var d = drag; drag = null;
@@ -340,10 +342,10 @@ function release(e) {
   if (!d.fresh && selected === d.src) { selected = -1; setHint(); }
 }
 cv.addEventListener('pointerup', release);
-cv.addEventListener('pointercancel', function () { drag = null; selected = -1; setHint(); });
+cv.addEventListener('pointercancel', function (e) { if (e.isPrimary) { drag = null; selected = -1; setHint(); } });
 
 // --- Hinweise, Finger und Autoplay --------------------------------------------------------
-var hintMove = null, hintDouble = false, handT = 0, handOn = false;
+var hintMove = null, stuck = false, hintDouble = false, handT = 0, handOn = false;
 function flash(msg) { flashT = 1.3; SF.hint(msg); }
 function setHint() {
   if (flashT > 0) return;
@@ -359,8 +361,8 @@ function setHint() {
 function updateHint(dt) {
   if (won || busyT > 0 || drag) { if (!won) hintMove = null; return; }
   idleT += dt;
-  if (!hintMove) {
-    hintMove = nextMove(); handT = 0;
+  if (!hintMove && !stuck) {
+    hintMove = nextMove(); stuck = !hintMove; handT = 0;
     var sim = hintMove && simMove(kindsNow(), hintMove.a, hintMove.b);
     var dbl = !!(sim && sim.sets >= 2);
     if (dbl !== hintDouble) { hintDouble = dbl; setHint(); }
@@ -374,7 +376,7 @@ function updateHint(dt) {
     return;
   }
   handT += dt;
-  var wait = SF.QA ? 0.5 : autoMoves ? 3.4 : 6.0;
+  var wait = SF.QA ? 0.5 : selected >= 0 ? 9 : autoMoves ? 3.4 : 6.0;
   if (idleT > wait) {
     autoMoves++;
     var m = hintMove; hintMove = null; idleT = 0;
@@ -406,16 +408,15 @@ var C_DOWN = 0.22, C_GRIP = 0.32, C_CARRY = 0.92, POP = 0.6, EXIT = 0.45;
 var lastT = 0;
 function frame(t) {
   var dt = Math.min(0.05, Math.max(0, (t - lastT) / 1000)) * SPEED; lastT = t;
-  if (!SF.paused()) step(dt);
-  draw();
+  if (!SF.paused() && !endShown) { step(dt); draw(); }
   schedule();
 }
 // Nächstes Bild per requestAnimationFrame; steht das still (verdeckte WebView, manche Werbe-SDKs), springt ein Timer ein.
 function schedule() {
-  var done = false, to = 0;
-  function go(t) { if (done) return; done = true; clearTimeout(to); frame(typeof t === 'number' ? t : performance.now()); }
-  requestAnimationFrame(go);
-  to = setTimeout(go, 50);
+  var done = false, to = 0, raf = 0;
+  function go(t) { if (done) return; done = true; clearTimeout(to); cancelAnimationFrame(raf); frame(typeof t === 'number' ? t : performance.now()); }
+  raf = requestAnimationFrame(go);
+  to = setTimeout(go, 70);
 }
 function step(dt) {
   clock += dt;
@@ -650,6 +651,11 @@ function drawChains() {
     for (var i = ch.length; i < CAP; i++) {
       var p = slotPos(c, i);
       if (accepts > 0 && i === ch.length) continue;
+      if (accepts > i - ch.length) {
+        ring(p.x, p.y, d * 0.38, hover === c ? '#ffe19c' : '#ffe19c99', 2);
+        drawAnimal(chains[source][chains[source].length - 1].k, p.x, p.y, d * .72, hover === c ? .8 : .45);
+        continue;
+      }
       if (i > ch.length) { circle(p.x, p.y, 3.7, 'rgba(64,40,65,.47)'); circle(p.x, p.y - 0.6, 2.1, 'rgba(255,239,214,.75)'); continue; }
       img('ghost', p.x, p.y, d * 0.84, d * 0.84, 0.55);
     }
@@ -834,7 +840,7 @@ function init() {
   reset(); resize(); setHint();
   SF.onResize = resize;
   SF.onReplay = function () { reset(); resize(); setHint(); SF.sfx('start', 0.55); };
-  SF.onPause = handOff;
+  SF.onPause = function () { drag = null; handOff(); };
   SF.onResume = function () { lastT = performance.now(); };
   window.__sfQA.state = function () {
     return { chains: chains.map(function (c) { return c.map(function (p) { return 'BHC'[p.k]; }).join(''); }), sets: setsDone, shards: shards,

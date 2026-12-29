@@ -239,9 +239,10 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   var BH = 620, AMIN = 300;
   var V = { s: 1, w: 540, h: 960, land: false, A: { x: 0, y: 0, w: 540, h: 340 }, B: { x: 0, y: 340, w: 540, h: 620 } };
   function layout() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     W = window.innerWidth; H = window.innerHeight;
     if (!W || !H) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1400000 / (W * H)));
+    last = 0;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     V.land = W > H * 1.12;
     if (V.land) {
@@ -563,11 +564,12 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     if (n) {
       var idle = clock - lastInput;
       finger.tx = n.x; finger.ty = n.y;
-      if (idle > (n.hint || 1)) { if (!finger.on) { finger.on = true; if (finger.a < .05) { finger.x = n.x + 60; finger.y = n.y + 90; } } } else finger.on = false;
-      if (idle > (QA ? .4 : n.auto || 7) && clock > autoAt) {
+      if (idle > (touched ? Math.max(6, n.hint || 0) : n.hint || 1)) { if (!finger.on) { finger.on = true; if (finger.a < .05) { finger.x = n.x + 60; finger.y = n.y + 90; } } } else finger.on = false;
+      if ((!touched || QA) && idle > (QA ? .4 : n.auto || 7) && clock > autoAt) {
         autoBusy = true; finger.on = true;
         var e = epoch;
         after(QA ? .12 : .42, function () {
+          if (!autoBusy || (touched && !QA)) return;
           if (e !== epoch) return;
           autoBusy = false; autoAt = clock + .6;
           finger.press = 1; finger.ring = 1; tw(finger, { press: 0 }, .25, { delay: .1 }); tw(finger, { ring: 0 }, .45);
@@ -605,10 +607,13 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   var ad = null, last = 0, frames = 0;
   function frame(now) {
     requestAnimationFrame(frame);
-    var dt = last ? Math.min(.05, (now - last) / 1000) : 0;
+    if (paused || document.hidden) { last = 0; return; }
+    if (last && now - last < (ended && $('result').classList.contains('in') ? 80 : 15)) return;
+    var dt = last ? Math.min(.09, (now - last) / 1000) : 0;
     last = now;
-    if (paused || document.hidden) dt = 0;
     dt *= SPEED;
+    // A second tap during the showdown speeds up the payout, never a choice.
+    if (ad.fast && ad.fast()) dt *= 2;
     advance(dt); draw(dt);
     if (++frames === 2) ready();
   }
@@ -630,15 +635,15 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   }
   function pointer(ev) {
     ev.preventDefault();
+    if (ended || paused || document.hidden || ev.isPrimary === false || ev.button > 0) return;
     wake();
-    if (ended) return;
-    lastInput = clock; touched = true; finger.on = false;
-    if (autoBusy) return;
+    lastInput = clock; touched = true; finger.on = false; autoBusy = false;
     var r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) / V.s, y = (ev.clientY - r.top) / V.s;
     for (var i = zones.length - 1; i >= 0; i--) {
       var z = zones[i];
       if (x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h) { pressed.id = z.id; pressed.t = clock; z.fn(); return; }
     }
+    if (ad.tap) ad.tap();
   }
 
   window.GZ = {
@@ -664,7 +669,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
         window.addEventListener('contextmenu', function (e) { e.preventDefault(); });
         $('snd').addEventListener('click', function () { wake(); setSound(!soundOn); });
         $('cta-top').addEventListener('click', openStore); $('r-cta').addEventListener('click', openStore);
-        $('r-again').addEventListener('click', function () { wake(); play('ui_tap', 1); restart(); });
+        $('r-again').addEventListener('click', function () { wake(); play('ui_tap', 1); restart(); touched = true; });
         window.addEventListener('resize', function () { layout(); if (ad.place) ad.place(); });
         document.addEventListener('visibilitychange', function () { if (document.hidden) { if (ctx) ctx.suspend(); } else if (!paused && ctx) ctx.resume().catch(function () {}); last = 0; });
         window.addEventListener('pagehide', function () { if (ctx) ctx.suspend(); });

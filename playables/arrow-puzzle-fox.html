@@ -38,7 +38,7 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   var canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
   var scale = 1, offX = 0, offY = 0, dpr = 1;
   function resize() {
-    dpr = Math.min(2, window.devicePixelRatio || 1);
+    dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(1400000 / Math.max(1, innerWidth * innerHeight)));
     var vw = window.innerWidth, vh = window.innerHeight;
     canvas.width = vw * dpr; canvas.height = vh * dpr;
     canvas.style.width = vw + "px"; canvas.style.height = vh + "px";
@@ -117,11 +117,16 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
     return { x: p[lo].x + (p[hi].x - p[lo].x) * f, y: p[lo].y + (p[hi].y - p[lo].y) * f };
   }
   function drawArrow(i, s, color, alpha, width) {
-    var t = tracks[i], xs = [];
-    xs.push(sample(t, t.tailArc + s));
-    for (var k = 0; k < t.cellArcs.length - 1; k++) xs.push(sample(t, t.cellArcs[k] + s));
-    var base = sample(t, t.tipArc + s - cs * HEAD_LEN), tip = sample(t, t.tipArc + s);
-    xs.push(base);
+    var t = tracks[i], xs;
+    if (s === 0 && t.rest) {
+      xs = t.rest.xs; var base = t.rest.base, tip = t.rest.tip;
+    } else {
+      xs = [sample(t, t.tailArc + s)];
+      for (var k = 0; k < t.cellArcs.length - 1; k++) xs.push(sample(t, t.cellArcs[k] + s));
+      var base = sample(t, t.tipArc + s - cs * HEAD_LEN), tip = sample(t, t.tipArc + s);
+      xs.push(base);
+      if (s === 0) t.rest = { xs: xs, base: base, tip: tip };
+    }
     ctx.globalAlpha = alpha;
     ctx.strokeStyle = color; ctx.fillStyle = color;
     ctx.lineWidth = cs * SHAFT * (width || 1); ctx.lineJoin = "round"; ctx.lineCap = "round";
@@ -134,8 +139,19 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   }
 
   /* ── Ton (synthetisch, keine Dateien) ───────────────────────────────── */
-  var AC = null;
-  function audio() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } } if (AC && AC.state === "suspended") AC.resume(); return AC; }
+  var paused = false, muted = /[?&]muted=1/.test(location.search), AC = null;
+  var de = /^de/i.test(new URLSearchParams(location.search).get("lang") || navigator.language || "");
+  function onHost(event) {
+    var d = event.data;
+    if (typeof d === "string") try { d = JSON.parse(d); } catch (e) { return; }
+    if (!d) return;
+    if (d.type === "wm:pause") paused = true;
+    if (d.type === "wm:resume") paused = false;
+    if (d.type === "wm:mute") muted = !!d.muted;
+    if (AC && (muted || paused)) AC.suspend().catch(function () {});
+  }
+  window.addEventListener("message", onHost); document.addEventListener("message", onHost);
+  function audio() { if (muted || paused || document.hidden) return null; if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } } if (AC && AC.state === "suspended") AC.resume(); return AC; }
   function tone(freq, dur, type, gain, slide) {
     var ac = audio(); if (!ac) return;
     var o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime;
@@ -158,7 +174,7 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   function sfxClear() { [0, 1, 2, 4, 5, 7].forEach(function (k, i) { setTimeout(function () { tone(pentatonic[k] * 1.5, 0.5, "triangle", 0.16); }, i * 70); }); }
 
   /* ── Zustand ────────────────────────────────────────────────────────── */
-  var now = 0, start = performance.now(), lastTap = start, taps = 0, feathers = 0, hearts = HEARTS_MAX;
+  var now = 0, start = 0, lastTap = start, taps = 0, feathers = 0, hearts = HEARTS_MAX;
   var flights = [];      // {i, t0}
   var pops = [];         // {x, y, t0, text}
   var shakes = [];       // {i, t0, blocker}
@@ -186,9 +202,12 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   }
   function tapAt(px, py) {
     lastTap = now; tutorialDone = true;
-    if (phase === "cleared") { openStore(); return; }
+    if (phase === "cleared") { if (now - clearedAt > 900) openStore(); return; }
     if (!window.WM_EMBED && px >= ctaBtn.x - ctaBtn.w / 2 && px <= ctaBtn.x + ctaBtn.w / 2 && py >= ctaBtn.y - ctaBtn.h / 2 && py <= ctaBtn.y + ctaBtn.h / 2) { openStore(); return; }
+    if (phase === "auto") { phase = "play"; autoQueue.length = 0; }
     if (phase !== "play") return;
+    // Nur bei mehrdeutigem Treffer zwischen zwei Bahnen die freie bevorzugen.
+    var diag = diagonals(), nearFree = -1, nearD = Infinity;
     var col = Math.floor((px - bx) / cs), row = Math.floor((py - by) / cs), best = -1, bestD = Infinity;
     for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
       var r = row + dr, c = col + dc;
@@ -196,14 +215,17 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
       var o = owner[r * C + c];
       if (o === -1 || removed[o]) continue;
       var q = center(r * C + c), d = Math.hypot(q.x - px, q.y - py);
+      if (d < nearD && d < cs * 0.85 && blocker(o, diag) === -1) { nearD = d; nearFree = o; }
       if (d < bestD && d < cs * 1.3) { bestD = d; best = o; }
     }
     if (best === -1) return;
-    var b = blocker(best, diagonals());
-    taps += 1;
+    if (bestD > cs * 0.32 && nearFree >= 0 && nearD - bestD <= cs * 0.25) best = nearFree;
+    var b = blocker(best, diag);
+    if (shakes.length && shakes[shakes.length - 1].i === best && now - heartLostAt < 350) return;
+    taps++;
     if (b === -1) {
       fly(best, true);
-      if (taps >= AUTO_AFTER_TAPS && phase === "play") startAuto();
+      hintArrow = -1;
     } else {
       shakes.push({ i: best, t0: now, blocker: b });
       ripples.push({ x: px, y: py, t0: now, color: "#FF4F6E" });
@@ -238,7 +260,7 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
     var x = (e.clientX - r.left - offX) / scale, y = (e.clientY - r.top - offY) / scale;
     return { x: x, y: y };
   }
-  canvas.addEventListener("pointerdown", function (e) { e.preventDefault(); audio(); var p = toVirtual(e); tapAt(p.x, p.y); }, { passive: false });
+  canvas.addEventListener("pointerdown", function (e) { if (!e.isPrimary || e.button !== 0 || paused) return; e.preventDefault(); audio(); var p = toVirtual(e); tapAt(p.x, p.y); }, { passive: false });
 
   /* ── Zeichnen ───────────────────────────────────────────────────────── */
   var icon = new Image(); icon.src = ICON;
@@ -264,7 +286,7 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
     if (icon.complete && icon.naturalWidth) { ctx.save(); rr(344, 74, 72, 72, 18); ctx.clip(); ctx.drawImage(icon, 344, 74, 72, 72); ctx.restore(); }
     text("Wind Isle", 432, 110, 44, "800", "#fff", "left");
     // Levelschild
-    var label = "LEVEL " + LEVEL + "  ·  " + MOTIF.toUpperCase();
+    var label = "LEVEL " + LEVEL + "  ·  " + (de ? "FUCHS" : MOTIF.toUpperCase());
     ctx.font = "800 30px " + FONT; var w = ctx.measureText(label).width + 56;
     ctx.fillStyle = "#ffffff16"; rr(540 - w / 2, 170, w, 56, 28); ctx.fill();
     ctx.strokeStyle = THEME.accent + "99"; ctx.lineWidth = 2; rr(540 - w / 2, 170, w, 56, 28); ctx.stroke();
@@ -288,11 +310,12 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   }
   function drawBoard() {
     var free = null;
+    while (shakes.length && now - shakes[0].t0 >= 420) shakes.shift();
     for (var i = 0; i < N; i++) {
       if (removed[i]) continue;
       var sh = null;
       for (var k = 0; k < shakes.length; k++) if (shakes[k].i === i || shakes[k].blocker === i) sh = shakes[k];
-      var dx = 0, col = THEME.ink;
+      var dx = 0, col = hintArrow === i && phase === "play" ? THEME.accent : THEME.ink;
       if (sh) { var u = (now - sh.t0) / 420; if (u < 1) { dx = Math.sin(u * 28) * (1 - u) * cs * 0.35; col = sh.i === i ? "#FF4F6E" : "#FF9AB0"; } }
       ctx.save(); ctx.translate(dx, 0); drawArrow(i, 0, col, 1); ctx.restore();
     }
@@ -309,7 +332,7 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   function drawHint() {
     if (phase !== "play") return;
     var idle = now - lastTap;
-    if (idle < (tutorialDone ? 2600 : 900)) { hintArrow = -1; return; }
+    if (idle < (now - heartLostAt < 2400 ? 520 : tutorialDone ? 2600 : 800)) { hintArrow = -1; return; }
     if (hintArrow === -1 || removed[hintArrow]) { var fr = freeArrows(); if (!fr.length) return; hintArrow = fr[0]; }
     var z = BOARD.a[hintArrow][1][Math.floor(BOARD.a[hintArrow][1].length / 2)], p = center(z);
     var u = ((idle % 1300) / 1300);
@@ -322,7 +345,7 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 36, 0, 7); ctx.fill(); ctx.restore();
     if (!tutorialDone) {
       ctx.fillStyle = "#000000aa"; rr(140, 330, 800, 96, 28); ctx.fill();
-      text("Tap an arrow with a clear path ahead", 540, 378, 38, "700", "#fff");
+      text((de ? "Tippe auf einen Pfeil mit freier Bahn." : "Tap an arrow with a clear path ahead"), 540, 378, 38, "700", "#fff");
     }
   }
   function drawCounterAndProgress() {
@@ -333,7 +356,7 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
     ctx.fillStyle = g; rr(150, 1600, Math.max(16, 780 * p), 16, 8); ctx.fill();
     text((N - left) + " / " + N, 150, 1575, 28, "800", THEME.ink, "left");
     text(Math.round(p * 100) + "%", 930, 1575, 28, "800", THEME.ink, "right");
-    var label = left === 0 ? "✓ CLEARED" : left + " ARROWS LEFT";
+    var label = left === 0 ? (de ? "✓ GELÖST" : "✓ CLEARED") : left + (de ? " PFEILE ÜBRIG" : " ARROWS LEFT");
     ctx.font = "800 36px " + FONT; var w = ctx.measureText(label).width + 68;
     ctx.fillStyle = "#ffffff14"; rr(540 - w / 2, 1640, w, 66, 33); ctx.fill();
     ctx.strokeStyle = THEME.ink + "44"; ctx.lineWidth = 2; rr(540 - w / 2, 1640, w, 66, 33); ctx.stroke();
@@ -360,8 +383,8 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
     ctx.shadowColor = "#00000088"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
     ctx.fillStyle = "#fff"; rr(x, y, w, h, h / 2); ctx.fill(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
     ctx.fillStyle = "#14102E"; ctx.beginPath(); ctx.moveTo(x + 62, y + h / 2 - 22); ctx.lineTo(x + 62, y + h / 2 + 22); ctx.lineTo(x + 100, y + h / 2); ctx.closePath(); ctx.fill();
-    text("Free on Google Play", x + w / 2 + 24, y + h / 2 + 2, 46, "800", "#14102E");
-    if (big) text("Play 100+ pictures. No timer, no pressure.", 540, 1690, 34, "600", THEME.ink);
+    text((de ? "Gratis bei Google Play" : "Free on Google Play"), x + w / 2 + 24, y + h / 2 + 2, 46, "800", "#14102E");
+    if (big) text((de ? "Über 100 Bilder ohne Zeitdruck." : "Play 100+ pictures. No timer, no pressure."), 540, 1690, 34, "600", THEME.ink);
   }
   function drawPops() {
     for (var k = pops.length - 1; k >= 0; k--) {
@@ -386,25 +409,29 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   function drawCleared() {
     var u = Math.min(1, (now - clearedAt) / 700), s = spring(u);
     ctx.save(); ctx.translate(540, 820); ctx.scale(s, s); ctx.rotate(-0.08);
-    ctx.font = "900 150px " + FONT; var w = ctx.measureText("CLEARED").width + 120;
+    ctx.font = "900 150px " + FONT; var w = ctx.measureText((de ? "GELÖST" : "CLEARED")).width + 120;
     ctx.fillStyle = "#00000044"; rr(-w / 2, -105, w, 210, 30); ctx.fill();
     ctx.strokeStyle = THEME.accent; ctx.lineWidth = 10; rr(-w / 2, -105, w, 210, 30); ctx.stroke();
-    ctx.shadowColor = THEME.accent; ctx.shadowBlur = 40; text("CLEARED", 0, 6, 150, "900", THEME.accent); ctx.shadowBlur = 0;
+    ctx.shadowColor = THEME.accent; ctx.shadowBlur = 40; text((de ? "GELÖST" : "CLEARED"), 0, 6, 150, "900", THEME.accent); ctx.shadowBlur = 0;
     ctx.restore();
     if (now - clearedAt > 500) {
       var v = Math.min(1, (now - clearedAt - 500) / 500);
       ctx.globalAlpha = v;
-      text("Every arrow set free.", 540, 1000, 56, "700", "#fff");
-      text("Hundreds more pictures are waiting.", 540, 1080, 40, "600", THEME.ink);
+      text((de ? "Alle Pfeile sind frei." : "Every arrow set free."), 540, 1000, 56, "700", "#fff");
+      text((de ? "Hunderte weitere Bilder warten auf dich." : "Hundreds more pictures are waiting."), 540, 1080, 40, "600", THEME.ink);
       if (icon.complete && icon.naturalWidth) { ctx.save(); ctx.shadowColor = "#00000088"; ctx.shadowBlur = 50; rr(540 - 130, 1180, 260, 260, 60); ctx.clip(); ctx.drawImage(icon, 410, 1180, 260, 260); ctx.restore(); }
       text("Wind Isle: Tap & Reveal", 540, 1510, 84, "900", "#fff", "center", 980);
       ctx.globalAlpha = 1;
     }
   }
+  var previousFrame = 0;
   function frame(t) {
-    now = t;
+    // Zeit und Hilfen bleiben beim Verlassen der App stehen.
+    if (paused || document.hidden) { previousFrame = 0; requestAnimationFrame(frame); return; }
+    now += previousFrame ? Math.min(80, t - previousFrame) : 0;
+    previousFrame = t;
     // Automatisches Abräumen: Reihenfolge der Lösung, beschleunigend.
-    if (phase === "play" && now - start > AUTO_AFTER_MS) startAuto();
+    if (phase === "play" && now - lastTap > (taps >= AUTO_AFTER_TAPS ? 3500 : AUTO_AFTER_MS)) startAuto();
     if (phase === "auto" && now >= autoNext) {
       var next = autoQueue.shift();
       while (next !== undefined && removed[next]) next = autoQueue.shift();
@@ -415,12 +442,12 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
     drawBackdrop(t);
     if (phase === "cleared" && now - clearedAt > 900) {
       drawConfetti(); drawCleared();
-      if (window.WM_EMBED) text("Play 100+ pictures. No timer, no pressure.", 540, 1650, 34, "600", THEME.ink);
+      if (window.WM_EMBED) text((de ? "Über 100 Bilder ohne Zeitdruck." : "Play 100+ pictures. No timer, no pressure."), 540, 1650, 34, "600", THEME.ink);
       else drawCta(true);
     } else {
       drawHeader(); drawBoard(); drawPops(); drawHint(); drawCounterAndProgress(); drawBrand(); if (!window.WM_EMBED) drawCta(false);
       if (phase === "cleared") drawConfetti();
-      if (phase === "auto") { ctx.fillStyle = "#000000aa"; rr(190, 330, 700, 90, 28); ctx.fill(); text("Nice! Watch the rest fly…", 540, 376, 38, "700", "#fff"); }
+      if (phase === "auto") { ctx.fillStyle = "#000000aa"; rr(190, 330, 700, 90, 28); ctx.fill(); text((de ? "Schau, wie der Fuchs erscheint!" : "Nice! Watch the rest fly…"), 540, 376, 38, "700", "#fff"); }
     }
     requestAnimationFrame(frame);
   }

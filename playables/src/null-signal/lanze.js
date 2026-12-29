@@ -42,16 +42,16 @@ function shoot() {
   NS.stamp(n === 3 ? L('DREI MIT EINEM SCHUSS!', 'THREE WITH ONE SHOT!') : n === 2 ? L('DOPPELTREFFER!', 'DOUBLE HIT!') : line[0].head ? L('KOPFTREFFER!', 'HEADSHOT!') : L('TREFFER!', 'HIT!'), n > 1 ? NS.GOLD : NS.MINT, null, n > 1 ? 1.5 : 1.1);
   if (rounds <= 0) NS.after(1.2, function () { rounds = 6; NS.sfx('reload', .6); });
 }
-NS.onDown = function () { if (!ending) { hold = true; auto = null; } };
+NS.onDown = function () { if (!ending && post <= .35) { hold = true; auto = null; } };
 NS.onUp = function (tap, q) {
-  if (ending) return true; if (tap && NS.scope < .75) { var a = NS.pointAngles([q.x, q.y]); auto = { t: 0, a: a, f: NS.nearest(.25, a) }; return true; }
+  if (ending || !hold) return true; if (tap && NS.scope < .75) { var a = NS.pointAngles([q.x, q.y]); auto = { t: 0, a: a, f: NS.nearest(.25, a) }; return true; }
   hold = false; if (NS.scope > .6) shoot(); return true;
 };
 NS.onTake = function () { hold = false; auto = null; };
 NS.update = function (dt, rdt) {
   post = Math.max(0, post - rdt); var on = (hold || auto || post > .3) ? 1 : 0; NS.scope = NS.clamp(NS.scope + (on ? rdt * 5.5 : -rdt * 5), 0, 1);
   var k = NS.scope * NS.scope * (3 - 2 * NS.scope); NS.cam.zoom = 1 + 1.75 * k; NS.noMagnet = NS.scope < .5;
-  if (auto) { auto.t += rdt; if (auto.f && auto.f.state !== 'die') NS.steer([auto.f.x, auto.f.k.core[1], auto.f.z], rdt, 14); else NS.look((auto.a[0] - NS.cam.yaw) * rdt * 12, (auto.a[1] - NS.cam.pitch) * rdt * 12); if (auto.t > .55) shoot(); }
+  if (auto) { auto.t += rdt; if (auto.f && auto.f.state !== 'die') NS.steer([auto.f.x, auto.f.k.core[1], auto.f.z], rdt, 14); else NS.look((auto.a[0] - NS.cam.yaw) * rdt * 12, (auto.a[1] - NS.cam.pitch) * rdt * 12); if (auto.t > .42) shoot(); }
   if (post <= 0 && NS.scope > .8) { lined = onLine(); if (lined.length) { NS.slow(lined.length > 1 ? .3 : .55, .08); if (!idleHold) NS.sfx('breath', .4); idleHold = 1; } else idleHold = 0; } else { lined = []; }
   if (!NS.alive().length && post <= 0 && !ending) {
     if (level < LEVELS.length - 1) next();

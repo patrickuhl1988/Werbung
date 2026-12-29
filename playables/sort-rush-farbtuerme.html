@@ -1,6 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="ad.size" content="width=320,height=480"><title>Sort Rush — Color Towers</title>
 <style>
+.board .tube,.board{touch-action:none;user-select:none;-webkit-user-select:none}
+.tube:before{content:"";position:absolute;inset:-8px calc(var(--gap)*-.45) -10px}
+.tube.target .ring{opacity:.68;border:2px dashed #156043;background:#5df2bb22}
+.tube.target.hint .ring,.tube.target.over .ring{opacity:1;border:3px solid #006541;box-shadow:0 0 0 3px #fff9}
+.board .tube.target:after{content:"↓";position:absolute;top:-23px;left:50%;transform:translateX(-50%);border-radius:100%;display:grid;place-items:center;width:20px;height:20px;color:white;background:#09694b;opacity:1;font-size:15px;font-weight:900}
+.tube.target.hint:after{background:#086f49;opacity:1}
+.tube.guide .ring{opacity:1;border-color:#245bf5;animation:guide 1s ease-in-out 3}
+@keyframes guide{50%{transform:scale(1.05);opacity:.28}}
+@media(max-width:375px){.board.dense{padding-inline:6px;--gap:10px}}
+@media(orientation:landscape) and (max-height:390px){main:has(.board){gap:6px 12px;padding:8px 12px}.controls .tools{margin-top:5px}.tools button>span:last-child{display:none}.controls .status{padding:4px 8px;min-height:28px}}
 *{box-sizing:border-box}html{background:#cfeffa}body{isolation:isolate;margin:0;color:#10234b;font-family:ui-rounded,'Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;background:#cfeffa;overflow-x:hidden}
 /* Ozeanlagune: das Bild wird per Skript so gelegt, dass die Röhren auf dem Steg stehen. */
 #scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
@@ -64,6 +74,8 @@ wmBrand('.tube .glass.base',function(){return wmEl('<svg class="wm-engrave" view
 (()=>{'use strict';
 const de=(new URLSearchParams(location.search).get('lang')||navigator.language||'en').startsWith('de');
 const t=de?{head:'Riesige Farbtürme.',instruction:'Ganze Farbketten wandern auf einmal. Bau jeden Turm aus einer Farbe.',ad:'SPIELBARE WERBUNG',stage:'TURM',undo:'Zurück',hint:'Tipp',reset:'Neustart',cta:'Kostenlos weiterspielen',foot:'Sort Rush · Jetzt bei Google Play',empty:'Wähle eine Röhre mit Kugeln.',invalid:'Gleiche Farbe oder eine leere Röhre wählen.',selected:'Und jetzt: die Zielröhre antippen.',hinted:'Tippe die andere markierte Röhre an.',win:'Turm komplett!',winText:'Ein kleiner Erfolg. Lust auf den nächsten?',next:'Nächster Turm →',again:'Noch einmal spielen',ready:'Tippe eine Röhre an – ganze Farbketten wandern mit!',done:'Alle drei Türme stehen. Bereit für Sort Rush?',moving:'Das passt!',continue:'Weiter so! Wähle eine Röhre.'}:{head:'Giant colour towers.',instruction:'Whole colour chains move at once. Build every tower from one colour.',ad:'PLAYABLE AD',stage:'TOWER',undo:'Undo',hint:'Hint',reset:'Restart',cta:'Keep playing for free',foot:'Sort Rush · Get it on Google Play',empty:'Choose a tube with balls.',invalid:'Choose the same colour or an empty tube.',selected:'Now tap the destination tube.',hinted:'Tap the other highlighted tube.',win:'Tower complete!',winText:'One little win. Ready for another?',next:'Next tower →',again:'Play again',ready:'Tap a tube – whole colour chains move together!',done:'All three towers built. Ready for Sort Rush?',moving:'A perfect fit!',continue:'Keep going! Choose a tube.'};
+t.selected=de?'Auf dieselbe Farbe oder in eine leere Röhre.':'Match the top colour or use an empty tube.';
+t.hinted=de?'Tippe auf die grün umrandete Röhre.':'Tap the tube with the solid green outline.';
 document.documentElement.lang=de?'de':'en';const $=id=>document.getElementById(id);
 // Original Sort Rush effects; mix levels from lib/sound/SoundManager.ts.
 // Farbtürme: Soundeffekte per WebAudio statt der MP3-Schnipsel aus der App.
@@ -402,7 +414,31 @@ const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 const isFull=a=>a.length===CAP&&a.every(c=>c===a[0]);
 function move(b,f,to){if(f===to||!b[f].length||b[to].length>=CAP)return null;const c=b[f].at(-1);if(b[to].length&&b[to].at(-1)!==c)return null;const out=clone(b);while(out[f].length&&out[f].at(-1)===c&&out[to].length<CAP)out[to].push(out[f].pop());return out;}
 function solved(b){return b.every(a=>!a.length||isFull(a));}
-function solve(b){const q=[[b,[]]],seen=new Set([JSON.stringify(b)]);for(let n=0;n<q.length&&n<60000;n++){const [state,path]=q[n];if(solved(state))return path;for(let f=0;f<state.length;f++)for(let to=0;to<state.length;to++){const next=move(state,f,to);if(!next)continue;const key=JSON.stringify(next);if(!seen.has(key)){seen.add(key);q.push([next,path.concat([[f,to]])]);}}}return null;}
+// Gleich belegte Bretter bis auf Röhrenreihenfolge nur einmal besuchen. Für den Tipp genügt der erste Zug.
+function solve(b){
+  const key=state=>state.map(tube=>tube.join('')).sort().join('|');
+  const q=[{state:b,first:null}],seen=new Set([key(b)]);
+  for(let n=0;n<q.length;n++){
+    const {state,first}=q[n];
+    for(let f=0;f<state.length;f++){
+      const src=state[f];
+      if(!src.length||isFull(src))continue;
+      let usedEmpty=false;
+      for(let to=0;to<state.length;to++){
+        if(!state[to].length){
+          if(usedEmpty||src.every(v=>v===src[0]))continue;
+          usedEmpty=true;
+        }
+        const next=move(state,f,to);if(!next)continue;
+        const hash=key(next);if(seen.has(hash))continue;
+        const hint=first||[f,to];
+        if(solved(next))return hint;
+        seen.add(hash);q.push({state:next,first:hint});
+      }
+    }
+  }
+  return null;
+}
 function host(msg){try{if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(JSON.stringify(msg));return true;}if(window.parent!==window){window.parent.postMessage(msg,'*');return true;}}catch{}return false;}
 const say=text=>{$('status').textContent=text;};
 
@@ -412,8 +448,16 @@ const say=text=>{$('status').textContent=text;};
 const motion=typeof requestAnimationFrame==='function'&&typeof performance==='object'&&!!window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.toggle('instant',!motion);
 const SETTLE=F.FLY_SETTLE_MS,TILT_DEG=9;
-const tracks=new Set();let now=0,last=0,ticking=false;
+const tracks=new Set();let now=0,last=0,ticking=false,paused=false;
+function onHost(e){
+  let d=e.data;
+  if(typeof d==='string')try{d=JSON.parse(d);}catch{return;}
+  if(d?.type==='wm:pause'){paused=true;queued=-1;clearTouch();sfx.stop();}
+  if(d?.type==='wm:resume'&&paused){paused=false;last=performance.now();kick();}
+}
+window.addEventListener('message',onHost);document.addEventListener('message',onHost);
 function frame(ts){
+  if(paused){ticking=false;return;}
   now+=clamp(ts-last,0,64);last=ts;
   for(const tr of [...tracks]){
     if(!tracks.has(tr))continue;
@@ -453,6 +497,12 @@ function mkBall(c,slot){const el=document.createElement('span');el.className='ba
 function syncTop(i){const balls=ui[i].balls;balls.forEach((el,j)=>{el.className='ball'+(j===balls.length-1?' is-top':'');});}
 function syncTools(){$('undo').disabled=!history.length||busy;$('hint').disabled=won||busy;$('reset').disabled=busy;}
 function updateSelection(){board.forEach((balls,i)=>{const el=ui[i].el,full=isFull(balls)&&i!==landing;el.className='tube'+(selected===i?' selected':'')+(hints.includes(i)?' hint':'')+(selected>=0&&selected!==i&&move(board,selected,i)?' target':'')+(full?' complete':'');el.setAttribute('aria-pressed',String(selected===i));if(full)el.style.setProperty('--seal',colors[balls[0]]);});}
+let touch=null,queued=-1;
+function atPoint(e){
+  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.tube');
+  return ui.findIndex(v=>v.el===target);
+}
+function clearTouch(){touch=null;ui.forEach(v=>v.el.classList.remove('over'));}
 function render(){
   const root=$('board');root.replaceChildren();root.className='board'+(board.length>3?' dense':'');
   ui=board.map((balls,i)=>{
@@ -462,9 +512,35 @@ function render(){
     lid.innerHTML='<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
     const tube={el,balls:[],flash,ring,lid,pose:{x:0,y:0,s:1,sy:1},dip:[]};
     balls.forEach((c,j)=>{const ball=mkBall(c,j);el.append(ball);tube.balls.push(ball);});
-    el.onclick=()=>tap(i);root.append(el);return tube;
+    el.onclick=e=>{if(e.detail===0||!window.PointerEvent)tap(i);};
+    el.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0||paused||won)return;
+      el.setPointerCapture(e.pointerId);
+      touch={id:e.pointerId,x:e.clientX,y:e.clientY,i,drag:false};
+    };
+    el.onpointermove=e=>{
+      if(!touch||touch.id!==e.pointerId||busy||selected>=0&&selected!==i)return;
+      if(!touch.drag&&Math.hypot(e.clientX-touch.x,e.clientY-touch.y)>10&&board[i].length&&!isFull(board[i])){
+        if(selected!==i)tap(i);
+        touch.drag=true;
+      }
+      if(touch.drag){
+        const hover=atPoint(e);
+        ui.forEach((v,j)=>v.el.classList.toggle('over',j===hover));
+      }
+    };
+    el.onpointerup=e=>{
+      if(!touch||touch.id!==e.pointerId)return;
+      const dragged=touch.drag,dest=atPoint(e),near=Math.hypot(e.clientX-touch.x,e.clientY-touch.y)<14;
+      clearTouch();
+      if(dragged){if(dest>=0&&dest!==i)tap(dest);}
+      else if(near||dest===i)tap(i);
+    };
+    el.onlostpointercapture=el.onpointercancel=e=>{if(touch?.id===e.pointerId)clearTouch();};
+    root.append(el);return tube;
   });
   ui.forEach((_,i)=>syncTop(i));updateSelection();
+  if(!level&&!history.length)ui[0].el.classList.add('guide');
   $('stage').textContent=t.stage+' '+(level+1)+' / '+levels.length;$('dots').replaceChildren();
   levels.forEach((_,i)=>{const dot=document.createElement('i');dot.className=i<=level?'active':'';$('dots').append(dot);});
   root.hidden=showingWin;$('win').hidden=!showingWin;fitBoard();syncTools();
@@ -494,9 +570,9 @@ function raise(i){
   if(!motion)return;const el=ui[i].balls.at(-1);if(!el)return;
   const g=metrics(),slot=ui[i].balls.length-1,px=g.H-11-slot*g.step-g.size+F.hoverProtrude(g.size,g.room),ms=F.liftOutMs(px),y0=el._y||0;
   cancel(el._tr);if(el._below)el._below.style.transform='';
-  lift.i=i;lift.el=el;lift.px=px;
+  lift.i=i;lift.el=el;lift.px=px;lift.y=y0;
   // Zügig heraus (leichtes Überschwingen), danach ganz leichtes Auf-und-Ab.
-  el._tr=lift.tr=run(Infinity,e=>{const y=e<ms?y0+(-px-y0)*outBack(e/ms):-px-.5-2*Math.sin((e-ms)*Math.PI/720-.2527);el._y=lift.y=y;el.style.transform=`translateY(${y}px)`;});
+  el._tr=lift.tr=run(ms+2880,e=>{const y=e<ms?y0+(-px-y0)*outBack(e/ms):-px-.5-2*Math.sin((e-ms)*Math.PI/720-.2527);el._y=lift.y=y;el.style.transform=`translateY(${y}px)`;});
 }
 function givePose(el,p,size){const g=p<.5?Math.sin(Math.PI*p/.5):0,sq=.035*g;el.style.transform=g?`translateY(${sq*size/2+g*1.2}px) scale(${1+sq*.6},${1-sq})`:'';}
 function lower(i,invalid){
@@ -521,7 +597,7 @@ function reject(i,flash){
 
 // ── Einfüllen beim Start eines Rätsels ──────────────────────────────────────
 function fillIn(){
-  const g=metrics(),layers=Math.max(...board.map(a=>a.length)),timing=F.fillTiming(layers,Math.min(board.length,7),false);
+  const g=metrics(),layers=Math.max(...board.map(a=>a.length)),timing=F.fillTiming(layers,Math.min(board.length,7),true);
   const out=Math.min(g.size+4,Math.max(g.room+6,g.size*.4)),items=[];
   board.forEach((balls,i)=>balls.forEach((_,j)=>{const el=ui[i].balls[j];el.style.opacity=0;items.push({el,at:Math.min(i,6)*F.FILL_COLUMN_STAGGER_MS+j*timing.layerGap,drop:Math.max(0,g.H-11-j*g.step-g.size)+out});}));
   const rest=it=>{it.done=true;it.el.style.opacity='';it.el.style.transform='';};
@@ -590,6 +666,12 @@ function landed(to){
   if(full){seal(to);if(!won)sfx.play('tube');}
   if(won){sfx.play('win');host({type:'wm:cleared',game:'sort-rush-farbtuerme',level:level+1,moves:history.length});say(level===levels.length-1?t.done:t.win);finale();}
   syncTools();
+  if(!won&&full){
+    const done=board.filter(isFull).length,total=levels[level].filter(a=>a.length).length;
+    say(de?done+' von '+total+' geschafft!':done+' of '+total+' sorted!');
+  }
+  const pending=queued;queued=-1;
+  if(!won&&pending>=0&&board[pending].length&&!isFull(board[pending]))tap(pending);
 }
 
 // ── Fertige Röhre: Puls, Deckel, Lichtring, kleines Feuerwerk ───────────────
@@ -654,26 +736,33 @@ function showWin(){showingWin=true;$('next').textContent=level===levels.length-1
 function finale(){
   if(!motion){showWin();return;}
   const token=epoch;victory([...new Set(levels[level].flat())].map(c=>colors[c]));
-  after(950,()=>{if(token===epoch)showWin();},'finale');
+  after(650,()=>{if(token===epoch)showWin();},'finale');
 }
 
 // ── Spielablauf ─────────────────────────────────────────────────────────────
-function resetFx(){epoch++;for(const group of ['board','fill','finale'])cancelGroup(group);settleGhosts();lift.i=-1;lift.el=null;lift.tr=null;filling=null;fx.length=0;if(motion)kick();}
+function resetFx(){clearTouch();queued=-1;epoch++;for(const group of ['board','fill','finale'])cancelGroup(group);settleGhosts();lift.i=-1;lift.el=null;lift.tr=null;filling=null;fx.length=0;if(motion)kick();}
 async function tap(i){
-  if(won||busy)return;
+  if(won||paused)return;
+  if(busy){if(queued<0)queued=i;return;}
   skipFill();settleGhosts();hints=[];
   if(selected<0){
     if(!board[i].length){sfx.play('invalid');say(t.empty);reject(i,false);return;}
+    if(isFull(board[i])){say(de?'Schon sortiert!':'Already sorted!');return;}
+    if(!board.some((_,j)=>move(board,i,j))){say(t.invalid);reject(i,false);return;}
     sfx.play('pick');say(t.selected);setSelected(i);return;
   }
   if(selected===i){say(t.ready);setSelected(-1);return;}
   const from=selected,next=move(board,from,i);
-  if(!next){sfx.play('invalid');say(t.invalid);reject(i,true);setSelected(-1,true);return;}
+  if(!next){sfx.play('invalid');say(t.invalid);reject(i,true);updateSelection();return;}
   await transfer(from,i,next);
 }
-function start(){if(busy)return;resetFx();board=clone(levels[level]);CAP=caps[level];selected=-1;history=[];hints=[];won=false;showingWin=false;landing=-1;say(t.ready);render();if(motion)fillIn();}
+function start(){if(busy)return;resetFx();board=clone(levels[level]);CAP=caps[level];selected=-1;history=[];hints=[];won=false;showingWin=false;landing=-1;
+  say(level?t.ready:de?'Tippe oder ziehe zur leeren Röhre.':'Tap or drag to the empty tube.');render();if(levels[level][0].length===4)$('instruction').textContent=level?(de?'Gleiche Farben wandern zusammen.':'Matching colours move together.'):t.instruction;
+  if(motion)fillIn();}
 $('undo').onclick=()=>{if(busy||!history.length)return;sfx.stop();sfx.play('undo');resetFx();board=history.pop();selected=-1;hints=[];won=false;showingWin=false;say(t.ready);render();};
-$('hint').onclick=()=>{if(won||busy)return;sfx.play('button');skipFill();settleGhosts();const path=solve(board);if(path?.length){hints=path[0];say(t.hinted);setSelected(hints[0]);}else say(de?'Starte das Rätsel neu.':'Restart the puzzle.');};
+$('hint').onclick=()=>{if(won||busy)return;sfx.play('button');skipFill();settleGhosts();const choice=solve(board);
+  if(choice){hints=choice;say(t.hinted);setSelected(hints[0]);}
+  else{setSelected(-1);say(de?'Sackgasse! Nimm den letzten Zug zurück.':'Stuck! Undo the last move.');}};
 $('reset').onclick=()=>{if(busy)return;sfx.stop();sfx.play('button');start();};$('next').onclick=()=>{if(busy)return;sfx.stop();sfx.play('button');level=(level+1)%levels.length;start();};
 $('cta').onclick=()=>{sfx.stop();const url='https://play.google.com/store/apps/details?id=com.patrickuhl.sortrush';if(host({type:'wm:cta',url}))return;if(window.mraid?.open){window.mraid.open(url);return;}if(window.FbPlayableAd?.onCTAClick){window.FbPlayableAd.onCTAClick();return;}if(window.dapi?.openStoreUrl){window.dapi.openStoreUrl();return;}window.open(url,'_blank','noopener');};
 

@@ -274,7 +274,7 @@ wmBrand('#brandslot',function(){return wmEl('<div class="wm-glow" aria-hidden="t
   var QA = Q.get("qa") === "auto" || Q.get("auto") === "1";
   var SPEED = clamp(parseFloat(Q.get("speed")) || 1, .1, 4);
   var N = 160, E = 640;
-  var R = .118;                          /* Pinsel: großzügiger als im Spiel (BRUSH 44 / SLAB 400 = .11) */
+  var R = .133;                          /* Pinsel: großzügiger als im Spiel (BRUSH 44 / SLAB 400 = .11) */
   var NEEDED = .6;                       /* ab 60 % sichtbar springt der Fund heraus */
   var dust = new Float32Array(N * N), grain = new Float32Array(N * N), dirty = true;
   var FOSSILS = [
@@ -408,7 +408,7 @@ wmBrand('#brandslot',function(){return wmEl('<div class="wm-glow" aria-hidden="t
 
   /* ---------- Zeichnen ---------- */
   function resize() {
-    W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(1400000 / (W * H)));
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     var r = $("stage").getBoundingClientRect(), s = Math.max(60, Math.min(r.width, r.height) * .98);
     S = { x: r.left + (r.width - s) / 2, y: r.top + (r.height - s) / 2, s: s };
@@ -451,11 +451,19 @@ wmBrand('#brandslot',function(){return wmEl('<div class="wm-glow" aria-hidden="t
     g.drawImage(earthC, S.x, S.y, s, s);
     /* Sanftes Schimmern, wo noch etwas liegt: stärker, wenn niemand wischt. */
     if (state === "play") {
-      var strength = .45 + .55 * smooth((idle - 1.5) / 1.5);
+      var strength = .66 + .34 * smooth((idle - 1.2) / 1.2);
       FOSSILS.forEach(function (f) {
         if (f.state !== "hidden") return;
         var p = P(f.u, f.v);
         glow(p[0], p[1], f.size * s * .55, (.08 + .07 * Math.sin(clock * 2.4 + f.u * 9)) * strength);
+        // Keep progress visible outside the finger, without a new HUD panel.
+        if (f.rev > .02) {
+          var start = -Math.PI / 2, rr = f.size * s * .55;
+          g.save(); g.lineCap = "round";
+          g.beginPath(); g.arc(p[0], p[1], rr, start, start + TAU * Math.min(1, f.rev / NEEDED));
+          g.strokeStyle = "rgba(58,31,11,.5)"; g.lineWidth = 6; g.stroke();
+          g.strokeStyle = "#ffdd7a"; g.lineWidth = 3; g.stroke(); g.restore();
+        }
         TWINKLE.forEach(function (tw) {
           var a = Math.pow(Math.max(0, Math.sin(clock * 2.1 + tw[2] + f.v * 7)), 6) * strength;
           star(p[0] + tw[0] * s, p[1] + tw[1] * s, s * .028, a * .95);
@@ -528,6 +536,7 @@ wmBrand('#brandslot',function(){return wmEl('<div class="wm-glow" aria-hidden="t
     reset(); cue("card_appear");
   }
   function reset() {
+    strokes = removedNow = 0;
     dust.fill(1); dirty = true; particles = []; found = landed = 0; finale = null; auto = null; pointer = null;
     FOSSILS.forEach(function (f) { f.state = "hidden"; f.t = 0; f.rev = 0; f.slot = -1; });
     document.querySelectorAll(".slot").forEach(function (el) { el.classList.remove("got"); el.firstChild.style.backgroundImage = ""; el.lastChild.textContent = ""; });
@@ -574,7 +583,6 @@ wmBrand('#brandslot',function(){return wmEl('<div class="wm-glow" aria-hidden="t
   /* ---------- Ablauf ---------- */
   function step(dt) {
     clock += dt;
-    removedNow = 0;
     if (state === "play") {
       var idle = clock - lastInput, f = nextFossil();
       if (auto) {
@@ -591,7 +599,7 @@ wmBrand('#brandslot',function(){return wmEl('<div class="wm-glow" aria-hidden="t
       } else hand(false);
     }
     FOSSILS.forEach(function (f) {
-      if (f.state === "hidden" && state === "play") { f.rev = revealed(f); if (f.rev >= NEEDED) discover(f); }
+      if (dirty && f.state === "hidden" && state === "play") { f.rev = revealed(f); if (f.rev >= NEEDED) discover(f); }
       else if (f.state === "pop") {
         f.t += dt;
         var k = Math.exp(-dt * 9), rr = f.size * .62;
@@ -603,7 +611,7 @@ wmBrand('#brandslot',function(){return wmEl('<div class="wm-glow" aria-hidden="t
       var was = finale.t;
       finale.t += dt;
       if (was < 0 && finale.t >= 0) { startFinale(); state = "finale"; }
-      if (finale.t > 0) { var kk = Math.exp(-dt * 4); for (var j = 0; j < N * N; j++) if (dust[j] > 0) { dust[j] *= kk; if (dust[j] < .02) dust[j] = 0; dirty = true; } }
+      if (finale.t > 0 && finale.t < 1.2) { var kk = Math.exp(-dt * 4); for (var j = 0; j < N * N; j++) if (dust[j] > 0) { dust[j] *= kk; if (dust[j] < .02) dust[j] = 0; dirty = true; } }
       if (state === "finale" && finale.t >= 1.95) showDex();
     }
     if (state === "dex") {
@@ -620,12 +628,13 @@ wmBrand('#brandslot',function(){return wmEl('<div class="wm-glow" aria-hidden="t
     brushLevel = lerp(brushLevel, Math.min(1, removedNow / 40), removedNow > 0 ? .5 : .2);
     brushSound(brushLevel > .03 ? brushLevel : 0);
     if (removedNow > 4 && clock - lastTick > .14) { lastTick = clock; cue("ui_tap", .8 + Math.random() * .4); }
+    removedNow = 0;
   }
 
   /* ---------- Eingabe ---------- */
   function toUV(ev) { return [(ev.clientX - S.x) / S.s, (ev.clientY - S.y) / S.s]; }
   function down(ev) {
-    if (ev.target.closest && ev.target.closest("button")) return;
+    if (paused || pointer || (ev.target.closest && ev.target.closest("button"))) return;
     wake();
     if (state === "dex") { if (dexT > 1.2) showResult(); return; }
     if (state !== "play") return;
@@ -633,6 +642,7 @@ wmBrand('#brandslot',function(){return wmEl('<div class="wm-glow" aria-hidden="t
     if (auto) auto = null;
     touched = true; touchedSinceAuto = true; lastInput = clock; hand(false);
     var p = toUV(ev);
+    if (ev.isTrusted && ev.target.setPointerCapture) ev.target.setPointerCapture(ev.pointerId);
     pointer = { id: ev.pointerId, u: p[0], v: p[1] }; strokes++;
     stroke(p[0], p[1], p[0] + .001, p[1]);
   }
@@ -643,7 +653,7 @@ wmBrand('#brandslot',function(){return wmEl('<div class="wm-glow" aria-hidden="t
     if (p[0] > -.1 && p[0] < 1.1 && p[1] > -.1 && p[1] < 1.1) stroke(pointer.u, pointer.v, p[0], p[1]);
     pointer.u = p[0]; pointer.v = p[1]; lastInput = clock;
   }
-  function up(ev) { if (pointer && ev.pointerId === pointer.id) { pointer = null; lastInput = clock; } }
+  function up(ev) { if (pointer && ev.pointerId === pointer.id) { if (ev.type === "pointerup" && (pointer.u !== toUV(ev)[0] || pointer.v !== toUV(ev)[1])) move(ev); pointer = null; lastInput = clock; } }
   function bind() {
     window.addEventListener("pointerdown", down, { passive: false });
     window.addEventListener("pointermove", move, { passive: false });
@@ -651,8 +661,9 @@ wmBrand('#brandslot',function(){return wmEl('<div class="wm-glow" aria-hidden="t
     window.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     $("snd").addEventListener("click", function () { wake(); setSound(!soundOn); });
     $("cta-top").addEventListener("click", openStore); $("r-cta").addEventListener("click", openStore); $("r-again").addEventListener("click", again);
-    window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", function () { if (document.hidden) { if (ctx) ctx.suspend(); } else if (!paused && ctx) ctx.resume().catch(function () {}); last = 0; });
+    window.addEventListener("blur", function () { pointer = null; });
+    window.addEventListener("resize", function () { resize(); if (state === "end") draw(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) { pointer = null; if (ctx) ctx.suspend(); } else if (!paused && ctx) ctx.resume().catch(function () {}); last = 0; });
     window.addEventListener("pagehide", function () { if (ctx) ctx.suspend(); });
     window.addEventListener("message", function (ev) {
       if (ev.source !== parent) return;
@@ -660,7 +671,7 @@ wmBrand('#brandslot',function(){return wmEl('<div class="wm-glow" aria-hidden="t
       try { if (typeof m === "string") m = JSON.parse(m); } catch (e) { return; }
       if (!m) return;
       if (m.type === "wm:mute") { wmTold = true; setSound(!m.muted); if (!m.muted && !paused) wake(); }
-      if (m.type === "wm:pause") { paused = true; brushSound(0); if (ctx) ctx.suspend(); }
+      if (m.type === "wm:pause") { pointer = null; paused = true; brushSound(0); if (ctx) ctx.suspend(); }
       if (m.type === "wm:resume") { paused = false; last = 0; if (ctx) ctx.resume().catch(function () {}); }
     });
   }
@@ -695,7 +706,8 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   function ready() { if (readySent) return; readySent = true; send({ type: "wm:ready", game: "pocket-planet-fossil" }); wmAuto(); }
   function frame(ms) {
     requestAnimationFrame(frame);
-    if (paused || document.hidden) { last = 0; return; }
+    if (paused || document.hidden || state === "end") { last = 0; return; }
+    if (last && ms - last < 15) return;
     var dt = last ? Math.min(.05, (ms - last) / 1000) : .016; last = ms;
     step(dt * SPEED); draw();
     ready();

@@ -13,11 +13,13 @@ Je eine eigenständige HTML-Datei ohne Nachladen oder Tracking, Ton synthetisch,
 | **Heimweg** (`arrow-puzzle-homeward-playable`) | Wetterfahnen-Minispiel ab Stufe 2, Level 1, 2 und 11 (Hecke, Kreuzung, Mühlenflügel) mit Mo und Pip | Linie vom Helden nach Hause ziehen; stehen alle, laufen alle gleich schnell los. Zusammenstoß oder Mühlenflügel = Fehlversuch, Linien bleiben stehen. Simulation 1:1 aus `lib/village/games/homeward.ts`, Bilder aus dem Spiel (Wiese, Hecke, Helden, Häuser). |
 | **Tannenbaum** (`arrow-puzzle-xmas-tree-playable`) | Pfeil-Rätsel hinter Türchen 1 des Adventskalenders (60 Pfeile, `adventLevelConfig(1)`) | Normale Regel. Wo ein Pfeil abhebt, gehen bunte Lichter an (Stern gold, Stamm, roter Topf); am Ende leuchtet der ganze Baum, Stern und „Frohe Weihnachten“. |
 
-Ablauf: Hinweisfinger (Rückwärts/Tannenbaum) bzw. ein Finger, der die Musterlinie vorzeichnet (Heimweg). Wer nichts tut, sieht, wie es geht: Rückwärts setzt nach 26 s oder 4 Fehlern den Rest selbst, Heimweg zeigt nach 2 Fehlversuchen die Musterlinien und löst nach 3 Fehlversuchen oder 10 s Stillstand selbst, der Tannenbaum räumt nach 20 Tipps oder 40 s selbst ab. Danach Abspann mit Icon und Store-Knopf; im Abspann öffnet jeder Tipp den Store.
+Die Variante Rückwärts ist in Reserve. Beim Heimweg kann der Finger an einer Hecke zurückfahren und die Linie korrigieren. Nach zwei Fehlversuchen erscheinen die Musterlinien. Nach drei Fehlversuchen oder zehn Sekunden Stillstand läuft die Lösung. Der Tannenbaum wartet 40 Sekunden ohne Eingabe, ab dem 20. Tipp noch 3,5 Sekunden. Beim Fuchs sind es 45 Sekunden und ab dem 22. Tipp 3,5 Sekunden. Ein Tipp auf das Brett beendet das automatische Abräumen. Danach Abspann mit Icon und Store-Knopf; im Abspann öffnet jeder Tipp den Store.
 
 Eingebettet (`<!-- wm-embed -->`, `?chrome=0`) entfällt der eigene Store-Knopf während des Spiels. Ausgehend: `wm:ready`, `wm:cleared` (je Level), `wm:cta`. Eingehend: `wm:mute`, `wm:pause`, `wm:resume`. Ohne Wirt: `mraid.open` / `FbPlayableAd` / `dapi` / Link.
 
 ## Bauen
+
+Die optimierten HTML-Dateien im Werbe-Repo enthalten die jüngsten Änderungen an Eingabe, Tipps, Animation und Ton. Vor einer Neugenerierung diese Änderungen mit der externen Quelle abgleichen. Der bisherige Generator kopiert seine Ausgaben über die HTML-Dateien.
 
 Quelle im Spielprojekt (`Arrow P/scripts/playable/modes/`: `kit.js`, `arrows.js`, `reverse.js`, `homeward.js`, `tree.js`, `i18n.cjs`):
 

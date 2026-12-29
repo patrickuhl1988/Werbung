@@ -226,8 +226,8 @@
     if (fin) ball.tf = lerp(ball.tf, .42, dt);
 
     /* Kugel folgt dem Finger weich, schaukelt und neigt sich in die Fahrt. */
-    var want = clamp((ball.tf - ball.fx) * 6.5, -2.3, 2.3);
-    ball.v += (want - ball.v) * Math.min(1, dt * 7);
+    var want = clamp((ball.tf - ball.fx) * (st.hold ? 10 : 8), -2.5, 2.5);
+    ball.v += (want - ball.v) * (1 - Math.exp(-dt * (st.hold ? 16 : 12)));
     ball.fx += (ball.v + ball.kick) * dt; ball.kick *= Math.pow(.03, dt);
     if (ball.fx < 0) { ball.fx = 0; ball.kick = Math.abs(ball.kick) * .5; } if (ball.fx > 1) { ball.fx = 1; ball.kick = -Math.abs(ball.kick) * .5; }
     ball.sy = lerp(ball.sy, st.arrived ? floorBallSy() : BALL_SY, Math.min(1, dt * 1.6));
@@ -245,7 +245,7 @@
     for (var i = objs.length - 1; i >= 0; i--) {
       var o = objs[i]; o.t += dt;
       if (o.type === "air") o.y -= (o.big ? .07 : .1) * dt;
-      if (o.vx) { o.x += o.vx * dt; if (o.x < .04 || o.x > .96) { o.vx = -o.vx; o.x = clamp(o.x, .04, .96); } }
+      if (o.vx) { o.x += o.vx * dt; if (!o.ret && (o.x < .04 || o.x > .96)) { o.vx = -o.vx; o.x = clamp(o.x, .04, .96); } }
       if (o.hit > 0) o.hit -= dt;
       var p = scr(o);
       if (!o.floor && p.y < R.y - p.s * .7) {
@@ -257,7 +257,7 @@
       if (o.ret && (o.x < -.15 || o.x > 1.15)) { objs.splice(i, 1); st.missed.push(o.k); continue; }
       if (fin) continue;
       var d = Math.hypot(p.x - ball.x, p.y - ball.y);
-      if (o.type === "crea" && d < R.r + p.s * .36) { objs.splice(i, 1); collect(o, p); }
+      if (o.type === "crea" && (d < R.r + p.s * .40 || (st.arrived && o.floor && Math.abs(p.x-ball.x) < R.r*.9))) { objs.splice(i, 1); collect(o, p); }
       else if (o.type === "air" && d < R.r + p.s * .4) { objs.splice(i, 1); breathe(o, p); }
       else if (o.type === "jelly" && d < R.r + p.s * .3 && o.hit <= 0) bump(o, p);
     }
@@ -293,7 +293,7 @@
       if (o.type === "jelly") return;
       if (o.type === "air" && st.air > .6 && !o.big) return;
       var p = scr(o), dy = p.y - ball.y;
-      if (dy < -R.r * .5) return;
+      if (dy < -R.r * .5 && !st.arrived) return;
       if (p.y > R.y + R.h * 1.02 && !st.arrived) return;
       var tx = st.arrived ? 0 : dy / (speed + (o.type === "air" ? R.h * .1 : 0));
       var need = Math.abs(p.x - ball.x) / (span * 1.7);
@@ -531,8 +531,9 @@
     /* Ring um das nächste Ziel, solange niemand steuert */
     list.forEach(function (it) {
       if (it.o.type !== "crea" || st.phase === "finale") return;
-      var a = .25 + .2 * Math.sin(it.o.t * 3.4);
-      g.strokeStyle = "rgba(255,246,214," + a.toFixed(3) + ")"; g.lineWidth = 2; g.beginPath(); g.arc(it.p.x, it.p.y, it.p.s * .56, 0, TAU); g.stroke();
+      var aligned = Math.abs(it.p.x - ball.x) < R.r + it.p.s*.30;
+      var a = aligned ? .78 : .33 + .14 * Math.sin(it.o.t * 3.4);
+      g.strokeStyle = "rgba(" + (aligned ? "123,255,209," : "255,246,214,") + a.toFixed(3) + ")"; g.lineWidth = aligned ? 3 : 2; g.beginPath(); g.arc(it.p.x, it.p.y, it.p.s * .56, 0, TAU); g.stroke();
     });
     /* Kugel über dem Dunkel leicht nachzeichnen, damit Mo immer gut zu sehen ist */
     if (dark > .05) drawFit(g, IMG.kugel, ball.x, ball.y, R.r * 2.25, ball.rot, dark * .55);

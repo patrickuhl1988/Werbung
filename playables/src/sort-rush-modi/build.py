@@ -77,14 +77,14 @@ h = must_sub('</style>',
              '.game{min-height:0}.board{padding:26px 8px 24px}.intro p{display:none}.intro h1{font-size:clamp(25px,6.6vw,34px);margin-bottom:0}'
              '.intro .progress{margin-top:10px}@media(orientation:landscape) and (min-width:560px){.intro p{display:block;margin-top:8px}}</style>', h)
 # Texte
-h = must_sub("{head:'Dein kleiner Glücksmoment.',instruction:'Sortiere die Farben. Finde deinen Flow.'",
+h = must_sub("{head:'Eine Farbe pro Röhre!',instruction:'Zwei Farben, drei Züge. Schaffst du es?'",
              "{head:'Riesige Farbtürme.',instruction:'Ganze Farbketten wandern auf einmal. Bau jeden Turm aus einer Farbe.'", h)
 h = must_sub("stage:'RÄTSEL'", "stage:'TURM'", h)
 h = must_sub("next:'Nächstes Rätsel →'", "next:'Nächster Turm →'", h)
 h = must_sub("done:'Alle drei geschafft. Bereit für Sort Rush?'", "done:'Alle drei Türme stehen. Bereit für Sort Rush?'", h)
 h = must_sub("ready:'Tippe eine Röhre an. Los geht’s!'", "ready:'Tippe eine Röhre an – ganze Farbketten wandern mit!'", h)
 h = must_sub("win:'Perfekt sortiert!'", "win:'Turm komplett!'", h)
-h = must_sub("{head:'Your little moment of joy.',instruction:'Sort the colours. Find your flow.'",
+h = must_sub("{head:'One colour per tube!',instruction:'Two colours, three moves. Can you do it?'",
              "{head:'Giant colour towers.',instruction:'Whole colour chains move at once. Build every tower from one colour.'", h)
 h = must_sub("stage:'PUZZLE'", "stage:'TOWER'", h)
 h = must_sub("next:'Next puzzle →'", "next:'Next tower →'", h)
@@ -123,9 +123,6 @@ h = must_sub("function start(){if(busy)return;resetFx();board=clone(levels[level
              "function start(){if(busy)return;resetFx();board=clone(levels[level]);CAP=caps[level];", h)
 h = must_sub("window.addEventListener('resize',()=>{sizeFx();placeScene();});",
              "window.addEventListener('resize',()=>{sizeFx();if(!busy&&!showingWin)fitBoard();placeScene();});", h)
-# Tipp: Breitensuche reicht für 8–10 hohe Türme nicht immer – vorher die besten Züge zuerst (gierig mit Ketten).
-h = must_sub("function solve(b){const q=[[b,[]]],seen=new Set([JSON.stringify(b)]);for(let n=0;n<q.length&&n<25000;n++){",
-             "function solve(b){const q=[[b,[]]],seen=new Set([JSON.stringify(b)]);for(let n=0;n<q.length&&n<60000;n++){", h)
 # Soundeffekte: statt der MP3-Schnipsel weiche, auf die Musik (D-Dur) gestimmte WebAudio-Klänge.
 h = must_sub(re.search(r"const sfx = \(\(\) => \{.*?\n  return \{play, stop\};\n\}\)\(\);", h, re.S).group(0),
              (HERE / 'farbtuerme-sfx.js').read_text(encoding='utf-8').strip(), h)
@@ -181,6 +178,30 @@ for lang, (mode, text, cta) in END.items():
     if b2 == b or "mode: '" not in b2:
         raise SystemExit('Texte nicht ersetzt: ' + lang)
     p = p.replace(b, b2)
+# Nur der Player wird aus dem aktiven Basisspiel übernommen. Das Musikstück samt Lautstärke bleibt erhalten.
+block = r"<!-- joculus-music -->.*?<!-- /joculus-music -->"
+music = re.search(block, src, re.S).group(0)
+track = r'var B64 = "[^"]+", VOL = [\d.]+;'
+music = must_sub(re.search(track, music).group(0), re.search(track, p).group(0), music)
+p = must_sub(re.search(block, p, re.S).group(0), music, p)
+
+# Sort Rush only. Keine Änderung der Reserve-Vorlage.
+p = must_sub("return c.join(''); }).join('|');", "return c.join(''); }).sort().join('|');", p)
+p = must_sub('while (queue.length) {\nvar cur = queue.shift();', 'for (var index = 0; index < queue.length; index++) {\nvar cur = queue[index];', p)
+p = must_sub('DPR = Math.min(window.devicePixelRatio || 1, 2.5);', 'DPR = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1400000 / (W * H)));', p)
+p = must_sub('if (won) return;\nvar p = local(e);', 'if (won || !e.isPrimary || hostPaused || e.button !== 0) return;\nvar p = local(e);', p)
+p = must_sub('var p = local(e); pointer.x = p.x; pointer.y = p.y;\nif (drag', 'if (!e.isPrimary || !pointer.down) return;\nvar p = local(e); pointer.x = p.x; pointer.y = p.y;\nif (drag', p)
+p = must_sub('function release(e) {', 'function release(e) {\nif (!e.isPrimary || hostPaused) return;', p)
+p = must_sub("cv.addEventListener('pointercancel', function () { drag = null; pointer.down = false; selected = -1; });", "cv.addEventListener('pointercancel', function (e) { if(e.isPrimary){drag = null; pointer.down = false; selected = -1;setHint();} });", p)
+p = must_sub('var hintMove = null, handT = 0;', 'var hintMove = null, handT = 0, pendingAuto = null, clearIn = 0;', p)
+p = must_sub('selected = -1; drag = null; idleT = 0;', 'pendingAuto = null; clearIn = 0; hintMove = null; selected = -1; drag = null; idleT = 0;', p)
+p = must_sub('setTimeout(checkSets, ((viaDrag ? 0.2 : 0.34) + k * 0.05) * 1000 / SPEED);', 'clearIn = (viaDrag ? 0.2 : 0.34) + k * 0.05;', p)
+p = must_sub('busyT = 0.32 / SPEED;\nsetTimeout(function () { busyT = 0; doMove(m.a, m.b, false); idleT = 0; }, 320 / SPEED);', 'pendingAuto = m; busyT = 0.32;', p)
+p = must_sub('if (busyT > 0) busyT = Math.max(0, busyT - dt);', 'if (busyT > 0) busyT = Math.max(0, busyT - dt);\nif (clearIn > 0 && (clearIn -= dt) <= 0) checkSets();\nif (pendingAuto && !busyT) {\n  var auto = pendingAuto; pendingAuto = null;\n  doMove(auto.a, auto.b, false);\n}', p)
+p = must_sub('if (!hostPaused && !document.hidden) step(dt);\ndraw();', 'if (!hostPaused && !document.hidden && !endShown) { step(dt); draw(); }', p)
+p = must_sub('var wait = autoMoves ? 3.4 : 6.0;', 'var wait = selected >= 0 ? 9 : (autoMoves ? 3.4 : 6.0);', p)
+p = must_sub("drawImg('ghost', tp.x, tp.y, d * 0.9, d * 0.9, 0.95);", "var hover = drag && drag.on && columnAt(pointer.x,pointer.y) === c;\nif (hover) {\n  ctx.fillStyle = 'rgba(255,244,184,.34)';\n  rr(x - lay.colW * 0.45, lay.chainTop - 6, lay.colW * 0.9, lay.boardBottom - lay.chainTop + 6, 18); ctx.fill();\n}\ndrawImg('ghost', tp.x, tp.y, d * 0.9, d * 0.9, 0.95);\nfor (var extra=1;extra<accepts[c];extra++){\n  var bonus = slotPos(c,ch.length+extra);\n  drawImg('ghost',bonus.x,bonus.y,d*.82,d*.82,hover ? .95 : .55);\n}", p)
+p = must_sub('ch.length + (accepts[c] > 0 ? 1 : 0)', 'ch.length + accepts[c]', p)
 (PLAY / 'sort-rush-plueschparade.html').write_text(p, encoding='utf-8')
 
 for name in ('sort-rush-farbtuerme.html', 'sort-rush-plueschparade.html'):

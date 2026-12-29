@@ -381,9 +381,10 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   var cv = $('cv'), g = cv.getContext('2d'), dpr = 1, W = 0, H = 0, land = false;
   var TW = 540, TH = 600, T = { x: 0, y: 0, s: 1 }, PANEL = { x: 0, y: 0, w: 0, h: 0 }, S = { x: 0, y: 0, w: 0, h: 0 }, M = {};
   function layout() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     W = window.innerWidth; H = window.innerHeight;
     if (!W || !H) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1400000 / (W * H)));
+    last = 0;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     land = W > H * 1.12;
     if (land) {
@@ -1040,17 +1041,18 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   function stepFinger(dt) {
     if (ended || !ad || !ad.next) { finger.a = Math.max(0, finger.a - dt * 5); return; }
     var idle = clock - lastInput, n = autoBusy ? null : ad.next();
-    var hintAfter = touched ? 2.4 : .7, autoAfter = QA ? .45 : 5;
+    var hintAfter = touched ? 5 : 1.7, autoAfter = QA ? .45 : 6.5;
     if (n && !autoBusy) {
       var p = toScreen(n.x, n.y);
       finger.tx = p.x; finger.ty = p.y;
       if (idle > hintAfter) {
         if (!finger.on) { finger.on = true; if (finger.a < .05) { finger.x = p.x + 60 * T.s; finger.y = p.y + 90 * T.s; } }
       } else finger.on = false;
-      if (idle > autoAfter && clock > autoAt) {
+      if ((!touched || QA) && idle > autoAfter && clock > autoAt) {
         autoBusy = true; finger.on = true;
         var e = epoch;
         after(QA ? .12 : .42, function () {
+          if (!autoBusy || (touched && !QA)) return;
           if (e !== epoch) { autoBusy = false; return; }
           finger.press = 1; finger.ring = 1; tw(finger, { press: 0 }, .25, { delay: .1 }); tw(finger, { ring: 0 }, .45);
           n.fn();
@@ -1092,10 +1094,12 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   var ad = null, last = 0, frames = 0;
   function frame(now) {
     requestAnimationFrame(frame);
-    var dt = last ? Math.min(.05, (now - last) / 1000) : 0;
+    if (paused || document.hidden) { last = 0; return; }
+    if (last && now - last < (ended && $('result').classList.contains('in') ? 80 : 15)) return;
+    var dt = last ? Math.min(.09, (now - last) / 1000) : 0;
     last = now;
-    if (paused || document.hidden) dt = 0;
     dt *= SPEED;
+    if (SP && SP.quick && !SP.verdict) dt *= 2;
     advance(dt);
     draw(dt);
     if (++frames === 2) ready();
@@ -1126,15 +1130,17 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   }
   function pointer(ev) {
     ev.preventDefault();
+    if (ended || paused || document.hidden || ev.isPrimary === false || ev.button > 0) return;
     wake();
-    if (ended) return;
-    lastInput = clock; touched = true; finger.on = false;
+    lastInput = clock; touched = true; finger.on = false; autoBusy = false;
     var r = cv.getBoundingClientRect(), p = toTable(ev.clientX - r.left, ev.clientY - r.top);
     for (var i = zones.length - 1; i >= 0; i--) {
       var z = zones[i];
       if (p.x >= z.x && p.x <= z.x + z.w && p.y >= z.y && p.y <= z.y + z.h) { z.fn(p); return; }
     }
-    if (ad.tap) ad.tap(p);
+    // Tapping the score speeds up this tally only.
+    if (SP && !SP.verdict) SP.quick = true;
+    else if (ad.tap) ad.tap(p);
   }
 
   var E = window.SE = {
@@ -1168,7 +1174,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
         window.addEventListener('contextmenu', function (e) { e.preventDefault(); });
         $('snd').addEventListener('click', function () { wake(); setSound(!soundOn); });
         $('cta-top').addEventListener('click', openStore); $('r-cta').addEventListener('click', openStore);
-        $('r-again').addEventListener('click', function () { wake(); play('tap', 1); restart(); });
+        $('r-again').addEventListener('click', function () { wake(); play('tap', 1); restart(); touched = true; });
         window.addEventListener('resize', layout);
         document.addEventListener('visibilitychange', function () { if (document.hidden) { if (ctx) ctx.suspend(); } else if (!paused && ctx) ctx.resume().catch(function () {}); last = 0; });
         window.addEventListener('pagehide', function () { if (ctx) ctx.suspend(); });
@@ -1255,7 +1261,7 @@ SE.start({
     function dock() {
       phase = 'dock'; hand = null; cards = [];
       offers = makeOffers();
-      rows = offers.map(function (id, i) { var r = { id: id, x: 600, a: 1, glow: 0 }; E.tw(r, { x: 0 }, .45, { delay: .12 + i * .09, ease: 'out' }); E.after(.12 + i * .09, function () { E.play('card', .8, .8 + i * .08); }); return r; });
+      rows = offers.map(function (id, i) { var r = { id: id, thrust: sumOf(round, mods.concat(id)), x: 600, a: 1, glow: 0 }; E.tw(r, { x: 0 }, .45, { delay: .12 + i * .09, ease: 'out' }); E.after(.12 + i * .09, function () { E.play('card', .8, .8 + i * .08); }); return r; });
       mini = codesOf(round).map(function (code, i) { var k = E.Card(code, 250 + i * 55, 506, .5); if (i < 2) k.badge = 'pin'; k.a = 0; E.tw(k, { a: 1 }, .3, { delay: .45 + i * .05 }); return k; });
       var S = E.scene();
       E.tw(S, { dock: 1 }, .45); S.presence = 0;
@@ -1364,7 +1370,7 @@ SE.start({
           var s = src(id), bob = phase === 'dock' ? Math.sin(E.now() * 3 + i * 1.4) * 2.5 : 0;
           c.drawImage(E.IMG.parts, s[0], s[1], s[2], s[3], x + 12, y + 14 + bob, 86, 86);
           E.txt(c, L('n_' + id), x + 112, y + 42, 24, { al: 'left', w: 700, c: C.IVORY, max: 236 });
-          E.txt(c, GAIN[id] ? '+' + GAIN[id] + ' ' + L('thrust') : '+1 ' + L('hull'), x + 468, y + 42, 18, { al: 'right', w: 800, c: GAIN[id] ? C.GOLD : C.GREEN, max: 116 });
+          E.txt(c, GAIN[id] ? r.thrust + ' / ' + ROUNDS[round].need + ' ' + L('thrust') : '+1 ' + L('hull'), x + 468, y + 42, 18, { al: 'right', w: 800, c: GAIN[id] && r.thrust < ROUNDS[round].need ? C.GOLD : C.GREEN, max: 116 });
           wrap(c, L('d_' + id), x + 112, y + 68, 352, 16, 21, { al: 'left', w: 500, c: C.MINT });
           c.restore();
           if (phase === 'dock' && r.x < 20) E.zone(x, y - 5, 484, 124, function () { pick(i); });
@@ -1409,7 +1415,7 @@ SE.start({
         if (phase === 'hand') return { x: TW / 2 + 150, y: 520, fn: go };
         if (phase !== 'dock' || !rows.length || rows[rows.length - 1].x > 20) return null;
         var bestI = 0;
-        offers.forEach(function (id, i) { if (sumOf(round, mods.concat(id)) > sumOf(round, mods.concat(offers[bestI]))) bestI = i; });
+        offers.forEach(function (id, i) { if (rows[i].thrust > rows[bestI].thrust) bestI = i; });
         return { x: 440, y: 112 + bestI * 126 + 84, fn: function () { pick(bestI); } };
       },
       qa: function () { return { phase: phase, round: round, hp: hp, mods: mods.slice(), best: E.best().thrust }; }

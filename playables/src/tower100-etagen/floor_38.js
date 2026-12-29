@@ -87,8 +87,7 @@
     lens.bounce = false;
     lens.onTap = function () {
       if (!s.on) { material("glass"); placeLens(); return; }
-      play("glass", -12, 1.3);
-      say("Dreh das Glas: am runden Griff ziehen oder mit einem Finger im Kreis über das Glas.", "Turn the lens: drag the round handle, or circle one finger over the glass.");
+      stepLens();
     };
     var lensStart = [0, 0];
     lens.onDragStart = function () {
@@ -126,7 +125,15 @@
     handle.onDragStart = function () { hStart = [handle.x, handle.y]; startRotate(); };
     handle.onDrag = function (rel, total, lx, ly) { rotateBy([hStart[0] + lx, hStart[1] + ly]); };
     handle.onDragEnd = function () { settle(); };
-    handle.onTap = function () { play("plastic", -8); say("Der Griff: daran im Kreis ziehen dreht das Glas.", "The handle: drag it in a circle to turn the lens."); };
+    handle.padHit = 9;
+    handle.onTap = stepLens;
+    // Alternativ zur Kreisbewegung mit kleinen Bildschirmen präzise weitertippen.
+    function stepLens() {
+      if (!s.on || s.solving || r.done) return;
+      s.snap = null;
+      turn((Math.floor((s.angle + .1) / 22.5) + 1) * 22.5 - s.angle);
+      checkView();
+    }
     r.goldenKey(ON_C[0] - 28, ON_C[1] + 34, 56, 44, function () { return s.on && near(pol(), KEY_ANGLE, 4); });
     placeHandle();
 
@@ -139,7 +146,7 @@
       var gi = r.layers.findIndex(function (o) { return o.id === "golden"; });
       r.layers.splice(gi, 0, lens, handle);
       snapLens(); placeHandle();
-      say("Das Glas liegt auf dem Monitor. Etwas schimmert durch – dreh es!", "The lens rests on the monitor. Something shimmers through – turn it!");
+      say("Tippe das Glas zum Drehen an oder zieh den Griff im Kreis.", "Tap the lens to turn it, or drag the handle in a circle.");
       checkView();
     }
     function snapLens() {
@@ -172,7 +179,7 @@
         var o = { a: s.angle };
         play("dial", -8, 1);
         s.snap = o;
-        tween(o, "a", snapped, 0.18, "backOut", function () { s.snap = null; s.angle = ((snapped % 360) + 360) % 360; placeHandle(); checkView(); });
+        tween(o, "a", snapped, 0.18, "backOut", function () { if (s.snap !== o) return; s.snap = null; s.angle = ((snapped % 360) + 360) % 360; placeHandle(); checkView(); });
         return;
       }
       placeHandle(); checkView();
@@ -184,7 +191,7 @@
     /* Klar sichtbare Ziffer: Funkeln und Logbuch. Beim Drehen nur, wenn sehr genau getroffen. */
     function checkView(live) {
       if (!s.on) return;
-      var tol = live ? 1.5 : 3;
+      var tol = live ? 3 : 5;
       Object.keys(DIGIT).forEach(function (k) {
         var phi = +k;
         if (near(pol(), phi, tol)) {
@@ -299,6 +306,8 @@
         else if (s.lampTime > 0 && i < s.lamps.length) {
           if (s.lamps[i]) circle(dm[0], dm[1], 7, "8fe0a8");
           else { line(dm[0] - 7, dm[1] - 7, dm[0] + 7, dm[1] + 7, "e07a6a", 3); line(dm[0] - 7, dm[1] + 7, dm[0] + 7, dm[1] - 7, "e07a6a", 3); }
+        } else if (r.has("pol_" + phi)) {
+          textC(String(DIGIT[phi]), dm[0], dm[1], 21, [0.98, 0.8, 0.42, a * .82], 700);
         } else line(dm[0] - 9, dm[1] + 12, dm[0] + 9, dm[1] + 12, [0.23, 0.42, 0.31, a], 2);
       }
       var lp = [p[0] + p[2] - 14, p[1] + p[3] - 12], green = r.done || s.solving;
@@ -309,7 +318,9 @@
     r.guide = function () {
       if (!s.on) return { kind: "drag", from: HOME_C, to: ON_C };
       if (found() < 4) return { kind: "circle", c: ON_C, r: LR + 16 };
-      if (!s.entry.length && !s.solving) { var kr = keyRect(3); return { kind: "tap", from: [kr[0] + kr[2] / 2, kr[1] + kr[3] / 2] }; }
+      if (!s.solving) {
+        var next = CODE.indexOf(s.entry) !== 0 ? "C" : CODE[s.entry.length] || "OK";
+        var kr = keyRect(KEYS.indexOf(next)); return { kind: "tap", from: [kr[0] + kr[2] / 2, kr[1] + kr[3] / 2] }; }
       return null;
     };
     r.hintStart = L("Der weiße Monitor ist nicht leer … Zieh das Brillenglas auf den Monitor!", "The white monitor isn't blank … Drag the lens onto the monitor!");

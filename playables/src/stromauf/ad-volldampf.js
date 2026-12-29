@@ -35,7 +35,11 @@ SE.start({
       return { hand: hand, type: type, thrust: E.VALUES[type] };
     }
     /* Der beste Zug über alle restlichen Kurven: wenig Schaden vor viel Schub. */
+    // Several thousand simulations per hint. Cache each distinct bend and anchor pair.
+    var plans = Object.create(null);
     function plan(i, anchorCodes) {
+      var key = i + ':' + anchorCodes.join(',');
+      if (plans[key]) return plans[key];
       var best = null;
       for (var a = 0; a < 5; a++) for (var b = a + 1; b < 5; b++) {
         var o = outcome(anchorCodes, BENDS[i].cards, [a, b]);
@@ -43,6 +47,7 @@ SE.start({
         if (i + 1 < BENDS.length) { var rest = plan(i + 1, [BENDS[i].cards[a], BENDS[i].cards[b]]); loss += rest.loss; thrust += rest.thrust; }
         if (!best || loss < best.loss || (loss === best.loss && thrust > best.thrust)) best = { loss: loss, thrust: thrust, keep: [a, b] };
       }
+      plans[key] = best;
       return best;
     }
     function makePreview(i, fade) {
@@ -68,6 +73,7 @@ SE.start({
       else { if (chosen.length === 2) chosen.shift(); chosen.push(i); }
       cards.forEach(function (k, j) {
         var on = chosen.indexOf(j) >= 0;
+        k.z = on ? 2 : 1;
         k.badge = on ? 'check' : '';
         E.tw(k, { lift: on ? 16 : 0 }, .16, { ease: 'back' });
       });
@@ -160,7 +166,7 @@ SE.start({
             E.txt(c, E.handName(live.type) + ' · ' + live.thrust + ' ' + L('thrust'), TW / 2, 404, 27, { d: true, c: ok ? C.GREEN : C.CORAL, a: a, max: 490 });
             E.txt(c, ok ? L('strong', L(b.kind), b.need) : L('weak', b.need), TW / 2, 434, 17, { w: 600, c: ok ? C.MINT : C.CORAL, a: a, max: 490 });
           } else {
-            E.txt(c, L('q'), TW / 2, 404, 27, { d: true, c: C.IVORY, a: a, max: 490 });
+            E.txt(c, L('q') + '  ' + chosen.length + '/2', TW / 2, 404, 27, { d: true, c: C.IVORY, a: a, max: 490 });
             E.txt(c, guided ? L(b.hint) : L('rule'), TW / 2, 434, 17, { w: 600, c: C.MINT, a: a, max: 496 });
           }
           c.save(); c.globalAlpha = a;
@@ -177,7 +183,7 @@ SE.start({
           var bb = E.best();
           E.txt(c, L('best', E.handName(bb.type), bb.thrust), TW / 2, 300, 20, { w: 700, c: C.MINT, a: endA.a, max: 490 });
         }
-        if (phase === 'pick') cards.forEach(function (k, i) { E.zone(k.x - 4, k.y - 20, 100 * k.sc + 8, 146 * k.sc + 28, function () { pick(i); }); });
+        if (phase === 'pick') cards.forEach(function (k, i) { E.zone(k.x - 4, k.y - k.lift - 12, 100 * k.sc + 8, 146 * k.sc + 24, function () { pick(i); }); });
       },
       next: function () {
         if (phase !== 'pick') return null;

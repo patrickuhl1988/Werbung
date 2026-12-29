@@ -68,8 +68,8 @@ SE.start({
             if (!good) {
               var b = value(round, top);
               tip = { a: 0, text: L('better', E.handName(b.type), b.thrust), card: E.Card(R.opts[top], 0, 0, .42) };
-              E.tw(tip, { a: 1 }, .2); E.tw(tip, { a: 0 }, .25, { delay: 1.25 });
-              wait = 1.35;
+              E.tw(tip, { a: 1 }, .2); E.tw(tip, { a: 0 }, .25, { delay: 2.2 });
+              wait = 2.35;
             }
             E.after(wait, function () {
               tip = null;
@@ -124,7 +124,7 @@ SE.start({
           c.save(); c.globalAlpha = tip.a;
           E.rrect(c, 30, 520, 480, 62, 18); c.fillStyle = 'rgba(4,22,31,.86)'; c.fill(); c.strokeStyle = '#35605c'; c.lineWidth = 1.2; c.stroke();
           tip.card.x = 44; tip.card.y = 521; E.drawCard(c, tip.card);
-          E.txt(c, tip.text, 100, 558, 19, { al: 'left', w: 700, c: C.GOLD, max: 396 });
+          E.txt(c, tip.text, 100, 558, 22, { al: 'left', w: 700, c: C.GOLD, max: 396 });
           c.restore();
         }
         if (endA.a > 0) {

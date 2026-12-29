@@ -70,8 +70,8 @@ function drawSurface(quad) {
       stripe(-hw,b-side*0.16,hw,b-side*0.16,'#a9faff',2.8);
       for (let j=0;j<3;j++) {
         const pts=[];
-        for (let i=0;i<=70;i++) {
-          const x = hw*(i/35-1);
+        for (let i=0;i<=42;i++) {
+          const x = hw*(i/21-1);
           pts.push(ground(x,a+side*(0.5+j*0.51+0.105*Math.sin(x*6+time*3+j*2))));
         }
         dPolyline(pts,'#cbf9ffac',Math.max(1,1.8*k));

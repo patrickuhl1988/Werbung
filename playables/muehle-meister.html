@@ -42,7 +42,7 @@ h1{margin:1px 0 0;font-size:21px;line-height:1.1;font-weight:700;letter-spacing:
 .hit:active{transform:none}
 .fxe{position:absolute;pointer-events:none}
 .ring{border-radius:50%;width:10.4%;height:10.4%;margin:-5.2% 0 0 -5.2%}
-.dest{position:absolute;width:3.4%;height:3.4%;margin:-1.7% 0 0 -1.7%;border-radius:50%;background:var(--ink);opacity:.55;animation:dest 1s ease-in-out infinite alternate}
+.dest{position:absolute;width:4.4%;height:4.4%;margin:-2.2% 0 0 -2.2%;border-radius:50%;background:var(--ink);opacity:.55;animation:dest 1s ease-in-out infinite alternate}
 @keyframes dest{to{transform:scale(1.5);opacity:.3}}
 .target{position:absolute;width:22.9%;height:22.9%;margin:-11.45% 0 0 -11.45%}
 .target svg{width:100%;height:100%;display:block;overflow:visible}
@@ -102,7 +102,8 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
 (function(){try{var c=new URLSearchParams(location.search).get('chrome');var e=c==='1'?false:(c==='0'||window.self!==window.top||!!window.ReactNativeWebView||/; wv\)/.test(navigator.userAgent));window.WM_EMBED=e;if(e)document.documentElement.classList.add('wm-embed')}catch(_){window.WM_EMBED=false}})();</script><style>.wm-embed .footer{display:none!important}</style><!-- /wm-embed --><!-- wm-brand --><style>.wm-brand.wm-deboss{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 9px Georgia,serif;letter-spacing:.38em;padding-left:.38em;color:rgba(0,0,0,.07);text-shadow:0 1px 0 rgba(255,255,255,.95),0 -1px 0 rgba(0,0,0,.1);pointer-events:none;z-index:0;white-space:nowrap}</style><script>window.wmBrand=function(sel,make){var run=function(){document.querySelectorAll(sel).forEach(function(el){if(el.querySelector(':scope > .wm-brand'))return;var n=make(el);if(!n)return;n.classList.add('wm-brand');if(el!==document.body&&getComputedStyle(el).position==='static')el.style.position='relative';el.appendChild(n)})};var go=function(){run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()};
 window.wmEl=function(html){var t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild};
 window.wmDe=/^de/.test(new URLSearchParams(location.search).get('lang')||navigator.language||'');
-wmBrand('#board',function(){return wmEl('<div class="wm-deboss" aria-hidden="true">JOCULUS</div>')});</script><!-- /wm-brand --></head><body>
+wmBrand('#board',function(){return wmEl('<div class="wm-deboss" aria-hidden="true">JOCULUS</div>')});</script><!-- /wm-brand --><style>.drag-over{background:rgba(255,209,73,.52)!important;box-shadow:inset 0 0 0 3px #f7af35;fill:#ffd54c88;stroke:#e49b27;stroke-width:3px}</style>
+</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="we" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#ebebeb"/><stop offset="1" stop-color="#bdbdbd"/></linearGradient>
 <linearGradient id="wf" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#fafafa"/><stop offset="1" stop-color="#ededed"/></linearGradient>
@@ -420,6 +421,66 @@ function buildTray(){
 function markBlackTray(){var n=E.count(board,'B'),m=$('tray-b').children;for(var i=0;i<m.length;i++)m[i].classList.toggle('gone',i>=n);}
 function lastSupplyMini(){var m=$('tray-w').querySelectorAll('.mini:not(.away)');return m[m.length-1]||null;}
 
+(function(el){
+  // Keep the existing click and keyboard controls. Only take over after a deliberate drag.
+  el.style.touchAction='none';
+  var gesture=null,blockClick=false;
+  function cancel(){
+    if(gesture && gesture.hover)gesture.hover.classList.remove('drag-over');
+    gesture=null;
+  }
+  el.addEventListener('pointerdown',function(e){
+    if(e.isPrimary===false||e.button!==0)return;
+    cancel();blockClick=false;
+    var start=e.target.closest('.hit');
+    if(!start)return;
+    var points=Array.from(el.querySelectorAll('.hit'));
+    var from=points.indexOf(start);
+    if(from<0 || !(!paused && mode==='play' && lvl.phase!=='place' && board[from]==='W'))return;
+    gesture={id:e.pointerId,x:e.clientX,y:e.clientY,from:from,points:points};
+  });
+  function move(e){
+    var d=gesture;
+    if(!d || d.id!==e.pointerId)return;
+    if(!d.rects){
+      if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;
+      blockClick=true;
+      if(sel!==d.from)onTap(d.from);
+      if(sel!==d.from){cancel();return;}
+      try{el.setPointerCapture(e.pointerId);}catch(ignore){}
+      d.allowed=E.targets(board,d.from);
+      d.rects=d.points.map(function(b){var r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,Math.max(18,r.width*.65)];});
+    }
+    var near=null,best=Infinity;
+    for(var i=0;i<d.rects.length;i++){
+      if(!d.allowed.includes(i))continue;
+      var r=d.rects[i],dist=Math.hypot(e.clientX-r[0],e.clientY-r[1]);
+      if(dist<best && dist<r[2]){best=dist;near=d.points[i];}
+    }
+    if(near!==d.hover){
+      if(d.hover)d.hover.classList.remove('drag-over');
+      if(near)near.classList.add('drag-over');
+      d.hover=near;
+    }
+  }
+  el.addEventListener('pointermove',move);
+  el.addEventListener('pointerup',function(e){
+    if(!gesture || gesture.id!==e.pointerId)return;
+    move(e);
+    var d=gesture,start=d&&d.hover;
+    cancel();
+    if(start && sel===d.from){
+      var points=d.points,to=points.indexOf(start);
+      if(to!==d.from)onTap(to);
+    }
+  });
+  el.addEventListener('pointercancel',cancel);
+  window.addEventListener('blur',cancel);
+  window.addEventListener('resize',cancel);
+  el.addEventListener('click',function(e){
+    if(blockClick && e.detail){e.preventDefault();e.stopPropagation();blockClick=false;}
+  },true);
+})(boardEl);
 function buildHits(){
   hits.innerHTML='';
   for(var p=0;p<24;p++){(function(p){var b=document.createElement('button');b.className='hit';at(b,p);b.onclick=function(){onTap(p);};hits.appendChild(b);})(p);}
@@ -638,10 +699,12 @@ function clearHint(){clearTimeout(hintTimer);guide.innerHTML='';}
 function hand(){var h=el('hand',guide);h.innerHTML=HAND;return h;}
 function placeHand(h,p){var c=P(p);h.style.left=pc(c.x-.16*11.5/24);h.style.top=pc(c.y-.16*6.5/24);}
 function showHint(){
+  if(paused)return;
   clearHint();
   if(mode==='capture'){var q=E.removable(board,'B')[0];if(q==null)return;var hc=hand();placeHand(hc,q);tapLoop(hc);return;}
   if(mode!=='play')return;
   var sol=E.solutions(board,'W',lvl.phase)[0];if(!sol)return;
+  if(sol.from!=null&&sel!=null&&sel!==sol.from)deselect();
   if(sol.from==null||sel===sol.from){at(el('hintring',guide),sol.to);var h=hand();placeHand(h,sol.to);tapLoop(h);return;}
   at(el('hintring',guide),sol.from);at(el('hintring',guide),sol.to);
   var h2=hand();placeHand(h2,sol.from);

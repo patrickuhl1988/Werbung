@@ -271,7 +271,7 @@
     var best = null, bd = 1e9;
     burning().forEach(function (tr) {
       var p = P(tr.u, tr.v), h = th(tr), d = Math.hypot(x - p[0], (y - (p[1] - h * .5)) * .8);
-      if (d < h * .5 && d < bd) { bd = d; best = tr; }
+      if (d < Math.max(25, h * .52) && d < bd) { bd = d; best = tr; }
     });
     return best;
   }
@@ -359,7 +359,7 @@
     c.hit = hit; c.raining = raining;
     st.trees.forEach(function (tr) {
       if (tr.fire !== 1) return;
-      if (tr === hit) tr.prog += dt / HOLD; else tr.prog = Math.max(0, tr.prog - dt * .7);
+      if (tr === hit) tr.prog += dt / HOLD; else tr.prog = Math.max(0, tr.prog - dt * .38);
     });
     if (hit) {
       var hf = flameAt(hit), hh = th(hit);
@@ -435,10 +435,14 @@
     if (onCloud) { c.ox = c.x - x; c.oy = c.y - y; } else { c.ox = 0; c.oy = -I.FO; }
   }
   function move(x, y) { if (st && st.cloud.mode === "drag") { st.cloud.fx = x; st.cloud.fy = y; } }
-  function up() {
+  function up(x, y, ev) {
     if (!st) return;
     var c = st.cloud; st.down = false;
-    if (c.mode === "drag") { if (c.hit) { c.mode = "fly"; c.fire = c.hit; } else c.mode = "rest"; }
+    if (c.mode === "drag") {
+      // A quick swipe often ends before the cloud catches up to the finger.
+      var target = ev.type === "pointercancel" ? null : fireAt(x, y) || fireUnder({x:x+c.ox,y:y+c.oy}) || c.hit;
+      c.mode = target ? "fly" : "rest"; c.fire = target; c.near = false;
+    }
   }
 
   /* ---------- Zeichnen ---------- */

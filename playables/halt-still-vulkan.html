@@ -714,7 +714,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     G.auto = playing && !G.userHold && (QA || (touched ? idle() > 5 : clock > 5));
     if (G.auto) autopilot(); else G.autoHold = false;
     var hold = playing && (G.userHold || (G.auto && G.autoHold));
-    if (hold) { G.p += (1.02 - G.p) * 1.2 * dt; G.holdT += dt; } else { G.p = Math.max(0, G.p - 1.5 * dt); G.holdT = 0; }
+    if (hold) { G.p += (1.02 - G.p) * 1.2 * dt; G.holdT += dt; } else { G.p = Math.max(0, G.p - (G.p > SW0 ? .98 : 1.5) * dt); G.holdT = 0; }
     if (!playing) G.p = Math.max(0, G.p - 2 * dt);
     var sweet = G.p >= SW0 && G.p <= SW1, red = G.p > SW1;
     G.press = playing ? G.p : Math.max(0, G.press - dt * 2);
@@ -726,7 +726,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
 
     var hint = "", good = false;
     if (ph === "build") {
-      if (G.p >= .5) G.tension += dt * (sweet ? .55 : red ? .34 : .2);
+      if (G.p >= .5) G.tension += dt * (sweet ? .68 : red ? .34 : .2);
       G.swell = 1 + G.tension * .22 + G.p * .12;
       loop("creak", hold ? .2 + .8 * G.p : 0, .94 + .2 * G.tension + .05 * G.p);
       if (G.tension > .45 && !G.voice) { G.voice = true; cue("hold", 1, 1); }
@@ -764,7 +764,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
       G.red = 1 - drained * .25;
       loop("ooze", clamp(G.flow, 0, 1.2) * .9 + (G.surgeOn ? .08 : 0), .94 + .1 * clamp(G.flow, 0, 1.3));
       loop("creak", hold ? .12 + .5 * G.p : 0, .96 + .08 * G.p);
-      $("len").textContent = cmTxt(G.cm);
+      var len = cmTxt(G.cm); if ($("len").textContent !== len) $("len").textContent = len;
     } else if (ph === "core") {
       G.flow = lerp(G.flow, 0, clamp(dt * 8, 0, 1));
       loop("ooze", G.flow * .8, 1);
@@ -791,13 +791,14 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     } else if (ph === "compare") {
       var u = G.t;
       var target = cx;
-      G.split = u < 1.1 ? lerp(stage.left + stage.width, target, outCubic(u / 1.1)) : target + Math.sin((u - 1.1) * 2.2) * R * .35 * Math.min(1, (u - 1.1));
+      G.split = G.splitUser != null ? G.splitUser : u < 1.1 ? lerp(stage.left + stage.width, target, outCubic(u / 1.1)) : target + Math.sin((u - 1.1) * 2.2) * R * .35 * Math.min(1, (u - 1.1));
       if (u > .15) { $("cmp-l").classList.add("on"); $("cmp-r").classList.add("on"); }
       if (u > 1.05 && !G.pf) {
         G.pf = true; banner(L("perfect"), cmTxt(G.cm)); cue("perfect", 1, 1); synth.chord(12, .09); sparks(cx + R * .8, cy, 18, 3, "star", ["#FFFFFF", "#FFF3C8", "#D8FFF0"]);
         cleared({ cm: Math.round(G.cm * 10) / 10 }); G.endAt = clock + 2;
       }
     }
+    if (G.phase === "compare" && G.userHold && G.splitUser != null && G.endAt > 0 && G.t < 7) G.endAt = Math.max(G.endAt, clock + 1);
     if (G.endAt > 0 && clock >= G.endAt && !ended) endCard();
     if (G.bead > 0) G.bead = Math.max(0, G.bead - dt * 1.6);
     if (G.jet > 0) {
@@ -1115,8 +1116,8 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     hole.x = cx; hole.y = cy - R * .02;
   }
   function resize() {
-    W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
-    glDpr = Math.min(glCap, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(1200000 / (W * H)));
+    glDpr = Math.min(glCap, dpr, Math.sqrt(720000 / (W * H)));
     cv.width = fxc.width = Math.round(W * dpr); cv.height = fxc.height = Math.round(H * dpr);
     glc.width = Math.round(W * glDpr); glc.height = Math.round(H * glDpr);
     layout();
@@ -1136,7 +1137,8 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   }
   function frame(ms) {
     requestAnimationFrame(frame);
-    if (paused || document.hidden) { last = 0; return; }
+    if (paused || document.hidden || ended) { last = 0; return; }
+    if (last && ms - last < 15) return;
     var raw = last ? (ms - last) / 1000 : .016, dt = Math.min(.05, raw); last = ms;
     /* Leistung: läuft es dauerhaft langsamer als ~40 fps, rechnet die Haut mit geringerer Auflösung. */
     perf.t += raw; perf.n++;
@@ -1147,17 +1149,27 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   }
   function bind() {
     var active = null;
+    // Do not continue a press after switching apps or pausing the host.
+    function cancelInput() {
+      if (active == null) return;
+      up({pointerId:active, type:"pointercancel"});
+    }
+    window.addEventListener("blur", cancelInput);
     window.addEventListener("pointerdown", function (ev) {
-      if (ev.target.closest && ev.target.closest("button")) return;
+      if (paused || active !== null || (ev.target.closest && ev.target.closest("button"))) return;
       wake();
       if (ended) return;
       ev.preventDefault();
-      if (active !== null) return;
+      if (ev.isTrusted && ev.target.setPointerCapture) ev.target.setPointerCapture(ev.pointerId);
       if (!touched) { touched = true; }
       lastInput = clock; active = ev.pointerId; G.userHold = true;
+      if (G.phase === "compare") G.splitUser = clamp(ev.clientX, stage.left+8, stage.left+stage.width-8);
       if (G.phase === "build" || G.phase === "ooze" || G.phase === "core") cue("touch", rnd(.9, 1.1), 1);
     }, { passive: false });
-    window.addEventListener("pointermove", function (ev) { if (active === ev.pointerId) { ev.preventDefault(); lastInput = clock; } }, { passive: false });
+    window.addEventListener("pointermove", function (ev) { if (active === ev.pointerId) {
+      ev.preventDefault(); lastInput = clock;
+      if (G.phase === "compare") G.splitUser = clamp(ev.clientX, stage.left+8, stage.left+stage.width-8);
+    } }, { passive: false });
     function up(ev) {
       if (active !== ev.pointerId) return;
       active = null; lastInput = clock; G.userHold = false;
@@ -1167,9 +1179,9 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     window.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     $("snd").addEventListener("click", function () { wake(); setSound(!soundOn); });
     $("cta-top").addEventListener("click", openStore); $("r-cta").addEventListener("click", openStore);
-    $("r-again").addEventListener("click", function () { wake(); cue("tap", 1, 1.5); hideEnd(); reset(); lastInput = clock; });
-    window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", function () { if (document.hidden) { if (ctx) ctx.suspend(); } else if (!paused && ctx) ctx.resume().catch(function () {}); last = 0; });
+    $("r-again").addEventListener("click", function () { wake(); cue("tap", 1, 1.5); active = null; hideEnd(); reset(); lastInput = clock; });
+    window.addEventListener("resize", function () { resize(); if (ended) draw(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) { cancelInput(); if (ctx) ctx.suspend(); } else if (!paused && ctx) ctx.resume().catch(function () {}); last = 0; });
     window.addEventListener("pagehide", function () { if (ctx) ctx.suspend(); });
     window.addEventListener("message", function (ev) {
       if (ev.source !== parent) return;
@@ -1177,7 +1189,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
       try { if (typeof m === "string") m = JSON.parse(m); } catch (e) { return; }
       if (!m) return;
       if (m.type === "wm:mute") { wmTold = true; setSound(!m.muted); if (!m.muted && !paused) wake(); }
-      if (m.type === "wm:pause") { paused = true; if (ctx) { silenceLoops(); ctx.suspend(); } }
+      if (m.type === "wm:pause") { cancelInput(); paused = true; if (ctx) { silenceLoops(); ctx.suspend(); } }
       if (m.type === "wm:resume") { paused = false; last = 0; if (ctx) ctx.resume().catch(function () {}); setSound(soundOn); }
     });
   }
@@ -1200,7 +1212,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   window.__ppQA = {
     state: function () {
       var n = 0; strands.forEach(function (s) { n += s.pts.length; });
-      return { phase: G.phase, surge: G.surge, cm: Math.round(G.cm * 100) / 100, p: Math.round(G.p * 100) / 100, tension: Math.round(G.tension * 100) / 100, coreT: Math.round(G.coreT * 100) / 100,
+      return { phase: G.phase, split: G.split, surge: G.surge, cm: Math.round(G.cm * 100) / 100, p: Math.round(G.p * 100) / 100, tension: Math.round(G.tension * 100) / 100, coreT: Math.round(G.coreT * 100) / 100,
         auto: G.auto, gl: !!gl, glDpr: glc.width / W, R: Math.round(R), strands: strands.length, pts: n, drops: drops.length, lens: lens.length, parts: parts.length,
         clock: Math.round(clock * 10) / 10, ended: ended, cleared: clearedSent, sounds: Object.keys(buffers).length, soundOn: soundOn, paused: paused, lang: lang };
     },

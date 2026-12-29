@@ -6,8 +6,8 @@ GZ.start(function (E) {
   var TABLES = [
     { foes: ['raven', 'tailor'], look: 2.8, kind: 'both' },
     { foes: ['magpie', 'wolf', 'tailor'], look: 3.2, kind: 'both' },
-    { foes: ['owl', 'minstrel', 'raven'], look: 3.4, kind: 'rank', feint: 'owl' },
-    { foes: ['wolf', 'minstrel', 'magpie'], look: 3.6, kind: 'suit', feint: 'wolf' }
+    { foes: ['owl', 'minstrel', 'raven'], look: 4.1, kind: 'rank', feint: 'owl' },
+    { foes: ['wolf', 'minstrel', 'magpie'], look: 4.5, kind: 'suit', feint: 'wolf' }
   ];
   var phase, round, hits, life, seats, thief, bar, dark, title, proof, chosen;
   function cells() {
@@ -45,7 +45,7 @@ GZ.start(function (E) {
     var T = TABLES[round], used = [], i;
     phase = 'deal'; chosen = -1; proof = null; title = L('cLook');
     seats = T.foes.map(function (id) {
-      var cards = [0, 1].map(function () { var c; do { c = '23456789TJQKA'[Math.floor(Math.random() * 13)] + 'shdc'[Math.floor(Math.random() * 4)]; } while (used.indexOf(c) >= 0); used.push(c); return E.Card(c, 0, 0, 100, { flip: 0, marked: c, big: 1.42, markA: 0 }); });
+      var cards = [0, 1].map(function () { var c; do { c = '23456789TJQKA'[Math.floor(Math.random() * 13)] + 'shdc'[Math.floor(Math.random() * 4)]; } while (used.indexOf(c) >= 0); used.push(c); return E.Card(c, 0, 0, 100, { flip: 0, marked: c, big: 1.54, markA: 0 }); });
       return { id: id, tell: 0, hit: 0, lit: 0, a: 0, cards: cards };
     });
     do { i = Math.floor(Math.random() * seats.length); } while (seats[i].id === T.feint);
@@ -89,7 +89,7 @@ GZ.start(function (E) {
       E.after(.6, function () { T.lit = 1; });
     }
     E.after(1.25, function () { proof = { a: 0 }; E.tw(proof, { a: 1 }, .2); var k = T.cards[thief.card]; k.litC = right ? C.JADE : C.ROSE; E.tw(k, { lit: 1 }, .2); E.play('card_flip', .8); });
-    E.after(2.45, function () {
+    E.after(right ? 2.45 : 3.25, function () {
       if (life.n <= 0) return end(false);
       if (++round >= TABLES.length) return end(true);
       seats.forEach(function (o) { E.tw(o, { a: 0 }, .25); });

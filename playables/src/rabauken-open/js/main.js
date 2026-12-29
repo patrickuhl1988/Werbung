@@ -11,7 +11,7 @@ const I18N = {
   de: {
     name: 'Rabauken Open', ad: 'Spielbare Anzeige · JOCULUS', cta: 'Jetzt spielen', replay: 'Nochmal',
     soundOn: 'Ton an', soundOff: 'Ton aus',
-    swipe: 'Wischen = Schlag!', swipeCans: 'Wisch zu den Dosen!', star: 'Stern tippen = Spezialschlag!', starNow: 'Jetzt wischen!',
+    swipe: 'Tippen oder wischen!', swipeCans: 'Turm antippen oder wischen!', locked: 'Ziel gewählt!', star: 'Stern tippen = Spezialschlag!', starNow: 'Jetzt wischen!',
     perfect: 'Perfekt!', late: 'Spät', early: 'Früh', out: 'Aus!', net: 'Netz!', ace: 'Ass!', fault: 'Fehler!',
     dfault: 'Doppelfehler', serve2: '2. Aufschlag', pointFor: (n) => 'Punkt für ' + n, gameFor: (n) => 'Spiel für ' + n,
     deciding: 'Entscheidungspunkt', matchball: 'Matchball!', vs: 'VS', oof: 'Uff!',
@@ -27,7 +27,7 @@ const I18N = {
   en: {
     name: 'Rabauken Open', ad: 'Playable ad · JOCULUS', cta: 'Play now', replay: 'Play again',
     soundOn: 'Sound on', soundOff: 'Sound off',
-    swipe: 'Swipe = hit!', swipeCans: 'Swipe at the cans!', star: 'Tap the star = special shot!', starNow: 'Swipe now!',
+    swipe: 'Tap or swipe!', swipeCans: 'Tap a tower or swipe!', locked: 'Target locked!', star: 'Tap the star = special shot!', starNow: 'Swipe now!',
     perfect: 'Perfect!', late: 'Late', early: 'Early', out: 'Out!', net: 'Net!', ace: 'Ace!', fault: 'Fault!',
     dfault: 'Double fault', serve2: '2nd serve', pointFor: (n) => 'Point for ' + n, gameFor: (n) => 'Game to ' + n,
     deciding: 'Deciding point', matchball: 'Match point!', vs: 'VS', oof: 'Oof!',
@@ -64,7 +64,10 @@ const G = {
 function resize() {
   const st = $('stage');
   W = Math.max(120, st.clientWidth); H = Math.max(120, st.clientHeight);
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  DPR = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1400000 / (W * H)));
+  G.touch = null;
+  if (G.view) G.view.aim_line = G.pending?.shot;
+  lastPaint = -Infinity;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   hs = clamp(Math.min(W / 400, H / 520), 0.62, 1.25);
   Proj.fit(W, H);
@@ -80,7 +83,8 @@ function newGame() {
   G.view.backdrop = IMG.backdrop;
   G.ts = 1; G.acc = 0; G.freeze = false; G.freezeSerial = -1; G.starSerial = -1; G.focus = { active: false, serial: -1, t: 0 };
   G.hitstop = 0; G.toast = null; G.combo = 0; G.endT = -1; G.won = false; G.prevMeter = G.sim.players[0].meter; G.ghostShot = null;
-  G.state = 'intro'; G.introT = VARIANT.intro;
+  G.state = 'intro'; G.introT = G.runs === 1 ? VARIANT.intro : 0.42;
+  G.touch = G.pending = null; G.confetti.length = 0;
   $('end').classList.add('hidden');
 }
 
@@ -111,7 +115,12 @@ function openStore() {
   if (w.dapi && w.dapi.openStoreUrl) { w.dapi.openStoreUrl(); return; }
   window.open(STORE, '_blank', 'noopener');
 }
-function setPaused(p) { G.paused = p; Snd.setPaused(p); G.touch = null; }
+function setPaused(p) { G.paused = p; Snd.setPaused(p); cancelAim(); }
+function cancelAim() {
+  G.touch = G.pending = null;
+  if (G.view) G.view.aim_line = null;
+}
+document.addEventListener('visibilitychange', cancelAim);
 let readySent = false;
 /* wm-autoplay: Ton startet in der App von selbst – sobald der Wirt wm:mute mit muted=false schickt, spätestens 0,5 s nach
    wm:ready, wenn er sich nicht meldet. Mit muted=true bleibt es still. Im Browser gilt weiter: erst nach der ersten Berührung. */
@@ -160,7 +169,7 @@ function onEvent(e) {
       if (e.side === 0) {
         if (e.q === PERFECT) {
           Snd.play('perfect', 0.7); Snd.ding(Math.min(G.combo, 8), 0.7);
-          view.addText(pos, T.perfect, UI.SUN, 28);
+          view.addText(pos, G.combo ? T.perfect + ' ×' + (G.combo + 1) : T.perfect, UI.SUN, 28);
           G.combo++; G.shake = Math.max(G.shake, 3.5); G.punch = Math.max(G.punch, 0.45);
         } else if (e.q === WEAK) { view.addText(pos, T.late, '#ffb3a7', 22); G.combo = 0; }
         else if (e.kind !== 'serve') { view.addText(pos, T.early, '#ffffff', 20); G.combo = 0; }
@@ -217,7 +226,7 @@ function pointEvent(e) {
 
 function finish(won) {
   if (G.state === 'over') return;
-  G.state = 'over'; G.won = won; G.freeze = false; G.focus.active = false; G.view.aim_line = null;
+  G.state = 'over'; G.won = won; G.freeze = false; G.focus.active = false; cancelAim();
   Snd.play(won ? 'win' : 'lose');
   if (won) {
     confetti(130); Snd.play('cheer', 0.8, 0.04, 1, 0.25);
@@ -285,6 +294,14 @@ function curvature(path) {
 function trySwing(shot) {
   const sim = G.sim;
   if (G.state !== 'play' || sim.phase !== RALLY) return false;
+  if (!sim.ball_live || sim.last_hitter !== 1 || G.paused) return false;
+  // Frühe Eingaben gehören genau zu diesem Ball. Bis zum Kontakt darf man neu zielen.
+  if (!sim.canHit(sim.players[0])) {
+    G.pending = { shot, serial: sim.hit_serial };
+    G.view.aim_line = shot;
+    return true;
+  }
+  G.pending = null;
   const ok = sim.requestSwing(0, shot.kind, shot.x, shot.y);
   if (ok) {
     if (G.freeze === 'swipe') G.freeze = false;
@@ -308,17 +325,19 @@ function userInput() {
 function ptr(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * (W / r.width), (e.clientY - r.top) * (H / r.height)]; }
 
 cv.addEventListener('pointerdown', (e) => {
+  if (!e.isPrimary || e.button !== 0 || G.paused || G.touch) return;
   e.preventDefault();
   userInput();
-  if (G.paused || G.state !== 'play') return;
+  if (G.state === 'intro') { G.introT = 0; return; }
+  if (G.state !== 'play') return;
   const pos = ptr(e);
   if (VARIANT.sim.special) {
     const sp = starPos();
-    if (G.freeze === 'star' || Math.hypot(pos[0] - sp[0], pos[1] - sp[1]) < 56 * hs) { if (tryStar()) return; if (G.freeze === 'star') return; }
+    if (G.freeze === 'star' || Math.hypot(pos[0] - sp[0], pos[1] - sp[1]) < 50 * hs) { tryStar(); return; }
   }
   try { cv.setPointerCapture(e.pointerId); } catch (_) {}
   const now = performance.now() / 1000;
-  G.touch = { id: e.pointerId, path: [pos], times: [now], start: pos, last: pos, movedT: now, fired: false };
+  G.touch = { id: e.pointerId, path: [pos], start: pos, last: pos, movedT: now, fired: false };
 });
 cv.addEventListener('pointermove', (e) => {
   const t = G.touch;
@@ -326,8 +345,8 @@ cv.addEventListener('pointermove', (e) => {
   const pos = ptr(e);
   if (Math.hypot(pos[0] - t.last[0], pos[1] - t.last[1]) < 3) return;
   const now = performance.now() / 1000;
-  t.last = pos; t.movedT = now; t.path.push(pos); t.times.push(now);
-  if (t.path.length > 120) { t.path.splice(0, 60); t.times.splice(0, 60); }
+  t.last = pos; t.movedT = now; t.path.push(pos);
+  if (t.path.length > 120) t.path.splice(1, 60);
   G.idle = 0;
   if (!t.fired && G.state === 'play' && G.sim.phase === RALLY) {
     const vec = [pos[0] - t.start[0], pos[1] - t.start[1]];
@@ -346,21 +365,25 @@ function fireTouch(t, released) {
     const sim = G.sim;
     if (sim.mode === 'cans') {
       let best = null, d = 1e9;
-      for (const c of sim.cans) { if (c.down) continue; const s = Proj.ground(c.x, c.y); const k = Math.hypot(s[0] - t.last[0], s[1] - t.last[1]); if (k < d) { d = k; best = c; } }
+      for (const c of sim.cans) { if (c.down) continue; const s = Proj.point(c.x, c.y, 0.52); const k = Math.hypot(s[0] - t.last[0], s[1] - t.last[1]); if (k < d) { d = k; best = c; } }
       if (best) trySwing({ kind: 'drive', x: best.x, y: best.y });
+    } else if (t.last[1] <= Proj.ground(0, 0)[1]) {
+      // Ein Tipp ins gegnerische Feld bestimmt die Richtung, unten hilft die freie Ecke.
+      trySwing({ kind: 'drive', x: clamp(Proj.courtX(t.last[0], -9), -3.2, 3.2), y: -9 });
     } else trySwing(botShot(sim));
   }
-  G.view.aim_line = null;
+  G.view.aim_line = G.pending?.shot;
 }
 function endTouch(e) {
   const t = G.touch;
   if (!t || t.id !== e.pointerId) return;
   G.touch = null;
+  t.last = ptr(e);
   if (G.state === 'play' && !G.paused) fireTouch(t, true);
-  if (G.view) G.view.aim_line = null;
+  if (G.view) G.view.aim_line = G.pending?.shot;
 }
 cv.addEventListener('pointerup', endTouch);
-cv.addEventListener('pointercancel', (e) => { if (G.touch && G.touch.id === e.pointerId) { G.touch = null; if (G.view) G.view.aim_line = null; } });
+cv.addEventListener('pointercancel', (e) => { if (G.touch && G.touch.id === e.pointerId) { G.touch = null; if (G.view) G.view.aim_line = G.pending?.shot; } });
 cv.addEventListener('contextmenu', (e) => e.preventDefault());
 
 // ---------------------------------------------------------------- Figurenwahl (Variante Spezialschlag)
@@ -392,6 +415,10 @@ function afterStep() {
   const sim = G.sim;
   if (G.state !== 'play') return false;
   const hittable = botHittable(sim);
+  if (G.pending) {
+    if (!sim.ball_live || G.pending.serial !== sim.hit_serial) cancelAim();
+    else if (hittable && trySwing(G.pending.shot)) return false;
+  }
   if (VARIANT.sim.special && botWantsStar(sim) && !hittable && G.starSerial !== sim.hit_serial && (G.auto || !G.taughtStar)) {
     G.starSerial = sim.hit_serial; G.freeze = 'star'; G.freezeT = 0;
     return true;
@@ -414,7 +441,7 @@ function drain() {
 function update(dt) {
   G.uiT += dt;
   G.idle += dt;
-  if (!G.auto && G.idle > (G.userEver ? 6.5 : 4.5) && (G.state === 'play' || G.state === 'pick')) G.auto = true;
+  if (!G.auto && !G.touch && G.idle > (G.userEver ? 6.5 : 4.5) && (G.state === 'play' || G.state === 'pick')) G.auto = true;
   G.shake = Math.max(0, G.shake - dt * 42);
   G.punch = Math.max(0, G.punch - dt * 5);
   G.flash = Math.max(0, G.flash - dt * 3.2);
@@ -565,6 +592,7 @@ function hintText() {
   const sim = G.sim, p = sim.players[0];
   if (G.state !== 'play') return '';
   if (G.freeze === 'star') return T.star;
+  if (G.pending) return T.locked;
   if (G.freeze === 'swipe') return p.armed ? T.starNow : (sim.mode === 'cans' ? T.swipeCans : T.swipe);
   if (VARIANT.sim.special && p.meter >= 1 && !p.armed) return T.star;
   if (p.armed) return T.starNow;
@@ -695,13 +723,18 @@ function render() {
   g.globalAlpha = 1;
 }
 
-let last = 0;
+let last = 0, lastPaint = -Infinity;
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min((now - last) / 1000 || 0, 0.05);
   last = now;
   if (G.paused || document.hidden) return;
+  // Spiellogik bleibt bei jedem Tick aktiv. Hinter der Endkarte wird nicht weiter gezeichnet.
+  if (G.shown && G.state === 'over' && G.endT <= 0 && lastPaint !== -Infinity) return;
   update(dt);
+  const interval = G.freeze && !G.touch || G.state === 'pick' ? 1000 / 30 : 1000 / 60;
+  if (now - lastPaint < interval - 1) return;
+  lastPaint = now;
   render();
   if (!G.shown && imgPending <= 0) { G.shown = true; sendReady(); }
 }

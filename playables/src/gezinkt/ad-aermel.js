@@ -4,7 +4,9 @@ GZ.start(function (E) {
   var C = E.C, V = E.V, L = E.L, HANDS = E.R.SLEEVE, D, phase, round, tries, wrongs, up, susp, ui, over;
   function at(i) { return { x: V.B.x + 24 + i * 150, y: V.B.y + 232, w: 138 }; }
   function slot() { return { x: V.B.x + 378, y: V.B.y + 222, w: 138 }; }
+  var quick = false;
   function begin() {
+    quick = false;
     var H = HANDS[round];
     phase = 'deal';
     D.deal(H, 1, function () {
@@ -31,7 +33,7 @@ GZ.start(function (E) {
       var type = D.handType();
       if (type > old) E.floatText(E.handName(type), V.B.x + 168, V.B.y + 300, C.JADE, 38);
     });
-    E.after(1.35, function () { phase = 'show'; D.show(function (won, type) { result(won, type, H); }); });
+    E.after(.95, function () { phase = 'show'; D.show(function (won, type) { result(won, type, H); }); });
   }
   function result(won, type, H) {
     var A = V.A;
@@ -48,6 +50,8 @@ GZ.start(function (E) {
   }
   function eye(c, x, y, r, col) { c.beginPath(); c.moveTo(x - r, y); c.quadraticCurveTo(x, y - r * 1.15, x + r, y); c.quadraticCurveTo(x, y + r * 1.15, x - r, y); c.closePath(); c.lineWidth = 2.5; c.strokeStyle = col; c.stroke(); E.disc(c, x, y, r * .36, col); }
   return {
+    tap: function () { if (phase === 'show' || phase === 'swap') quick = true; },
+    fast: function () { return quick && (phase === 'show' || phase === 'swap'); },
     reset: function () {
       D = GZ_DUEL(E, 'fox', 12, 10, at);
       D.myCandle = function () { return { x: V.B.x + 50, y: V.B.y + 574, u: .6 }; };
@@ -61,7 +65,7 @@ GZ.start(function (E) {
       if (ui.a > 0) E.txt(c, L('sAsk'), x + 270, y + 213, 29, { d: true, c: C.CREAM, max: 500, a: ui.a, stroke: 'rgba(6,20,28,.8)', sw: 6 });
       if (phase === 'pick') D.hold.forEach(function (k, j) {
         var p = .5 + .5 * Math.sin(t * 4.4 + j);
-        k.lift = 4 + p * 5; k.litC = C.GOLD; k.lit = .25 + .45 * p;
+        k.lift = 4 + p * 5; k.litC = tries && j === HANDS[round].right ? C.JADE : C.GOLD; k.lit = tries && j === HANDS[round].right ? .95 : .25 + .45 * p;
         E.zone(k.x - 6, k.y - 12, 150, 226, function () { k.lit = 0; k.lift = 0; D.hold.forEach(function (q) { q.lit = 0; q.lift = 0; }); pick(j); });
       });
       E.drawCards(c, D.hold);

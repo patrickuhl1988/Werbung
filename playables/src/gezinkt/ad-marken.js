@@ -63,6 +63,10 @@ GZ.start(function (E) {
     draw: function (c) {
       var x = V.B.x, y = V.B.y, t = E.now(), m = D.myCandle(), live = phase === 'peek' || phase === 'ask';
       if (phase === 'peek') D.cards.forEach(function (k) { if (k.marked) { k.litC = C.GOLD; k.lit = .35 + .45 * Math.abs(Math.sin(t * 3.4)); } }); else if (phase === 'wait') clearLit();
+      if (phase === 'peek') {
+        var marked = D.cards[HANDS[round].peek];
+        E.zone(marked.x - 6, marked.y - 6, marked.w + 12, marked.w * 1.4 + 12, peek);
+      }
       D.drawTop(c);
       if (glint.a > 0) { var k = D.cards[HANDS[round].peek]; if (k) { c.save(); c.globalAlpha = glint.a; c.globalCompositeOperation = 'lighter'; var gr = c.createRadialGradient(k.x + k.w / 2, k.y + k.w * .7, 5, k.x + k.w / 2, k.y + k.w * .7, 150); gr.addColorStop(0, 'rgba(120,255,240,.75)'); gr.addColorStop(1, 'rgba(60,200,200,0)'); c.fillStyle = gr; c.fillRect(k.x - 120, k.y - 90, 360, 360); c.restore(); } }
       D.drawTable(c); E.drawCards(c, D.hold);

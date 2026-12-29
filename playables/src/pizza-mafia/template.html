@@ -272,7 +272,7 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
     var m = e && e.data; if (typeof m === 'string') { try { m = JSON.parse(m); } catch (x) { return; } }
     if (!m || typeof m !== 'object') return;
     if (m.type === 'wm:mute') { hostMuted = !!m.muted; if (hostMuted) stopAll(); }
-    if (m.type === 'wm:pause') { paused = true; stopAll(); }
+    if (m.type === 'wm:pause') { paused = true; cancelAim(); stopAll(); }
     if (m.type === 'wm:resume') { paused = false; lastT = performance.now(); if (actx && audioOk()) actx.resume().catch(function () {}); }
   }
   window.addEventListener('message', onMsg); document.addEventListener('message', onMsg);
@@ -302,6 +302,7 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
 
   /* ---------- Spielzustand ---------- */
   var st = null, vis = [], at = {}, busy = true, over = false, rnd = QE.rng((Date.now() ^ 0x5bd1e995) >>> 0);
+  var previewCells = [], lastPaint = -Infinity, clearFx = false;
   var hoverCol = -1, hintCol = -1, selSpecial = 0, relic = '', puzzle = 0, puzzleFails = 0, totalPts = 0, moveCount = 0, firstMove = true, runId = 0;
   var shown = [0, 0], hintTimer = 0, cleared = false;
   var OPP = MODE === 'boss' ? { name: 'Donna Quattro Stagioni', key: 'donna', cast: 'cast_donna' } : { name: 'Luigi', key: 'luigi', cast: 'cast_luigi' };
@@ -317,7 +318,9 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   var cv = $('board'), cx = cv.getContext('2d'), fxc = $('fx'), fx = fxc.getContext('2d');
   var DPR = 1, G = { w: 0, h: 0, cell: 40, x: 0, y: 0, pw: 0, ph: 0, ox: 0, oy: 0, num: 0 }, stageRect = null;
   function layout() {
-    DPR = Math.min(3, window.devicePixelRatio || 1);
+    DPR = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(1400000 / Math.max(1, innerWidth * innerHeight)));
+    lastPaint = -Infinity;
+    if (down) cancelAim();
     var r = $('stage').getBoundingClientRect(); stageRect = r;
     G.w = Math.max(10, r.width); G.h = Math.max(10, r.height);
     cv.width = Math.round(G.w * DPR); cv.height = Math.round(G.h * DPR);
@@ -404,6 +407,16 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
       if (h < st.rows) drawStone({ i: hoverCol * st.rows + h, o: 1, k: selSpecial, dx: 0, dy: 0, sc: 0.96, a: 0.5 + 0.12 * Math.sin(clock / 140), ring: 0, sq: 0 });
     }
     for (var k = 0; k < vis.length; k++) drawStone(vis[k]);
+    // Nur die erste tatsächlich abgeräumte Reihe markieren. Ketten bleiben eine Überraschung.
+    if (!busy && previewCells.length) {
+      cx.save();
+      cx.strokeStyle = '#ffdf74'; cx.lineWidth = Math.max(2, cell * 0.075);
+      for (var j = 0; j < previewCells.length; j++) {
+        var pp = xyOf(previewCells[j]);
+        cx.beginPath(); cx.arc(pp[0], pp[1], cell * 0.416, 0, 7); cx.stroke();
+      }
+      cx.restore();
+    }
     /* Ehrenplätze: Kranz mit Krone über dem Feld */
     var crown = pics.crown;
     if (crown && crown.width) for (k = 0; k < st.honor.length; k++) {
@@ -518,7 +531,7 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   function castFx(cls) { var c = $('cast'); c.classList.remove('pop', 'sad'); void c.offsetWidth; c.classList.add(cls); }
   function placeHand() {
     var hd = $('hand');
-    if (hintCol < 0 || !st || busy) { hd.classList.remove('show'); return; }
+    if (hintCol < 0 || !st || busy || down) { hd.classList.remove('show'); return; }
     var h = QE.height(st, hintCol), y = cellY(Math.min(st.rows - 1, h)) + G.cell * 0.12;
     hd.style.transform = 'translate(' + cellX(hintCol) + 'px,' + y + 'px)'; hd.classList.add('show');
   }
@@ -593,7 +606,7 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   function bestMove() {
     if (MODE === 'tagescoup') return { c: SCENES.puzzles[puzzle].best, s: 0 };
     if (MODE === 'coup' && firstMove) return { c: SCENES.coup.hintCol, s: 0 };
-    var moves = QE.legalMoves(st, false), best = null, bp = 0;
+    var moves = QE.legalMoves(st, !!selSpecial).filter(function(m) { return m.s === selSpecial; }), best = null, bp = 0;
     moves.forEach(function (m) { if (m.t !== 'd') return; var p = QE.preview(st, m).points; if (p[0] - p[1] > bp) { bp = p[0] - p[1]; best = m; } });
     if (best) return best;
     var m2 = QE.choose(st, { depth: 2, temp: 0.01, margin: 0, w3: 5, w2: 2, d3: 6, center: 1 }, rnd, false);
@@ -604,7 +617,7 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
     clearTimeout(hintTimer);
     var id = runId;
     hintTimer = setTimeout(function () {
-      if (id !== runId || busy || over || paused || document.hidden) { if (id === runId && !over) armHint(1500); return; }
+      if (id !== runId || busy || over || paused || down || document.hidden) { if (id === runId && !over) armHint(1500); return; }
       var m = bestMove(); if (!m) return;
       hintCol = m.c; placeHand();
       if (!(MODE === 'coup' && firstMove) && MODE !== 'tagescoup') setStatus(t('hint', m.c + 1), 'gold');
@@ -621,10 +634,15 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
 
   /* ---------- Züge ---------- */
   async function playerDrop(c) {
-    if (busy || over || !st || st.toMove !== 0) return;
+    if (busy || over || paused || !st || st.toMove !== 0) return;
     var mv = { t: 'd', c: c, s: selSpecial };
     var legal = QE.legalMoves(st, true).some(function (m) { return m.t === 'd' && m.c === c && m.s === mv.s; });
-    if (!legal) { sfx('column_full', { vol: 0.8 }); buzz(30); return; }
+    if (!legal) {
+      sfx('column_full', { vol: 0.8 }); buzz(30);
+      var p = pageXY(c * st.rows + st.rows - 1);
+      floatText('×', p[0], p[1], { size: 36, color: '#ff8870', stroke: '#10343b', ms: 460 });
+      return;
+    }
     var id = runId;
     busy = true; hoverCol = -1; clearHint(); setStatus('', 'wait'); moveCount++;
     if (selSpecial) useSpecial(selSpecial);
@@ -638,7 +656,7 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
     if (st.winner >= 0) return finish();
     while (st.toMove === 1 && st.winner < 0) {
       setStatus(t('thinking', OPP.name), 'wait');
-      await sleep(620 + Math.random() * 520); if (id !== runId) return;
+      await sleep(480 + Math.random() * 280); if (id !== runId) return;
       var m = QE.choose(st, SCENES[MODE].ai, rnd, false), l2 = [];
       QE.apply(st, m, l2);
       await playEvents(l2); if (id !== runId) return;
@@ -681,9 +699,10 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
     } else {
       puzzleFails++; sfx('column_full'); buzz(40);
       setStatus(t('retry'), 'wait'); floatText(pts + ' / ' + pz.goal, stageRect.left + stageRect.width / 2, stageRect.top + stageRect.height * 0.4, { size: 40, color: '#fffdf8', stroke: '#10343b', ms: 1100 });
-      await sleep(1150); if (id !== runId) return;
+      await sleep(890); if (id !== runId) return;
       await fadeBoard(); if (id !== runId) return;
-      await loadPuzzle(puzzle, true); if (id !== runId) return;
+      // Den gleichen Versuch ohne erneute, lange Einwurfanimation wiederholen.
+      await loadPuzzle(puzzle, false); if (id !== runId) return;
       yourTurn();
     }
   }
@@ -720,8 +739,9 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
       var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-s', x[0]);
       b.innerHTML = '<img alt="" src="' + IMG[x[1]] + '"><span class="t"></span>'; b.lastChild.textContent = t(x[1]);
       b.addEventListener('click', function () {
-        if (busy || over) return; wake(); sfx('preview_tick');
+        if (busy || over || paused || down) return; wake(); sfx('preview_tick');
         selSpecial = selSpecial === x[0] ? 0 : x[0];
+        clearHint(); armHint(2200); setStatus(t('turn'), '');
         Array.prototype.forEach.call(d.querySelectorAll('.chip[data-s]'), function (c) { c.classList.toggle('sel', +c.getAttribute('data-s') === selSpecial); });
       });
       d.appendChild(b);
@@ -767,7 +787,7 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   /* ---------- Start ---------- */
   function start() {
     runId++; over = false; busy = true; tweens = []; parts = []; floats = []; clearHint();
-    hoverCol = -1; selSpecial = 0; relic = ''; puzzleFails = 0; totalPts = 0; firstMove = true;
+    moveCount = 0; hoverCol = -1; selSpecial = 0; relic = ''; puzzleFails = 0; totalPts = 0; firstMove = true;
     $('end').classList.remove('show'); $('oppRelic').style.display = 'none'; $('dock').style.display = 'none'; $('bubble').classList.remove('show');
     $('meName').textContent = t('you'); $('mePc').src = IMG.salami; $('oppPc').src = IMG.olive; $('footIcon').src = IMG.icon;
     $('footLabel').textContent = t('adLabel') + ' · JOCULUS'; $('footCta').textContent = t('cta');
@@ -793,26 +813,57 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
 
   /* ---------- Eingabe ---------- */
   function colAt(ev) {
-    var r = cv.getBoundingClientRect(), x = ev.clientX - r.left;
-    if (!st) return -1;
+    var r = stageRect, x = ev.clientX - r.left, y = ev.clientY - r.top;
+    if (!st || y < G.y - 12 || y > G.y + G.ph + 12) return -1;
     var c = Math.floor((x - G.ox) / G.cell);
     return (x < G.x - 6 || x > G.x + G.pw + 6) ? -1 : Math.max(0, Math.min(st.cols - 1, c));
   }
-  var down = false;
+  var down = false, pointerId = null, originX = 0, originCol = -1;
+  function cancelAim() {
+    down = false; pointerId = null; hoverCol = -1; previewCells = [];
+    $('plus').className = '';
+    placeHand();
+    lastPaint = -Infinity;
+  }
+  function aimedCol(ev) {
+    var c = colAt(ev);
+    // Ein unruhiger Fingertipp soll nicht in die Nachbarspalte springen.
+    return c >= 0 && Math.abs(ev.clientX - originX) < Math.min(8, G.cell * 0.2) ? originCol : c;
+  }
   function hover(c) {
     if (c === hoverCol) return;
-    hoverCol = c;
+    hoverCol = c; previewCells = []; lastPaint = -Infinity;
     if (c < 0 || busy || MODE === 'tagescoup') { if (!busy && MODE !== 'tagescoup') $('plus').className = ''; return; }
     sfx('preview_tick', { vol: 0.35 });
     if (QE.isFull(st, c)) { $('plus').className = ''; return; }
     var legal = QE.legalMoves(st, true).some(function (m) { return m.t === 'd' && m.c === c && m.s === selSpecial; });
-    var pts = legal ? QE.preview(st, { t: 'd', c: c, s: selSpecial }).points[0] : 0, p = $('plus');
+    var preview = legal ? QE.preview(st, { t: 'd', c: c, s: selSpecial }) : null;
+    var pts = preview ? preview.points[0] : 0, p = $('plus');
+    if (preview) {
+      var line = preview.events.find(function (e) { return e.e === 'coup' && e.stage === 1 && e.p === 0; });
+      if (line) previewCells = line.cells;
+    }
     if (pts > 0) { p.textContent = '+' + pts; p.className = ''; void p.offsetWidth; p.className = 'on'; } else p.className = '';
   }
-  cv.addEventListener('pointerdown', function (ev) { wake(); if (busy || over) return; down = true; try { cv.setPointerCapture(ev.pointerId); } catch (e) {} hover(colAt(ev)); ev.preventDefault(); });
-  cv.addEventListener('pointermove', function (ev) { if (down && !busy) hover(colAt(ev)); });
-  cv.addEventListener('pointerup', function (ev) { if (!down) return; down = false; var c = colAt(ev); hoverCol = -1; $('plus').className = ''; if (c >= 0) playerDrop(c); });
-  cv.addEventListener('pointercancel', function () { down = false; hoverCol = -1; });
+  cv.addEventListener('pointerdown', function (ev) {
+    if (down || paused || busy || over || !ev.isPrimary || ev.button !== 0) return;
+    originCol = colAt(ev);
+    if (originCol < 0) return;
+    originX = ev.clientX; pointerId = ev.pointerId; down = true;
+    try { cv.setPointerCapture(pointerId); } catch (e) {}
+    placeHand(); hover(originCol); ev.preventDefault();
+  });
+  cv.addEventListener('pointermove', function (ev) {
+    if (down && ev.pointerId === pointerId && !busy) hover(aimedCol(ev));
+  });
+  cv.addEventListener('pointerup', function (ev) {
+    if (!down || ev.pointerId !== pointerId) return;
+    var c = aimedCol(ev); cancelAim();
+    if (c >= 0) playerDrop(c);
+  });
+  cv.addEventListener('pointercancel', cancelAim);
+  cv.addEventListener('lostpointercapture', function () { if (down) cancelAim(); });
+  window.addEventListener('blur', cancelAim);
   $('sound').addEventListener('click', function () { soundOn = !soundOn; drawSound(); if (soundOn) { wake(); sfx('button_tap'); } else stopAll(); });
   $('footCta').addEventListener('click', openStore); $('endCta').addEventListener('click', openStore);
   $('endAgain').addEventListener('click', function () { wake(); sfx('button_tap'); if (MODE === 'coup') $('cast').src = IMG.cast_luigi; start(); });
@@ -824,7 +875,18 @@ Eingebettet (iframe oder Android-WebView) entfällt deshalb die eigene Install-L
   var readySent = false, frames = 0;
   function frame(now) {
     var dt = Math.min(64, now - lastT); lastT = now;
-    if (!paused) { dt *= SPEED; clock += dt; stepTweens(dt); draw(); drawFx(dt); }
+    if (!paused && !document.hidden) {
+      dt = Math.max(0, dt * SPEED); clock += dt;
+      var active = down || tweens.length || parts.length || floats.length;
+      stepTweens(dt);
+      // Während des Nachdenkens reichen wenige Bilder für Hand und Ehrenplätze.
+      if (now - lastPaint >= (active ? 15.6 : 49) && (!over || active || lastPaint === -Infinity)) {
+        draw(); lastPaint = now;
+      }
+      if (parts.length || floats.length || clearFx) {
+        clearFx = !!(parts.length || floats.length); drawFx(dt);
+      }
+    }
     if (++frames === 2) ready();
     requestAnimationFrame(frame);
   }

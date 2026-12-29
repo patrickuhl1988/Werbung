@@ -306,9 +306,10 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   var cv = $('cv'), g = cv.getContext('2d'), dpr = 1, W = 0, H = 0, land = false;
   var TW = 540, TH = 600, T = { x: 0, y: 0, s: 1 }, PANEL = { x: 0, y: 0, w: 0, h: 0 }, S = { x: 0, y: 0, w: 0, h: 0 }, M = {};
   function layout() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     W = window.innerWidth; H = window.innerHeight;
     if (!W || !H) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1400000 / (W * H)));
+    last = 0;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     land = W > H * 1.12;
     if (land) {
@@ -965,17 +966,18 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   function stepFinger(dt) {
     if (ended || !ad || !ad.next) { finger.a = Math.max(0, finger.a - dt * 5); return; }
     var idle = clock - lastInput, n = autoBusy ? null : ad.next();
-    var hintAfter = touched ? 2.4 : .7, autoAfter = QA ? .45 : 5;
+    var hintAfter = touched ? 5 : 1.7, autoAfter = QA ? .45 : 6.5;
     if (n && !autoBusy) {
       var p = toScreen(n.x, n.y);
       finger.tx = p.x; finger.ty = p.y;
       if (idle > hintAfter) {
         if (!finger.on) { finger.on = true; if (finger.a < .05) { finger.x = p.x + 60 * T.s; finger.y = p.y + 90 * T.s; } }
       } else finger.on = false;
-      if (idle > autoAfter && clock > autoAt) {
+      if ((!touched || QA) && idle > autoAfter && clock > autoAt) {
         autoBusy = true; finger.on = true;
         var e = epoch;
         after(QA ? .12 : .42, function () {
+          if (!autoBusy || (touched && !QA)) return;
           if (e !== epoch) { autoBusy = false; return; }
           finger.press = 1; finger.ring = 1; tw(finger, { press: 0 }, .25, { delay: .1 }); tw(finger, { ring: 0 }, .45);
           n.fn();
@@ -1017,10 +1019,12 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   var ad = null, last = 0, frames = 0;
   function frame(now) {
     requestAnimationFrame(frame);
-    var dt = last ? Math.min(.05, (now - last) / 1000) : 0;
+    if (paused || document.hidden) { last = 0; return; }
+    if (last && now - last < (ended && $('result').classList.contains('in') ? 80 : 15)) return;
+    var dt = last ? Math.min(.09, (now - last) / 1000) : 0;
     last = now;
-    if (paused || document.hidden) dt = 0;
     dt *= SPEED;
+    if (SP && SP.quick && !SP.verdict) dt *= 2;
     advance(dt);
     draw(dt);
     if (++frames === 2) ready();
@@ -1051,15 +1055,17 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   }
   function pointer(ev) {
     ev.preventDefault();
+    if (ended || paused || document.hidden || ev.isPrimary === false || ev.button > 0) return;
     wake();
-    if (ended) return;
-    lastInput = clock; touched = true; finger.on = false;
+    lastInput = clock; touched = true; finger.on = false; autoBusy = false;
     var r = cv.getBoundingClientRect(), p = toTable(ev.clientX - r.left, ev.clientY - r.top);
     for (var i = zones.length - 1; i >= 0; i--) {
       var z = zones[i];
       if (p.x >= z.x && p.x <= z.x + z.w && p.y >= z.y && p.y <= z.y + z.h) { z.fn(p); return; }
     }
-    if (ad.tap) ad.tap(p);
+    // Tapping the score speeds up this tally only.
+    if (SP && !SP.verdict) SP.quick = true;
+    else if (ad.tap) ad.tap(p);
   }
 
   var E = window.SE = {
@@ -1093,7 +1099,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
         window.addEventListener('contextmenu', function (e) { e.preventDefault(); });
         $('snd').addEventListener('click', function () { wake(); setSound(!soundOn); });
         $('cta-top').addEventListener('click', openStore); $('r-cta').addEventListener('click', openStore);
-        $('r-again').addEventListener('click', function () { wake(); play('tap', 1); restart(); });
+        $('r-again').addEventListener('click', function () { wake(); play('tap', 1); restart(); touched = true; });
         window.addEventListener('resize', layout);
         document.addEventListener('visibilitychange', function () { if (document.hidden) { if (ctx) ctx.suspend(); } else if (!paused && ctx) ctx.resume().catch(function () {}); last = 0; });
         window.addEventListener('pagehide', function () { if (ctx) ctx.suspend(); });

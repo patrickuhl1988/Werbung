@@ -470,7 +470,11 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     shakeX = shakeA ? (Math.random() - .5) * shakeA : 0; shakeY = shakeA ? (Math.random() - .5) * shakeA : 0;
     cv.style.transform = shakeA ? "translate(" + shakeX.toFixed(1) + "px," + shakeY.toFixed(1) + "px)" : "";
   }
+  var fxVisible = false;
   function kitDrawFx() {
+    var active = parts.length || flyers.length;
+    if (!active && !fxVisible) return;
+    fxVisible = !!active;
     fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.clearRect(0, 0, W, H);
     parts.forEach(function (p) {
       var a = 1 - p.life / p.max;
@@ -526,14 +530,16 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   var game = null, clock = 0, lastInput = -1, touched = false, last = 0;
   function idle() { return clock - lastInput; }
   function kitResize() {
-    W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight; dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(1400000 / (W * H)));
     cv.width = fxc.width = Math.round(W * dpr); cv.height = fxc.height = Math.round(H * dpr);
     handState.size = clamp(Math.min(W, H) * .2, 56, 120);
     if (game && game.resize) game.resize();
+    if (ended) { g.setTransform(dpr,0,0,dpr,0,0); game.draw(); }
   }
   function kitFrame(ms) {
     requestAnimationFrame(kitFrame);
-    if (paused || document.hidden) { last = 0; return; }
+    if (paused || document.hidden || ended) { last = 0; return; }
+    if (last && ms - last < 15) return;
     var dt = last ? Math.min(.05, (ms - last) / 1000) : .016; last = ms;
     kitAdvance(dt * SPEED);
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
@@ -545,26 +551,29 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     function pos(ev) { return [ev.clientX, ev.clientY]; }
     var active = null;
     window.addEventListener("pointerdown", function (ev) {
-      if (ev.target.closest && ev.target.closest("button")) return;
+      if (paused || active != null || (ev.target.closest && ev.target.closest("button"))) return;
       wake();
       if (ended) return;
       ev.preventDefault();
       touched = true; lastInput = clock; active = ev.pointerId;
+      if (ev.isTrusted && ev.target.setPointerCapture) ev.target.setPointerCapture(active);
       var p = pos(ev); if (game.down) game.down(p[0], p[1], ev);
     }, { passive: false });
     window.addEventListener("pointermove", function (ev) {
-      if (active !== ev.pointerId || ended) return;
+      if (active !== ev.pointerId || paused || ended) return;
       ev.preventDefault(); lastInput = clock;
       var p = pos(ev); if (game.move) game.move(p[0], p[1], ev);
     }, { passive: false });
     function up(ev) { if (active !== ev.pointerId) return; active = null; lastInput = clock; var p = pos(ev); if (game.up && !ended) game.up(p[0], p[1], ev); }
+    function cancel() { if (active != null) up({pointerId:active, type:"pointercancel"}); }
+    window.addEventListener("blur", cancel);
     window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
     window.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     $("snd").addEventListener("click", function () { wake(); setSound(!soundOn); });
     $("cta-top").addEventListener("click", openStore); $("r-cta").addEventListener("click", openStore);
-    $("r-again").addEventListener("click", function () { wake(); cue("ui_tap", 1, 2); hideEnd(); game.reset(); lastInput = clock; touched = false; });
+    $("r-again").addEventListener("click", function () { wake(); cue("ui_tap", 1, 2); active = null; parts.length = flyers.length = 0; hideEnd(); game.reset(); lastInput = clock; touched = false; });
     window.addEventListener("resize", kitResize);
-    document.addEventListener("visibilitychange", function () { if (document.hidden) { if (ctx) ctx.suspend(); } else if (!paused && ctx) ctx.resume().catch(function () {}); last = 0; });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) { cancel(); if (ctx) ctx.suspend(); } else if (!paused && ctx) ctx.resume().catch(function () {}); last = 0; });
     window.addEventListener("pagehide", function () { if (ctx) ctx.suspend(); });
     window.addEventListener("message", function (ev) {
       if (ev.source !== parent) return;
@@ -572,7 +581,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
       try { if (typeof m === "string") m = JSON.parse(m); } catch (e) { return; }
       if (!m) return;
       if (m.type === "wm:mute") { wmTold = true; setSound(!m.muted); if (!m.muted && !paused) wake(); }
-      if (m.type === "wm:pause") { paused = true; if (ctx) { silenceLoops(); ctx.suspend(); } }
+      if (m.type === "wm:pause") { cancel(); paused = true; if (ctx) { silenceLoops(); ctx.suspend(); } }
       if (m.type === "wm:resume") { paused = false; last = 0; if (ctx) ctx.resume().catch(function () {}); setSound(soundOn); }
     });
   }
@@ -747,8 +756,8 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     if (fin) ball.tf = lerp(ball.tf, .42, dt);
 
     /* Kugel folgt dem Finger weich, schaukelt und neigt sich in die Fahrt. */
-    var want = clamp((ball.tf - ball.fx) * 6.5, -2.3, 2.3);
-    ball.v += (want - ball.v) * Math.min(1, dt * 7);
+    var want = clamp((ball.tf - ball.fx) * (st.hold ? 10 : 8), -2.5, 2.5);
+    ball.v += (want - ball.v) * (1 - Math.exp(-dt * (st.hold ? 16 : 12)));
     ball.fx += (ball.v + ball.kick) * dt; ball.kick *= Math.pow(.03, dt);
     if (ball.fx < 0) { ball.fx = 0; ball.kick = Math.abs(ball.kick) * .5; } if (ball.fx > 1) { ball.fx = 1; ball.kick = -Math.abs(ball.kick) * .5; }
     ball.sy = lerp(ball.sy, st.arrived ? floorBallSy() : BALL_SY, Math.min(1, dt * 1.6));
@@ -766,7 +775,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     for (var i = objs.length - 1; i >= 0; i--) {
       var o = objs[i]; o.t += dt;
       if (o.type === "air") o.y -= (o.big ? .07 : .1) * dt;
-      if (o.vx) { o.x += o.vx * dt; if (o.x < .04 || o.x > .96) { o.vx = -o.vx; o.x = clamp(o.x, .04, .96); } }
+      if (o.vx) { o.x += o.vx * dt; if (!o.ret && (o.x < .04 || o.x > .96)) { o.vx = -o.vx; o.x = clamp(o.x, .04, .96); } }
       if (o.hit > 0) o.hit -= dt;
       var p = scr(o);
       if (!o.floor && p.y < R.y - p.s * .7) {
@@ -778,7 +787,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
       if (o.ret && (o.x < -.15 || o.x > 1.15)) { objs.splice(i, 1); st.missed.push(o.k); continue; }
       if (fin) continue;
       var d = Math.hypot(p.x - ball.x, p.y - ball.y);
-      if (o.type === "crea" && d < R.r + p.s * .36) { objs.splice(i, 1); collect(o, p); }
+      if (o.type === "crea" && (d < R.r + p.s * .40 || (st.arrived && o.floor && Math.abs(p.x-ball.x) < R.r*.9))) { objs.splice(i, 1); collect(o, p); }
       else if (o.type === "air" && d < R.r + p.s * .4) { objs.splice(i, 1); breathe(o, p); }
       else if (o.type === "jelly" && d < R.r + p.s * .3 && o.hit <= 0) bump(o, p);
     }
@@ -814,7 +823,7 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
       if (o.type === "jelly") return;
       if (o.type === "air" && st.air > .6 && !o.big) return;
       var p = scr(o), dy = p.y - ball.y;
-      if (dy < -R.r * .5) return;
+      if (dy < -R.r * .5 && !st.arrived) return;
       if (p.y > R.y + R.h * 1.02 && !st.arrived) return;
       var tx = st.arrived ? 0 : dy / (speed + (o.type === "air" ? R.h * .1 : 0));
       var need = Math.abs(p.x - ball.x) / (span * 1.7);
@@ -1052,8 +1061,9 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
     /* Ring um das nächste Ziel, solange niemand steuert */
     list.forEach(function (it) {
       if (it.o.type !== "crea" || st.phase === "finale") return;
-      var a = .25 + .2 * Math.sin(it.o.t * 3.4);
-      g.strokeStyle = "rgba(255,246,214," + a.toFixed(3) + ")"; g.lineWidth = 2; g.beginPath(); g.arc(it.p.x, it.p.y, it.p.s * .56, 0, TAU); g.stroke();
+      var aligned = Math.abs(it.p.x - ball.x) < R.r + it.p.s*.30;
+      var a = aligned ? .78 : .33 + .14 * Math.sin(it.o.t * 3.4);
+      g.strokeStyle = "rgba(" + (aligned ? "123,255,209," : "255,246,214,") + a.toFixed(3) + ")"; g.lineWidth = aligned ? 3 : 2; g.beginPath(); g.arc(it.p.x, it.p.y, it.p.s * .56, 0, TAU); g.stroke();
     });
     /* Kugel über dem Dunkel leicht nachzeichnen, damit Mo immer gut zu sehen ist */
     if (dark > .05) drawFit(g, IMG.kugel, ball.x, ball.y, R.r * 2.25, ball.rot, dark * .55);

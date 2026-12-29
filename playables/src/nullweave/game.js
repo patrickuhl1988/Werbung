@@ -20,7 +20,7 @@ var TEXT = {
 de: {
   cta: 'Gratis spielen', endCta: 'Kostenlos spielen', replay: 'Nochmal spielen', sOn: 'Ton an', sOff: 'Ton aus',
   sub_schlinge: 'Die Schlinge', sub_boss: 'Bosskampf',
-  hintMove: 'Zieh mit dem Daumen und lauf im Kreis um die Monster!',
+  hintMove: 'Daumen ziehen, Monster umkreisen und den Faden kreuzen!',
   hintLoop: 'Kreuz deinen Faden – alles in der Schlinge wird vernäht!',
   hintBoss: 'Umkreise die Aufziehpuppe – nur eine Schlinge bricht ihren Schild!',
   hintShield: 'Schild gebrochen – jetzt trifft alles!',
@@ -33,7 +33,7 @@ de: {
 en: {
   cta: 'Play free', endCta: 'Play for free', replay: 'Play again', sOn: 'Sound on', sOff: 'Sound off',
   sub_schlinge: 'Close the loop', sub_boss: 'Boss fight',
-  hintMove: 'Drag your thumb and run circles around the monsters!',
+  hintMove: 'Drag to move. Circle monsters and cross your thread!',
   hintLoop: 'Cross your thread – everything inside the loop gets stitched!',
   hintBoss: 'Circle the Wind-up Doll – only a loop breaks her shield!',
   hintShield: 'Shield broken – now everything hits!',
@@ -121,7 +121,7 @@ function onMsg(e) {
   var d = e && e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
   if (!d || typeof d !== 'object') return;
   if (d.type === 'wm:mute') { soundOn = !d.muted; renderSound(); }
-  else if (d.type === 'wm:pause') { hostPaused = true; if (ac) ac.suspend().catch(function () {}); }
+  else if (d.type === 'wm:pause') { hostPaused = true; joy.on = false; if (ac) ac.suspend().catch(function () {}); }
   else if (d.type === 'wm:resume') { hostPaused = false; last = 0; ensureAudio(); }
 }
 window.addEventListener('message', onMsg); document.addEventListener('message', onMsg);
@@ -138,7 +138,8 @@ var cv = $('cv'), ctx = cv.getContext('2d');
 var W = 0, H = 0, DPR = 1, S = 1, hudTop = 56;
 function resize() {
   W = window.innerWidth || 360; H = window.innerHeight || 640;
-  DPR = Math.min(2, window.devicePixelRatio || 1);
+  DPR = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(1400000 / (W * H)));
+  lastPaint = -Infinity;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   S = Math.max(0.55, Math.min(2.2, Math.min(W, H) / 400));
   var top = $('top'); hudTop = top ? top.getBoundingClientRect().bottom + 2 : 56;
@@ -176,10 +177,11 @@ var handGone = false; // ab der ersten Berührung nie wieder Zeigehand oder selb
 var bot = { on: QA === 'auto', c: null, R: 100, th: 0, dir: 1, turned: 0, t: 0 };
 function down(e) {
   ensureAudio();
-  if ($('end').classList.contains('show')) return;
+  if (hostPaused || !st || st.over || joy.on || !e.isPrimary || e.button !== 0) return;
   if (e.target && e.target.closest && e.target.closest('button')) return;
   joy.on = true; joy.id = e.pointerId; joy.ox = joy.sx = joy.x = e.clientX; joy.oy = joy.sy = joy.y = e.clientY; handGone = true;
-  touched = true; bot.on = false; lastInput = st.t;
+  touched = true; bot.on = false; bot.c = null; lastInput = st.t;
+  try { cv.setPointerCapture(e.pointerId); } catch (_) {}
   e.preventDefault();
 }
 function move(e) {
@@ -189,13 +191,15 @@ function move(e) {
 function up(e) { if (e.pointerId === joy.id) { joy.on = false; lastInput = st.t; } }
 window.addEventListener('pointerdown', down, { passive: false });
 window.addEventListener('pointermove', move);
+cv.addEventListener('lostpointercapture', up);
+window.addEventListener('blur', function () { joy.on = false; });
 window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
 
 function joyDir() {
   if (!joy.on) return null;
   var dx = joy.x - joy.ox, dy = joy.y - joy.oy, d = Math.hypot(dx, dy);
   if (d < 6) return { x: 0, y: 0 };
-  var m = Math.min(1, d / 46);
+  var m = Math.min(1, d / 34);
   if (d > 60) { joy.ox = joy.x - dx / d * 60; joy.oy = joy.y - dy / d * 60; }
   return { x: dx / d * m, y: dy / d * m };
 }
@@ -257,24 +261,34 @@ function inPoly(x, y, poly) {
   }
   return c;
 }
+// Auf dem Handy zählt auch eine Berührung der Fadenkante mit der Figur.
+// Auf dem Rückweg entlang des Fadens reicht die eingeschlossene Fläche nicht aus.
+function touchThread(a, b, p) {
+  var dx = b.x - a.x, dy = b.y - a.y;
+  var t = Math.max(0, Math.min(1, ((p.x-a.x)*dx + (p.y-a.y)*dy) / (dx*dx + dy*dy || 1)));
+  var x = a.x + dx*t, y = a.y + dy*t;
+  return (p.x-x)*(p.x-x) + (p.y-y)*(p.y-y) <= 144 ? { x: x, y: y } : null;
+}
 function updateThread(dt) {
   var p = st.p;
   st.cd = Math.max(0, st.cd - dt);
   while (st.times.length && st.t - st.times[0] > LIFE) { st.pts.shift(); st.times.shift(); }
   var n = st.pts.length, last = st.pts[n - 1];
-  if (!n || Math.hypot(p.x - last.x, p.y - last.y) >= STEP) {
+  var add = !n || Math.hypot(p.x - last.x, p.y - last.y) >= STEP;
+  if (add || p.moving) {
     if (st.cd <= 0 && n >= 5) {
       for (var j = 0; j < n - 3; j++) {
         var hit = segHit(st.pts[j], st.pts[j + 1], last, p);
+        if (!hit && !bot.on && n - j >= 10) hit = touchThread(st.pts[j], st.pts[j + 1], p);
         if (!hit) continue;
         var poly = [hit]; for (var k = j + 1; k < n; k++) poly.push(st.pts[k]);
-        if (polyArea(poly) < MIN_AREA) break;
+        if (polyArea(poly) < MIN_AREA) continue;
         st.cd = COOLDOWN; resetThread(p.x, p.y);
         closeLoop(poly);
         return;
       }
     }
-    st.pts.push({ x: p.x, y: p.y }); st.times.push(st.t);
+    if (add) { st.pts.push({ x: p.x, y: p.y }); st.times.push(st.t); }
   }
 }
 
@@ -338,6 +352,7 @@ function hurtBoss(dmg, big) {
 
 /* ---------- Effekte ---------- */
 function burst(x, y, col, n) {
+  n = Math.min(n, 160 - st.parts.length);
   for (var i = 0; i < n; i++) {
     var a = Math.random() * 6.283, v = 60 + Math.random() * 190;
     st.parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: 0.35 + Math.random() * 0.4, col: i % 3 ? col : '#fff4e6', s: 3 + Math.random() * 5 });
@@ -467,7 +482,10 @@ function updateGems(dt) {
 function updateBoss(dt) {
   var b = st.boss, p = st.p; if (!b || b.dead) return;
   b.t += dt; b.flash = Math.max(0, b.flash - dt);
-  if (!b.shield) { b.open -= dt; if (b.open <= 0) { b.shield = true; } }
+  if (!b.shield) {
+    b.open -= dt;
+    if (b.open <= 0) { b.shield = true; hint(L.hintBoss); }
+  }
   if (b.wind > 0) {
     b.wind -= dt; b.spin += dt * (8 + (1 - b.wind) * 14);
     if (b.wind <= 0) {
@@ -507,6 +525,7 @@ function updateBoss(dt) {
 /* ---------- Ablauf ---------- */
 function win() {
   if (st.over) return;
+  joy.on = false;
   st.over = true; st.won = true; st.endT = 0;
   cleared();
 }
@@ -540,10 +559,12 @@ function update(dt) {
     st.arenaR += (ARENA - st.arenaR) * Math.min(1, dt * 2.2);
     if (st.introT === 0) { st.introT = 1; sfx('roar', 0.8); }
   }
-  updateEnemies(dt);
-  updateNeedles(dt);
-  updateGems(dt);
-  updateBoss(dt);
+  if (!st.over) {
+    updateEnemies(dt);
+    updateNeedles(dt);
+    updateGems(dt);
+    updateBoss(dt);
+  }
   if (!st.over) {
     st.spawnT -= dt;
     var cap = st.boss ? 16 : Math.min(70, 26 + st.t * 1.6);
@@ -564,7 +585,13 @@ function update(dt) {
   for (var f = st.flashes.length - 1; f >= 0; f--) { st.flashes[f].t += dt; if (st.flashes[f].t > 0.6) st.flashes.splice(f, 1); }
   if (st.callout) { st.callout.t += dt; if (st.callout.t > 1.5) st.callout = null; }
   st.shake = Math.max(0, st.shake - dt * 30);
-  var fx = st.boss ? p.x * 0.55 : p.x, fy = st.boss ? p.y * 0.55 + 20 : p.y;
+  // Beide Figuren bleiben im Blick, auch wenn die Puppe an den Arenarand läuft.
+  var fx = p.x, fy = p.y;
+  if (st.boss) {
+    var reachX = Math.max(12, (W * 0.5 - 35) / S), reachY = Math.max(12, (H * 0.5 - 85) / S);
+    fx += Math.max(-reachX, Math.min(reachX, (st.boss.x - p.x) * 0.44));
+    fy += Math.max(-reachY, Math.min(reachY, (st.boss.y - p.y) * 0.44));
+  }
   st.cam.x += (fx - st.cam.x) * Math.min(1, dt * 6); st.cam.y += (fy - st.cam.y) * Math.min(1, dt * 6);
   if (!st.over) {
     if (MODE === 'boss' && st.t > 0.5 && st.hintStage === 0) { st.hintStage = 1; hint(L.hintBoss); }
@@ -627,14 +654,29 @@ function drawThread() {
   var pts = st.pts, n = pts.length; if (!n) return;
   var dim = st.cd > 0 ? 0.4 : 1;
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  var all = pts.concat([{ x: st.p.x, y: st.p.y }]), times = st.times.concat([st.t]);
+  // Zusammenhängende Abschnitte einer Helligkeitsstufe gemeinsam zeichnen.
   for (var pass = 0; pass < 3; pass++) {
-    ctx.lineWidth = [17, 7, 2.4][pass] * S;
-    for (var i = 1; i < all.length; i++) {
-      var age = (st.t - times[i]) / LIFE, a = Math.max(0, 1 - age) * dim;
-      ctx.strokeStyle = pass === 0 ? 'rgba(64,242,255,' + (a * 0.22) + ')' : pass === 1 ? 'rgba(64,242,255,' + a + ')' : 'rgba(255,255,255,' + (a * 0.85) + ')';
-      ctx.beginPath(); ctx.moveTo(wx(all[i - 1].x), wy(all[i - 1].y)); ctx.lineTo(wx(all[i].x), wy(all[i].y)); ctx.stroke();
+    ctx.lineWidth = (pass === 0 ? 17 : pass === 1 ? 7 : 2.4) * S;
+    ctx.strokeStyle = pass === 2 ? '#fff' : '#40f2ff';
+    var group = -1;
+    for (var i = 1; i <= n; i++) {
+      var age = i === n ? 0 : (st.t - st.times[i]) / LIFE;
+      var band = Math.max(1, Math.ceil(8 * (1 - age)));
+      if (group !== band) {
+        if (group !== -1) ctx.stroke();
+        group = band;
+        ctx.globalAlpha = (pass === 0 ? 0.22 : pass === 1 ? 1 : 0.85) * band / 8 * dim;
+        ctx.beginPath(); ctx.moveTo(wx(pts[i-1].x), wy(pts[i-1].y));
+      }
+      var q = i === n ? st.p : pts[i];
+      ctx.lineTo(wx(q.x), wy(q.y));
     }
+    ctx.stroke();
+  }
+  // Ein heller Knoten markiert den ältesten noch erreichbaren Fadenpunkt.
+  if (n > 12 && !bot.on && !st.over) {
+    ctx.globalAlpha = 0.85; ctx.strokeStyle = '#fff4b0'; ctx.lineWidth = 2 * S;
+    ctx.beginPath(); ctx.arc(wx(pts[0].x), wy(pts[0].y), 7 * S, 0, 2 * Math.PI); ctx.stroke();
   }
   ctx.restore();
 }
@@ -696,6 +738,13 @@ function drawBoss(b) {
     ctx.restore();
   }
   sprite(IMG.boss, b.x, b.y, b.size, { rot: wobble, flash: b.flash > 0 ? 0.8 : 0, sx: b.wind > 0 ? 1 + Math.sin(b.spin * 2) * 0.05 : 1 });
+  if (!b.shield && b.open > 0) {
+    // Verbleibendes Angriffsfenster, ohne das Ziel zu verdecken.
+    ctx.save(); ctx.lineWidth = 4 * S; ctx.lineCap = 'round';
+    ctx.strokeStyle = '#4df2ff'; ctx.beginPath();
+    ctx.arc(wx(b.x), wy(b.y), (b.r + 26) * S, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * b.open / 3.6);
+    ctx.stroke(); ctx.restore();
+  }
   if (b.shield) {
     ctx.save();
     var r = (b.r + 26) * S, cx = wx(b.x), cy = wy(b.y);
@@ -746,6 +795,7 @@ function drawHud() {
   ctx.globalAlpha = 1;
 }
 function roundRect(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
   ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
   ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
@@ -783,15 +833,18 @@ function draw() {
 }
 
 /* ---------- Schleife ---------- */
-var last = 0, frames = 0;
+var last = 0, frames = 0, lastPaint = -Infinity;
 function frame(now) {
   requestAnimationFrame(frame);
   var paused = hostPaused || document.hidden;
   if (!last || paused) { last = now; if (!frames) { draw(); frames++; setTimeout(ready, 0); } return; }
   var dt = Math.min(0.05, (now - last) / 1000) * SPEED; last = now;
+  if (st.over && st.endT > 1.9 && lastPaint !== -Infinity) return;
   if (st.hitstop > 0) { st.hitstop -= dt; dt *= 0.08; }
   var steps = Math.ceil(dt / 0.02);
   for (var i = 0; i < steps; i++) update(dt / steps);
+  if (now - lastPaint < 15.6) return;
+  lastPaint = now;
   draw(); frames++;
   if (frames === 1) setTimeout(ready, 0);
 }
@@ -812,7 +865,7 @@ function setup() {
   $('replay').addEventListener('click', replay);
   $('sound').addEventListener('click', function () { soundOn = !soundOn; ensureAudio(); renderSound(); });
   renderSound();
-  document.addEventListener('visibilitychange', function () { last = 0; });
+  document.addEventListener('visibilitychange', function () { last = 0; joy.on = false; });
   resize(); start();
   requestAnimationFrame(frame);
   setTimeout(ready, 400);

@@ -37,7 +37,7 @@ var FONT = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 var canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
 var scale = 1, offX = 0, offY = 0, dpr = 1;
 function resize() {
-  dpr = Math.min(2, window.devicePixelRatio || 1);
+  dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(1400000 / Math.max(1, innerWidth * innerHeight)));
   var vw = window.innerWidth, vh = window.innerHeight;
   canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
   canvas.style.width = vw + "px"; canvas.style.height = vh + "px";
@@ -75,7 +75,7 @@ function ready(img) { return img && img.complete && img.naturalWidth > 0; }
 var icon = loadImg(ICON);
 
 /* ── Ton: synthetisch, erst nach einer Berührung; wm:mute / ?muted=1 ──── */
-var AC = null, muted = false, paused = false;
+var AC = null, muted = /[?&]muted=1/.test(location.search), paused = false;
 try { muted = new URLSearchParams(location.search).get("muted") === "1"; } catch (e) {}
 function audio() {
   if (muted || paused) return null;
@@ -134,10 +134,10 @@ document.addEventListener("message", onHostMessage);
 /* ── Eingabe in Bühnenkoordinaten ─────────────────────────────────────── */
 var INPUT = { down: null, move: null, up: null };
 function toVirtual(e) { var r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left - offX) / scale, y: (e.clientY - r.top - offY) / scale }; }
-canvas.addEventListener("pointerdown", function (e) { e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} audio(); if (INPUT.down) INPUT.down(toVirtual(e)); }, { passive: false });
-canvas.addEventListener("pointermove", function (e) { if (INPUT.move) { e.preventDefault(); INPUT.move(toVirtual(e)); } }, { passive: false });
-canvas.addEventListener("pointerup", function (e) { if (INPUT.up) INPUT.up(toVirtual(e)); });
-canvas.addEventListener("pointercancel", function (e) { if (INPUT.up) INPUT.up(toVirtual(e)); });
+canvas.addEventListener("pointerdown", function (e) { if (!e.isPrimary || e.button !== 0 || paused) return; e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} audio(); if (INPUT.down) INPUT.down(toVirtual(e)); }, { passive: false });
+canvas.addEventListener("pointermove", function (e) { if (e.isPrimary && !paused && INPUT.move) { e.preventDefault(); INPUT.move(toVirtual(e)); } }, { passive: false });
+canvas.addEventListener("pointerup", function (e) { if (e.isPrimary && INPUT.up) INPUT.up(toVirtual(e)); });
+canvas.addEventListener("pointercancel", function (e) { if (e.isPrimary && INPUT.up) INPUT.up(toVirtual(e)); });
 
 /* ── Bausteine der Oberfläche ─────────────────────────────────────────── */
 var now = 0;
@@ -265,11 +265,15 @@ function drawFingerDot(x, y, press) {
 }
 /* Bildschleife: Bühne einpassen, dann zeichnet das Spiel. */
 function loop(frame) {
+  var previousFrame = 0;
   function tick(t) {
-    now = t;
+    // Zeit und Hilfen bleiben beim Verlassen der App stehen.
+    if (paused || document.hidden) { previousFrame = 0; requestAnimationFrame(tick); return; }
+    now += previousFrame ? Math.min(80, t - previousFrame) : 0;
+    previousFrame = t;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * offX, dpr * offY);
-    frame(t);
+    frame(now);
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
@@ -344,11 +348,16 @@ function sample(t, s) {
 }
 /* Pfeil i, um s entlang seiner Bahn verschoben. slot = gestrichelter leerer Platz (Rückwärtsmodus). */
 function drawArrow(bd, i, s, color, alpha, width, slot) {
-  var t = bd.tracks[i], cs = bd.cs, xs = [];
-  xs.push(sample(t, t.tailArc + s));
-  for (var k = 0; k < t.cellArcs.length - 1; k++) xs.push(sample(t, t.cellArcs[k] + s));
-  var base = sample(t, t.tipArc + s - cs * HEAD_LEN), tip = sample(t, t.tipArc + s);
-  xs.push(base);
+  var t = bd.tracks[i], cs = bd.cs, xs;
+  if (s === 0 && t.rest) {
+    xs = t.rest.xs; var base = t.rest.base, tip = t.rest.tip;
+  } else {
+    xs = [sample(t, t.tailArc + s)];
+    for (var k = 0; k < t.cellArcs.length - 1; k++) xs.push(sample(t, t.cellArcs[k] + s));
+    var base = sample(t, t.tipArc + s - cs * HEAD_LEN), tip = sample(t, t.tipArc + s);
+    xs.push(base);
+    if (s === 0) t.rest = { xs: xs, base: base, tip: tip };
+  }
   ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.fillStyle = color;
   ctx.lineJoin = "round"; ctx.lineCap = "round";
   ctx.lineWidth = slot ? cs * 0.06 : cs * SHAFT * (width || 1);
@@ -416,14 +425,21 @@ function fly(i, byUser) {
 function startAuto() { phase = "auto"; autoNext = now + 500; autoQueue = bd.s.filter(function (i) { return !removed[i]; }); }
 function tapAt(p) {
   lastTap = now; tutorialDone = true;
-  if (phase === "end" || phase === "cleared") { openStore(); return; }
+  if (phase === "end") { openStore(); return; }
+  if (phase === "cleared") return;
   if (hitCta(p, false)) { openStore(); return; }
+  if (phase === "auto") { phase = "play"; autoQueue.length = 0; }
   if (phase !== "play") return;
   var i = pickArrow(bd, p.x, p.y, alive);
+  if (i !== -1 && hintArrow >= 0 && alive(hintArrow)) {
+    var hinted = midCell(bd, hintArrow);
+    if (Math.hypot(p.x - hinted.x, p.y - hinted.y) < bd.cs * .59) i = hintArrow;
+  }
   if (i === -1) return;
+  if (shakes.length && shakes[shakes.length - 1].i === i && now - heartLostAt < 350) return;
   taps++;
   var b = blockerOf(bd, i, scan(bd, alive));
-  if (b === -1) { fly(i, true); if (taps >= AUTO_AFTER_TAPS && phase === "play") startAuto(); }
+  if (b === -1) { fly(i, true); hintArrow = -1; }
   else {
     shakes.push({ i: i, t0: now, blocker: b }); ripple(p.x, p.y, "#FF4F6E");
     hearts = Math.max(0, hearts - 1); heartLostAt = now; sfxBad();
@@ -466,11 +482,12 @@ function drawStar(x, y, R, a) {
   ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0; ctx.restore(); ctx.globalAlpha = 1;
 }
 function drawBoard() {
+    while (shakes.length && now - shakes[0].t0 >= 420) shakes.shift();
   for (var i = 0; i < bd.N; i++) {
     if (removed[i]) continue;
     var sh = null;
     for (var k = 0; k < shakes.length; k++) if (shakes[k].i === i || shakes[k].blocker === i) sh = shakes[k];
-    var dx = 0, col = THEME.ink;
+    var dx = 0, col = hintArrow === i && phase === "play" ? THEME.accent : THEME.ink;
     if (sh) { var u = (now - sh.t0) / 420; if (u < 1) { dx = Math.sin(u * 28) * (1 - u) * bd.cs * 0.35; col = sh.i === i ? "#FF4F6E" : "#FF9AB0"; } }
     ctx.save(); ctx.translate(dx, 0); drawArrow(bd, i, 0, col, 1); ctx.restore();
   }
@@ -485,7 +502,7 @@ function drawBoard() {
 function drawHint() {
   if (phase !== "play") return;
   var idle = now - lastTap;
-  if (idle < (tutorialDone ? 2600 : 900)) { hintArrow = -1; return; }
+  if (idle < (now - heartLostAt < 2400 ? 520 : tutorialDone ? 2600 : 800)) { hintArrow = -1; return; }
   if (hintArrow === -1 || removed[hintArrow]) { var fr = freeArrows(); if (!fr.length) return; hintArrow = fr[0]; }
   var p = midCell(bd, hintArrow);
   drawFinger(p.x, p.y, idle, THEME.accent);
@@ -515,7 +532,7 @@ var starPos = (function () { var best = null; for (var z = 0; z < bd.R * bd.C; z
 
 loop(function (t) {
   if (phase === "play" && start === 0) { start = now; lastTap = now; }
-  if (phase === "play" && now - start > AUTO_AFTER_MS) startAuto();
+  if (phase === "play" && now - lastTap > (taps >= AUTO_AFTER_TAPS ? 3500 : AUTO_AFTER_MS)) startAuto();
   if (phase === "auto" && now >= autoNext) {
     var next = autoQueue.shift();
     while (next !== undefined && removed[next]) next = autoQueue.shift();

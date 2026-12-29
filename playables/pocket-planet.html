@@ -334,7 +334,7 @@ wmBrand('body',function(){return wmEl('<div class="wm-orbit" aria-hidden="true">
     buildTray(); setEra(0); setGoal(0); setBar(0);
     say("hello", "staunend", true);
     $("banner").className = ""; hideHint(); $("coach").style.opacity = 0;
-    later(.9, function () { activate(0); });
+    later(.22, function () { activate(0); });
   }
   function later(t, fn) { timers.push({ at: clock + t, fn: fn }); }
   function tween(obj, key, a, b, dur) { tweens = tweens.filter(function (t) { return !(t.obj === obj && t.key === key); }); tweens.push({ obj: obj, key: key, a: a, b: b, t0: clock, dur: dur }); }
@@ -650,10 +650,10 @@ wmBrand('body',function(){return wmEl('<div class="wm-orbit" aria-hidden="true">
 
   /* ---------- Layout ---------- */
   var scale = 1, layoutTimer = 0;
-  function layoutSoon() { clearTimeout(layoutTimer); layoutTimer = setTimeout(layout, 60); }
+  function layoutSoon() { clearTimeout(layoutTimer); layoutTimer = setTimeout(function () { layout(); if (game.ended) render(); }, 60); }
   function layout() {
     var W = innerWidth, H = innerHeight, land = W > H * 1.05;
-    view.W = W; view.H = H; view.dpr = Math.min(2, window.devicePixelRatio || 1);
+    view.W = W; view.H = H; view.dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(1400000 / (W * H)));
     var top = $("top").getBoundingClientRect(), tray = $("tray").getBoundingClientRect(), x0, x1, y0, y1;
     if (land) { x0 = $("hud").getBoundingClientRect().right; x1 = W; y0 = 0; y1 = H; }
     else { x0 = 0; x1 = W; y0 = top.bottom + Math.min(W, H) * .1; y1 = tray.top - 4; }
@@ -672,10 +672,17 @@ wmBrand('body',function(){return wmEl('<div class="wm-orbit" aria-hidden="true">
   /* ---------- Eingabe: Karte auf den Planeten ziehen (oder antippen), Wischen dreht ---------- */
   function touched() { taps++; lastInput = clock; wake(); hideCoach(); }
   function down(ev) {
-    if ($("result").classList.contains("show")) return;
+    if (paused || drag || $("result").classList.contains("show")) return;
     var card = ev.target.closest && ev.target.closest(".card");
     if (ev.target.closest && ev.target.closest("button") && !card) return;
     ev.preventDefault(); touched();
+    // Any deliberate touch takes over from the idle demo, even mid-flight.
+    if (game.auto && !game.auto.user) {
+      var flying = cardEl(game.auto.i);
+      flying.classList.remove("drag"); flying.style.transform = "";
+      $("coach").style.opacity = 0; fronts.hover = 0; game.auto = null;
+    }
+    if (ev.isTrusted && ev.target.setPointerCapture) ev.target.setPointerCapture(ev.pointerId);
     if (card) {
       var i = +card.dataset.i;
       if (game.auto || game.busy || game.ended || i !== game.step) {
@@ -705,8 +712,14 @@ wmBrand('body',function(){return wmEl('<div class="wm-orbit" aria-hidden="true">
       if (Math.abs(ddx) > 2 && !swiped) { swiped = true; if ($("hint").dataset.k === "swipe") hideHint(); }
     }
   }
+  function cancelDrag() {
+    if (!drag) return;
+    if (drag.kind === "card") { drag.el.classList.remove("drag"); drag.el.style.transform = ""; }
+    drag = planet.drag = null; fronts.hover = 0; lastInput = clock;
+  }
   function up(ev) {
     if (!drag || ev.pointerId !== drag.id) return;
+    if (ev.type === "pointercancel" || paused) { cancelDrag(); return; }
     var d = drag; drag = null;
     if (d.kind === "card") {
       var el = d.el;
@@ -721,7 +734,7 @@ wmBrand('body',function(){return wmEl('<div class="wm-orbit" aria-hidden="true">
     }
   }
   function keydown(e) {
-    if (e.repeat || $("result").classList.contains("show")) return;
+    if (paused || e.repeat || $("result").classList.contains("show")) return;
     if (e.code === "ArrowLeft" || e.code === "ArrowRight") { touched(); planet.vel = e.code === "ArrowLeft" ? -2.5 : 2.5; }
   }
 
@@ -751,12 +764,13 @@ wmBrand('body',function(){return wmEl('<div class="wm-orbit" aria-hidden="true">
     window.addEventListener("keydown", keydown);
     $("tray").addEventListener("click", function (e) {
       var card = e.target.closest(".card");
-      if (card && e.detail === 0 && +card.dataset.i === game.step && !game.busy && !game.auto && !game.ended) { touched(); startAuto(true); }
+      if (!paused && card && e.detail === 0 && +card.dataset.i === game.step && !game.busy && !game.auto && !game.ended) { touched(); startAuto(true); }
     });
     $("snd").addEventListener("click", function () { wake(); setSound(!soundOn); });
     $("cta-top").addEventListener("click", openStore); $("r-cta").addEventListener("click", openStore); $("r-again").addEventListener("click", again);
+    window.addEventListener("blur", cancelDrag);
     window.addEventListener("resize", layoutSoon);
-    document.addEventListener("visibilitychange", function () { if (document.hidden) hush(); else unhush(); last = 0; });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) { cancelDrag(); hush(); } else unhush(); last = 0; });
     window.addEventListener("pagehide", hush);
     window.addEventListener("message", function (ev) {
       if (ev.source !== parent) return;
@@ -764,7 +778,7 @@ wmBrand('body',function(){return wmEl('<div class="wm-orbit" aria-hidden="true">
       try { if (typeof m === "string") m = JSON.parse(m); } catch (e) { return; }
       if (!m) return;
       if (m.type === "wm:mute") { wmTold = true; setSound(!m.muted); if (!m.muted && !paused) wake(); }
-      if (m.type === "wm:pause") { paused = true; hush(); }
+      if (m.type === "wm:pause") { cancelDrag(); paused = true; hush(); }
       if (m.type === "wm:resume") { paused = false; last = 0; unhush(); }
     });
   }
@@ -795,7 +809,8 @@ function wmAuto() { if (window.WM_EMBED) setTimeout(function () { if (!wmTold &&
   function ready() { if (readySent) return; readySent = true; send({ type: "wm:ready", game: "pocket-planet" }); wmAuto(); }
   function frame(ms) {
     requestAnimationFrame(frame);
-    if (paused || document.hidden) { last = 0; return; }
+    if (paused || document.hidden || game.ended) { last = 0; return; }
+    if (last && ms - last < 15) return;
     var raw = last ? ms - last : 16, dt = Math.min(.05, raw / 1000) * SPEED; last = ms;
     /* Zu langsam? Dann rechnet die Kugel mit weniger Bildpunkten. */
     frames++; if (frames > 40) { slow = slow * .95 + (raw > 26 ? 1 : 0) * .05; if (slow > .5 && scale > .55) { scale *= .8; slow = 0; frames = 0; layout(); } }

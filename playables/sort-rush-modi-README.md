@@ -9,6 +9,12 @@ Zwei weitere spielbare Anzeigen für Sort Rush (`com.patrickuhl.sortrush`), zus�
 
 Brücke wie bei den anderen Anzeigen: `wm:ready` (`game: "sort-rush-plueschparade"` bzw. `"sort-rush-farbtuerme"`), `wm:cleared`, `wm:cta` (Store-Ziel `com.patrickuhl.sortrush`); eingehend `wm:mute`, `wm:pause`, `wm:resume`.
 
+## Bedienung
+
+Bei Sort Rush und Farbtürme kann man eine Röhre antippen und die zweite auswählen oder direkt zur Zielröhre ziehen. Die grüne Markierung zeigt erlaubte Ziele, ein durchgezogener Rand den Tipp. Der Deckel schützt fertig sortierte Röhren. Der erste Tipp während des Kugelflugs wird für die nächste Auswahl gespeichert. Die Breitensuche für den Tipp fasst Stellungen zusammen, die nur die Reihenfolge der Röhren unterscheidet.
+
+Bei der Plüschparade zeigt die Vorschau, wie viele Plüschis auf den nächsten Haken passen. Die Reserve-Datei bleibt unverändert. Der Build übernimmt die aktuelle Startlogik des Audioplayers aus Sort Rush.
+
 ## Bauen
 
 ```powershell

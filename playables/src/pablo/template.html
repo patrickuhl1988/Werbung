@@ -259,7 +259,7 @@ function drawSound() {
   b.setAttribute('aria-pressed', String(soundOn)); b.setAttribute('aria-label', soundOn ? T.soundOff : T.soundOn);
   b.innerHTML = ICON('<path d="M11 4 5 9H2v6h3l6 5Z" fill="#fff"/>' + (soundOn ? '<path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>' : '<path d="m16 9 6 6m0-6-6 6"/>'));
 }
-function setPaused(p) { paused = p; if (ctx) { if (p) ctx.suspend().catch(() => {}); else if (soundOn) ctx.resume().catch(() => {}); } }
+function setPaused(p) { paused = p; if (p) releaseControls(); if (ctx) { if (p) ctx.suspend().catch(() => {}); else if (soundOn) ctx.resume().catch(() => {}); } }
 $('sound').addEventListener('pointerdown', (e) => e.stopPropagation());
 $('sound').onclick = (e) => { e.stopPropagation(); soundOn = !soundOn; drawSound(); if (soundOn) { unlock(); sfx('click'); } else if (ctx) ctx.suspend().catch(() => {}); };
 document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend().catch(() => {}); else if (soundOn && !paused) ctx.resume().catch(() => {}); });
@@ -299,7 +299,7 @@ function newState() {
   return {
     t: 0, px: 0, py: 0, vy: 0, onGround: true, airJumps: 0, maxAir: 1, sliding: false, slideT: 0, slideTimer: 0, fastFalling: false, spin: 0, land: 0,
     invuln: 0, hitT: 9, energy: 100, notes: 0, dropFill: 0, drop: 0, magnet: 0, shield: 0, notesMul: 1, dropMul: 1,
-    speed: 7.4, zone: 0, phase: 'run', phaseT: 0, ts: 1, tut: null, tuts: [], jumpReq: false, jumps: 0,
+    speed: 7.4, zone: 0, phase: 'run', phaseT: 0, ts: 1, tut: null, tuts: [], jumpReq: false, jumpBuffer: 0, edgeGrace: 0, jumps: 0, remixes: [],
     obstacles: [], pickups: [], items: [], pits: [], parts: [], banners: [],
     nextSpawn: 6, nextIce: 38, queue: SCRIPT.map((q) => q.slice()), combo: 0, comboT: 0, shake: 0, flash: 0, flashCol: '255,255,255',
     bgZone: 0, bgPrev: 0, bgFade: 1, cleared: false, firstIce: true, hotWarned: false, stageX: 0, idle: 0,
@@ -412,10 +412,16 @@ function spawn() {
 }
 function despawn() {
   const lim = S.px - 9;
-  S.obstacles = S.obstacles.filter((o) => o.x + o.w > lim && !(o.hit && o.t > 1.3));
-  S.pickups = S.pickups.filter((p) => (p.taken ? p.t < 0.6 : p.x > lim));
-  S.items = S.items.filter((i) => !i.taken && i.x > lim);
-  S.pits = S.pits.filter((p) => p.x + p.w > lim - 3);
+  // 120 Physikschritte pro Sekunde, daher Listen ohne neue Arrays verdichten.
+  let n = 0;
+  for (const o of S.obstacles) if (o.x + o.w > lim && !(o.hit && o.t > 1.3)) S.obstacles[n++] = o;
+  S.obstacles.length = n; n = 0;
+  for (const p of S.pickups) if (p.taken ? p.t < 0.6 : p.x > lim) S.pickups[n++] = p;
+  S.pickups.length = n; n = 0;
+  for (const i of S.items) if (!i.taken && i.x > lim) S.items[n++] = i;
+  S.items.length = n; n = 0;
+  for (const p of S.pits) if (p.x + p.w > lim - 3) S.pits[n++] = p;
+  S.pits.length = n;
 }
 function overPit(x, half) { for (const p of S.pits) if (x + half > p.x && x - half < p.x + p.w) return true; return false; }
 
@@ -428,7 +434,7 @@ function emit(x, y, n, color, vmin, vmax, a0, a1, life, size, grav, kind = 0) {
 }
 
 /* ----- Spielschritt ----- */
-function startJump(v) { S.vy = v; S.onGround = false; S.sliding = false; S.fastFalling = false; S.jumps++; }
+function startJump(v) { S.edgeGrace = S.jumpBuffer = S.slideTimer = 0; S.vy = v; S.onGround = false; S.sliding = false; S.fastFalling = false; S.jumps++; }
 function smash(o) { o.hit = true; o.t = 0; sfx('smash', 0.6); emit(o.x + o.w / 2, Math.min(o.y + 0.6, 2.5), 10, '#ffd23f', 3, 9, 0, Math.PI * 2, 0.5, 0.14, 8); }
 function startDrop() {
   S.drop = DROP_TIME; S.dropFill = 0; S.shake = 0.6; S.flash = 0.6; S.flashCol = '255,95,162';
@@ -464,6 +470,7 @@ function collect(c) {
 }
 function enterStage(zi) {
   const z = ZS[zi];
+  releaseControls();
   S.phase = 'stage'; S.phaseT = 0; S.stageX = z.end; S.px = z.end; S.py = 0; S.vy = 0; S.onGround = true; S.sliding = false; S.drop = 0;
   sfx('stage');
   const last = zi === ZS.length - 1;
@@ -514,7 +521,7 @@ function step(rdt) {
   const dt = rdt * S.ts;
   S.t += rdt;
   for (const b of S.banners) b.t += rdt;
-  S.banners = S.banners.filter((b) => b.t < b.dur);
+  if (S.banners.length) S.banners = S.banners.filter((b) => b.t < b.dur);
   S.bgFade = Math.min(1, S.bgFade + rdt * 1.6);
   S.flash = Math.max(0, S.flash - rdt * 2.2);
   S.shake = Math.max(0, S.shake - rdt);
@@ -526,9 +533,19 @@ function step(rdt) {
   S.comboT -= rdt; if (S.comboT <= 0) S.combo = 0;
   S.phaseT += rdt;
 
-  let jumpReq = S.jumpReq; S.jumpReq = false;
+  // Kurz vor der Landung getippt? Die Eingabe bis zum nächsten Bodenkontakt merken.
+  S.jumpBuffer = S.jumpReq ? 0.105 : Math.max(0, S.jumpBuffer - rdt);
+  S.jumpReq = false;
+  S.edgeGrace = Math.max(0, S.edgeGrace - dt);
 
   if (S.phase === 'stage') {
+    if (S.picked && S.phaseT - S.pickedAt >= 0.65) {
+      $('cards').classList.add('hidden'); cardsOpen = false;
+      banner(T.active.replace('{c}', T.cards[S.picked][0]), '', '#ffd23f', 1.2);
+      S.picked = null;
+      leaveStage();
+      return;
+    }
     if (S.phaseT > 1.5 && S.zone < ZS.length - 1 && !cardsOpen) showCards();
     if (S.phaseT > 2.4 && S.zone === ZS.length - 1 && !endOpen) showEnd(true);
     if (Math.random() < 0.12) emit(S.px + (Math.random() - 0.5) * 3, 0.5, 1, 'rainbow', 1, 3, Math.PI * 0.3, Math.PI * 0.7, 1, 0.1, -1, 1);
@@ -559,8 +576,8 @@ function step(rdt) {
 
   // Springen, Luftsprung, Rutschen, Schnellfall
   const maxAir = S.maxAir;
-  if (jumpReq) {
-    if (S.onGround) { startJump(PHYS.jumpV); S.airJumps = 0; sfx('jump', 0.7); emit(S.px, 0.05, 6, '#efe0bd', 1, 3, Math.PI * 0.55, Math.PI * 0.95, 0.4, 0.16, 2); }
+  if (S.jumpBuffer > 0) {
+    if (S.onGround || S.edgeGrace > 0) { startJump(PHYS.jumpV); S.airJumps = 0; sfx('jump', 0.7); emit(S.px, 0.05, 6, '#efe0bd', 1, 3, Math.PI * 0.55, Math.PI * 0.95, 0.4, 0.16, 2); }
     else if (S.airJumps < maxAir) { startJump(PHYS.airV); S.airJumps++; S.spin = 0.001; sfx('airJump', 0.7); emit(S.px, S.py + 0.3, 10, '#ffffff', 3, 6, Math.PI * 1.1, Math.PI * 1.9, 0.35, 0.1, 0); }
   }
   if (S.spin > 0) { S.spin += dt * 2.6; if (S.spin >= 1) S.spin = 0; }
@@ -584,7 +601,7 @@ function step(rdt) {
       emit(S.px, 0, 18, '#7df9ff', 3, 9, Math.PI * 0.2, Math.PI * 0.8, 0.6, 0.14, 6);
       if (S.energy <= 0) { lose(); return; }
     }
-  } else if (overPit(S.px, 0.28) && S.phase === 'run') { S.onGround = false; S.sliding = false; S.vy = 0; }
+  } else if (overPit(S.px, 0.28) && S.phase === 'run') { S.onGround = false; S.sliding = false; S.vy = 0; S.edgeGrace = 0.085; }
 
   // Hindernisse
   const ph = S.sliding ? PHYS.slideH : PHYS.standH;
@@ -629,19 +646,29 @@ function step(rdt) {
 const slideHold = new Set();
 let keySlide = false, lastInput = 0;
 const gestures = new Map();
-function jumpNow() { if (!S || S.phase !== 'run') return; S.jumpReq = true; lastInput = performance.now(); }
-function swipeSlide() { if (!S || S.phase !== 'run') return; S.slideTimer = 0.7; lastInput = performance.now(); }
+function releaseControls() {
+  for (const g of gestures.values()) clearTimeout(g.timer);
+  gestures.clear(); slideHold.clear(); keySlide = false;
+  if (S) { S.jumpReq = false; S.jumpBuffer = 0; }
+}
+window.addEventListener('blur', releaseControls);
+document.addEventListener('visibilitychange', () => { if (document.hidden) releaseControls(); });
+function jumpNow() {
+  if (!S || paused || S.phase !== 'run') return;
+  if (S.tut === 'slide') { swipeSlide(); return; }
+  S.jumpReq = true; lastInput = performance.now(); }
+function swipeSlide() { if (!S || paused || S.phase !== 'run') return; S.jumpReq = false; S.jumpBuffer = 0; S.slideTimer = 0.7; lastInput = performance.now(); }
 const cv = $('cv'), g2 = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1, L = {};
 function canvasPt(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
 function hitBtn(b, p) { return b && Math.hypot(p.x - b.x, p.y - b.y) < b.r * 1.25; }
 cv.addEventListener('pointerdown', (e) => {
   unlock();
-  if (!S || cardsOpen || endOpen) return;
+  if (!S || paused || e.button !== 0 || S.phase !== 'run' || cardsOpen || endOpen) return;
   e.preventDefault();
   const p = canvasPt(e);
   try { cv.setPointerCapture(e.pointerId); } catch (_) {}
-  if (hitBtn(L.slideBtn, p)) { slideHold.add(e.pointerId); lastInput = performance.now(); L.slidePress = 1; return; }
+  if (hitBtn(L.slideBtn, p)) { slideHold.add(e.pointerId); swipeSlide(); L.slidePress = 1; return; }
   if (hitBtn(L.jumpBtn, p)) { jumpNow(); L.jumpPress = 1; return; }
   // Rutsch-Hinweis wartet: jede Berührung rutscht (kein versehentlicher Sprung in das hängende Hindernis)
   if (S.tut === 'slide') { swipeSlide(); return; }
@@ -661,12 +688,20 @@ cv.addEventListener('pointermove', (e) => {
 function endPointer(e) {
   slideHold.delete(e.pointerId);
   const g = gestures.get(e.pointerId);
-  if (g && !g.done) { g.done = true; clearTimeout(g.timer); jumpNow(); }
+  if (g && !g.done) {
+    g.done = true;
+    clearTimeout(g.timer);
+    if (e.type === 'pointerup') {
+      const p = canvasPt(e);
+      if (p.y - g.y > Math.max(14, Math.abs(p.x - g.x))) swipeSlide();
+      else jumpNow();
+    }
+  }
   gestures.delete(e.pointerId);
 }
 cv.addEventListener('pointerup', endPointer); cv.addEventListener('pointercancel', endPointer);
 window.addEventListener('keydown', (e) => {
-  if (e.repeat) return;
+  if (e.repeat || paused || cardsOpen || endOpen) return;
   if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') { unlock(); e.preventDefault(); jumpNow(); }
   if (e.code === 'ArrowDown' || e.code === 'KeyS') { unlock(); e.preventDefault(); keySlide = true; lastInput = performance.now(); }
 });
@@ -680,7 +715,9 @@ function showCards() {
   $('cardsTitle').textContent = T.zoneDone.replace('{z}', T.zones[z.id]);
   $('cardsSub').textContent = T.pick;
   const row = $('cardRow'); row.innerHTML = ''; row.classList.remove('done');
+  // Die zweite Bühne bietet die beiden noch offenen Upgrades an.
   for (const id of ['triple', 'notes2x', 'bassboost']) {
+    if (S.remixes.includes(id)) continue;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'card';
     b.innerHTML = `<img alt=""><div class="ct"><b></b><span></span></div>`;
     b.querySelector('img').src = DATA.img['remix/' + id];
@@ -691,17 +728,15 @@ function showCards() {
   $('cards').classList.remove('hidden');
 }
 function pickCard(id, el) {
-  if ($('cardRow').classList.contains('done')) return;
+  if (paused || $('cardRow').classList.contains('done')) return;
+  S.remixes.push(id);
   unlock(); sfx('cardPick');
   el.classList.add('picked'); $('cardRow').classList.add('done');
   if (id === 'triple') S.maxAir++;
   if (id === 'notes2x') S.notesMul++;
   if (id === 'bassboost') S.dropMul += 0.3;
-  setTimeout(() => {
-    $('cards').classList.add('hidden'); cardsOpen = false;
-    banner(T.active.replace('{c}', T.cards[id][0]), '', '#ffd23f', 1.2);
-    leaveStage();
-  }, 650);
+  S.pickedAt = S.phaseT;
+  S.picked = id;
 }
 function showEnd(win) {
   endOpen = true;
@@ -714,15 +749,16 @@ function showEnd(win) {
 }
 function restart() {
   $('end').classList.add('hidden'); endOpen = false; runs++;
-  S = newState(); slideHold.clear(); gestures.clear();
+  releaseControls(); S = newState();
   banner(T.zones[ZS[0].id], '', '#7df9ff', 1.6, true);
 }
 
 /* ===== Zeichnen ===== */
 function layout() {
   const r = $('stage').getBoundingClientRect();
-  DPR = Math.min(2, window.devicePixelRatio || 1);
   W = Math.max(1, r.width); H = Math.max(1, r.height);
+  DPR = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(1400000 / (W * H)));
+  lastPaint = -Infinity;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   const u = Math.min(H / CAM.unitDiv, W / 8.6);
   const gy0 = Math.min(H * CAM.groundFrac, Math.max(6.6 * u + 58, H * 0.58));
@@ -782,7 +818,7 @@ function drawPit(p) {
 }
 function drawGround() {
   let cursor = -L.u;
-  const pits = S.pits.slice().sort((a, b) => a.x - b.x);
+  const pits = S.pits; // Die Streckenabschnitte entstehen von links nach rechts.
   for (const p of pits) {
     const x0 = X(p.x), pw = p.w * L.u;
     if (x0 + pw < -L.u || x0 > W + L.u) continue;
@@ -944,7 +980,8 @@ function drawHud(pulse) {
   drawImg(IM.note_pink, nx - ns - 2, ny - ns / 2, ns, ns);
   L.notesHud = { x: nx - ns / 2, y: ny };
   // Drop-Leiste
-  const dw = Math.max(70, Math.min(W * 0.26, 200)), dx = Math.max(ex + ew + 14, nx - ns - 12 - dw), dy = ey;
+  const dw = Math.max(42, Math.min(W * 0.26, 200, nx - ns - 12 - ex - ew));
+  const dx = Math.max(ex + ew + 7, nx - ns - 5 - dw), dy = ey;
   rr(dx, dy, dw, h, h / 2); g2.fillStyle = 'rgba(43,27,61,.82)'; g2.fill(); g2.strokeStyle = S.drop > 0 ? `hsl(${S.t * 300 % 360},95%,65%)` : 'rgba(255,255,255,.35)'; g2.lineWidth = 2; g2.stroke();
   const df = S.drop > 0 ? S.drop / DROP_TIME : Math.min(1, S.dropFill / DROP_FILL);
   if (df > 0) {
@@ -954,7 +991,18 @@ function drawHud(pulse) {
   }
   txt(T.drop, dx + dw / 2, dy + h / 2 + 1, Math.round(h * 0.62), '#fff', 'center', 3);
   if (df > 0.85 && S.drop <= 0) { const gs = h * 3; drawImg(GLOW.gold, dx + dw - gs / 2, dy + h / 2 - gs / 2, gs, gs, 0.4 + 0.4 * pulse); }
-  L.hudBottom = top + iceS;
+  // Strecke mit Etappenzielen, rechts die aktuelle Notenserie.
+  const railY = top + iceS + 7, railW = W - soundW - pad * 2;
+  const finish = ZS[ZS.length - 1].end, prog = Math.min(1, S.px / finish);
+  rr(pad, railY, railW, 5, 2.5); g2.fillStyle = 'rgba(43,27,61,.64)'; g2.fill();
+  g2.fillStyle = '#ffd23f'; g2.fillRect(pad, railY + 1, railW * prog, 3);
+  for (const z of ZS) {
+    g2.beginPath(); g2.arc(pad + railW * z.end / finish, railY + 2.5, 4, 0, Math.PI * 2);
+    g2.strokeStyle = '#2b1b3d'; g2.lineWidth = 2; g2.stroke();
+    g2.fillStyle = S.px >= z.end ? '#ffd23f' : 'white'; g2.fill();
+  }
+  if (S.combo >= 4) txt('×' + S.combo, W - pad - soundW, railY + 17, 15, '#ffd23f', 'right', 3);
+  L.hudBottom = railY + 7;
 }
 function drawButtons(pulse) {
   const hi = S.tut;
@@ -969,11 +1017,12 @@ function drawHint() {
   if (!S.tut) return;
   const tt = S.tutT || 0, a = Math.min(1, tt * 5);
   const s = S.tut === 'jump' ? T.tapJump : S.tut === 'again' ? T.again : T.slide;
-  const fs = Math.round(Math.max(18, Math.min(30, Math.min(W, H) * 0.06)));
+  let fs = Math.round(Math.max(18, Math.min(30, Math.min(W, H) * 0.06)));
   const y = Math.max((L.hudBottom || 40) + fs * 1.3, Math.min(Y(4.3), H * 0.32));
   g2.globalAlpha = a;
   g2.font = `900 ${fs}px "Trebuchet MS",system-ui,sans-serif`;
-  const w = g2.measureText(s).width + fs * 1.6;
+  let w = g2.measureText(s).width + fs * 1.6;
+  if (w > W - 16) { fs = Math.floor(fs * (W - 16) / w); w = W - 16; }
   rr(W / 2 - w / 2, y - fs * 0.95, w, fs * 1.9, fs * 0.95); g2.fillStyle = 'rgba(43,27,61,.86)'; g2.fill(); g2.lineWidth = 3; g2.strokeStyle = '#ffd23f'; g2.stroke();
   txt(s, W / 2, y + 1, fs, '#fff');
   // Hand: tippt auf den Knopf / wischt nach unten
@@ -1038,7 +1087,7 @@ function render() {
 }
 
 /* ===== Hauptschleife ===== */
-let last = 0, acc = 0, readySent = false;
+let last = 0, acc = 0, readySent = false, lastPaint = -Infinity;
 const ready = () => { if (!readySent) { readySent = true; post({ type: 'wm:ready', game: 'pablo-beat-runner', variant: V }); } };
 setTimeout(ready, 400);
 function frame(now) {
@@ -1046,10 +1095,14 @@ function frame(now) {
   if (!S) return;
   let rdt = last ? (now - last) / 1000 : 0; last = now;
   if (rdt > 0.05) rdt = 0.05;
-  if (!paused && !document.hidden) {
+  if (paused || document.hidden || (endOpen && lastPaint !== -Infinity)) return;
+  if (!endOpen && (!cardsOpen || S.picked)) {
     acc += rdt;
     while (acc >= 1 / 120) { step(1 / 120); acc -= 1 / 120; }
   }
+  const interval = S.ts === 0 || cardsOpen ? 1000 / 30 : 1000 / 60;
+  if ((cardsOpen && !S.picked && lastPaint !== -Infinity) || now - lastPaint < interval - 1) return;
+  lastPaint = now;
   render();
   ready();
 }

@@ -79,7 +79,7 @@ NS.bot = plainBot;
 NS.hud = function () {
   var S = NS.S, y = S.top + 20, b = S.p ? S.top + 170 : 82;
   NS.panel(24, y, 250, 62); NS.text(L('WELLE 05', 'WAVE 05'), 42, y + 32, 34, NS.PAPER, 'left', 1, 0); NS.text(phase >= 3 ? 'BOSS' : L('NOCH ', 'LEFT ') + left, 256, y + 33, 24, '#ffb27a', 'right', 1, 0);
-  if (boss && boss.state !== 'die' && phase === 3) { NS.panel(S.x - 260, b, 520, 50); NS.text(L('PANZERKOLOSS', 'IRON COLOSSUS'), S.x, b + 16, 22, NS.PAPER, 'center', 1, 0); NS.bar(S.x - 244, b + 32, 488, 10, boss.hp / boss.max, NS.RED); }
+  if (boss && boss.state !== 'die' && phase === 3) { NS.panel(S.x - 260, b, 520, 50); NS.text(boss.st.charge >= 0 ? L('KERN TREFFEN  ', 'HIT THE CORE  ') + boss.st.core + '/6' : L('PANZERKOLOSS', 'IRON COLOSSUS'), S.x, b + 16, 22, boss.st.charge >= 0 ? NS.GOLD : NS.PAPER, 'center', 1, 0); NS.bar(S.x - 244, b + 32, 488, 10, boss.hp / boss.max, NS.RED); }
 };
 NS.info = function () { return { phase: phase, left: left, boss: boss && Math.round(boss.hp) }; };
 NS.boot();

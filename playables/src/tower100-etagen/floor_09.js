@@ -11,7 +11,7 @@
     var CODE = "3742";
     var MIRROR = [131, 21, 278, 344], CABINET = [131, 21, 278, 344], LOCK = [150, 392, 240, 74];
     var COLD = [188, 470, 48, 52], HOT = [304, 470, 48, 52], CUP = [400, 452, 80, 90];
-    var SPOUT = [270, 512], BASIN = [270, 548], FOG_SECONDS = 4.0;
+    var SPOUT = [270, 512], BASIN = [270, 548], FOG_SECONDS = 3.2;
     var KEY = [CABINET[0] + 120, CABINET[1] + 200, 90, 60];
     /* Fingerschrift im Spiegel: Mitte jeder Ziffer (Spiegelpixel) und ihre Größe */
     var GLYPH_Y = 172, GLYPH_H = 74, GLYPH_W = 44, GLYPH_X = [48, 108, 168, 228], DRIP_AT = [0.72, 0.4, 0.72, 0.2];
@@ -22,7 +22,7 @@
       openP: 0, opened: 0, wrong: 0, squeak: 0, drip: 0 };
     var turnAmt = { cold: 0, hot: 0 };
     var wipe = new Float32Array(FW * FH);
-    var wheelHots = [];
+    var wheelHots = [], fogDirty = true;
 
     function entered() { return s.wheels.join(""); }
     function propImg(name) { var im = PROPS[level] && PROPS[level][name]; return im && im.complete && im.naturalWidth ? im : null; }
@@ -52,6 +52,12 @@
     [0, 1, 2, 3].forEach(function (i) {
       var wh = r.hot("wheel_" + i, LOCK[0] + 10 + i * 46, LOCK[1] + 6, 42, 62, function (w, h) { drawWheel(w, h, i); }, "");
       wh.onTap = function (lx, ly) { turn(i, ly < wh.h / 2 ? 1 : -1); };
+      wh.padHit = 2;
+      wh.onDragStart = function () { wh.steps = 0; };
+      wh.onDrag = function (rel, total) {
+        var steps = clamp(Math.trunc(-total[1] / 26), -9, 9);
+        if (steps !== wh.steps) { turn(i, steps - wh.steps); wh.steps = steps; }
+      };
       wheelHots.push(wh);
     });
     var knob = r.hot("knob", LOCK[0] + LOCK[2] - 50, LOCK[1] + 12, 44, 50, drawKnob, "metal");
@@ -97,6 +103,7 @@
           wipe[i] = Math.min(1, wipe[i] + 0.3 * (1 - d / 36)); removed += wipe[i] - before;
         }
       }
+      if (removed > 0) fogDirty = true;
       removed *= 400 / (FW * FH); // gleiche Schwelle wie mit dem 20×20-Raster im Spiel
       if (removed > 0.05 && s.squeak <= 0) { play("glass", -16, 1.6); buzz(6); s.squeak = 0.12; }
     }
@@ -141,14 +148,15 @@
     r.process = function (dt) {
       s.opened = s.openP >= 1 ? 1 : s.openP > 0 ? backInOut(s.openP) : 0;
       s.squeak = Math.max(0, s.squeak - dt);
-      var before = s.steam;
+      var before = s.steam, dripBefore = s.drip;
       s.steam = clamp(s.steam + (s.hot ? dt / FOG_SECONDS : -dt / 12), 0, 1);
       if (before < 0.8 && s.steam >= 0.8 && !r.done) fogged();
       if (s.steam > 0.5) s.drip = Math.min(1, s.drip + dt * 0.08);
       else if (s.steam <= 0) s.drip = 0;
       // Weggewischte Stellen beschlagen neu, solange heißes Wasser läuft
       var back = dt * (s.hot ? 0.22 : 0) + (s.steam <= 0.02 ? dt * 2 : 0);
-      if (back > 0) for (var i = 0; i < wipe.length; i++) if (wipe[i] > 0) wipe[i] = Math.max(0, wipe[i] - back);
+      if (s.steam !== before || s.drip !== dripBefore) fogDirty = true;
+      if (back > 0) for (var i = 0; i < wipe.length; i++) if (wipe[i] > 0) { wipe[i] = Math.max(0, wipe[i] - back); fogDirty = true; }
     };
 
     /* --- Fingerschrift --- */
@@ -236,7 +244,7 @@
       }
       return c;
     }
-    function drawFog() {
+    function rebuildFog() {
       if (!fogTex) {
         fogTex = makeFogTex(); mask = canvas(FW, FH); mctx = mask.getContext("2d"); mimg = mctx.createImageData(FW, FH);
         work = canvas(MW * FS, MH * FS); wctx = work.getContext("2d");
@@ -277,6 +285,10 @@
         }
       });
       w.globalCompositeOperation = "source-over";
+      fogDirty = false;
+    }
+    function drawFog() {
+      if (fogDirty) rebuildFog();
       g.save(); g.globalAlpha = 0.95; g.drawImage(work, 0, 0, MW, MH); g.restore();
       // Feiner dunkler Rand und Glanzkante an den Strichen, damit die Schrift gut lesbar ist
       glyphs(function (ch, bx, by, bw, bh, a, i) {

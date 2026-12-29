@@ -193,7 +193,7 @@ orders = ORDERS.slice();
 capsules = orders.map(function (k, i) { return { k: k, slot: i, x: 0, filled: false, t: 0, gone: false, exitT: 0 }; });
 setsDone = 0; score = 0; streak = 0; moves = 0;
 anims = []; flights = []; cheers = []; floats = []; parts = [];
-selected = -1; drag = null; idleT = 0; autoT = 0; autoMoves = 0; introT = 0; busyT = 0;
+pendingAuto = null; clearIn = 0; hintMove = null; selected = -1; drag = null; idleT = 0; autoT = 0; autoMoves = 0; introT = 0; busyT = 0;
 won = false; wonT = 0; endShown = false; endT = 0; hintMode = 'start'; shakeT = 0; shakeC = -1;
 $('end').classList.remove('show'); $('end').setAttribute('aria-hidden', 'true');
 hud(true);
@@ -216,7 +216,7 @@ for (var a = 0; a < NCH; a++) for (var b = 0; b < NCH; b++) if (canMove(a, b)) r
 return false;
 }
 function solve() {
-function key(st) { return st.map(function (c) { return c.join(''); }).join('|'); }
+function key(st) { return st.map(function (c) { return c.join(''); }).sort().join('|'); }
 function strip(st) {
 return st.map(function (c) {
 var n = c.length;
@@ -227,8 +227,8 @@ return c;
 var start = chains.map(function (c) { return c.map(function (p) { return p.k; }); });
 var seen = {}, queue = [{ st: start, first: null }];
 seen[key(start)] = 1;
-while (queue.length) {
-var cur = queue.shift();
+for (var index = 0; index < queue.length; index++) {
+var cur = queue[index];
 var total = 0; cur.st.forEach(function (c) { total += c.length; });
 if (!total) return cur.first;
 for (var a = 0; a < NCH; a++) {
@@ -255,7 +255,7 @@ var W = 0, H = 0, DPR = 1, landscape = false;
 var lay = {};
 function resize() {
 W = window.innerWidth || 360; H = window.innerHeight || 640;
-DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+DPR = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1400000 / (W * H)));
 cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
 cv.style.width = W + 'px'; cv.style.height = H + 'px';
 landscape = W > H * 1.12;
@@ -311,7 +311,7 @@ selected = -1; moves++;
 setTimeout(function () { sfx('land', 0.75, 1 + Math.min(0.2, to.length * 0.03)); }, (viaDrag ? 120 : 260) / SPEED);
 idleT = 0;
 busyT = Math.max(busyT, (viaDrag ? 0.2 : 0.36) + k * 0.05);
-setTimeout(checkSets, ((viaDrag ? 0.2 : 0.34) + k * 0.05) * 1000 / SPEED);
+clearIn = (viaDrag ? 0.2 : 0.34) + k * 0.05;
 hintMode = 'more'; setHint();
 return true;
 }
@@ -344,7 +344,7 @@ var pointer = { x: 0, y: 0, down: false };
 function local(e) { return { x: e.clientX, y: e.clientY }; }
 cv.addEventListener('pointerdown', function (e) {
 ensureAudio();
-if (won) return;
+if (won || !e.isPrimary || hostPaused || e.button !== 0) return;
 var p = local(e); pointer = { x: p.x, y: p.y, down: true };
 idleT = 0; autoT = 0;
 try { cv.setPointerCapture(e.pointerId); } catch (x) {  }
@@ -360,10 +360,12 @@ if (selected === c) { drag = { src: c, x0: p.x, y0: p.y, on: false, fresh: false
 if (groupSize(chains[c])) { select(c); drag = { src: c, x0: p.x, y0: p.y, on: false, fresh: true }; }
 });
 cv.addEventListener('pointermove', function (e) {
+if (!e.isPrimary || !pointer.down) return;
 var p = local(e); pointer.x = p.x; pointer.y = p.y;
 if (drag && !drag.on && Math.hypot(p.x - drag.x0, p.y - drag.y0) > 12) drag.on = true;
 });
 function release(e) {
+if (!e.isPrimary || hostPaused) return;
 var p = local(e); pointer.x = p.x; pointer.y = p.y; pointer.down = false;
 if (!drag) return;
 var d = drag; drag = null;
@@ -376,7 +378,7 @@ selected = -1; setHint(); return;
 if (!d.fresh && selected === d.src) { selected = -1; setHint(); }
 }
 cv.addEventListener('pointerup', release);
-cv.addEventListener('pointercancel', function () { drag = null; pointer.down = false; selected = -1; });
+cv.addEventListener('pointercancel', function (e) { if(e.isPrimary){drag = null; pointer.down = false; selected = -1;setHint();} });
 var hintMsg = '', flashT = 0;
 function flash(msg) { hintMsg = msg; flashT = 1.3; $('hint').textContent = msg; }
 function setHint() {
@@ -389,33 +391,36 @@ else if (hintMode === 'set') h = L.hintSet;
 else { var left = 3 - setsDone - flights.length; h = left === 1 ? L.hintLast : L.hintMore.replace('%d', String(left)); }
 if (h !== hintMsg) { hintMsg = h; $('hint').innerHTML = h; }
 }
-var hintMove = null, handT = 0;
+var hintMove = null, handT = 0, pendingAuto = null, clearIn = 0;
 function updateHint(dt) {
 if (won || busyT > 0 || drag) { hintMove = null; return; }
 idleT += dt;
 if (!hintMove) { hintMove = solve(); handT = 0; }
 handT += dt;
-var wait = autoMoves ? 3.4 : 6.0;
+var wait = selected >= 0 ? 9 : (autoMoves ? 3.4 : 6.0);
 if (QA) wait = 0.5;
 if (idleT > wait && hintMove) {
 autoMoves++;
 var m = hintMove; hintMove = null;
 if (selected !== m.a) { select(m.a); }
-busyT = 0.32 / SPEED;
-setTimeout(function () { busyT = 0; doMove(m.a, m.b, false); idleT = 0; }, 320 / SPEED);
+pendingAuto = m; busyT = 0.32;
 }
 }
 function showHand() { return !won && busyT <= 0 && !drag && hintMove && (idleT > (setsDone || moves ? 2.4 : 0.6)); }
 var last = 0, clock = 0;
 function frame(t) {
 var dt = Math.min(0.05, (t - last) / 1000) * SPEED; last = t;
-if (!hostPaused && !document.hidden) step(dt);
-draw();
+if (!hostPaused && !document.hidden && !endShown) { step(dt); draw(); }
 requestAnimationFrame(frame);
 }
 function step(dt) {
 clock += dt; introT += dt;
 if (busyT > 0) busyT = Math.max(0, busyT - dt);
+if (clearIn > 0 && (clearIn -= dt) <= 0) checkSets();
+if (pendingAuto && !busyT) {
+  var auto = pendingAuto; pendingAuto = null;
+  doMove(auto.a, auto.b, false);
+}
 if (flashT > 0) { flashT -= dt; if (flashT <= 0) { hintMsg = ''; setHint(); } }
 if (shakeT > 0) shakeT = Math.max(0, shakeT - dt);
 updatePlush(dt);
@@ -635,11 +640,20 @@ if (accepts[c] > 0) {
 var tp = slotPos(c, ch.length), a = 0.55 + 0.35 * Math.sin(clock * 7);
 ctx.fillStyle = 'rgba(255,201,60,' + (0.18 * a) + ')';
 rr(x - lay.colW * 0.45, lay.chainTop - 6, lay.colW * 0.9, lay.boardBottom - lay.chainTop + 6, 18); ctx.fill();
+var hover = drag && drag.on && columnAt(pointer.x,pointer.y) === c;
+if (hover) {
+  ctx.fillStyle = 'rgba(255,244,184,.34)';
+  rr(x - lay.colW * 0.45, lay.chainTop - 6, lay.colW * 0.9, lay.boardBottom - lay.chainTop + 6, 18); ctx.fill();
+}
 drawImg('ghost', tp.x, tp.y, d * 0.9, d * 0.9, 0.95);
+for (var extra=1;extra<accepts[c];extra++){
+  var bonus = slotPos(c,ch.length+extra);
+  drawImg('ghost',bonus.x,bonus.y,d*.82,d*.82,hover ? .95 : .55);
+}
 ctx.strokeStyle = 'rgba(255,201,60,' + a + ')'; ctx.lineWidth = 4;
 ctx.beginPath(); ctx.arc(tp.x, tp.y, d * 0.46, 0, Math.PI * 2); ctx.stroke();
 }
-for (var i = ch.length + (accepts[c] > 0 ? 1 : 0); i < CAP; i++) {
+for (var i = ch.length + accepts[c]; i < CAP; i++) {
 var sp = slotPos(c, i);
 ctx.fillStyle = 'rgba(64,40,65,.45)'; ctx.beginPath(); ctx.arc(sp.x, sp.y, 3.6, 0, Math.PI * 2); ctx.fill();
 ctx.fillStyle = 'rgba(255,239,214,.75)'; ctx.beginPath(); ctx.arc(sp.x, sp.y - 0.6, 2.1, 0, Math.PI * 2); ctx.fill();

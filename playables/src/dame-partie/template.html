@@ -262,7 +262,7 @@ async function playerMove(move){undoStack.push({st:st,last:last,plies:plies,myMo
   renderMarks();renderPlayers();armIdle();}
 function yourTurnMsg(){var cap=legal().some(function(m){return m.captures.length;});if(cap)say(t.must,'warn');else say(firstMove?t.start:t.your);}
 async function tap(sq){if(!myTurn())return;clearIdle();var p=st.board[sq];
-  if(p&&p.player===ME){if(sq===sel){sel=-1;yourTurnMsg();renderMarks();return;}var ms=legal().filter(function(m){return m.from===sq;});
+  if(p&&p.player===ME){if(sq===sel){sel=-1;hintM=null;yourTurnMsg();renderMarks();armIdle();return;}var ms=legal().filter(function(m){return m.from===sq;});
     if(!ms.length){audio.play('invalid');shake(sq);say(legal().some(function(m){return m.captures.length;})?t.must:t.stuck,'warn');sel=-1;renderMarks();armIdle();return;}
     sel=sq;if(hintM&&hintM.from!==sq)hintM=null;audio.play('select');say(t.pick);renderMarks();armIdle();return;}
   if(sel<0){audio.play('invalid');yourTurnMsg();armIdle();return;}
@@ -279,7 +279,7 @@ function showHand(m,select){hideHand();if(!m)return;hintM={from:m.from,to:m.to};
     handT=setTimeout(function(){if(!handEl)return;handEl.style.transition='';place(handEl,m.to);handT=setTimeout(function(){if(!handEl)return;handEl.classList.remove('tap');void handEl.offsetWidth;handEl.classList.add('tap');n++;handT=setTimeout(n<3?loop:hideHand,700);},800);},380);};
   requestAnimationFrame(loop);}
 function clearIdle(){clearTimeout(idleT);hideHand();}
-function armIdle(){clearTimeout(idleT);if(!myTurn())return;idleT=setTimeout(function(){if(!myTurn()||sel>=0&&!firstMove)return;showHand(E.hintMove(st),false);if(!firstMove)say(t.hintS,'good');},firstMove?2400:9000);}
+function armIdle(){clearTimeout(idleT);if(!myTurn())return;idleT=setTimeout(function(){if(!myTurn()||sel>=0)return;showHand(E.hintMove(st),false);if(!firstMove)say(t.hintS,'good');},firstMove?2400:9000);}
 function hint(){if(!myTurn())return;audio.play('hint');clearIdle();var m=E.hintMove(st);if(!m)return;showHand(m,true);say(t.hintS,'good');armIdle();}
 
 function finish(r){phase='over';busy=false;sel=-1;hintM=null;clearIdle();renderMarks();renderPlayers();var my=gen;
@@ -296,10 +296,24 @@ function undo(){if(busy||!undoStack.length||phase!=='play')return;audio.play('bu
 function openStore(){audio.stop();if(post({type:'wm:cta',url:STORE}))return;try{if(window.mraid&&window.mraid.open){window.mraid.open(STORE);return;}if(window.FbPlayableAd&&window.FbPlayableAd.onCTAClick){window.FbPlayableAd.onCTAClick();return;}if(window.dapi&&window.dapi.openStoreUrl){window.dapi.openStoreUrl();return;}}catch(e){}window.open(STORE,'_blank','noopener');}
 
 // Eingabe: Tippen oder Ziehen (Stein anfassen, auf dem Zielfeld loslassen)
-var downSq=-1;
+var downSq=-1,dragId=null,wasSelected=false;
+board.style.touchAction='none';
 function sqAt(e){var r=board.getBoundingClientRect();var x=e.clientX-r.left,y=e.clientY-r.top;if(x<0||y<0||x>=r.width||y>=r.height)return -1;return Math.floor(y/r.height*8)*8+Math.floor(x/r.width*8);}
-board.addEventListener('pointerdown',function(e){var sq=sqAt(e);downSq=sq;if(sq>=0)tap(sq);});
-board.addEventListener('pointerup',function(e){var sq=sqAt(e);if(downSq>=0&&sq>=0&&sq!==downSq&&sel===downSq)tap(sq);downSq=-1;});
+board.addEventListener('pointerdown',function(e){
+  if(e.isPrimary===false||e.button!==0||!myTurn())return;
+  var sq=sqAt(e);
+  if(sq<0)return;
+  dragId=e.pointerId;downSq=sq;wasSelected=sel===sq;
+  try{board.setPointerCapture(dragId);}catch(ignore){}
+  if(!wasSelected)tap(sq);
+});
+board.addEventListener('pointerup',function(e){
+  if(e.pointerId!==dragId)return;
+  var sq=sqAt(e);
+  if(sq>=0 && sel===downSq && (sq!==downSq||wasSelected))tap(sq);
+  downSq=-1;dragId=null;
+});
+board.addEventListener('pointercancel',function(){downSq=-1;dragId=null;});
 $('hint').onclick=hint;$('undo').onclick=undo;$('restart').onclick=function(){audio.play('button');newGame();};
 $('cta').onclick=openStore;$('endCta').onclick=openStore;$('replay').onclick=function(){audio.play('button');newGame();};
 function onMsg(e){var d=e&&e.data;if(typeof d==='string'){try{d=JSON.parse(d);}catch(x){return;}}if(!d||typeof d!=='object')return;
