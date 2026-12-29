@@ -170,14 +170,15 @@ function newState() {
 }
 
 /* ---------- Eingabe: schwebender Joystick + Selbstspiel ---------- */
-var joy = { on: false, ox: 0, oy: 0, x: 0, y: 0, id: null };
+var joy = { on: false, ox: 0, oy: 0, sx: 0, sy: 0, x: 0, y: 0, id: null }; // sx/sy: Aufsetzpunkt, dort bleibt der Ring stehen
 var lastInput = 0, touched = false;
+var handGone = false; // ab der ersten Berührung nie wieder Zeigehand oder selbst wandernder Joystick
 var bot = { on: QA === 'auto', c: null, R: 100, th: 0, dir: 1, turned: 0, t: 0 };
 function down(e) {
   ensureAudio();
   if ($('end').classList.contains('show')) return;
   if (e.target && e.target.closest && e.target.closest('button')) return;
-  joy.on = true; joy.id = e.pointerId; joy.ox = joy.x = e.clientX; joy.oy = joy.y = e.clientY;
+  joy.on = true; joy.id = e.pointerId; joy.ox = joy.sx = joy.x = e.clientX; joy.oy = joy.sy = joy.y = e.clientY; handGone = true;
   touched = true; bot.on = false; lastInput = st.t;
   e.preventDefault();
 }
@@ -750,8 +751,8 @@ function roundRect(x, y, w, h, r) {
 }
 function drawJoy() {
   var ox, oy, kx, ky, show = false, alpha = 1;
-  if (joy.on) { ox = joy.ox; oy = joy.oy; var d = joyDir() || { x: 0, y: 0 }; kx = ox + d.x * 46; ky = oy + d.y * 46; show = true; }
-  else if (bot.on && !st.over) {
+  if (joy.on) { ox = joy.sx; oy = joy.sy; var d = joyDir() || { x: 0, y: 0 }; kx = ox + d.x * 46; ky = oy + d.y * 46; show = true; }
+  else if (bot.on && !st.over && !handGone) {
     if (W > H * 1.2) { ox = 90; oy = H - 95; } else { ox = W / 2; oy = H - Math.max(150, H * 0.33); } var bd = botDir(0); kx = ox + bd.x * 40; ky = oy + bd.y * 40; show = true; alpha = 0.85;
   }
   if (!show) return;

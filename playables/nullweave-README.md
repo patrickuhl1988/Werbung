@@ -25,7 +25,7 @@ Treffer, Edelsteine, Schaden, Knöpfe oder das Aufziehen. Pegel werden beim Baue
 Kompressor auf dem Summenbus verhindert Übersteuern (alle gleichzeitig: Spitze -2,6 dBFS). Nicht verwendet: `enemy_die`
 (nur leises Rauschen) und die Platzhalter-Dubletten (`golem_stomp` = `boss_roar` = `boss_warning` = `riss_explode`).
 
-Ohne Eingabe spielt die Anzeige nach 4 s selbst (Finger am Joystick zeigt es vor), Lauf bis zur Endkarte ~20 s. Die
+Ohne Eingabe spielt die Anzeige nach 4 s selbst (Finger am Joystick zeigt es vor, nach der ersten Berührung nie wieder), Lauf bis zur Endkarte ~20 s. Die
 Figur kann nicht sterben. Endkarte: Feature-Grafik, App-Symbol, „Kostenlos spielen“, „Nochmal spielen“.
 Sprachen `de` und `en` (wie das Spiel): `?lang=…`, sonst Gerätesprache, Fallback Englisch.
 

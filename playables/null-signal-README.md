@@ -5,7 +5,7 @@ Live (nach dem Push):
 - https://patrickuhl1988.github.io/Werbung/playables/null-signal-lanze.html
 - https://patrickuhl1988.github.io/Werbung/playables/null-signal-arsenal.html
 
-**Stand 27.12.2026: in keiner Config eingetragen.** Store-Ziel `com.nullsignal.prototype`, App-Projekt `1st Person Shooter`
+**Stand 28.12.2026: nur in `lucky-catch-playables-config.json` (Gezinkt) eingetragen, weil beide Spiele USK 16 sind.** Store-Ziel `com.nullsignal.prototype`, App-Projekt `1st Person Shooter`
 (Godot 4.7.2). Symbol: `images/icons/null-signal.png`. Je eine HTML-Datei ohne Netzwerkzugriffe (1632, 1660 und 1620 KB).
 
 | Datei | Ablauf | Dauer |

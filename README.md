@@ -54,6 +54,21 @@ Zweite Runde über alle 80 Playables, Noten stehen als `_note` am Creative (vom 
 - **Bellmoor (alle sechs Anzeigen):** Fundstücke gut doppelt so groß und passend hingestellt, weil sie auf dem Handy viel zu
   klein waren. Größe und Platz stehen in der Tabelle `PLACE` in `playables/src/bellmoor*/template.html`.
 
+## Review der spielbaren Anzeigen (28.12.2026)
+
+Dritte Runde, 75 Noten als `_note` am Creative. Umgesetzt in den Configs, die Playables führen:
+
+- **Reserve:** `silk-flow-light-seed`, `silk-flow-mirror-light`, `tower100`, `arrow-puzzle-reverse`, `wuerfel-dungeon`,
+  `fundfieber` (jeweils `-playable`, auch aus `rewarded`).
+- **4× so häufig:** `koeniginnen-playable`. **2×:** `pocket-planet`, `wuerfel-dungeon-heldenwahl`, `claw-machine-heroes`,
+  `pablo-strand`, `pablo-welttournee` (wo sie eingetragen sind).
+- **Neu aktiv:** `kettro-gauli-level1` und `kettro-waschbaer-level2` in 26 Configs (nicht in Kettro/Zip, eigene App). Store-Ziel
+  `de.patrickuhl.zip`, Symbol `images/icons/gauli.png`. Der Store-Name ist „Gauli“, deshalb steht er jetzt auch in der Waschbär-Anzeige.
+- **Neu aktiv, nur in Gezinkt:** `null-signal-welle`, `-lanze`, `-arsenal`. NULL SIGNAL ist ab 16 (USK), fast alle anderen Apps
+  sind ab 0. Google Play verlangt Anzeigen, die zur Altersfreigabe der App passen, in der sie laufen.
+- **NULLWEAVE:** Nach der ersten Berührung verschwindet die Zeigehand, und der Ring bleibt am Druckpunkt stehen.
+- **Neu gestaltet (29.12.2026):** Ludo Pop (3), Turnstone (3), Claw Machine Heroes. Die Noten vom 28.12. gelten für die alten Fassungen.
+
 ## Ton startet von selbst (28.12.2026)
 
 36 Anzeigen warteten mit dem Ton bis zur ersten Berührung (Bellmoor 6, Gezinkt 3, Halt still! 4, Ludo Pop 3, Pocket Planet 7,
@@ -194,7 +209,8 @@ Drei spielbare Anzeigen in 16:9 und 9:16 (je Datei beide Fassungen) für den Ego
 `playables/null-signal-welle.html` (Stellung halten, Wolfsrudel, Panzerkoloss),
 `playables/null-signal-lanze.html` (Zielfernrohr, bis zu drei Gegner mit einem Schuss) und
 `playables/null-signal-arsenal.html` (Waffe und Power-ups wählen, dann der Titan), siehe
-`playables/null-signal-README.md`. **Noch in keiner Config eingetragen.** Symbol `images/icons/null-signal.png`.
+`playables/null-signal-README.md`. Eingetragen seit 28.12.2026 nur in
+`lucky-catch-playables-config.json` (Gezinkt, ebenfalls USK 16). Symbol `images/icons/null-signal.png`.
 
 Im Spiel NULL SIGNAL selbst (`config/null-signal-werbe-config.json`) laufen seit 27.12.2026 nur noch Anzeigen mit echtem
 16:9-Bild unter `media.landscape`, weil das Spiel nur im Querformat läuft. Ab dem nächsten App-Build prüft das Spiel das auch
